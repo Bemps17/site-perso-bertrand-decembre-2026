@@ -24,15 +24,21 @@
 | 23/12/2026 | Le site du paysagiste est un modèle de démonstration, jamais présenté comme un client. Pas de lien : le site nomme une vraie personne | Bertrand pour le statut, Claude pour le lien |
 | 23/12/2026 | Fusionner dans `main` ne publie rien : `vercel.json` coupe le déploiement automatique de `main`. Chaque autre branche a son aperçu. À rouvrir au lancement, avec l'accord écrit de Bertrand | Claude, lot 1.1 |
 | 23/12/2026 | TypeScript 6 et ESLint 9 : versions les plus récentes acceptées par les règles de Next.js 16.5 | Claude, lot 1.1 |
+| 23/12/2026 | Pilote de base `pg` : c'est celui de Payload, et il se teste sur un Postgres ordinaire. Les tables sont dans `db/*.sql` | Claude, lot 2.1 |
+| 23/12/2026 | E-mail envoyé par un simple appel à l'API de Resend, sans ajouter sa bibliothèque | Claude, lot 2.1 |
+| 23/12/2026 | Limite de 5 demandes par heure et par adresse IP. L'adresse n'est pas gardée, seulement une empreinte qui change chaque jour. Turnstile attendra de vrais abus | Claude, lot 2.1 |
+| 23/12/2026 | Sans numéro WhatsApp dans les réglages, le bouton WhatsApp ne s'affiche pas | Claude, lot 2.1 |
 | 23/12/2026 | Police : Archivo, montrée sur l'aperçu du socle | Bertrand, « ça me plaît bien » |
 | 23/12/2026 | Direction visuelle : « Lever de soleil », choisie après essai de deux prototypes | Bertrand |
+| 23/12/2026 | Panneaux en verre noir. Boutons orange vif avec du relief, en rectangle aux coins légèrement arrondis | Bertrand |
+| 23/12/2026 | Rappel annoncé sous 24 heures | Bertrand |
+| 23/12/2026 | E-mails automatiques : à la fin du projet. D'ici là, les demandes sont gardées en base | Bertrand |
 
 ## Ouvertes
 
 | Question | Hypothèse de travail | À trancher avant |
 |---|---|---|
 | Porte de contact principale | Être rappelé | lot 2.1 |
-| Numéro WhatsApp à publier, délai de rappel | `[À FOURNIR]` | lot 2.1 en production |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
 | Photo de Bertrand | section prévue sans photo | lot 2.4 |

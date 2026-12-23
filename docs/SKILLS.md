@@ -11,6 +11,15 @@ Instructions et script tiers lus avant l'ajout, puis copiés sans modification �
 | `web-design-guidelines` | contrôle d'interface et d'accessibilité | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `18e8440` | MIT |
 | `scene-3d` | règles 3D de ce site | écrit pour ce projet | | |
 
+## Lus, sans être copiés
+
+Leurs règles utiles sont résumées dans `DESIGN.md`, « Boutons et panneaux ». Les copier en entier coûterait plus de jetons pour rien.
+
+| Skill | Ce qui a servi | Origine | Version | Licence |
+|---|---|---|---|---|
+| `liquid-glass` | courber le décor sur le bord du verre | [zettersten/skills](https://github.com/zettersten/skills) | `567c013` | MIT |
+| `frontend-visual-glassmorphism-backdrop` | contraste, coût sur téléphone, repli sans flou | [freekheijting/frontend-design-claude-skill-package](https://github.com/freekheijting/frontend-design-claude-skill-package) | `de9f3e5` | MIT |
+
 ## Écartés
 
 | Skill | Raison |

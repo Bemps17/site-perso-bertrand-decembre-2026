@@ -14,7 +14,7 @@ Il faut Node 22 et pnpm 10.
 | `pnpm lint`, `pnpm types`, `pnpm test` | contrôles rapides |
 | `pnpm build` puis `pnpm budget` | version finale, puis poids du JavaScript |
 | `node scripts/image-fixe.mjs` | refait l'image fixe après un changement de la scène |
-| `pnpm e2e` | parcours à 390 et 1440 px, après `pnpm build` |
+| `pnpm e2e` | parcours à 390 et 1440 px, après `pnpm build`. Ceux du contact demandent `DATABASE_URL` (base de test, jamais la vraie) et `WHATSAPP_NUMERO` au build |
 
 ## Documents
 

@@ -17,6 +17,17 @@ jobs:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Base jetable, vidée à chaque passage : aucune vraie demande ici.
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 15
+    env:
+      DATABASE_URL: postgres://postgres@localhost:5432/postgres
+      WHATSAPP_NUMERO: "+33 6 00 00 00 00"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -30,6 +41,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm budget
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/001_rappels.sql
       # Chrome est déjà présent sur les machines de GitHub.
       - run: pnpm e2e
         env:

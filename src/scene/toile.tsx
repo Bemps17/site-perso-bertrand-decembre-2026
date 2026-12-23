@@ -42,9 +42,11 @@ function Surveillant({
     };
     toile.addEventListener("webglcontextlost", perdu);
     document.addEventListener("visibilitychange", revenir);
+    document.addEventListener("toggle", revenir, true);
     return () => {
       toile.removeEventListener("webglcontextlost", perdu);
       document.removeEventListener("visibilitychange", revenir);
+      document.removeEventListener("toggle", revenir, true);
     };
   }, [gl, onAbandon]);
 
@@ -84,10 +86,19 @@ function Surveillant({
 export default function Toile({ niveau, gestes, arret, ...suivi }: Props) {
   const complet = niveau === "complet";
   const [resolution, setResolution] = useState(() => Math.min(devicePixelRatio, complet ? 2 : 1.5));
+  const [pause, setPause] = useState(false);
+
+  // Une fenêtre en verre recalcule son flou à chaque image : le décor s'arrête derrière elle.
+  useEffect(() => {
+    const suivre = () => setPause(document.querySelector("dialog[open]") !== null);
+    document.addEventListener("toggle", suivre, true);
+    return () => document.removeEventListener("toggle", suivre, true);
+  }, []);
+
   return (
     <Canvas
       flat
-      frameloop={arret ? "demand" : "always"}
+      frameloop={arret || pause ? "demand" : "always"}
       dpr={resolution}
       gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}

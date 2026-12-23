@@ -4,9 +4,9 @@
   /* Seules ces couleurs existent : la palette de Tailwind est retirée. */
   --color-*: initial;
   --color-nuit: #07060d;
-  --color-ombre: #17112a;
-  --color-aube: #f97316;
-  --color-halo: #ffc38a;
+  --color-ombre: #0f0e13;
+  --color-aube: #ff9a0a;
+  --color-halo: #ffcb80;
   --color-lune: #f2eff7;
   --color-brume: #a6a1b5;
 
@@ -45,4 +45,90 @@
   /* Aligne le trait de la première lettre sur le texte courant */
   margin-inline-start: -0.05em;
   text-wrap: balance;
+}
+
+/* Coins souples à la Apple : une courbe continue si le navigateur la connaît, un arrondi simple sinon. */
+@utility coins-bouton {
+  border-radius: 0.8125rem;
+  @supports (corner-shape: squircle) {
+    border-radius: 1.25rem;
+    corner-shape: squircle;
+  }
+}
+
+/* Forme commune à tous les boutons. S'enfonce légèrement sous le doigt. */
+@utility bouton {
+  @apply coins-bouton;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-weight: 650;
+  transition: filter 150ms, scale 150ms;
+  &:hover {
+    filter: brightness(1.08);
+  }
+  &:active {
+    filter: brightness(0.92);
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.97;
+    }
+  }
+}
+
+/* L'action principale : orange plein, éclairé par le haut, avec une tranche sombre en bas. */
+@utility bouton-plein {
+  @apply bouton;
+  color: var(--color-nuit);
+  background: linear-gradient(#ffb43c, var(--color-aube) 48%, #f58300);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -2px 0 rgb(120 50 0 / 0.45),
+    0 1px 2px rgb(0 0 0 / 0.6),
+    0 8px 20px -6px rgb(0 0 0 / 0.7);
+}
+
+/* L'action secondaire : la même forme, en verre sombre. */
+@utility bouton-verre {
+  @apply bouton;
+  color: var(--color-lune);
+  background: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05)), rgb(0 0 0 / 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 8px 20px -6px rgb(0 0 0 / 0.7);
+}
+
+/*
+ * Panneau en verre noir. La teinte est assez dense pour que le texte reste lisible
+ * même au-dessus du soleil. Un seul verre par empilement : pas de flou dans un flou.
+ * `--refraction` est posée par le composant `Refraction` là où le navigateur sait courber le décor.
+ */
+@utility verre {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 40%), rgb(0 0 0 / 0.66);
+  backdrop-filter: var(--refraction, blur(20px)) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 0 1px 1px rgb(255 255 255 / 0.4),
+    inset 0 -12px 24px -16px rgb(255 255 255 / 0.18),
+    0 24px 60px rgb(0 0 0 / 0.6);
+  @supports not (backdrop-filter: blur(1px)) {
+    background: var(--color-ombre);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-ombre);
+    backdrop-filter: none;
+  }
+}
+
+/* La fenêtre monte en s'allumant. Le flou lui-même n'est jamais animé : trop coûteux. */
+@utility fenetre {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 320ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 200ms;
+    @starting-style {
+      translate: 0 2rem;
+      opacity: 0;
+    }
+  }
 }
