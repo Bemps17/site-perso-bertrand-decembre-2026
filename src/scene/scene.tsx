@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { mesurer } from "@/lib/mesure";
 import { suivreGestes, type Gestes } from "./gestes";
 import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
@@ -35,8 +36,10 @@ export function Scene() {
     const attente = requestAnimationFrame(() => {
       const parametres = new URLSearchParams(location.search);
       const demande = parametres.get("niveau");
+      const choix = estNiveau(demande) ? { niveau: demande, raison: "impose" } : choisirNiveau(lireIndices());
+      mesurer("scene_niveau", choix);
       setReglage({
-        niveau: estNiveau(demande) ? demande : choisirNiveau(lireIndices()),
+        niveau: choix.niveau,
         arret: parametres.has("arret"),
         force: demande !== null,
         mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
@@ -54,6 +57,7 @@ export function Scene() {
 
   const onPrete = useCallback(() => setPrete(true), []);
   const onAbandon = useCallback(() => {
+    mesurer("scene_niveau", { niveau: "fixe", raison: "abandon" });
     setReglage((r) => r && { ...r, niveau: "fixe" });
   }, []);
 

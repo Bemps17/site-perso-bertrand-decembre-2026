@@ -28,6 +28,8 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres@localhost:5432/postgres
       WHATSAPP_NUMERO: "+33 6 00 00 00 00"
+      # Clé inventée : les tests interceptent les envois, et PostHog refuserait celui qui leur échapperait.
+      NEXT_PUBLIC_POSTHOG_CLE: phc_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6

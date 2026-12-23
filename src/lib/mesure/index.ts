@@ -9,9 +9,12 @@ export type Evenements = {
   tarifs_ouverts: { emplacement: Emplacement };
   demo_ouverte: { slug: string };
   contact_echec: { porte: "rappel" | "devis"; raison: string };
+  scene_niveau: { niveau: "complet" | "allege" | "fixe"; raison: string };
 };
 
-/** Signale un événement dans la page. Le lot 2.3 le transmettra à PostHog. */
+export type Mesure = { nom: string; proprietes: Record<string, unknown> };
+
+/** Signale un événement dans la page. `envoi.ts` le transmet à PostHog quand la mesure est active. */
 export function mesurer<N extends keyof Evenements>(nom: N, proprietes: Evenements[N]): void {
-  window.dispatchEvent(new CustomEvent("mesure", { detail: { nom, proprietes } }));
+  window.dispatchEvent(new CustomEvent<Mesure>("mesure", { detail: { nom, proprietes } }));
 }
