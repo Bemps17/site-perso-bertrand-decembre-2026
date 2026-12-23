@@ -7,20 +7,21 @@ import { Ecrans } from "@/components/realisations/ecrans";
 import { Galerie } from "@/components/realisations/galerie";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { VueRealisation } from "@/components/realisations/vue-realisation";
-import { pageRealisations as textes, presentation, realisations } from "@/content/realisations";
+import { pageRealisations as textes, presentation } from "@/content/realisations";
+import { lireRealisations } from "@/content/realisations/lire";
 import { DonneesStructurees } from "@/components/page/donnees-structurees";
 import { filAriane, metadonnees } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return realisations.map(({ slug }) => ({ slug }));
+// Une fiche ajoutée dans l'administration a sa page tout de suite, sans nouvelle mise en ligne.
+export async function generateStaticParams() {
+  return (await lireRealisations()).toutes.map(({ slug }) => ({ slug }));
 }
 
 async function trouver(params: Props["params"]) {
   const { slug } = await params;
+  const { toutes: realisations } = await lireRealisations();
   const rang = realisations.findIndex((r) => r.slug === slug);
   const fiche = realisations[rang];
   if (!fiche) notFound();

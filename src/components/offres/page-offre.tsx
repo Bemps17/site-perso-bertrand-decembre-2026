@@ -6,11 +6,15 @@ import { Ecrans } from "@/components/realisations/ecrans";
 import { Deroule } from "@/components/sections/deroule";
 import { Questions } from "@/components/sections/questions";
 import { textesOffres, type Offre } from "@/content/offres";
-import { presentation, realisations } from "@/content/realisations";
+import { presentation } from "@/content/realisations";
+import { lireRealisations } from "@/content/realisations/lire";
 
 /** Une offre : la promesse et sa preuve, les situations de départ, le déroulé, les prix. */
-export function PageOffre({ offre }: { offre: Offre }) {
-  const preuve = realisations.find((r) => r.slug === offre.preuve)!;
+export async function PageOffre({ offre }: { offre: Offre }) {
+  const { toutes: realisations } = await lireRealisations();
+  // Une réalisation peut être retirée dans l'administration : une autre du même genre prend sa place.
+  const preuve = realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => (r.type === "site") === (offre.pour === "site")) ?? realisations[0]!;
+  const exemple = (slug?: string) => realisations.find((r) => r.slug === slug)?.nom;
   return (
     <PageSimple>
       <h1 className="titre max-w-[14ch]">{offre.titre}</h1>
@@ -43,13 +47,13 @@ export function PageOffre({ offre }: { offre: Offre }) {
               </h3>
               <div>
                 <p className="max-w-[46ch] text-xl text-pretty">{b.apres}</p>
-                {b.preuve && (
+                {exemple(b.preuve) && (
                   <Link
                     href={`/realisations/${b.preuve}`}
                     className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4"
                   >
                     {textesOffres.voirExemple}
-                    <span className="sr-only"> : {realisations.find((r) => r.slug === b.preuve)!.nom}</span>
+                    <span className="sr-only"> : {exemple(b.preuve)}</span>
                     <Icone nom="avancer" className="size-4.5" />
                   </Link>
                 )}

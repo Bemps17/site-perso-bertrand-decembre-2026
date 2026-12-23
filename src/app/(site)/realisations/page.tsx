@@ -2,12 +2,14 @@ import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
-import { pageRealisations as textes, presentation, realisations, vedettes } from "@/content/realisations";
+import { pageRealisations as textes, presentation } from "@/content/realisations";
+import { lireRealisations } from "@/content/realisations/lire";
 import { metadonnees } from "@/lib/seo";
 
 export const metadata = metadonnees({ ...textes, chemin: "/realisations" });
 
-export default function Realisations() {
+export default async function Realisations() {
+  const { vedettes, autres } = await lireRealisations();
   return (
     <PageSimple>
       <h1 className="titre">{textes.titre}</h1>
@@ -31,10 +33,10 @@ export default function Realisations() {
           </li>
         ))}
       </ul>
-      <section className="mt-28 md:mt-44">
+      {autres.length > 0 && <section className="mt-28 md:mt-44">
         <h2 className="titre-section">{textes.aussi}</h2>
         <ul className="mt-12 grid gap-x-12 gap-y-16 md:mt-16 md:grid-cols-2 md:gap-y-24">
-          {realisations.slice(vedettes.length).map((r) => (
+          {autres.map((r) => (
             <li key={r.slug}>
               <Ecrans {...r} />
               <h3 className="mt-6 text-2xl font-bold md:text-3xl">{r.nom}</h3>
@@ -48,7 +50,7 @@ export default function Realisations() {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
     </PageSimple>
   );
 }

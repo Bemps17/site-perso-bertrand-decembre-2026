@@ -1,0 +1,99 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { postgresAdapter } from "@payloadcms/db-postgres";
+import { s3Storage } from "@payloadcms/storage-s3";
+import { fr } from "@payloadcms/translations/languages/fr";
+import { buildConfig } from "payload";
+import sharp from "sharp";
+import { comptes } from "./collections/comptes";
+import { images } from "./collections/images";
+import { realisations } from "./collections/realisations";
+import { aPropos } from "./globals/a-propos";
+import { tarifs } from "./globals/tarifs";
+import { textes } from "./globals/textes";
+import { SEAU, adresseImage } from "./stockage";
+
+const dossier = path.dirname(fileURLToPath(import.meta.url));
+const { S3_ADRESSE, S3_CLE, S3_SECRET } = process.env;
+const stockage = S3_ADRESSE && S3_CLE && S3_SECRET ? { S3_ADRESSE, S3_CLE, S3_SECRET } : undefined;
+
+export default buildConfig({
+  secret: process.env.PAYLOAD_SECRET ?? "",
+  telemetry: false,
+  graphQL: { disable: true },
+  i18n: {
+    fallbackLanguage: "fr",
+    supportedLanguages: { fr },
+    // Payload parle de « documents » et d'« utilisateurs » : ici, des mots de tous les jours.
+    translations: {
+      fr: {
+        authentication: { beginCreateFirstUser: "Créez votre compte. Il n’y en aura qu’un au départ : le vôtre.", createFirstUser: "Créer mon compte" },
+        general: {
+          createNew: "Ajouter",
+          creatingNewLabel: "Nouvelle fiche : {{label}}",
+          noResults: "Rien ici pour l’instant.",
+          payloadSettings: "Réglages",
+          save: "Enregistrer",
+          successfullyCreated: "C’est enregistré.",
+          successfullyDuplicated: "La copie est prête.",
+          updatedSuccessfully: "C’est enregistré.",
+        },
+        upload: { bulkUpload: "En ajouter plusieurs" },
+        fields: { chooseFromExisting: "Choisir dans mes images" },
+        version: { publishChanges: "Publier", saveDraft: "Garder en brouillon", published: "En ligne", draft: "Brouillon", changed: "Modifié", versions: "Anciennes versions" },
+      },
+    },
+  },
+  collections: [realisations, images, comptes],
+  globals: [textes, aPropos, tarifs],
+  sharp,
+  typescript: { outputFile: path.join(dossier, "types.ts") },
+  // Payload range ses tables dans son propre tiroir : il ne voit ni `rappels`, ni `devis`.
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL ?? "", max: 3, connectionTimeoutMillis: 8000 },
+    schemaName: "cms",
+    push: false,
+    migrationDir: path.join(dossier, "migrations"),
+  }),
+  upload: { limits: { fileSize: 25_000_000 } },
+  plugins: [
+    s3Storage({
+      enabled: Boolean(stockage),
+      alwaysInsertFields: true,
+      bucket: SEAU,
+      collections: {
+        images: { disablePayloadAccessControl: true, generateFileURL: ({ filename }) => adresseImage(filename) },
+      },
+      // La photo va droit au stockage : Vercel refuse les envois de plus de 4,5 Mo.
+      clientUploads: true,
+      config: {
+        endpoint: stockage?.S3_ADRESSE,
+        region: "eu-central-1",
+        forcePathStyle: true,
+        requestChecksumCalculation: "WHEN_REQUIRED",
+        credentials: { accessKeyId: stockage?.S3_CLE ?? "", secretAccessKey: stockage?.S3_SECRET ?? "" },
+      },
+    }),
+  ],
+  admin: {
+    user: comptes.slug,
+    theme: "dark",
+    dateFormat: "d MMMM yyyy, HH:mm",
+    avatar: "default",
+    toast: { position: "top-center" },
+    meta: {
+      titleSuffix: " | Mon site",
+      robots: "noindex, nofollow",
+      icons: [{ rel: "icon", type: "image/svg+xml", url: "/icon.svg" }],
+    },
+    importMap: { baseDir: path.resolve(dossier, "../components/admin"), importMapFile: path.resolve(dossier, "../app/(payload)/admin/importMap.js") },
+    components: {
+      graphics: { Logo: "/marque#Marque", Icon: "/marque#Icone" },
+      Nav: "/navigation#Navigation",
+      views: {
+        dashboard: { Component: "/tableau-de-bord#TableauDeBord" },
+        demandes: { Component: "/demandes#Demandes", path: "/demandes", exact: true, meta: { title: "Demandes" } },
+      },
+    },
+  },
+});

@@ -47,6 +47,10 @@
 | 24/12/2026 | Menu classique en haut, qui se cache en descendant. La barre d'onglets, essayée, est écartée du site | Bertrand |
 | 24/12/2026 | Le premier écran présente Bertrand (nom, métier) avant l'accroche | Bertrand |
 | 24/12/2026 | Bertrand demande d'avancer sans validation intermédiaire jusqu'à la version complète ; il fera un retour global | Bertrand |
+| 24/12/2026 | Payload 3.97 : la 4 est encore en bêta. Il range ses tables dans un schéma `cms`, à part des demandes de contact | Claude, lot 4.1 |
+| 24/12/2026 | Images de l'administration dans Neon Object Storage, au lieu de Vercel Blob dont la création a été refusée | Claude, lot 4.1 |
+| 24/12/2026 | Administration en thème sombre seulement, comme le site. Menu à gauche sur ordinateur, onglets en bas sur téléphone | Claude, lot 4.2, retour de Bertrand attendu |
+| 24/12/2026 | Pas d'e-mail de mot de passe oublié tant que les e-mails ne sont pas branchés | Claude, lot 4.3 |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
 | 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |
@@ -61,7 +65,6 @@
 |---|---|---|
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
-| Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
 | Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
 | Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 

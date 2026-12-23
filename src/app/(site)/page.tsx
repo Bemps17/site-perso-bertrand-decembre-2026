@@ -4,7 +4,7 @@ import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
-import { fin, premierEcran, questions } from "@/content/accueil";
+import { lireTextes } from "@/content/accueil/lire";
 import { DonneesStructurees } from "@/components/page/donnees-structurees";
 import { site } from "@/content/site";
 import { donneesSite, metadonnees } from "@/lib/seo";
@@ -12,7 +12,8 @@ import { Scene } from "@/scene/scene";
 
 export const metadata = metadonnees({ titre: site.titre, description: site.description, chemin: "/" });
 
-export default function Accueil() {
+export default async function Accueil() {
+  const { fin, premierEcran, questions } = await lireTextes();
   return (
     <>
       <DonneesStructurees donnees={donneesSite} />

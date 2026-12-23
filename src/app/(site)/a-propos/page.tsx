@@ -3,19 +3,21 @@ import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
 import { Icone } from "@/components/ui/icone";
 import { aPropos } from "@/content/a-propos";
+import { lireAPropos } from "@/content/a-propos/lire";
 import { metadonnees } from "@/lib/seo";
 
 export const metadata = metadonnees({ titre: aPropos.recherche, description: aPropos.description, chemin: "/a-propos" });
 
-export default function APropos() {
-  const { avantages, parcours, outils } = aPropos;
+export default async function APropos() {
+  const { avantages } = aPropos;
+  const { intro, suite, parcours, outils } = await lireAPropos();
   return (
     <PageSimple>
       <div className="grid items-center gap-12 md:grid-cols-[3fr_2fr] md:gap-16">
         <div>
           <h1 className="titre">{aPropos.titre}</h1>
-          <p className="mt-6 max-w-[34ch] text-2xl font-semibold text-pretty md:text-3xl">{aPropos.intro}</p>
-          <p className="mt-5 max-w-[44ch] text-xl text-pretty">{aPropos.suite}</p>
+          <p className="mt-6 max-w-[34ch] text-2xl font-semibold text-pretty md:text-3xl">{intro}</p>
+          <p className="mt-5 max-w-[44ch] text-xl text-pretty">{suite}</p>
           <div className="mt-8">
             <Contact emplacement="a_propos" />
           </div>
@@ -58,7 +60,7 @@ export default function APropos() {
         <h2 className="titre-section">{parcours.titre}</h2>
         <ol className="mt-12 border-l-2 border-aube/70 md:mt-16">
           {parcours.etapes.map((e) => (
-            <li key={e.titre} className="relative grid gap-x-12 gap-y-1 pb-10 pl-7 last:pb-0 md:grid-cols-[11rem_1fr] md:pb-14 md:pl-10">
+            <li key={`${e.dates} ${e.titre}`} className="relative grid gap-x-12 gap-y-1 pb-10 pl-7 last:pb-0 md:grid-cols-[11rem_1fr] md:pb-14 md:pl-10">
               <span aria-hidden="true" className="absolute top-2 -left-[0.45rem] size-3 rounded-full bg-aube" />
               <p className="text-lg text-brume">{e.dates}</p>
               <div>

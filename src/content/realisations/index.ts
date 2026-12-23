@@ -4,7 +4,8 @@
  * marquée ne part pas en production.
  */
 export type Capture = {
-  fichier: `/media/realisations/${string}.webp`;
+  /** Dans `public/`, ou à l'adresse du stockage quand la capture vient de l'administration. */
+  fichier: string;
   alt: string;
   largeur: number;
   hauteur: number;
@@ -63,7 +64,7 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 
 export const pageRealisations = {
   titre: "Mes réalisations",
-  texte: "Douze projets, conçus et développés par moi. Cinq s’essaient en un clic.",
+  texte: "Des projets conçus et développés par moi. Plusieurs s’essaient en un clic.",
   description: "Sites et applis conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, tournoi de billard.",
   detail: "Voir le projet",
   pourQui: "Pour qui",
