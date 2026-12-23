@@ -30,8 +30,10 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm budget
-      - run: pnpm exec playwright install --with-deps chromium
+      # Chrome est déjà présent sur les machines de GitHub.
       - run: pnpm e2e
+        env:
+          PW_CHROMIUM: /usr/bin/google-chrome
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
