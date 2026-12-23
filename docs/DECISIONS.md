@@ -36,12 +36,12 @@
 | 23/12/2026 | L'accueil montre les sept réalisations dans un défilement « en orbite », au lieu de trois ou quatre : la page dédiée n'existe pas encore | Claude, lot 2.5 |
 | 23/12/2026 | Pas de lien vers Coupe du Monde tant que l'affichage des scores en ligne n'est pas contrôlé | Claude, lot 2.5 |
 | 23/12/2026 | Faits repris des textes de novembre : dix ans de relation client, méthode avec des agents IA, maquette validée avant développement, site au nom du client, mention de TVA | contenu de novembre, à confirmer par Bertrand |
+| 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
 
 ## Ouvertes
 
 | Question | Hypothèse de travail | À trancher avant |
 |---|---|---|
-| Titre de l'accueil | « Un site qui donne envie de vous appeler. » Autres propositions : « Votre site, et l'appli qui va avec. » et « Je construis votre site et vos outils. » | lot 2.6 |
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
