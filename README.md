@@ -2,7 +2,7 @@
 
 Site qui présente et vend les services de Bertrand Fouquet, designer, intégrateur et développeur web à La Rochelle : sites vitrines, refontes, outils internes et applications installables.
 
-État au 23 décembre 2026 : **socle en place, page provisoire**. La suite est dans [la roadmap](docs/ROADMAP.md).
+État au 23 décembre 2026 : **page provisoire avec la scène 3D « Lever de soleil »**. La suite est dans [la roadmap](docs/ROADMAP.md).
 
 ## Lancer le site
 
@@ -13,6 +13,7 @@ Il faut Node 22 et pnpm 10.
 | `pnpm install` puis `pnpm dev` | site en local, sur http://localhost:3000 |
 | `pnpm lint`, `pnpm types`, `pnpm test` | contrôles rapides |
 | `pnpm build` puis `pnpm budget` | version finale, puis poids du JavaScript |
+| `node scripts/image-fixe.mjs` | refait l'image fixe après un changement de la scène |
 | `pnpm e2e` | parcours à 390 et 1440 px, après `pnpm build` |
 
 ## Documents

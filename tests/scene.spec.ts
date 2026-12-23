@@ -1,0 +1,57 @@
+import { expect, test, type Page } from "@playwright/test";
+
+function relever(page: Page) {
+  const erreurs: string[] = [];
+  const scripts: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  page.on("pageerror", (e) => erreurs.push(e.message));
+  page.on("request", (r) => r.resourceType() === "script" && scripts.push(r.url()));
+  return { erreurs, scripts };
+}
+
+test("la scène s'affiche derrière la page, sans erreur", async ({ page }) => {
+  const { erreurs } = relever(page);
+  await page.goto("/?niveau=allege&arret");
+  await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(erreurs).toEqual([]);
+});
+
+test("le mouvement réduit donne l'image fixe, sans télécharger la 3D", async ({ page }) => {
+  const { erreurs, scripts } = relever(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const contenus = await Promise.all(scripts.map(async (s) => (await page.request.get(s)).text()));
+  expect(contenus.some((c) => c.includes("WebGLRenderer"))).toBe(false);
+  expect(erreurs).toEqual([]);
+});
+
+test("sans WebGL, l'image fixe prend le relais", async ({ page }) => {
+  const { erreurs } = relever(page);
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto("/");
+  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  expect(erreurs).toEqual([]);
+});
+
+test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ page }) => {
+  await page.goto("/?niveau=allege&arret");
+  await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
+  await page.evaluate(() =>
+    document.querySelector("canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
+  );
+  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+});
+
+test("le compteur s'affiche en haut à droite, seulement sur demande", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  await expect(page.locator('[data-scene="fixe"]')).toBeAttached();
+  await expect(page.locator("[data-compteur]")).toHaveCount(0);
+
+  await page.goto("/?niveau=fixe&mesures");
+  await expect(page.locator("[data-compteur]")).toBeInViewport({ ratio: 1 });
+});

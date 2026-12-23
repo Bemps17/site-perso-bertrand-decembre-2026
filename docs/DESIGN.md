@@ -16,7 +16,7 @@ Constats faits sur la page d'accueil, à 390 et 1440 px :
 
 **Du cinéma spatial, pas du dessin animé.** Une seule source de lumière, des matières crédibles, beaucoup de noir, peu d'objets. L'espace est le décor ; le travail de Bertrand est le sujet.
 
-## Piste recommandée : « Lever de soleil »
+## Direction choisie : « Lever de soleil »
 
 Un plan continu en orbite. Au chargement, le bord d'une planète dans le noir. Le soleil passe l'horizon, l'atmosphère s'allume et le titre apparaît. Le doigt ou la souris déplace la lumière.
 
@@ -29,12 +29,7 @@ Un plan continu en orbite. Au chargement, le bord d'une planète dans le noir. L
 
 L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cette scène se fabrique surtout avec des shaders, donc peu de fichiers à télécharger, ce qui la rend jouable sur téléphone.
 
-## Deux autres pistes
-
-- **« Atelier en orbite »** : un écran de verre s'assemble pièce par pièce et devient un site. Montre le métier, reprend l'idée notée en novembre. Risque : plus lourd, et déjà vu chez les éditeurs de logiciels.
-- **« Constellation »** : des points de lumière se relient et dessinent les projets. Très léger. Risque : le champ de particules est un effet courant.
-
-Le lot 1.2 prototype les deux premières ; Bertrand choisit sur son téléphone, pas sur description.
+Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur prototype à « Atelier en orbite » (un site en verre qui s'assemble dans l'espace). Il a aussi aimé du socle son côté « simple et efficace et pas trop chargé » : garder cet esprit.
 
 ## Couleurs de départ
 

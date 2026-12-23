@@ -12,7 +12,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
 | 1.1 ✓ | Projet Next.js, couleurs, polices, CI, en-têtes de sécurité, `.env.example`, aperçu Vercel en `noindex`, fonctions à Francfort | integrateur, Sonnet | racine, `src/app`, `src/components/ui` | | la CI passe, l'aperçu s'ouvre sur téléphone, page vide dans les budgets |
-| 1.2 | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
+| 1.2 ✓ | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
 | 1.3 | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
 
 1.2 et 1.3 avancent ensemble.
@@ -24,7 +24,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
 | 2.1 | Base Neon neuve à Francfort. Être rappelé et WhatsApp : fenêtre, action serveur, enregistrement, e-mail, protection contre les robots | integrateur, Sonnet | `src/components/contact`, `src/lib/contact` | 1.1 | une demande de test arrive par e-mail et en base ; elle est gardée si l'e-mail échoue ; parcours testé au clavier |
-| 2.2 | Scène finale : trois niveaux, défilement, image fixe | scene-3d, Opus | `src/scene` | choix | budgets tenus en mobile, bascule vers l'image fixe testée |
+| 2.2 | Scène finale : trois niveaux, défilement, image fixe. **Premier écran fait.** Reste, quand les sections existent (2.5) : effacement sous le texte, arrêt hors écran, retour au-dessus de La Rochelle | scene-3d, Opus | `src/scene` | choix | budgets tenus en mobile, bascule vers l'image fixe testée |
 | 2.3 | PostHog : événements, tableaux, test contre les données personnelles | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
 | 2.4 | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
 | 2.5 | Sections de l'accueil, bouton « Voir mes tarifs », barre mobile | integrateur, Sonnet | `src/components/sections`, `src/app/page.tsx` | 2.1, 2.4 | captures 390 et 1440 px, un seul bouton plein par écran, `tarifs_ouverts` envoyé |
