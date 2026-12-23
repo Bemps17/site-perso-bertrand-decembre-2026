@@ -25,7 +25,7 @@ export const creneaux: Record<Creneau, string> = {
 };
 
 export const erreursRappel = {
-  telephone: "Ce numéro semble incomplet. Exemple : 06 12 34 56 78",
+  saisie: "Ce numéro semble incomplet. Exemple : 06 12 34 56 78",
   limite: "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure.",
   echec: "La demande n’est pas partie. Votre numéro est toujours là : réessayez dans un instant.",
   secours: "Ou écrivez-moi sur WhatsApp",

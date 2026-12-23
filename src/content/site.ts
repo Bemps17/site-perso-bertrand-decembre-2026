@@ -9,7 +9,10 @@ export const navigation = {
   nom: "Pages du site",
   accueil: "Bertrand Fouquet, accueil",
   contact: "Contact rapide",
-  liens: [{ href: "/realisations", texte: "Réalisations" }],
+  liens: [
+    { href: "/realisations", texte: "Réalisations" },
+    { href: "/devis", texte: "Devis" },
+  ],
 } as const;
 
 export const pageIntrouvable = {

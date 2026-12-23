@@ -1,7 +1,9 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Contact } from "@/components/contact/contact";
 import { Tarifs } from "@/components/tarifs/tarifs";
 import { questions } from "@/content/accueil";
+import { tarifs } from "@/content/tarifs";
 
 export function Questions() {
   return (
@@ -12,6 +14,9 @@ export function Questions() {
           <p>{questions.tarifs.reponse}</p>
           <Tarifs emplacement="faq">
             <Contact emplacement="tarifs" />
+            <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center font-semibold underline decoration-aube underline-offset-4">
+              {tarifs.devis}
+            </Link>
           </Tarifs>
         </Question>
         {questions.liste.map((q) => (

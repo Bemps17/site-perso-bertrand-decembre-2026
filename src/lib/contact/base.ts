@@ -1,7 +1,9 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { Pool } from "pg";
-import type { Rappel } from "./schema";
+import type { Devis, Rappel } from "./schema";
+
+type Table = "rappels" | "devis";
 
 let reserve: Pool | undefined;
 
@@ -22,15 +24,15 @@ export function empreinteIp(ip: string): string {
   return createHmac("sha256", process.env.DATABASE_URL ?? "").update(`${jour} ${ip}`).digest("hex").slice(0, 32);
 }
 
-export async function compterRecents(empreinte: string): Promise<number> {
+export async function compterRecents(table: Table, empreinte: string): Promise<number> {
   const { rows } = await base().query<{ total: number }>(
-    "select count(*)::int as total from rappels where empreinte = $1 and cree_le > now() - interval '1 hour'",
+    `select count(*)::int as total from ${table} where empreinte = $1 and cree_le > now() - interval '1 hour'`,
     [empreinte],
   );
   return rows[0]?.total ?? 0;
 }
 
-export async function enregistrer(demande: Rappel, empreinte: string): Promise<string> {
+export async function enregistrerRappel(demande: Rappel, empreinte: string): Promise<string> {
   const { rows } = await base().query<{ id: string }>(
     "insert into rappels (telephone, creneau, emplacement, empreinte) values ($1, $2, $3, $4) returning id",
     [demande.telephone, demande.creneau ?? null, demande.emplacement, empreinte],
@@ -39,6 +41,17 @@ export async function enregistrer(demande: Rappel, empreinte: string): Promise<s
   return rows[0].id;
 }
 
-export async function noterCourriel(id: string, etat: "envoye" | "echec"): Promise<void> {
-  await base().query("update rappels set courriel = $2 where id = $1", [id, etat]);
+export async function enregistrerDevis(demande: Devis, empreinte: string): Promise<string> {
+  const { typeProjet, besoin, echeance, nom, telephone, email } = demande;
+  const { rows } = await base().query<{ id: string }>(
+    `insert into devis (type_projet, besoin, echeance, nom, telephone, email, empreinte)
+     values ($1, $2, $3, $4, $5, $6, $7) returning id`,
+    [typeProjet, besoin, echeance ?? null, nom, telephone ?? null, email ?? null, empreinte],
+  );
+  if (!rows[0]) throw new Error("Demande non enregistrée");
+  return rows[0].id;
+}
+
+export async function noterCourriel(table: Table, id: string, etat: "envoye" | "echec"): Promise<void> {
+  await base().query(`update ${table} set courriel = $2 where id = $1`, [id, etat]);
 }

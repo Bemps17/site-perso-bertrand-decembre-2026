@@ -40,7 +40,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 |---|---|---|---|---|---|
 | 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 ✓ | Réalisations, liste et fiches. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
-| 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
+| 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo` | 3.1 à 3.5 | validés par un outil de test, uniques par page |

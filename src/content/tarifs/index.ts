@@ -1,6 +1,7 @@
 /** Grille choisie par Bertrand le 23 décembre 2026. Le seul endroit où les prix sont écrits. */
 export const tarifs = {
   bouton: "Voir mes tarifs",
+  devis: "Demander un devis",
   fermer: "Masquer les tarifs",
   liste: [
     { nom: "Site d’une page", prix: "750\u00a0€" },

@@ -56,10 +56,10 @@ test("un numéro incomplet est expliqué, puis corrigé", async ({ page }) => {
   await ouvrir(page, visiteur().ip);
   await numero(page).fill("06 12");
   await page.getByRole("button", { name: rappel.envoyer }).click();
-  await expect(page.getByRole("alert").filter({ hasText: erreursRappel.telephone })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: erreursRappel.saisie })).toBeVisible();
   await expect(numero(page)).toBeFocused();
   await numero(page).fill("06 12 3");
-  await expect(page.getByText(erreursRappel.telephone)).toHaveCount(0);
+  await expect(page.getByText(erreursRappel.saisie)).toHaveCount(0);
 });
 
 test("en cas de panne, le numéro reste et WhatsApp est proposé", async ({ page }) => {

@@ -29,7 +29,8 @@ src/app/            pages, métadonnées, actions serveur
 src/content/        textes et données typés, seul point d'accès au contenu
 src/components/ui/  boutons, champs, éléments communs
 src/components/sections/  sections de page
-src/components/contact/   être rappelé, WhatsApp, devis
+src/components/contact/   être rappelé, WhatsApp
+src/components/devis/     demande de devis en trois étapes
 src/scene/          tout le code 3D, chargé en différé
 src/lib/            mesure, SEO, envoi des demandes
 public/media/       images et vidéos optimisées

@@ -43,7 +43,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm budget
-      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/001_rappels.sql
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/001_rappels.sql -f db/002_devis.sql
       # Chrome est déjà présent sur les machines de GitHub.
       - run: pnpm e2e
         env:

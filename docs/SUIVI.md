@@ -22,7 +22,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **A
 
 | Événement | Quand | Propriétés |
 |---|---|---|
-| `contact_ouvert` | une porte s'ouvre | `porte` : rappel, devis ; `emplacement` |
+| `contact_ouvert` | une porte s'ouvre | `porte` : rappel ; `emplacement` (le devis est une page : sa vue suffit) |
 | `tarifs_ouverts` | clic sur « Voir mes tarifs » | `emplacement` |
 | `rappel_commence` | premier caractère saisi | `emplacement` |
 | `rappel_envoye` | confirmé par le serveur | `emplacement`, `creneau_choisi` (oui/non) |

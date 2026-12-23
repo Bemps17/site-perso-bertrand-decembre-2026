@@ -3,7 +3,7 @@
 import { useId, useRef, useState, useTransition, type FormEvent } from "react";
 import { contact, creneaux, erreursRappel, rappel } from "@/content/contact";
 import { demanderRappel } from "@/lib/contact/actions";
-import type { RaisonEchec } from "@/lib/contact/rappel";
+import type { RaisonEchec } from "@/lib/contact/demande";
 import { CRENEAUX, type Creneau, type Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
 import { Refraction } from "@/components/ui/refraction";
@@ -35,7 +35,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
   function refuser(raison: RaisonEchec) {
     setErreur(raison);
     mesurer("contact_echec", { porte: "rappel", raison });
-    if (raison === "telephone") champ.current?.focus();
+    if (raison === "saisie") champ.current?.focus();
   }
 
   function envoyer(e: FormEvent) {
@@ -46,7 +46,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
     demarrer(async () => {
       // Si le module ne se charge pas, le serveur vérifie avec le même schéma.
       const schema = await chargerSchema().catch(() => undefined);
-      if (schema && !schema.schemaRappel.safeParse(saisie).success) return refuser("telephone");
+      if (schema && !schema.schemaRappel.safeParse(saisie).success) return refuser("saisie");
       setErreur(undefined);
       // Une coupure de réseau ne doit pas effacer la saisie.
       const resultat = await demanderRappel(saisie, controle).catch(() => ({ ok: false, raison: "echec" }) as const);
@@ -112,9 +112,9 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
                 onChange={(e) => {
                   if (!telephone) mesurer("rappel_commence", { emplacement });
                   setTelephone(e.target.value);
-                  if (erreur === "telephone") setErreur(undefined);
+                  if (erreur === "saisie") setErreur(undefined);
                 }}
-                aria-invalid={erreur === "telephone"}
+                aria-invalid={erreur === "saisie"}
                 aria-describedby={`${id}-usage${erreur ? ` ${id}-erreur` : ""}`}
                 className="mt-2 h-14 w-full coins-bouton border border-brume/60 bg-black/50 px-4 text-xl tabular-nums aria-invalid:border-aube"
               />
@@ -149,7 +149,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
               <button type="submit" aria-disabled={enCours} className="bouton-plein mt-6 w-full aria-disabled:opacity-60">
                 {enCours ? rappel.envoi : rappel.envoyer}
               </button>
-              {erreur && erreur !== "telephone" && whatsapp && (
+              {erreur && erreur !== "saisie" && whatsapp && (
                 <div className="mt-3 grid text-center *:justify-center">
                   <LienWhatsapp href={whatsapp} emplacement={emplacement} texte={erreursRappel.secours} />
                 </div>
