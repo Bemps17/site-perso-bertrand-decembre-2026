@@ -13,7 +13,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 |---|---|---|---|---|---|
 | 1.1 ✓ | Projet Next.js, couleurs, polices, CI, en-têtes de sécurité, `.env.example`, aperçu Vercel en `noindex`, fonctions à Francfort | integrateur, Sonnet | racine, `src/app`, `src/components/ui` | | la CI passe, l'aperçu s'ouvre sur téléphone, page vide dans les budgets |
 | 1.2 ✓ | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
-| 1.3 ✓ | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
+| 1.3 ✓ | Fiches des 7 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
 
 1.2 et 1.3 avancent ensemble.
 
@@ -39,7 +39,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
 | 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
-| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés |
+| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
@@ -77,7 +77,6 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 | Élément | Pour |
 |---|---|
 | Numéro WhatsApp à publier, délai de rappel annoncé | 2.1 |
-| Paysagiste et GEIQ : projet client ou non, accord de citation, ce qui manquait au paysagiste | 3.2 |
 | Deux ou trois avis de clients | 2.4 |
 | Photo, ou refus | 2.5 |
 | Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |

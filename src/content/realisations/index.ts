@@ -10,11 +10,15 @@ export type Capture = {
   hauteur: number;
 };
 
+export type Format = "Site web" | "Appli à installer" | "Appli Android";
+
 export type Realisation = {
   slug: string;
   nom: string;
   type: "site" | "outil";
-  /** Projet client ou projet personnel : toujours dit clairement au visiteur. */
+  /** Ce que le visiteur peut commander : « appli à installer » veut dire PWA, sans passer par un magasin. */
+  formats: readonly Format[];
+  /** Projet client, personnel ou modèle : toujours dit clairement au visiteur. */
   cadre: string;
   pourQui: string;
   probleme: string;
@@ -40,36 +44,39 @@ const telephone = (nom: string, alt: string): Capture => ({
 
 export const realisations: readonly Realisation[] = [
   {
-    slug: "paysagiste-ile-de-re",
-    nom: "Site d’un paysagiste",
-    type: "site",
-    cadre: "[À FOURNIR : projet client ou proposition, et accord de David Vion pour être cité]",
-    pourQui: "David Vion, paysagiste sur l’Île de Ré.",
-    probleme: "[À FOURNIR : ce qui lui manquait avant ce site]",
-    reponse: "Un site qui présente ses services et ses jardins, avec une demande de devis et un espace pour gérer le contenu.",
-    lien: "https://david-vion-paysagiste-site.vercel.app",
+    slug: "zenith",
+    nom: "Zenith",
+    type: "outil",
+    formats: ["Appli à installer", "Appli Android"],
+    cadre: "Projet personnel",
+    pourQui: "Toute personne qui jongle entre ses tâches, son agenda et ses notes.",
+    probleme: "Savoir quoi faire maintenant, et réussir à s’y tenir.",
+    reponse: "Les tâches, l’agenda et un minuteur de concentration au même endroit, avec des rappels sur le téléphone.",
+    lien: "https://pomodotaskv1.vercel.app",
     captures: [
-      ordinateur("paysagiste-ordinateur", "Accueil du site du paysagiste sur ordinateur, avec le bouton « Demander un devis »"),
-      telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
+      ordinateur("zenith-ordinateur", "Agenda de la semaine sur ordinateur, avec des tâches d’exemple"),
+      telephone("zenith-telephone", "Écran du jour sur téléphone : la tâche à faire maintenant, puis les priorités"),
     ],
   },
   {
-    slug: "geiq-mcm17",
-    nom: "GEIQ MCM17",
+    slug: "modele-paysagiste",
+    nom: "Site d’un paysagiste",
     type: "site",
-    cadre: "[À FOURNIR : cadre du projet, mise en ligne ou non, et accord du GEIQ pour être cité]",
-    pourQui: "Un groupement d’employeurs de Charente-Maritime, spécialisé dans l’emploi des personnes en situation de handicap.",
-    probleme: "Parler à la fois aux candidats et aux entreprises, et publier les offres d’emploi.",
-    reponse: "Un site avec les offres, les candidatures et les actualités, gérées depuis un espace d’administration.",
+    formats: ["Site web"],
+    cadre: "Modèle de démonstration, avec des textes d’exemple",
+    pourQui: "Un artisan qui veut montrer son travail et recevoir des demandes.",
+    probleme: "Être trouvé, rassurer, et donner envie de demander un devis.",
+    reponse: "Un site qui présente les services et les jardins, avec une demande de devis et un espace pour gérer le contenu.",
     captures: [
-      ordinateur("geiq-ordinateur", "Accueil du site du GEIQ MCM17 sur ordinateur"),
-      telephone("geiq-telephone", "Le même accueil sur téléphone, avec un menu en bas de l’écran"),
+      ordinateur("paysagiste-ordinateur", "Accueil du modèle de site de paysagiste sur ordinateur, avec le bouton « Demander un devis »"),
+      telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
     ],
   },
   {
     slug: "pointeuse",
     nom: "Pointeuse",
     type: "outil",
+    formats: ["Appli à installer"],
     cadre: "Projet personnel",
     pourQui: "Toute personne qui veut suivre ses heures de travail.",
     probleme: "Vérifier ses heures et son compteur de récupération sans tableau à remplir.",
@@ -83,6 +90,7 @@ export const realisations: readonly Realisation[] = [
     slug: "budget",
     nom: "Budget",
     type: "outil",
+    formats: ["Appli à installer"],
     cadre: "Projet personnel",
     pourQui: "Toute personne qui veut savoir ce qu’il lui reste ce mois-ci.",
     probleme: "Comparer le budget prévu et les dépenses réelles, sur plusieurs comptes.",
@@ -91,6 +99,51 @@ export const realisations: readonly Realisation[] = [
     captures: [
       ordinateur("budget-ordinateur", "Vue du mois sur ordinateur, avec des montants fictifs"),
       telephone("budget-telephone", "Vue du mois sur téléphone, avec des montants fictifs"),
+    ],
+  },
+  {
+    slug: "pool-master-one",
+    nom: "Pool Master One",
+    type: "outil",
+    formats: ["Appli à installer"],
+    cadre: "Projet personnel",
+    pourQui: "Les joueurs de billard et ceux qui organisent des tournois.",
+    probleme: "Compter les points, chronométrer les coups et suivre un tableau, sans changer d’outil.",
+    reponse: "Un scoreur, un chrono et un tournoi dans la même appli. Elle marche même sans réseau.",
+    lien: "https://pool-master-one.vercel.app",
+    captures: [
+      ordinateur("pool-master-one-ordinateur", "Tournoi à huit joueurs fictifs sur ordinateur : matchs, tableau et classement"),
+      telephone("pool-master-one-telephone", "Scoreur sur téléphone, un grand score par joueur"),
+    ],
+  },
+  {
+    slug: "pool-story",
+    nom: "Pool Story",
+    type: "outil",
+    formats: ["Appli à installer", "Appli Android"],
+    cadre: "Projet personnel",
+    pourQui: "Les joueurs de billard qui veulent comprendre leurs coups.",
+    probleme: "Revoir une position ou préparer un exercice sans être devant la table.",
+    reponse: "Une table à reconstruire du bout du doigt, avec un simulateur qui calcule les trajectoires et des leçons illustrées.",
+    lien: "https://poolstory.vercel.app",
+    captures: [
+      ordinateur("pool-story-ordinateur", "Simulateur sur ordinateur : la casse et les trajectoires prévues en pointillés"),
+      telephone("pool-story-telephone", "Le même simulateur sur téléphone, avec la force et l’effet à régler"),
+    ],
+  },
+  {
+    slug: "coupe-du-monde",
+    nom: "Coupe du Monde 2026",
+    type: "outil",
+    formats: ["Appli à installer"],
+    cadre: "Projet personnel",
+    pourQui: "Les amateurs de foot.",
+    probleme: "Suivre 48 équipes et tous les matchs sans s’y perdre.",
+    reponse: "Le calendrier, les groupes, le tableau final et les pronostics dans une seule appli.",
+    lien: "https://world-cup2026-olive.vercel.app",
+    captures: [
+      telephone("coupe-du-monde-tableau", "Tableau de la phase finale sur téléphone"),
+      telephone("coupe-du-monde-palmares", "Palmarès de la Coupe du Monde par nation"),
     ],
   },
 ];

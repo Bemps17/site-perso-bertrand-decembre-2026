@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { realisations } from ".";
 
 describe("fiches des réalisations", () => {
-  it("il y en a 4 à 6, avec des adresses différentes", () => {
+  it("il y en a 4 à 7, avec des adresses différentes", () => {
     expect(realisations.length).toBeGreaterThanOrEqual(4);
-    expect(realisations.length).toBeLessThanOrEqual(6);
+    expect(realisations.length).toBeLessThanOrEqual(7);
     expect(new Set(realisations.map((r) => r.slug)).size).toBe(realisations.length);
   });
 
