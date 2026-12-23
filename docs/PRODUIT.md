@@ -61,7 +61,7 @@ Le premier geste doit coûter le moins possible.
 
 | Porte | Ce que le visiteur donne | Place |
 |---|---|---|
-| **Être rappelé** (principale) | son numéro, et s'il veut un créneau | premier écran, barre fixe sur mobile, fin de page |
+| **Être rappelé** (principale) | son numéro, et s'il veut un créneau | premier écran, onglet « Rappel » sur mobile, fin de page |
 | **WhatsApp** | rien, la conversation s'ouvre avec un message prérempli | à côté de la première |
 | **Demander un devis** | trois étapes : besoin, contexte, coordonnées | menu, pages d'offre |
 

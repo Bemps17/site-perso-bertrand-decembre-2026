@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { pageRealisations as textes, presentation, realisations } from "@/content/realisations";
@@ -24,6 +25,7 @@ export default function Realisations() {
               <Link href={`/realisations/${r.slug}`} className="bouton-verre mt-6">
                 {textes.detail}
                 <span className="sr-only"> : {r.nom}</span>
+                <Icone nom="avancer" />
               </Link>
             </div>
           </li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { Icone } from "@/components/ui/icone";
 import { tarifs, type TypeOffre } from "@/content/tarifs";
 import type { Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
@@ -28,6 +29,7 @@ export function Tarifs({ emplacement, pour, children }: Props) {
           setOuvert(!ouvert);
         }}
       >
+        <Icone nom={ouvert ? "fermer" : "tarifs"} />
         {ouvert ? tarifs.fermer : tarifs.bouton}
       </button>
       <div id={id} hidden={!ouvert}>

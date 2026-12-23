@@ -16,12 +16,14 @@ export const offres = {
   titre: "Deux façons de vous aider",
   liste: [
     {
+      icone: "site",
       besoin: "« Il me faut un site. »",
       reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
       page: { href: "/sites-web", texte: "Les sites web" },
       exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
     },
     {
+      icone: "appli",
       besoin: "« On perd du temps avec nos papiers. »",
       reponse: "Une petite appli faite pour votre façon de travailler, sur téléphone et ordinateur.",
       page: { href: "/outils-sur-mesure", texte: "Les applis sur mesure" },
@@ -33,9 +35,9 @@ export const offres = {
 export const deroule = {
   titre: "Comment ça se passe",
   etapes: [
-    { titre: "On en parle", texte: "Je vous rappelle, vous me racontez. Vous recevez ensuite un devis gratuit." },
-    { titre: "Vous voyez avant", texte: "Je dessine une maquette. Rien n’est développé avant votre accord." },
-    { titre: "Vous testez, je mets en ligne", texte: "On ajuste ensemble, puis je vous montre comment vous en servir." },
+    { icone: "rappel", titre: "On en parle", texte: "Je vous rappelle, vous me racontez. Vous recevez ensuite un devis gratuit." },
+    { icone: "maquette", titre: "Vous voyez avant", texte: "Je dessine une maquette. Rien n’est développé avant votre accord." },
+    { icone: "lancement", titre: "Vous testez, je mets en ligne", texte: "On ajuste ensemble, puis je vous montre comment vous en servir." },
   ],
 } as const;
 

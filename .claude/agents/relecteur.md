@@ -16,6 +16,7 @@ Cherche dans cet ordre :
 2. Un comportement cassé : erreur, mobile, clavier, mouvement réduit, WebGL absent.
 3. Un fait inventé ou un `[À FOURNIR]` visible.
 4. Un budget dépassé.
-5. Un visiteur qui ne saurait pas quoi faire ensuite. Pour une page entière, charge le skill `cro`.
+5. Un écart avec `docs/DESIGN_SYSTEM.md` : couleur, icône ou bouton hors du système, deux boutons orange à l'écran. Lance `impeccable detect` sur les pages touchées et compare avec « Écarts assumés ».
+6. Un visiteur qui ne saurait pas quoi faire ensuite. Pour une page entière, charge le skill `cro`.
 
 Rends les défauts classés bloquant, important, mineur, avec `chemin:ligne`, l'effet pour le visiteur et la correction proposée. Vérifie chaque défaut dans le code avant de l'écrire. S'il n'y en a pas, dis-le.

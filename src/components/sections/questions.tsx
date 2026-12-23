@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { Tarifs } from "@/components/tarifs/tarifs";
 import { questions } from "@/content/accueil";
@@ -23,7 +24,8 @@ export function Questions({ liste, emplacement, pour }: Props) {
           <p>{questions.tarifs.reponse}</p>
           <Tarifs emplacement={emplacement} pour={pour}>
             <Contact emplacement="tarifs" />
-            <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center font-semibold underline decoration-aube underline-offset-4">
+            <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4">
+              <Icone nom="devis" className="size-4.5" />
               {tarifs.devis}
             </Link>
           </Tarifs>
@@ -43,9 +45,7 @@ function Question({ question, ouverte, children }: { question: string; ouverte?:
     <details open={ouverte} className="group">
       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-semibold md:text-2xl [&::-webkit-details-marker]:hidden">
         {question}
-        <svg viewBox="0 0 24 24" className="size-6 shrink-0 text-brume transition-transform group-open:rotate-45 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+        <Icone nom="deplier" className="size-6 text-aube transition-transform group-open:rotate-45 motion-reduce:transition-none" />
       </summary>
       <div className="max-w-[60ch] pb-7 text-lg text-pretty">{children}</div>
     </details>

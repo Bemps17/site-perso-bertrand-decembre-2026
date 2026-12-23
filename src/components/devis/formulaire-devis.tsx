@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { Icone, type NomIcone } from "@/components/ui/icone";
 import { LienWhatsapp } from "@/components/contact/lien-whatsapp";
 import { erreursRappel } from "@/content/contact";
-import { devis, echeances, erreursDevis, typesProjet } from "@/content/devis";
+import { devis, echeances, erreursDevis, iconesEcheance, iconesProjet, typesProjet } from "@/content/devis";
 import { demanderDevis } from "@/lib/contact/actions";
 import { ECHEANCES, TYPES_PROJET, type Echeance, type TypeProjet } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
@@ -26,7 +27,7 @@ const ETAPE: Partial<Record<Erreur, number>> = { typeProjet: 0, besoin: 1, nom: 
 
 const champ = "mt-2 w-full coins-bouton border border-brume/60 bg-black/50 px-4 text-xl aria-invalid:border-aube";
 const choix =
-  "coins-bouton flex min-h-14 cursor-pointer items-center border border-brume/60 bg-white/5 px-4 py-3 has-checked:border-lune has-checked:bg-lune has-checked:font-semibold has-checked:text-nuit has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-halo";
+  "coins-bouton flex min-h-14 cursor-pointer items-center gap-3 border border-brume/60 bg-white/5 px-4 py-3 has-checked:border-lune has-checked:bg-lune has-checked:font-semibold has-checked:text-nuit has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-halo";
 
 export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
   const [etape, setEtape] = useState(0);
@@ -134,6 +135,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                   checked={saisie.typeProjet === t}
                   onChange={() => changer({ typeProjet: t })}
                 />
+                <Icone nom={iconesProjet[t]} className="size-6" />
                 {typesProjet[t]}
               </label>
             ))}
@@ -166,6 +168,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                       checked={saisie.echeance === e}
                       onChange={() => changer({ echeance: e })}
                     />
+                    <Icone nom={iconesEcheance[e]} />
                     {echeances[e]}
                   </label>
                 ))}
@@ -176,7 +179,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
 
         {etape === DERNIERE && (
           <div className="grid gap-6">
-            <Champ id="nom" nom={devis.nom}>
+            <Champ id="nom" nom={devis.nom} icone="personne">
               <input
                 id="nom"
                 autoComplete="name"
@@ -188,7 +191,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                 className={`${champ} h-14`}
               />
             </Champ>
-            <Champ id="telephone" nom={devis.telephone}>
+            <Champ id="telephone" nom={devis.telephone} icone="rappel">
               <input
                 id="telephone"
                 type="tel"
@@ -201,7 +204,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                 className={`${champ} h-14 tabular-nums`}
               />
             </Champ>
-            <Champ id="email" nom={devis.email}>
+            <Champ id="email" nom={devis.email} icone="email">
               <input
                 id="email"
                 type="email"
@@ -231,27 +234,35 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
           </p>
         )}
       </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <button type="submit" aria-disabled={enCours} className="bouton-plein aria-disabled:opacity-60">
-          {etape < DERNIERE ? devis.suivant : enCours ? devis.envoi : devis.envoyer}
-        </button>
+      {/* « Continuer » sous le pouce droit. S'il manque de place, il passe dessous, toujours à droite. */}
+      <div data-porte="devis" className="mt-8 flex flex-wrap items-center gap-3">
         {etape > 0 && (
           <button type="button" onClick={() => aller(etape - 1)} className="bouton-verre">
+            <Icone nom="revenir" />
             {devis.precedent}
           </button>
         )}
-        {(erreur === "echec" || erreur === "limite") && whatsapp && (
-          <LienWhatsapp href={whatsapp} emplacement="devis" texte={erreursRappel.secours} />
-        )}
+        <button type="submit" aria-disabled={enCours} className="bouton-plein ml-auto aria-disabled:opacity-60">
+          {etape < DERNIERE ? devis.suivant : enCours ? devis.envoi : devis.envoyer}
+          <Icone nom={etape < DERNIERE ? "avancer" : "envoyer"} />
+        </button>
       </div>
+      {(erreur === "echec" || erreur === "limite") && whatsapp && (
+        <div className="mt-3 grid">
+          <LienWhatsapp href={whatsapp} emplacement="devis" texte={erreursRappel.secours} />
+        </div>
+      )}
     </form>
   );
 }
 
-function Champ({ id, nom, aide, children }: { id: string; nom: string; aide?: string; children: ReactNode }) {
+type PropsChamp = { id: string; nom: string; icone?: NomIcone; aide?: string; children: ReactNode };
+
+function Champ({ id, nom, icone, aide, children }: PropsChamp) {
   return (
     <div>
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="flex items-center gap-2 font-semibold">
+        {icone && <Icone nom={icone} className="size-4.5 text-aube" />}
         {nom}
       </label>
       {children}

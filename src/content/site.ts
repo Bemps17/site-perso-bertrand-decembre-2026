@@ -9,11 +9,23 @@ export const navigation = {
   nom: "Pages du site",
   accueil: "Bertrand Fouquet, accueil",
   contact: "Contact rapide",
+  /** En-tête, sur ordinateur. */
   liens: [
-    { href: "/sites-web", texte: "Sites" },
-    { href: "/outils-sur-mesure", texte: "Applis" },
-    { href: "/realisations", texte: "Réalisations" },
-    { href: "/devis", texte: "Devis" },
+    { href: "/sites-web", texte: "Sites", icone: "site" },
+    { href: "/outils-sur-mesure", texte: "Applis", icone: "appli" },
+    { href: "/realisations", texte: "Réalisations", icone: "realisations" },
+    { href: "/devis", texte: "Devis", icone: "devis" },
+  ],
+  /** Barre d'onglets, sur téléphone. Mots courts : cinq onglets tiennent sur 320 px. */
+  onglets: [
+    { href: "/", onglet: "Accueil", icone: "accueil" },
+    { href: "/realisations", onglet: "Projets", icone: "realisations" },
+    { href: "/devis", onglet: "Devis", icone: "devis" },
+  ],
+  ouvrirPlus: "Plus",
+  plus: [
+    { href: "/sites-web", texte: "Sites web", icone: "site" },
+    { href: "/outils-sur-mesure", texte: "Applis sur mesure", icone: "appli" },
   ],
 } as const;
 

@@ -1,3 +1,4 @@
+import type { NomIcone } from "@/components/ui/icone";
 import type { Echeance, TypeProjet } from "@/lib/contact/valeurs";
 
 export const devis = {
@@ -21,6 +22,10 @@ export const devis = {
   confirmationTexte: "Je lis votre demande et je reviens vers vous pour en parler. Le devis vient ensuite, écrit et détaillé.",
   retour: "Voir mes réalisations",
 } as const;
+
+export const iconesProjet: Record<TypeProjet, NomIcone> = { site: "site", refonte: "refonte", appli: "appli", autre: "autre" };
+
+export const iconesEcheance: Record<Echeance, NomIcone> = { vite: "vite", trimestre: "trimestre", libre: "tranquille" };
 
 export const typesProjet: Record<TypeProjet, string> = {
   site: "Un nouveau site",

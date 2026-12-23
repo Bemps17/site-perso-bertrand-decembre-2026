@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Onglets } from "@/components/navigation/onglets";
 import { site } from "@/content/site";
+import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { INDEXABLE } from "@/lib/en-tetes";
 import "./globals.css";
 
@@ -25,7 +27,10 @@ export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "r
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={archivo.variable}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <Onglets whatsapp={lienWhatsapp()} />
+      </body>
     </html>
   );
 }

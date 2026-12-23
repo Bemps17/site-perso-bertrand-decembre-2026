@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { LienDemo } from "@/components/realisations/lien-demo";
@@ -57,9 +58,12 @@ export default async function FicheRealisation({ params }: Props) {
       <nav aria-label={textes.toutes} className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
         <Link href={`/realisations/${suivante.slug}`} className="group text-brume">
           {textes.suivante}
-          <span className="mt-1 block text-2xl font-bold text-lune group-hover:text-halo md:text-3xl">{suivante.nom}</span>
+          <span className="mt-1 block text-2xl font-bold text-lune group-hover:text-halo md:text-3xl">
+            {suivante.nom} <Icone nom="avancer" className="inline size-6 text-aube" />
+          </span>
         </Link>
         <Link href="/realisations" className="bouton-verre">
+          <Icone nom="realisations" />
           {textes.toutes}
         </Link>
       </nav>

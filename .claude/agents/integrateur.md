@@ -7,7 +7,7 @@ skills:
   - gsap-react
 ---
 
-Tu réalises un lot de `docs/ROADMAP.md`. Lis sa ligne, puis `docs/ARCHITECTURE.md`, et `docs/DESIGN.md` s'il y a une interface.
+Tu réalises un lot de `docs/ROADMAP.md`. Lis sa ligne, puis `docs/ARCHITECTURE.md`, et `docs/DESIGN_SYSTEM.md` s'il y a une interface : réutilise ses classes, ses icônes et ses règles.
 
 - Composants serveur par défaut. `'use client'` au plus près de l'interaction.
 - Mobile d'abord, 390 px puis 1440 px. HTML sémantique, clavier, contrastes AA.

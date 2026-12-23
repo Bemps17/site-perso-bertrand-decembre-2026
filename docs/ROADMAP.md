@@ -38,6 +38,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
+| 3.0 ✓ | Design system, icônes Lucide, barre d'onglets sur téléphone. **Tout lot avec une interface suit `docs/DESIGN_SYSTEM.md`** et le complète s'il ajoute un élément | conversation principale, Opus | `docs/DESIGN_SYSTEM.md`, `src/components/navigation`, `src/components/ui` | 2.6 | aucun élément hors du système |
 | 3.1 ✓ | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 ✓ | Réalisations, liste et fiches. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
@@ -54,7 +55,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 4.1 | Installer Payload sur une branche, choisir entre la version 3 et la 4 | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
 | 4.2 | Maquettes de l'administration : connexion, tableau de bord, liste, édition | conversation principale, Opus | 4.1 | Bertrand a choisi, captures à 390 et 1440 px |
 | 4.3 | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
-| 4.4 | Habiller l'administration selon la maquette | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
+| 4.4 | Habiller l'administration selon la maquette et le design system | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
 
 Le lancement ne dépend pas de cette phase.
 

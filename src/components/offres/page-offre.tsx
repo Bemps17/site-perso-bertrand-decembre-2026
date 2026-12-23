@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
@@ -26,6 +27,7 @@ export function PageOffre({ offre }: { offre: Offre }) {
           </span>
           <Link href={`/realisations/${preuve.slug}`} className="bouton-verre">
             {textesOffres.voir}
+            <Icone nom="avancer" />
           </Link>
         </figcaption>
       </figure>
@@ -35,16 +37,20 @@ export function PageOffre({ offre }: { offre: Offre }) {
         <ul className="mt-10 divide-y divide-white/15 border-y border-white/15">
           {offre.besoins.liste.map((b) => (
             <li key={b.avant} className="grid gap-x-16 gap-y-3 py-8 md:grid-cols-[2fr_3fr] md:py-10">
-              <h3 className="text-2xl font-semibold text-balance md:text-3xl">{b.avant}</h3>
+              <h3 className="flex gap-4 text-2xl font-semibold text-balance md:text-3xl">
+                <Icone nom={b.icone} className="mt-0.5 size-7 text-aube md:mt-1" />
+                {b.avant}
+              </h3>
               <div>
                 <p className="max-w-[46ch] text-xl text-pretty">{b.apres}</p>
                 {b.preuve && (
                   <Link
                     href={`/realisations/${b.preuve}`}
-                    className="mt-2 inline-flex min-h-11 items-center font-semibold underline decoration-aube underline-offset-4"
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4"
                   >
                     {textesOffres.voirExemple}
                     <span className="sr-only"> : {realisations.find((r) => r.slug === b.preuve)!.nom}</span>
+                    <Icone nom="avancer" className="size-4.5" />
                   </Link>
                 )}
               </div>

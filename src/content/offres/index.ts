@@ -1,4 +1,5 @@
 /** Textes des deux pages d'offres. Les prix restent dans `src/content/tarifs`. */
+import type { NomIcone } from "@/components/ui/icone";
 import type { TypeOffre } from "@/content/tarifs";
 
 export type Offre = {
@@ -12,7 +13,7 @@ export type Offre = {
   preuve: string;
   besoins: {
     titre: string;
-    liste: readonly { avant: string; apres: string; preuve?: string }[];
+    liste: readonly { icone: NomIcone; avant: string; apres: string; preuve?: string }[];
   };
   questions: readonly { question: string; reponse: string }[];
 };
@@ -34,14 +35,17 @@ export const sitesWeb: Offre = {
     titre: "Où en êtes-vous ?",
     liste: [
       {
+        icone: "site",
         avant: "Vous n’avez pas de site",
         apres: "Une page suffit souvent pour commencer : qui vous êtes, ce que vous faites, comment vous appeler.",
       },
       {
+        icone: "refonte",
         avant: "Votre site a vieilli",
         apres: "On garde ce qui marche et on refait le reste, en commençant par l’affichage sur téléphone.",
       },
       {
+        icone: "rappel",
         avant: "Vous répétez les mêmes choses au téléphone",
         apres: "Le site prend les rendez-vous et les demandes de devis à votre place.",
       },
@@ -68,24 +72,28 @@ export const outils: Offre = {
   texte: "Elle remplace un cahier, un tableau ou des papiers qui se perdent. Seulement ce qu’il vous faut, sur téléphone et ordinateur.",
   preuve: "pointeuse",
   besoins: {
-    titre: "Que faut-il remplacer ?",
+    titre: "Ce qu’elle remplace",
     liste: [
       {
+        icone: "heures",
         avant: "La feuille d’heures",
         apres: "Un seul bouton pour pointer. Les totaux se calculent tout seuls.",
         preuve: "pointeuse",
       },
       {
+        icone: "budget",
         avant: "Le tableau du budget",
         apres: "Ce qu’il reste ce mois-ci s’affiche en grand, puis le détail par catégorie.",
         preuve: "budget",
       },
       {
+        icone: "agenda",
         avant: "L’agenda, les tâches et les notes, chacun de son côté",
         apres: "Tout au même endroit, avec des rappels sur le téléphone.",
         preuve: "zenith",
       },
       {
+        icone: "clients",
         avant: "Le fichier clients",
         apres: "Vos contacts, vos devis et vos relances dans une même liste, partout avec vous.",
       },

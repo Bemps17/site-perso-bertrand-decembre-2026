@@ -6,13 +6,21 @@ import { demanderRappel } from "@/lib/contact/actions";
 import type { RaisonEchec } from "@/lib/contact/demande";
 import { CRENEAUX, type Creneau, type Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
+import { Icone } from "@/components/ui/icone";
 import { Refraction } from "@/components/ui/refraction";
 import { LienWhatsapp } from "./lien-whatsapp";
 
 /** Chargé à l'ouverture de la fenêtre, pour ne pas alourdir l'arrivée sur la page. */
 const chargerSchema = () => import("@/lib/contact/schema");
 
-export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacement; whatsapp?: string }) {
+type Props = {
+  emplacement: Emplacement;
+  whatsapp?: string;
+  /** Dans la barre du téléphone : une icône et un mot court. */
+  onglet?: boolean;
+};
+
+export function EtreRappele({ emplacement, whatsapp, onglet }: Props) {
   const id = useId();
   const fenetre = useRef<HTMLDialogElement>(null);
   const champ = useRef<HTMLInputElement>(null);
@@ -66,8 +74,14 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
 
   return (
     <>
-      <button type="button" onClick={ouvrir} className="bouton-plein">
-        {contact.bouton}
+      <button
+        type="button"
+        onClick={ouvrir}
+        aria-label={onglet ? contact.bouton : undefined}
+        className={onglet ? "onglet onglet-central" : "bouton-plein"}
+      >
+        <Icone nom="rappel" className={onglet ? "size-6" : "size-5"} />
+        {onglet ? contact.onglet : contact.bouton}
       </button>
       <dialog
         ref={fenetre}
@@ -85,9 +99,10 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
             <button
               type="button"
               onClick={() => fenetre.current?.close()}
-              className="-mt-1 -mr-2 min-h-11 px-2 text-brume hover:text-lune"
+              aria-label={rappel.fermer}
+              className="-mt-1 -mr-2 grid size-11 place-items-center text-brume hover:text-lune"
             >
-              {rappel.fermer}
+              <Icone nom="fermer" className="size-6" />
             </button>
           </div>
           {envoye ? (
@@ -147,6 +162,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
                 )}
               </div>
               <button type="submit" aria-disabled={enCours} className="bouton-plein mt-6 w-full aria-disabled:opacity-60">
+                <Icone nom="rappel" />
                 {enCours ? rappel.envoi : rappel.envoyer}
               </button>
               {erreur && erreur !== "saisie" && whatsapp && (

@@ -10,7 +10,8 @@ Lis seulement ce que ta tâche demande :
 |---|---|
 | Prendre un lot | sa ligne dans `docs/ROADMAP.md` |
 | Texte, page, formulaire | `docs/PRODUIT.md` |
-| Interface, animation, 3D | `docs/DESIGN.md` |
+| Interface : page, bouton, icône, formulaire, navigation | `docs/DESIGN_SYSTEM.md` |
+| Direction artistique, animation, 3D | `docs/DESIGN.md` |
 | Code, dépendance, donnée | `docs/ARCHITECTURE.md` |
 | Événement de mesure | `docs/SUIVI.md` |
 | Lancer d'autres agents | `docs/AGENTS.md` |

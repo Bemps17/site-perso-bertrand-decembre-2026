@@ -4,7 +4,7 @@ import { navigation } from "../src/content/site";
 
 test("les réalisations se parcourent de l'accueil à la dernière fiche", async ({ page }) => {
   await page.goto("/?niveau=fixe");
-  await page.getByRole("navigation", { name: navigation.nom }).getByRole("link", { name: "Réalisations" }).click();
+  await page.getByRole("navigation", { name: navigation.nom }).getByRole("link", { name: /Réalisations|Projets/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(pageRealisations.titre);
   await expect(page.getByRole("link", { name: pageRealisations.detail })).toHaveCount(realisations.length);
 

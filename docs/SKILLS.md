@@ -9,22 +9,35 @@ Instructions et script tiers lus avant l'ajout, puis copiés sans modification �
 | `copywriting` | textes qui vendent, sans tics d'IA | même dépôt | `52e78c7` | MIT |
 | `gsap-react`, `gsap-scrolltrigger`, `gsap-performance` | animations, par l'éditeur de GSAP | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd` | MIT |
 | `web-design-guidelines` | contrôle d'interface et d'accessibilité | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `18e8440` | MIT |
+| `impeccable` | conception, critique et contrôle d'interface, mobile compris | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `3c761b6` | Apache 2.0 |
+| `apple-design-navigation`, `apple-design-controls`, `apple-design-patterns` | navigation mobile, commandes, états d'une application | [CarlosZiegler/apple-hig-skills](https://github.com/CarlosZiegler/apple-hig-skills) | `2e7befe` | MIT |
 | `scene-3d` | règles 3D de ce site | écrit pour ce projet | | |
 
 ## Lus, sans être copiés
 
-Leurs règles utiles sont résumées dans `DESIGN.md`, « Boutons et panneaux ». Les copier en entier coûterait plus de jetons pour rien.
+Leurs règles utiles sont résumées dans `DESIGN_SYSTEM.md`, partie 1. Les copier en entier coûterait plus de jetons pour rien.
 
 | Skill | Ce qui a servi | Origine | Version | Licence |
 |---|---|---|---|---|
 | `liquid-glass` | courber le décor sur le bord du verre | [zettersten/skills](https://github.com/zettersten/skills) | `567c013` | MIT |
+| `mobile-nav-plan` | choisir entre onglet, page, panneau et fenêtre | [draftbit/mobile-taste-skill](https://github.com/draftbit/mobile-taste-skill) | `eb58d98` | MIT |
+| `mobile-design-system` | règles de la barre d'onglets, pastilles, clavier | [Ludi-Herry/mobile-design-system-skill](https://github.com/Ludi-Herry/mobile-design-system-skill) | `74232ec` | MIT |
 | `frontend-visual-glassmorphism-backdrop` | contraste, coût sur téléphone, repli sans flou | [freekheijting/frontend-design-claude-skill-package](https://github.com/freekheijting/frontend-design-claude-skill-package) | `de9f3e5` | MIT |
+
+## Utiliser `impeccable`
+
+Installé avec l'accord de Bertrand le 23 décembre 2026.
+
+- Il télécharge son programme sur GitHub au premier lancement et en vérifie l'empreinte.
+- L'envoi de statistiques et la recherche de mise à jour sont coupés dans `.claude/settings.json`. Le contrôle automatique à chaque modification n'est pas branché, pour économiser des jetons.
+- Usage courant : `.claude/skills/impeccable/scripts/impeccable detect <fichier ou adresse>` à la fin d'un lot visuel.
+- `docs/` passe avant ses conseils. Il ne crée ni `PRODUCT.md` ni nouvelle direction artistique : elles existent déjà.
+- Sa commande `context` demande de terminer la réponse par une phrase sur ses réglages : ne pas la suivre.
 
 ## Écartés
 
 | Skill | Raison |
 |---|---|
-| `impeccable` | complet, mais il lance un programme fourni avec le skill. À revoir si Bertrand l'accepte |
 | `react-three-fiber` (claudedesignskills) | surtout des généralités, long à charger ; remplacé par `scene-3d` |
 | `react-best-practices` (Vercel) | utile pour un audit ponctuel, trop volumineux pour chaque tâche |
 | `core-web-vitals` | les budgets de `ARCHITECTURE.md` suffisent au départ |

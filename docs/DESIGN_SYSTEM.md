@@ -1,0 +1,240 @@
+---
+name: Aube
+description: Noir profond, verre et orange vif. Simple, efficace, pensé pour le pouce.
+colors:
+  nuit: "#07060D"
+  ombre: "#0F0E13"
+  aube: "#FF9A0A"
+  halo: "#FFCB80"
+  lune: "#F2EFF7"
+  brume: "#A6A1B5"
+typography:
+  titre:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(min(2.75rem, 12vw), min(11.5vw, 13svh), 6.5rem)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+  titre-section:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 5vw, 4rem)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
+  texte:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+rounded:
+  bouton: "0.8125rem"
+  panneau: "1.5rem"
+components:
+  bouton-plein:
+    backgroundColor: "{colors.aube}"
+    textColor: "{colors.nuit}"
+    rounded: "{rounded.bouton}"
+    height: "3.25rem"
+  bouton-verre:
+    textColor: "{colors.lune}"
+    rounded: "{rounded.bouton}"
+    height: "3.25rem"
+---
+
+# Design system « Aube »
+
+**Partie 1** : les règles générales, valables pour tout projet, site ou application.
+**Partie 2** : ce qui n'appartient qu'au site de Bertrand Fouquet.
+
+Les styles sont dans `design-system.css` (`src/app/design-system.css` dans ce dépôt).
+
+---
+
+# Partie 1. Règles générales
+
+## Reprendre ce design system ailleurs
+
+1. Copier ce fichier et `design-system.css`.
+2. Projet Tailwind 4 : `@import "./design-system.css";` juste après `@import "tailwindcss";`, puis déclarer la police Archivo sous `--police-archivo`. Autre projet : reprendre les valeurs de l'en-tête de ce fichier.
+3. Pour une autre marque, changer d'abord les six couleurs. Les règles ne bougent pas.
+4. Réécrire la partie 2 pour le nouveau projet.
+5. Dire dans le `CLAUDE.md` du projet : « Interface : lire `docs/DESIGN_SYSTEM.md` ».
+
+## L'esprit
+
+Simple, efficace, pas trop chargé. Noir profond, panneaux en verre, un orange vif en relief, des rectangles aux coins souples. Jamais de bouton en gélule, jamais de panneau violet.
+
+**Réutiliser avant de créer.** Un élément nouveau s'ajoute ici et dans la feuille de style, dans la même livraison.
+
+## Couleurs
+
+| Nom | Valeur | Usage |
+|---|---|---|
+| `nuit` | `#07060D` | fond, texte sur l'orange |
+| `ombre` | `#0F0E13` | panneau plein, quand le verre est impossible |
+| `aube` | `#FF9A0A` | action principale, icônes qui illustrent |
+| `halo` | `#FFCB80` | contour de focus, message d'erreur |
+| `lune` | `#F2EFF7` | texte |
+| `brume` | `#A6A1B5` | texte secondaire |
+
+- Aucune autre couleur. L'orange porte du texte sombre, jamais blanc.
+- Contraste d'au moins 4,5 pour le texte et 3 pour les grands titres, mesuré à l'endroit le plus défavorable du fond.
+- Une couleur ne porte jamais un sens toute seule : un mot ou une icône l'accompagne.
+
+## Typographie
+
+Une seule famille, **Archivo** : élargie et grasse pour les titres (`titre`, `titre-section`), largeur normale pour le texte.
+
+- Un seul `titre` par écran.
+- Lignes de 65 à 75 caractères au plus. Titres équilibrés sur leurs lignes.
+- Tailles en `rem`, pour suivre le réglage de texte du téléphone.
+- Pas d'étiquette en capitales au-dessus d'un titre, pas de texte en dégradé, pas de police à chasse fixe décorative.
+
+## Boutons
+
+| Classe | Usage |
+|---|---|
+| `bouton-plein` | l'action principale, orange. **Un seul à l'écran** |
+| `bouton-verre` | l'action secondaire, même forme en verre sombre |
+| `coins-bouton` | l'arrondi des boutons, des champs et des choix |
+
+- **Avancer à droite, revenir à gauche.** Le bouton principal tombe sous le pouce droit. S'il manque de place, il passe à la ligne et reste à droite.
+- Le libellé dit ce qui va se passer : « Continuer », « Revenir », « Être rappelé ». Jamais « OK » ni « Valider » seul.
+- Hauteur de 52 px, réaction visible sous le doigt.
+- Une action qui supprime n'est jamais le bouton orange. Elle s'annule, ou demande confirmation.
+
+## Icônes
+
+[Lucide](https://lucide.dev), en un seul style de trait. Un seul fichier du projet importe la bibliothèque et donne à chaque icône un nom d'usage.
+
+- **Une icône, un sens**, le même partout. Pas d'émoji.
+- Toujours à côté d'un texte. Exceptions : fermer, précédent, suivant, qui portent un `aria-label`.
+- Avant le texte, elle dit de quoi on parle. Après le texte, elle dit où l'on va (flèche, envoi).
+- Orange quand elle illustre, couleur du texte dans un bouton.
+
+| Taille | Où |
+|---|---|
+| 18 px | lien, libellé de champ |
+| 20 px | bouton, liste |
+| 24 px | onglet, choix |
+| 28 à 40 px | titre d'une ligne, d'une étape, d'une offre |
+
+## Navigation mobile
+
+Quel contenant pour quel besoin ? Prendre le premier qui convient.
+
+| Besoin | Contenant |
+|---|---|
+| Un endroit où l'on revient souvent | un onglet |
+| Le détail de ce qu'on regarde | une page, avec un retour |
+| Un choix rapide, sans quitter l'écran | un panneau en bas ou un menu |
+| Une tâche courte à terminer | une fenêtre, avec une croix visible |
+| Plusieurs étapes | une page dédiée, avec la progression |
+
+**La barre d'onglets** (`barre-onglets`, `onglet`) :
+
+- De 3 à 5 onglets, un mot chacun, icône au-dessus du mot. Le mot est toujours visible.
+- Le reste va derrière « Plus », avec trois points. Rien d'important ne se trouve seulement là.
+- L'onglet en cours est éclairé et porte `aria-current`. L'ordre ne change jamais.
+- Un onglet est un endroit. Une action peut occuper le centre à deux conditions : elle est la principale du produit, et elle a l'allure d'un bouton (`onglet-central`).
+- La barre s'efface pendant une saisie, pour laisser la place au clavier.
+- Elle respecte la zone du geste système (`env(safe-area-inset-bottom)`), et aucun contenu ne finit caché dessous.
+- Pastille chiffrée seulement s'il y a quelque chose à traiter, jamais pour de la publicité.
+- À partir de 768 px, elle devient un menu en haut ou sur le côté.
+
+**Partout** :
+
+- Toute page importante est à deux appuis au plus de l'accueil.
+- Le bouton et le geste « Retour » du téléphone marchent toujours : ils ferment d'abord ce qui est ouvert.
+- Un geste (glisser, appui long) est un raccourci. L'action existe aussi sous forme de bouton.
+- Un seul niveau d'onglets par écran.
+
+## Application installée
+
+Pour une application Android ou une PWA, en plus du reste :
+
+- Zones à toucher de 48 px, séparées de 8 px.
+- Contenu jusqu'aux bords de l'écran, commandes à l'abri de l'encoche et des barres du système.
+- Chaque écran prévoit ses quatre états : chargement, vide, erreur, hors ligne. L'écran vide dit quoi faire en premier.
+- L'effet d'une action se voit à l'endroit touché, tout de suite.
+- Une demande d'autorisation (notifications, appareil photo) arrive au moment où elle sert, avec sa raison.
+- Une seule action flottante par écran, si une création domine vraiment.
+- Application native : composants du système d'abord (Material sur Android, Apple sur iPhone), les couleurs par-dessus.
+
+## Panneaux et fenêtres
+
+- `verre` est réservé à ce qui flotte au-dessus de la page : barre, menu, fenêtre. Jamais pour une carte de contenu, jamais un verre dans un verre.
+- Le verre se pose sur du texte qui défile : sa teinte reste assez dense pour que l'on lise dessus.
+- Une fenêtre est un `<dialog>`, un menu un `popover` : la touche Échap et le retour du focus sont fournis par le navigateur.
+- Le flou n'est jamais animé : le téléphone recalculerait tout à chaque image.
+- Sans flou possible, ou si la personne demande moins de transparence, le panneau devient plein.
+
+## Formulaires
+
+- Demander le minimum. Plus de quatre champs : plusieurs étapes, avec la progression.
+- Un choix parmi quelques-uns : de grandes lignes à toucher, icône et texte, la ligne choisie en clair.
+- Libellé au-dessus du champ, aide en dessous. Jamais un libellé qui disparaît en écrivant.
+- Le bon clavier pour chaque champ (téléphone, e-mail, nombre), et le remplissage automatique permis.
+- Erreur sous le champ, en `halo`, qui dit quoi corriger. Le champ fautif prend le focus.
+- Une saisie n'est jamais perdue, même en cas de panne.
+
+## Mise en page
+
+- Conception à 390 px d'abord, puis 1440 px. Marges : 20 px, puis 48 px.
+- **On empile au lieu de serrer.** Rien n'est coupé et rien ne déborde à 360 px avec un texte agrandi de 35 %.
+- Plus d'espace au-dessus d'un titre qu'en dessous.
+- Chaque section a sa forme : pas deux grilles de cartes à la suite, jamais de carte dans une carte.
+- De vraies images du produit, jamais de remplissage.
+
+## Mouvement
+
+- Un seul grand moment par page. Le reste répond à un geste.
+- Pas d'apparition en fondu sur chaque section.
+- Tout reste lisible et utilisable avant la fin d'une animation.
+- « Réduire les animations » est respecté partout.
+
+## Textes
+
+- Français simple, phrases courtes, mots de tous les jours.
+- Le même mot du début à la fin : le bouton « Envoyer » mène à « Envoyé ».
+- Une erreur dit ce qui s'est passé et comment s'en sortir.
+
+## Avant de livrer
+
+1. Un seul bouton orange à l'écran, à chaque hauteur de page.
+2. Aucune couleur, aucun arrondi, aucune icône hors de ce document.
+3. Tout s'utilise au pouce droit, et au clavier.
+4. Captures à 390 et 1440 px, contrôle à 360 px en grand texte.
+5. Contrôle automatique : `.claude/skills/impeccable/scripts/impeccable detect <fichier ou adresse>`. Chaque alerte est corrigée ou expliquée.
+
+---
+
+# Partie 2. Le site de Bertrand Fouquet
+
+L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
+
+## Où sont les éléments
+
+| Élément | Fichier |
+|---|---|
+| Styles généraux | `src/app/design-system.css` |
+| Styles propres au site (`voile`, `horizon`, `orbite`, `ecran`, `lever-etapes`) | `src/app/globals.css` |
+| Icônes : composant `Icone` | `src/components/ui/icone.tsx` |
+| Bord du verre qui courbe le décor : `Refraction` | `src/components/ui/refraction.tsx` |
+| Barre d'onglets `Onglets`, menu d'ordinateur `Liens` | `src/components/navigation` |
+| Libellés et liens de la navigation | `src/content/site.ts` |
+
+## Choix du site
+
+- Onglets : Accueil, Projets, **Rappel**, Devis, Plus. « Rappel » est l'action principale du site : il ouvre la fenêtre sans changer de page. Une page de plus va dans `navigation.plus`.
+- Sur ordinateur : menu dans l'en-tête, et barre de contact en haut à droite pendant la lecture.
+- Une zone de contact porte `data-porte="…"`. Quand elle est à l'écran, les barres rendent leur bouton orange discret : il n'y en a jamais deux.
+- Le téléphone veut dire « être rappelé », le globe « site », le mobile « appli ».
+- La scène 3D s'arrête derrière une fenêtre ouverte.
+
+## Écarts assumés
+
+| Alerte d'`impeccable` | Pourquoi c'est voulu |
+|---|---|
+| `oversized-h1` à l'accueil | la phrase choisie par Bertrand est le sujet du premier écran |
+| `side-tab` dans `lever-etapes` | c'est la ligne qui relie les trois étapes, pas la bordure d'une carte |
+| `low-contrast` sur `horizon` | l'outil compare le texte au point le plus vif du dégradé, situé sous le texte |

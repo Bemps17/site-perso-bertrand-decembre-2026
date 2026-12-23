@@ -26,16 +26,18 @@ test("les tarifs sont cachés, puis révélés et comptés une fois", async ({ p
   expect((await recus()).slice(1)).toEqual([{ nom: "tarifs_ouverts", proprietes: { emplacement: "faq" } }]);
 });
 
-test("jamais deux boutons « Être rappelé » à l'écran en même temps", async ({ page }) => {
+test("jamais deux boutons pleins à l'écran en même temps", async ({ page }) => {
+  const telephone = page.viewportSize()!.width < 768;
   await page.goto("/?niveau=fixe");
-  const barre = page.locator("[data-barre]");
-  await expect(barre).toHaveAttribute("data-barre", "false");
+  const barre = page.locator(telephone ? "[data-plein]" : "[data-barre]");
+  const etat = telephone ? "data-plein" : "data-barre";
+  await expect(barre).toHaveAttribute(etat, "false");
   await page.locator("#travaux").scrollIntoViewIfNeeded();
   await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
-  await expect(barre).toHaveAttribute("data-barre", "true");
+  await expect(barre).toHaveAttribute(etat, "true");
   await expect(barre.getByRole("button", { name: contact.bouton })).toBeInViewport();
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  await expect(barre).toHaveAttribute("data-barre", "false");
+  await expect(barre).toHaveAttribute(etat, "false");
   await expect(page.locator('[data-porte="fin_page"]')).toBeInViewport();
 });
 

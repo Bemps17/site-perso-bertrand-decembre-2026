@@ -22,7 +22,7 @@ export function PageSimple({ invitation = true, children }: { invitation?: boole
 
 function Invitation() {
   return (
-    <section className="horizon -mx-5 mt-28 px-5 pt-28 pb-40 md:-mx-12 md:mt-40 md:px-12 md:pt-40">
+    <section className="horizon -mx-5 mt-28 px-5 pt-28 pb-40 md:-mx-12 md:mt-40 md:px-12 md:pt-40 md:pb-80">
       <h2 className="titre max-w-[11ch]">{fin.titre}</h2>
       <p className="mt-6 text-xl md:text-2xl">{fin.texte}</p>
       <div className="mt-8">
