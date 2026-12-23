@@ -13,6 +13,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 vérifie qu'elles fo
 | Animation | gsap + @gsap/react | 3.15 / 2.1 |
 | Validation | zod | 4.6 |
 | E-mail | Resend | 6.51 |
+| Base de données | Neon Postgres, projet neuf à Francfort | géré par Neon |
 | CMS (phase 4) | Payload | 3.97, compatible Next.js 16.4.5 et plus |
 | Mesure | posthog-js | à figer au lot 2.3 |
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
@@ -67,9 +68,13 @@ Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 
 1. Validation dans le navigateur et sur le serveur avec le même schéma zod.
 2. Protection contre les robots : champ piège, délai minimal, limite par adresse IP, puis Turnstile si nécessaire.
-3. **Enregistrement d'abord, e-mail ensuite** : si Resend tombe, la demande n'est pas perdue. Base prévue : Neon Postgres, déjà utilisée en novembre.
+3. **Enregistrement d'abord, e-mail ensuite** : si Resend tombe, la demande n'est pas perdue. Base : le projet Neon neuf, partagé plus tard avec Payload.
 4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans la page confidentialité.
 5. Aucun numéro, nom, e-mail ou message dans PostHog, les journaux ou les URL.
+
+## Régions
+
+La base et les fonctions Vercel sont à Francfort (`fra1` côté Vercel). Régler la région dès la création du projet Vercel : le site de novembre exécutait ses fonctions aux États-Unis, loin de sa base.
 
 ## Sécurité
 

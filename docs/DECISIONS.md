@@ -16,6 +16,7 @@
 | 23/12/2026 | Hébergement Vercel, sans nom de domaine : c'est une version de test, non commerciale | Bertrand |
 | 23/12/2026 | Nom de domaine et mise en service commerciale seulement si le résultat plaît à Bertrand | Bertrand |
 | 23/12/2026 | CMS : Payload, avec une administration redessinée | Bertrand |
+| 23/12/2026 | Base de données : Neon, base neuve en Europe, séparée de celle de novembre. Import des contacts possible plus tard | Bertrand |
 | 23/12/2026 | Dépôt public | Bertrand |
 
 ## Ouvertes
