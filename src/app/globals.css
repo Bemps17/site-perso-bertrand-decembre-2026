@@ -15,7 +15,7 @@
 
   --font-sans: var(--police-archivo), system-ui, sans-serif;
 
-  --text-titre: clamp(2.75rem, min(11.5vw, 13svh), 6.5rem);
+  --text-titre: clamp(min(2.75rem, 12vw), min(11.5vw, 13svh), 6.5rem);
   --text-titre--line-height: 0.98;
   --text-titre--letter-spacing: -0.02em;
 }
@@ -35,6 +35,19 @@
   ::selection {
     background: var(--color-aube);
     color: var(--color-nuit);
+  }
+}
+
+/* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
+@utility voile {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -3rem -2.5rem;
+    background: linear-gradient(rgb(7 6 13 / 0.78) calc(100% - 5rem), transparent);
+    mask-image: linear-gradient(to right, black 60%, transparent);
   }
 }
 
@@ -173,6 +186,13 @@
   to {
     transform: perspective(70rem) translateZ(-12rem) rotateY(42deg);
   }
+}
+
+/* Rappel du lever de soleil, sans 3D : la courbe de la Terre, éclairée d'un côté. */
+@utility horizon {
+  background:
+    radial-gradient(120vmax 120vmax at 50% calc(100% + 105vmax), var(--color-nuit) 99%, rgb(255 154 10 / 0.9) 99.5%, rgb(255 203 128 / 0.35) 100.6%, transparent 106%) no-repeat,
+    radial-gradient(60vmax 24vmax at 72% 100%, rgb(255 154 10 / 0.22), transparent) no-repeat;
 }
 
 /* La ligne qui relie les étapes : verticale sur téléphone, horizontale ensuite. */

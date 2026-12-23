@@ -5,6 +5,13 @@ export const site = {
   description: "Sites web et outils sur mesure, à La Rochelle.",
 } as const;
 
+export const navigation = {
+  nom: "Pages du site",
+  accueil: "Bertrand Fouquet, accueil",
+  contact: "Contact rapide",
+  liens: [{ href: "/realisations", texte: "Réalisations" }],
+} as const;
+
 export const pageIntrouvable = {
   titre: "Page introuvable",
   texte: "Cette adresse ne mène nulle part.",

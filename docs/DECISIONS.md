@@ -38,6 +38,7 @@
 | 23/12/2026 | Faits repris des textes de novembre : dix ans de relation client, méthode avec des agents IA, maquette validée avant développement, site au nom du client, mention de TVA | contenu de novembre, à confirmer par Bertrand |
 | 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
 | 23/12/2026 | Mesure dans le projet PostHog de novembre, avec une étiquette `site` : l'offre gratuite n'a droit qu'à un projet | Claude, lot 2.3 |
+| 23/12/2026 | Claude fusionne lui-même ce qui ne se voit pas, une fois les contrôles au vert. Ce qui se voit est montré à Bertrand. La mise en ligne attend toujours son accord | Bertrand |
 
 ## Ouvertes
 

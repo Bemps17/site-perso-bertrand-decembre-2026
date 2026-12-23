@@ -21,7 +21,7 @@ export const rappel = {
 export const creneaux: Record<Creneau, string> = {
   matin: "Matin",
   midi: "Midi",
-  soir: "Fin de journée",
+  soir: "Soir",
 };
 
 export const erreursRappel = {

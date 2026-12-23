@@ -3,10 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 /**
- * Barre de contact qui suit la lecture, en bas sur téléphone, en haut à droite sur ordinateur. Elle s'efface dès qu'une autre porte (`data-porte`)
- * est à l'écran : jamais deux boutons pleins en même temps.
+ * Barre de contact qui suit la lecture, en bas sur téléphone, en haut à droite sur ordinateur.
+ * Elle s'efface dès qu'une autre porte (`data-porte`) est à l'écran : jamais deux boutons pleins
+ * en même temps.
  */
-export function Barre({ children }: { children: ReactNode }) {
+export function Barre({ nom, children }: { nom: string; children: ReactNode }) {
   const [montree, setMontree] = useState(false);
 
   useEffect(() => {
@@ -23,12 +24,13 @@ export function Barre({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div
+    <aside
+      aria-label={nom}
       inert={!montree}
       data-barre={montree}
       className={`fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-10 transition-[translate,opacity] duration-300 motion-reduce:transition-none md:top-6 md:right-6 md:bottom-auto md:left-auto ${montree ? "" : "translate-y-[130%] opacity-0 md:-translate-y-[130%]"}`}
     >
       <div className="verre rounded-[1.5rem] p-2">{children}</div>
-    </div>
+    </aside>
   );
 }

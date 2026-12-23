@@ -17,7 +17,7 @@ export function Orbite({ titre, children }: { titre: string; children: ReactNode
 
   return (
     <>
-      <div className="flex items-end justify-between gap-6 px-5 md:px-12">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 md:px-12">
         <h2 id="travaux" className="titre-section">
           {titre}
         </h2>

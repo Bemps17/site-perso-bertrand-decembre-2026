@@ -7,6 +7,7 @@ export type Evenements = {
   rappel_envoye: { emplacement: Emplacement; creneau_choisi: boolean };
   whatsapp_clique: { emplacement: Emplacement };
   tarifs_ouverts: { emplacement: Emplacement };
+  realisation_vue: { slug: string };
   demo_ouverte: { slug: string };
   contact_echec: { porte: "rappel" | "devis"; raison: string };
   scene_niveau: { niveau: "complet" | "allege" | "fixe"; raison: string };

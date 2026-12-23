@@ -28,7 +28,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 2.3 | PostHog : événements et test contre les données personnelles. **Fait.** Reste au lancement : poser la clé, puis les tableaux avec de vraies visites | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
 | 2.4 ✓ | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
 | 2.5 ✓ | Sections de l'accueil, bouton « Voir mes tarifs », barre mobile | integrateur, Sonnet | `src/components/sections`, `src/app/page.tsx` | 2.1, 2.4 | captures 390 et 1440 px, un seul bouton plein par écran, `tarifs_ouverts` envoyé |
-| 2.6 | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
+| 2.6 ✓ | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
 
 2.1, 2.2 et 2.4 avancent ensemble.
 
@@ -39,7 +39,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
 | 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
-| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
+| 3.2 ✓ | Réalisations, liste et fiches. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |

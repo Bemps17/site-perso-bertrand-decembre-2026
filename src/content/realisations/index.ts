@@ -44,6 +44,23 @@ const telephone = (nom: string, alt: string): Capture => ({
   hauteur: 1688,
 });
 
+/** « Projet personnel. Appli à installer et appli Android. » */
+export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "formats">): string {
+  return `${cadre}. ${formats.join(" et ").replace(" et Appli", " et appli")}.`;
+}
+
+export const pageRealisations = {
+  titre: "Déjà construits",
+  texte: "Sept projets, conçus et développés par moi. La plupart s’essaient en un clic.",
+  description: "Sites et applis conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, tournoi de billard.",
+  detail: "Voir le projet",
+  pourQui: "Pour qui",
+  probleme: "Le besoin",
+  reponse: "Ce que ça fait",
+  suivante: "Réalisation suivante",
+  toutes: "Toutes les réalisations",
+} as const;
+
 export const realisations: readonly Realisation[] = [
   {
     slug: "zenith",

@@ -123,7 +123,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
               </p>
               <fieldset className="mt-6">
                 <legend className="font-semibold">{rappel.creneau}</legend>
-                <div className="mt-2 grid grid-cols-[1fr_1fr_1.5fr] gap-2">
+                <div className="mt-2 grid grid-cols-3 gap-2">
                   {CRENEAUX.map((c) => (
                     <button
                       key={c}
