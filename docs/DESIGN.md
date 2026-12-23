@@ -49,9 +49,10 @@ L'écran où Bertrand gère son site doit donner envie d'y aller, surtout au té
 - Le tableau de bord ouvre sur l'utile : nouvelles demandes de contact, puis « Ajouter une réalisation » et « Modifier un texte ».
 - Des mots français du quotidien dans le menu : Demandes, Réalisations, Textes, Tarifs, Images.
 - Champs regroupés par ce que le visiteur verra, réglages rares repliés.
-- Aperçu de la page à côté du formulaire sur ordinateur, à un geste sur téléphone.
+- Aperçu de la page à un geste, brouillon compris.
 - Un seul bouton plein par écran : Publier.
-- Thèmes clair et sombre lisibles tous les deux.
+- Thème sombre, comme le site. Sur téléphone, les onglets sont en bas, sous le pouce.
+- L'habillage passe par les variables, les styles et les emplacements prévus par Payload.
 
 ## Contrôle avant livraison
 

@@ -15,7 +15,8 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
-| CMS (phase 4) | Payload | 3.97, compatible Next.js 16.4.5 et plus |
+| CMS | Payload, avec `@payloadcms/{next,ui,db-postgres,storage-s3,translations}` à la même version, `graphql` (exigé, interface GraphQL coupée) et `sharp` | 3.97 |
+| Images envoyées | Neon Object Storage, compartiment `images`, lecture publique | |
 | Mesure | posthog-js, version réduite, chargée après la page | 1.467 |
 | Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
@@ -37,12 +38,31 @@ src/components/devis/     demande de devis en trois étapes
 src/scene/          tout le code 3D, chargé en différé
 src/components/page/      gabarit de page, pied de page, pages légales, données structurées
 src/components/realisations/ écrans, galerie, vidéo de démonstration
+src/cms/            configuration Payload : collections, droits, migrations, import
+src/components/admin/ écrans et menu de l'administration
+src/app/(site)/     pages publiques
+src/app/(payload)/  administration et son habillage (`admin.css`)
 src/lib/            mesure, SEO, envoi des demandes
 public/media/       images et vidéos optimisées
 tests/              parcours Playwright
 ```
 
-Les pages lisent le contenu par les fonctions de `src/content/`. Au début elles renvoient des fichiers du dépôt ; plus tard, Payload. Les pages ne changent pas.
+Les pages lisent le contenu par les fonctions `lire…()` de `src/content/`.
+
+## Administration
+
+- **Adresse** : `/admin`. Le premier compte se crée à la première visite, par la première personne qui arrive : le faire avant toute mise en production.
+- **Modifiable** : réalisations, textes de l'accueil, page « Qui je suis », tarifs, images. Les demandes de rappel et de devis se lisent et se traitent dans l'écran « Demandes ».
+- **Resté dans le code** : pages d'offres, pages légales, vidéos, libellés des boutons.
+- **Affichage** : les pages publiques restent statiques. Enregistrer dans l'administration vide leur cache (`src/cms/actualiser.ts`). Sans base, elles montrent les textes du dépôt.
+- **Base** : le même projet Neon, schéma `cms`. Les demandes restent dans `public.rappels` et `public.devis`, que Payload ne gère pas.
+- **Aperçus et production partagent la base** : une modification faite sur un aperçu compte pour de vrai.
+
+Changer la structure :
+
+1. Modifier la collection, puis `pnpm payload generate:types` et `pnpm payload migrate:create <nom>`.
+2. En local, `pnpm cms:installer` applique les migrations et importe les fiches manquantes.
+3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis retirer la variable. Laissée en place, elle ferait revenir les fiches supprimées dans l'administration.
 
 ## 3D
 

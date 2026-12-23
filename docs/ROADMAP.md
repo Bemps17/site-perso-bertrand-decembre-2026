@@ -52,10 +52,10 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Après | Terminé quand |
 |---|---|---|---|---|
-| 4.1 | Installer Payload sur une branche, choisir entre la version 3 et la 4 | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
-| 4.2 | Maquettes de l'administration : connexion, tableau de bord, liste, édition | conversation principale, Opus | 4.1 | Bertrand a choisi, captures à 390 et 1440 px |
-| 4.3 | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
-| 4.4 | Habiller l'administration selon la maquette et le design system | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
+| 4.1 ✓ | Installer Payload sur une branche, choisir entre la version 3 et la 4 | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
+| 4.2 ✓ | Maquettes de l'administration : connexion, tableau de bord, liste, édition | conversation principale, Opus | 4.1 ✓ | choisies par Claude à la demande de Bertrand, qui fait son retour après ; captures à 390 et 1440 px |
+| 4.3 ✓ | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 ✓ | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
+| 4.4 ✓ | Habiller l'administration selon la maquette et le design system | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
 
 Le lancement ne dépend pas de cette phase.
 
@@ -75,7 +75,7 @@ Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BL
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
-| 6.1 | Collection `articles` dans Payload : champs, brouillons, droits, stockage durable des images | integrateur, Sonnet | collections Payload | 4.3 | un brouillon s'écrit et se publie depuis un téléphone ; un visiteur ne voit aucun brouillon ; sans « relu », pas de publication |
+| 6.1 | Collection `articles` dans Payload : champs, brouillons, droits, stockage durable des images | integrateur, Sonnet | collections Payload | 4.3 ✓ | un brouillon s'écrit et se publie depuis un téléphone ; un visiteur ne voit aucun brouillon ; sans « relu », pas de publication |
 | 6.2 | Pages `/blog` et `/blog/[slug]`, catégories, flux RSS, plan du site, données structurées, images de partage, contact en fin d'article | integrateur, Sonnet | `src/app/blog`, `src/lib/seo` | 6.1, 3.6 | un article publié apparaît sans redéploiement ; données structurées validées ; captures à 390 et 1440 px |
 | 6.3 | Tri des 18 anciens articles, puis trois premiers articles sourcés | redacteur, Sonnet, relu par Bertrand | contenu dans Payload | 6.1 | chaque fait a sa source, Bertrand a relu les trois |
 | 6.4 | Bouton « Préparer un brouillon » avec une IA | integrateur, Sonnet, revue sécurité sur Opus | administration, `src/lib/redaction` | 6.2 | accès réservé, usage limité, clé hors de la base, toujours un brouillon, faits sans source signalés |
@@ -96,6 +96,6 @@ Démonstrations des outils à essayer sans compte, assistant IA, suivi des prosp
 | Deux ou trois avis de clients | 2.4 |
 | Statut, SIRET, adresse, téléphone et e-mail publics, durée de conservation des demandes (proposition : un an) | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
-| Choix de la maquette d'administration | 4.4 |
+| Choix de la maquette d'administration | 4.4 ✓ |
 | Relecture des trois premiers articles, avec son avis ou son vécu | 6.3 |
 | Compte et clé du fournisseur d'IA, à saisir lui-même dans Vercel | 6.4 |
