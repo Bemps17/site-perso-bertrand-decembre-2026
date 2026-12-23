@@ -532,3 +532,13 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
     inset: 0.75rem 0.75rem auto;
   }
 }
+
+/* Connexion et premier compte */
+:is(.login, .create-first-user) form .form-submit {
+  margin-top: 1.5rem;
+}
+
+/* Tant que les e-mails ne sont pas branchés, ce lien ne mènerait à rien. À retirer avec eux. */
+.login a[href$="/forgot"] {
+  display: none;
+}
