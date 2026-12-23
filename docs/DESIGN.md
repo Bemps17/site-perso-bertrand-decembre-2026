@@ -34,7 +34,7 @@ L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cet
 - **« Atelier en orbite »** : un écran de verre s'assemble pièce par pièce et devient un site. Montre le métier, reprend l'idée notée en novembre. Risque : plus lourd, et déjà vu chez les éditeurs de logiciels.
 - **« Constellation »** : des points de lumière se relient et dessinent les projets. Très léger. Risque : le champ de particules est un effet courant.
 
-Le lot 1.2 prototype les deux premières ; Bertrand choisit sur son téléphone, pas sur description.
+Le lot 1.2 prototype les deux premières, à l'adresse `/prototypes`. Bertrand choisit sur son téléphone, pas sur description. Le 23 décembre 2026, il a aimé du socle son côté « simple et efficace et pas trop chargé » : la scène finale reste dans cet esprit.
 
 ## Couleurs de départ
 

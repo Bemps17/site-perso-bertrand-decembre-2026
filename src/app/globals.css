@@ -47,6 +47,11 @@
   text-wrap: balance;
 }
 
+/* Titre à côté d'une image : plus petit, toujours élargi. */
+@utility titre-moyen {
+  font-size: clamp(2.5rem, 5.6vw, 6rem);
+}
+
 /* Aube fixe, sans image ni JavaScript : le bord d'une planète éclairé par derrière. */
 @utility aube-fixe {
   position: absolute;
