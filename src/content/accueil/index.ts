@@ -1,0 +1,73 @@
+/** Textes de l'accueil. Plafonds de mots : docs/PRODUIT.md, vérifiés par `accueil.test.ts`. */
+export const premierEcran = {
+  titre: "Un site qui donne envie de vous appeler.",
+  texte: "Et des applis sur mesure pour gagner du temps. Bertrand Fouquet, designer et développeur web à La Rochelle.",
+} as const;
+
+export const travaux = {
+  titre: "Déjà construits",
+  liste: "Réalisations, à faire défiler",
+  precedent: "Réalisation précédente",
+  suivant: "Réalisation suivante",
+  ouvrir: "L’essayer",
+} as const;
+
+export const offres = {
+  titre: "Deux façons de vous aider",
+  liste: [
+    {
+      besoin: "« Il me faut un site. »",
+      reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
+      exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
+    },
+    {
+      besoin: "« On perd du temps avec nos papiers. »",
+      reponse: "Une petite appli faite pour votre façon de travailler, sur téléphone et ordinateur.",
+      exemples: ["Pointage des heures", "Suivi des clients et des devis", "Tâches répétitives automatisées"],
+    },
+  ],
+} as const;
+
+export const deroule = {
+  titre: "Comment ça se passe",
+  etapes: [
+    { titre: "On en parle", texte: "Je vous rappelle, vous me racontez. Vous recevez ensuite un devis gratuit." },
+    { titre: "Vous voyez avant", texte: "Je dessine une maquette. Rien n’est développé avant votre accord." },
+    { titre: "Vous testez, je mets en ligne", texte: "On ajuste ensemble, puis je vous montre comment vous en servir." },
+  ],
+} as const;
+
+export const bertrand = {
+  titre: "Une seule personne au bout du fil",
+  texte:
+    "J’ai passé plus de dix ans au contact des clients avant de créer des sites. Aujourd’hui, des agents IA écrivent une grande partie du code sous ma direction. Je conçois, je relis, je teste, et c’est moi qui réponds du résultat.",
+} as const;
+
+export const questions = {
+  titre: "Vos questions",
+  tarifs: {
+    question: "Combien ça coûte ?",
+    reponse: "Cela dépend du projet, et vous connaissez le prix avant de commencer. Voici mes prix de départ.",
+  },
+  liste: [
+    {
+      question: "Le site sera-t-il à moi ?",
+      reponse:
+        "Oui. L’hébergement et le nom de domaine sont à votre nom. Vous pouvez modifier le site vous-même ou le confier à quelqu’un d’autre.",
+    },
+    {
+      question: "Combien de temps faut-il ?",
+      reponse:
+        "Le délai est écrit dans le devis. Si c’est urgent, on met d’abord en ligne un site simple, puis on le complète.",
+    },
+    {
+      question: "Et après la mise en ligne ?",
+      reponse: "Vous m’appelez quand vous en avez besoin, sans abonnement. Le temps passé est facturé 45 € de l’heure.",
+    },
+  ],
+} as const;
+
+export const fin = {
+  titre: "Parlons de votre projet.",
+  texte: "Laissez votre numéro, je vous rappelle sous 24\u00a0heures.",
+} as const;

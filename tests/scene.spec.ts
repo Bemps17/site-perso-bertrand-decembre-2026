@@ -75,8 +75,14 @@ test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ 
   await page.goto("/?niveau=allege");
   await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
   expect(await dessins()).toBeGreaterThan(0);
-  await page.getByRole("button", { name: contact.bouton }).click();
+  await page.getByRole("button", { name: contact.bouton }).first().click();
   await expect.poll(dessins).toBe(0);
   await page.keyboard.press("Escape");
+  await expect.poll(dessins).toBeGreaterThan(0);
+
+  // Elle s'arrête aussi quand elle est effacée derrière les textes, et revient en bas de page.
+  await page.evaluate(() => scrollTo(0, innerHeight * 2));
+  await expect.poll(dessins).toBe(0);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(dessins).toBeGreaterThan(0);
 });

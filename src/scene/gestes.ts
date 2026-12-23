@@ -1,7 +1,13 @@
-/** Position du doigt ou de la souris (-1 à 1) et défilement (0 à 1), lus à chaque image. */
-export type Gestes = { x: number; y: number; defilement: number };
+/**
+ * Lus à chaque image : position du doigt ou de la souris (-1 à 1), défilement du premier écran (0 à 1)
+ * et arrivée en bas de page (0 à 1), où la scène revient pour le coucher du soleil.
+ */
+export type Gestes = { x: number; y: number; defilement: number; fin: number };
 
-export function suivreGestes(gestes: Gestes): () => void {
+const borner = (t: number) => Math.min(1, Math.max(0, t));
+
+/** `onPresence` reçoit l'opacité du décor : il s'efface derrière les textes à lire. */
+export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => void): () => void {
   const pointer = (x: number, y: number) => {
     gestes.x = (x / innerWidth) * 2 - 1;
     gestes.y = 1 - (y / innerHeight) * 2;
@@ -14,7 +20,10 @@ export function suivreGestes(gestes: Gestes): () => void {
     if (t) pointer(t.clientX, t.clientY);
   };
   const defiler = () => {
-    gestes.defilement = Math.min(1, Math.max(0, scrollY / innerHeight));
+    const reste = document.documentElement.scrollHeight - innerHeight - scrollY;
+    gestes.defilement = borner(scrollY / innerHeight);
+    gestes.fin = borner(1 - reste / (innerHeight * 0.7));
+    onPresence(Math.max(borner((0.85 - gestes.defilement) / 0.45), gestes.fin));
   };
 
   defiler();
@@ -23,11 +32,13 @@ export function suivreGestes(gestes: Gestes): () => void {
   addEventListener("touchstart", doigt, passif);
   addEventListener("touchmove", doigt, passif);
   addEventListener("scroll", defiler, passif);
+  addEventListener("resize", defiler, passif);
   return () => {
     removeEventListener("pointermove", souris);
     removeEventListener("touchstart", doigt);
     removeEventListener("touchmove", doigt);
     removeEventListener("scroll", defiler);
+    removeEventListener("resize", defiler);
   };
 }
 

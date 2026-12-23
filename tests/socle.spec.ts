@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { pageIntrouvable, pageProvisoire } from "../src/content/site";
+import { premierEcran } from "../src/content/accueil";
+import { pageIntrouvable } from "../src/content/site";
 
 test("l'accueil s'affiche sans erreur ni débordement", async ({ page }) => {
   const erreurs: string[] = [];
@@ -7,7 +8,7 @@ test("l'accueil s'affiche sans erreur ni débordement", async ({ page }) => {
   page.on("pageerror", (e) => erreurs.push(e.message));
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(pageProvisoire.titre);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(premierEcran.titre);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("html")).toHaveCSS("background-color", "rgb(7, 6, 13)");
   expect(await page.evaluate(() => [...document.fonts].some((f) => f.status === "loaded"))).toBe(true);
@@ -32,13 +33,13 @@ test("une adresse inconnue ramène à l'accueil au clavier", async ({ page }) =>
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: pageIntrouvable.lien })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(pageProvisoire.titre);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(premierEcran.titre);
 });
 
 test.describe("sans JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("le contenu reste lisible", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText(pageProvisoire.texte)).toBeVisible();
+    await expect(page.getByText(premierEcran.texte)).toBeVisible();
   });
 });

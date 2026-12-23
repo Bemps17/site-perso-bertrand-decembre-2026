@@ -14,6 +14,8 @@ export type Format = "Site web" | "Appli à installer" | "Appli Android";
 
 export type Realisation = {
   slug: string;
+  /** La phrase de l'accueil, neuf mots au plus. */
+  resume: string;
   nom: string;
   type: "site" | "outil";
   /** Ce que le visiteur peut commander : « appli à installer » veut dire PWA, sans passer par un magasin. */
@@ -45,6 +47,7 @@ const telephone = (nom: string, alt: string): Capture => ({
 export const realisations: readonly Realisation[] = [
   {
     slug: "zenith",
+    resume: "Tâches, agenda et concentration au même endroit.",
     nom: "Zenith",
     type: "outil",
     formats: ["Appli à installer", "Appli Android"],
@@ -60,6 +63,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "modele-paysagiste",
+    resume: "Un site d’artisan, avec demande de devis.",
     nom: "Site d’un paysagiste",
     type: "site",
     formats: ["Site web"],
@@ -74,6 +78,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "pointeuse",
+    resume: "Pointer ses heures d’un seul bouton.",
     nom: "Pointeuse",
     type: "outil",
     formats: ["Appli à installer"],
@@ -88,6 +93,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "budget",
+    resume: "Savoir ce qu’il reste ce mois-ci.",
     nom: "Budget",
     type: "outil",
     formats: ["Appli à installer"],
@@ -103,6 +109,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "pool-master-one",
+    resume: "Score, chrono et tournoi de billard, même sans réseau.",
     nom: "Pool Master One",
     type: "outil",
     formats: ["Appli à installer"],
@@ -118,6 +125,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "pool-story",
+    resume: "Rejouer un coup de billard et le comprendre.",
     nom: "Pool Story",
     type: "outil",
     formats: ["Appli à installer", "Appli Android"],
@@ -133,6 +141,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "coupe-du-monde",
+    resume: "48 équipes, tous les matchs.",
     nom: "Coupe du Monde 2026",
     type: "outil",
     formats: ["Appli à installer"],
@@ -140,7 +149,6 @@ export const realisations: readonly Realisation[] = [
     pourQui: "Les amateurs de foot.",
     probleme: "Suivre 48 équipes et tous les matchs sans s’y perdre.",
     reponse: "Le calendrier, les groupes, le tableau final et les pronostics dans une seule appli.",
-    lien: "https://world-cup2026-olive.vercel.app",
     captures: [
       telephone("coupe-du-monde-tableau", "Tableau de la phase finale sur téléphone"),
       telephone("coupe-du-monde-palmares", "Palmarès de la Coupe du Monde par nation"),

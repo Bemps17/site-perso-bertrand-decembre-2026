@@ -10,7 +10,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Langage | TypeScript strict | 6.0 (les règles ESLint de Next.js refusent la 7) |
 | Styles | Tailwind CSS | 4.3 |
 | 3D | three + @react-three/fiber | 0.188 / 9.8 |
-| Animation | gsap + @gsap/react | 3.15 / 2.1 |
+| Animation | CSS, dont les animations liées au défilement. gsap + @gsap/react (3.15 / 2.1) seulement si le CSS ne suffit pas | |
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
