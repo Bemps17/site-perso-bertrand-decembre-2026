@@ -2,7 +2,7 @@
 
 PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 million d'événements, 5 000 enregistrements de session, 1 million de requêtes pour les tests A/B, sans carte bancaire ([tarifs](https://posthog.com/pricing), consultés le 23 décembre 2026). Ces quotas sont partagés entre les projets d'un même compte. Un second outil alourdirait la page sans répondre à une question nouvelle.
 
-L'offre gratuite ne permet qu'un projet, déjà pris par le site de novembre (hébergé en Europe). Le nouveau site envoie donc ses événements dans ce même projet, avec la propriété `site = decembre-2026` : **chaque tableau du nouveau site filtre dessus**.
+Le nouveau site reprend le projet PostHog du site de novembre (hébergé en Europe ; l'offre gratuite n'en permet qu'un). Novembre n'y envoie plus rien depuis le 23 décembre 2026, à la demande de Bertrand. La propriété `site = decembre-2026` sépare les nouveaux chiffres des anciens.
 
 ## Mise en route
 
@@ -22,7 +22,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **A
 
 | Événement | Quand | Propriétés |
 |---|---|---|
-| `contact_ouvert` | une porte s'ouvre | `porte` : rappel, devis ; `emplacement` |
+| `contact_ouvert` | une porte s'ouvre | `porte` : rappel ; `emplacement` (le devis est une page : sa vue suffit) |
 | `tarifs_ouverts` | clic sur « Voir mes tarifs » | `emplacement` |
 | `rappel_commence` | premier caractère saisi | `emplacement` |
 | `rappel_envoye` | confirmé par le serveur | `emplacement`, `creneau_choisi` (oui/non) |
@@ -34,7 +34,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **A
 | `demo_ouverte` | lien vers un outil en ligne | `slug` |
 | `scene_niveau` | à l'arrivée, puis si la 3D est abandonnée en route | `niveau` : complet, allege, fixe ; `raison` |
 
-`emplacement` : `hero`, `barre_mobile`, `menu`, `offre`, `realisation`, `faq`, `tarifs`, `fin_page`.
+`emplacement` : `hero`, `entete`, `menu`, `offre`, `realisation`, `faq`, `tarifs`, `fin_page`, `devis`, `a_propos`.
 
 ## Tableaux
 

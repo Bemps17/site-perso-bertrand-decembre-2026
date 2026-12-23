@@ -1,5 +1,5 @@
 import * as z from "zod/mini";
-import { CRENEAUX, EMPLACEMENTS } from "./valeurs";
+import { CRENEAUX, ECHEANCES, EMPLACEMENTS, TYPES_PROJET } from "./valeurs";
 
 /** Écrit un numéro au format international : « 06 12 34 56 78 » devient « +33612345678 ». */
 export function normaliserTelephone(saisie: string): string {
@@ -21,3 +21,25 @@ export const schemaRappel = z.object({
 });
 
 export type Rappel = z.infer<typeof schemaRappel>;
+
+const texte = (maximum: number) => z.string().check(z.trim(), z.minLength(1), z.maxLength(maximum));
+
+/** Un champ laissé vide compte comme absent. */
+const facultatif = <T extends z.ZodMiniType>(schema: T) =>
+  z.pipe(
+    z.transform((v) => (typeof v === "string" && v.trim() === "" ? undefined : v)),
+    z.optional(schema),
+  );
+
+export const schemaDevis = z
+  .object({
+    typeProjet: z.enum(TYPES_PROJET),
+    besoin: texte(2000),
+    echeance: z.optional(z.enum(ECHEANCES)),
+    nom: texte(100),
+    telephone: facultatif(telephone),
+    email: facultatif(z.email().check(z.maxLength(200))),
+  })
+  .check(z.refine((d) => Boolean(d.telephone || d.email), { path: ["reponse"] }));
+
+export type Devis = z.infer<typeof schemaDevis>;

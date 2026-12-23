@@ -11,6 +11,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Styles | Tailwind CSS | 4.3 |
 | 3D | three + @react-three/fiber | 0.188 / 9.8 |
 | Animation | CSS, dont les animations liées au défilement. gsap + @gsap/react (3.15 / 2.1) seulement si le CSS ne suffit pas | |
+| Icônes | lucide-react, seulement par `src/components/ui/icone.tsx` | 1.96 |
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
@@ -28,9 +29,14 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 src/app/            pages, métadonnées, actions serveur
 src/content/        textes et données typés, seul point d'accès au contenu
 src/components/ui/  boutons, champs, éléments communs
+src/app/design-system.css   styles réutilisables, décrits dans DESIGN_SYSTEM.md
+src/components/navigation/ en-tête et menu du téléphone
 src/components/sections/  sections de page
-src/components/contact/   être rappelé, WhatsApp, devis
+src/components/contact/   être rappelé, WhatsApp
+src/components/devis/     demande de devis en trois étapes
 src/scene/          tout le code 3D, chargé en différé
+src/components/page/      gabarit de page, pied de page, pages légales, données structurées
+src/components/realisations/ écrans, galerie, vidéo de démonstration
 src/lib/            mesure, SEO, envoi des demandes
 public/media/       images et vidéos optimisées
 tests/              parcours Playwright
@@ -70,7 +76,7 @@ Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 1. Validation dans le navigateur et sur le serveur avec le même schéma zod.
 2. Protection contre les robots : champ piège, délai minimal, limite par adresse IP, puis Turnstile si nécessaire.
 3. **Enregistrement d'abord, e-mail ensuite** : si Resend tombe, la demande n'est pas perdue. Base : le projet Neon neuf, partagé plus tard avec Payload.
-4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans la page confidentialité.
+4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans `src/content/legal`.
 5. Aucun numéro, nom, e-mail ou message dans PostHog, les journaux ou les URL.
 
 ## Régions

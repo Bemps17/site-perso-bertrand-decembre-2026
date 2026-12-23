@@ -20,7 +20,7 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
 /**
  * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
  * `?niveau=complet|allege|fixe` impose un niveau, `&arret` montre l'état final,
- * `?mesures` affiche la fluidité en haut à droite. Le compteur est toujours là sur
+ * `?mesures` affiche la fluidité en bas à gauche. Le compteur est toujours là sur
  * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
  */
 export function Scene() {
@@ -85,7 +85,7 @@ export function Scene() {
         )}
       </div>
       {reglage?.mesures && (
-        <div className="fixed top-4 right-4 z-50 md:top-28 rounded-lg bg-nuit/90 px-4 py-2 text-right text-lune" data-compteur>
+        <div className="fixed bottom-4 left-4 z-50 rounded-lg bg-nuit/90 px-4 py-2 text-lune" data-compteur>
           <p className="text-4xl font-bold tabular-nums">
             {reglage.niveau === "fixe" ? "Fixe" : (mesure?.images ?? "…")}
           </p>

@@ -40,7 +40,20 @@
 | 23/12/2026 | Pas de lien vers Coupe du Monde tant que l'affichage des scores en ligne n'est pas contrôlé | Claude, lot 2.5 |
 | 23/12/2026 | Faits repris des textes de novembre : dix ans de relation client, méthode avec des agents IA, maquette validée avant développement, site au nom du client, mention de TVA | contenu de novembre, à confirmer par Bertrand |
 | 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
-| 23/12/2026 | Mesure dans le projet PostHog de novembre, avec une étiquette `site` : l'offre gratuite n'a droit qu'à un projet | Claude, lot 2.3 |
+| 23/12/2026 | Le nouveau site prend la place de celui de novembre dans PostHog. Novembre est déconnecté | Bertrand |
+| 23/12/2026 | Claude fusionne lui-même ce qui ne se voit pas, une fois les contrôles au vert. Ce qui se voit est montré à Bertrand. La mise en ligne attend toujours son accord | Bertrand |
+| 23/12/2026 | Icônes Lucide (`lucide-react`), environ 6 Ko avec le menu sur le JavaScript de départ | Bertrand |
+| 23/12/2026 | « Continuer » à droite, « Revenir » à gauche | Bertrand |
+| 24/12/2026 | Menu classique en haut, qui se cache en descendant. La barre d'onglets, essayée, est écartée du site | Bertrand |
+| 24/12/2026 | Le premier écran présente Bertrand (nom, métier) avant l'accroche | Bertrand |
+| 24/12/2026 | Bertrand demande d'avancer sans validation intermédiaire jusqu'à la version complète ; il fera un retour global | Bertrand |
+| 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
+| 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
+| 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |
+| 24/12/2026 | Blog : pas de lien tant que la page est vide | fil « blog et SEO » |
+| 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
+| 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
+| 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |
 
 ## Ouvertes
 
@@ -49,7 +62,6 @@
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
-| Photo de Bertrand | section prévue sans photo | lot 2.4 |
 | Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
 | Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 

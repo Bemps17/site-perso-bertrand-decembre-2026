@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { travaux } from "../src/content/accueil";
+import { premierEcran, travaux } from "../src/content/accueil";
 import { contact } from "../src/content/contact";
 import { realisations } from "../src/content/realisations";
 import { tarifs } from "../src/content/tarifs";
@@ -17,7 +17,7 @@ test("les tarifs sont cachés, puis révélés et comptés une fois", async ({ p
   const recus = await ecouter(page);
   await page.goto("/?niveau=fixe");
   await expect.poll(recus).toEqual([{ nom: "scene_niveau", proprietes: { niveau: "fixe", raison: "impose" } }]);
-  const prix = page.getByText(tarifs.liste[0].prix, { exact: true });
+  const prix = page.getByText(tarifs.liste[0]!.prix, { exact: true });
   await expect(prix).toBeHidden();
   await page.getByRole("button", { name: tarifs.bouton }).click();
   await expect(prix).toBeVisible();
@@ -26,17 +26,29 @@ test("les tarifs sont cachés, puis révélés et comptés une fois", async ({ p
   expect((await recus()).slice(1)).toEqual([{ nom: "tarifs_ouverts", proprietes: { emplacement: "faq" } }]);
 });
 
-test("jamais deux boutons « Être rappelé » à l'écran en même temps", async ({ page }) => {
+test("jamais deux boutons pleins à l'écran en même temps", async ({ page }) => {
   await page.goto("/?niveau=fixe");
-  const barre = page.locator("[data-barre]");
-  await expect(barre).toHaveAttribute("data-barre", "false");
+  const entete = page.getByRole("banner");
+  const bouton = entete.getByRole("button", { name: contact.bouton });
+  await expect(entete).toHaveAttribute("data-contact", "false");
+  await expect(bouton).toBeHidden();
   await page.locator("#travaux").scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
-  await expect(barre).toHaveAttribute("data-barre", "true");
-  await expect(barre.getByRole("button", { name: contact.bouton })).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, innerHeight * 1.8));
+  await expect(entete).toHaveAttribute("data-contact", "true");
+  await page.evaluate(() => scrollBy(0, -60));
+  await expect(bouton).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  await expect(barre).toHaveAttribute("data-barre", "false");
+  await expect(bouton).toBeHidden();
   await expect(page.locator('[data-porte="fin_page"]')).toBeInViewport();
+});
+
+test("on sait tout de suite chez qui l'on est", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    `${premierEcran.accueil} ${premierEcran.nom} ${premierEcran.metier.replace("\u00a0", " ")}`,
+  );
+  await expect(page.getByText(premierEcran.accroche)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-porte="hero"]').getByRole("button")).toBeInViewport({ ratio: 1 });
 });
 
 test("les réalisations défilent avec les boutons, sans élargir la page", async ({ page }) => {

@@ -1,4 +1,4 @@
-import type { Emplacement } from "@/lib/contact/valeurs";
+import type { Emplacement, TypeProjet } from "@/lib/contact/valeurs";
 
 /** Événements de docs/SUIVI.md. Jamais de numéro, de nom, d'e-mail ni de message. */
 export type Evenements = {
@@ -7,7 +7,10 @@ export type Evenements = {
   rappel_envoye: { emplacement: Emplacement; creneau_choisi: boolean };
   whatsapp_clique: { emplacement: Emplacement };
   tarifs_ouverts: { emplacement: Emplacement };
+  realisation_vue: { slug: string };
   demo_ouverte: { slug: string };
+  devis_etape: { etape: number; type_projet: TypeProjet };
+  devis_envoye: { type_projet: TypeProjet };
   contact_echec: { porte: "rappel" | "devis"; raison: string };
   scene_niveau: { niveau: "complet" | "allege" | "fixe"; raison: string };
 };

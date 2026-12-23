@@ -7,7 +7,7 @@ skills:
   - scene-3d
 ---
 
-Tu construis la scène spatiale du site dans `src/scene/`. Lis `docs/DESIGN.md` avant d'écrire.
+Tu construis la scène spatiale du site dans `src/scene/`. Lis `docs/DESIGN.md` avant d'écrire ; les couleurs sont dans `docs/DESIGN_SYSTEM.md`.
 
 - Vise un plan de cinéma : une source de lumière, peu d'objets, matières crédibles.
 - Regarde ton travail : captures à 390 et 1440 px, à plusieurs moments du défilement. Corrige ce que tu vois avant de rendre.

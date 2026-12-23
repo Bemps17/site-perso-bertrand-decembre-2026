@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { navigation } from "../src/content/site";
 import { Pool } from "pg";
 import { contact, creneaux, erreursRappel, rappel } from "../src/content/contact";
 
@@ -28,7 +29,9 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
   const bouton = porte(page);
-  await page.keyboard.press("Tab");
+  // Logo, puis le bouton du menu ou les liens de l'en-tête, puis le bouton.
+  const liens = (page.viewportSize()?.width ?? 0) < 768 ? 1 : navigation.liens.length;
+  for (let i = 0; i < liens + 2; i++) await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(numero(page)).toBeFocused();
@@ -54,10 +57,10 @@ test("un numéro incomplet est expliqué, puis corrigé", async ({ page }) => {
   await ouvrir(page, visiteur().ip);
   await numero(page).fill("06 12");
   await page.getByRole("button", { name: rappel.envoyer }).click();
-  await expect(page.getByRole("alert").filter({ hasText: erreursRappel.telephone })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: erreursRappel.saisie })).toBeVisible();
   await expect(numero(page)).toBeFocused();
   await numero(page).fill("06 12 3");
-  await expect(page.getByText(erreursRappel.telephone)).toHaveCount(0);
+  await expect(page.getByText(erreursRappel.saisie)).toHaveCount(0);
 });
 
 test("en cas de panne, le numéro reste et WhatsApp est proposé", async ({ page }) => {

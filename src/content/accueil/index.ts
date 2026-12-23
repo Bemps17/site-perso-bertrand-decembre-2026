@@ -1,7 +1,10 @@
 /** Textes de l'accueil. Plafonds de mots : docs/PRODUIT.md, vérifiés par `accueil.test.ts`. */
 export const premierEcran = {
-  titre: "Un site qui donne envie de vous appeler.",
-  texte: "Et des applis sur mesure pour gagner du temps. Bertrand Fouquet, designer et développeur web à La Rochelle.",
+  accueil: "Bienvenue, je suis",
+  nom: "Bertrand Fouquet",
+  metier: "UI/UX designer et développeur web freelance à La\u00a0Rochelle",
+  accroche: "Un site qui donne envie de vous appeler.",
+  suite: "Une appli qui vous fait gagner du temps.",
 } as const;
 
 export const travaux = {
@@ -10,19 +13,24 @@ export const travaux = {
   precedent: "Réalisation précédente",
   suivant: "Réalisation suivante",
   ouvrir: "L’essayer",
+  toutes: "Toutes mes réalisations",
 } as const;
 
 export const offres = {
   titre: "Deux façons de vous aider",
   liste: [
     {
+      icone: "site",
       besoin: "« Il me faut un site. »",
       reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
+      page: { href: "/sites-web", texte: "Les sites web" },
       exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
     },
     {
+      icone: "appli",
       besoin: "« On perd du temps avec nos papiers. »",
       reponse: "Une petite appli faite pour votre façon de travailler, sur téléphone et ordinateur.",
+      page: { href: "/outils-sur-mesure", texte: "Les applis sur mesure" },
       exemples: ["Pointage des heures", "Suivi des clients et des devis", "Tâches répétitives automatisées"],
     },
   ],
@@ -31,9 +39,9 @@ export const offres = {
 export const deroule = {
   titre: "Comment ça se passe",
   etapes: [
-    { titre: "On en parle", texte: "Je vous rappelle, vous me racontez. Vous recevez ensuite un devis gratuit." },
-    { titre: "Vous voyez avant", texte: "Je dessine une maquette. Rien n’est développé avant votre accord." },
-    { titre: "Vous testez, je mets en ligne", texte: "On ajuste ensemble, puis je vous montre comment vous en servir." },
+    { icone: "rappel", titre: "On en parle", texte: "Je vous rappelle, vous me racontez. Vous recevez ensuite un devis gratuit." },
+    { icone: "maquette", titre: "Vous voyez avant", texte: "Je dessine une maquette. Rien n’est développé avant votre accord." },
+    { icone: "lancement", titre: "Vous testez, je mets en ligne", texte: "On ajuste ensemble, puis je vous montre comment vous en servir." },
   ],
 } as const;
 
@@ -41,6 +49,7 @@ export const bertrand = {
   titre: "Une seule personne au bout du fil",
   texte:
     "J’ai passé plus de dix ans au contact des clients avant de créer des sites. Aujourd’hui, des agents IA écrivent une grande partie du code sous ma direction. Je conçois, je relis, je teste, et c’est moi qui réponds du résultat.",
+  page: { href: "/a-propos", texte: "Qui je suis" },
 } as const;
 
 export const questions = {

@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Pied } from "@/components/page/pied";
+import { Entete } from "@/components/navigation/entete";
 import { site } from "@/content/site";
+import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { INDEXABLE } from "@/lib/en-tetes";
+import { ADRESSE } from "@/lib/seo";
 import "./globals.css";
 
 const archivo = localFont({
@@ -14,6 +18,7 @@ const archivo = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(ADRESSE),
   title: { default: site.titre, template: `%s | ${site.nom}` },
   description: site.description,
   robots: { index: INDEXABLE, follow: INDEXABLE },
@@ -25,7 +30,11 @@ export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "r
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={archivo.variable}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <Entete whatsapp={lienWhatsapp()} />
+        {children}
+        <Pied />
+      </body>
     </html>
   );
 }

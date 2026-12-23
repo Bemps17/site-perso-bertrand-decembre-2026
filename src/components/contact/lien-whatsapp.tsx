@@ -1,5 +1,6 @@
 "use client";
 
+import { Icone } from "@/components/ui/icone";
 import { contact } from "@/content/contact";
 import type { Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
@@ -15,6 +16,7 @@ export function LienWhatsapp({ href, emplacement, texte = contact.whatsapp }: Pr
       onClick={() => mesurer("whatsapp_clique", { emplacement })}
       className="bouton-verre"
     >
+      <Icone nom="whatsapp" />
       {texte}
     </a>
   );

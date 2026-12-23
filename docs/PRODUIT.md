@@ -61,7 +61,7 @@ Le premier geste doit coûter le moins possible.
 
 | Porte | Ce que le visiteur donne | Place |
 |---|---|---|
-| **Être rappelé** (principale) | son numéro, et s'il veut un créneau | premier écran, barre fixe sur mobile, fin de page |
+| **Être rappelé** (principale) | son numéro, et s'il veut un créneau | premier écran, en-tête en remontant, menu, fin de page |
 | **WhatsApp** | rien, la conversation s'ouvre avec un message prérempli | à côté de la première |
 | **Demander un devis** | trois étapes : besoin, contexte, coordonnées | menu, pages d'offre |
 
@@ -91,7 +91,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 
 | # | Section | Répond à | Mots max |
 |---|---|---|---|
-| 1 | Premier écran : promesse, deux boutons, scène 3D | Qu'est-ce que c'est ? | 30 |
+| 1 | Premier écran : nom, métier, accroche, deux boutons, scène 3D | Qu'est-ce que c'est ? | 30 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
 | 3 | Deux offres : site, outil interne | Est-ce pour moi ? | 80 |
 | 4 | Déroulé en trois étapes | Comment ça se passe ? | 60 |
@@ -101,7 +101,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 
 ## Preuves
 
-Sept projets, choisis par Bertrand, dans `src/content/realisations`. L'accueil les fait défiler ; la page leur donnera chacun une fiche. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
+Douze projets dans `src/content/realisations`. Les sept premiers (`vedettes`), choisis par Bertrand, défilent sur l'accueil ; la page montre aussi les autres, chacun avec sa fiche, ses captures et parfois une courte vidéo de l'appli. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
 
 ## Ton
 

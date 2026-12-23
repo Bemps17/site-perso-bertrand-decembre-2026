@@ -1,24 +1,38 @@
-import { Barre } from "@/components/contact/barre";
 import { Contact } from "@/components/contact/contact";
 import { Bertrand } from "@/components/sections/bertrand";
 import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
-import { Logo } from "@/components/ui/logo";
-import { fin, premierEcran } from "@/content/accueil";
+import { fin, premierEcran, questions } from "@/content/accueil";
+import { DonneesStructurees } from "@/components/page/donnees-structurees";
+import { site } from "@/content/site";
+import { donneesSite, metadonnees } from "@/lib/seo";
 import { Scene } from "@/scene/scene";
+
+export const metadata = metadonnees({ titre: site.titre, description: site.description, chemin: "/" });
 
 export default function Accueil() {
   return (
     <>
+      <DonneesStructurees donnees={donneesSite} />
       <Scene />
       <main className="overflow-x-clip">
-        <section className="flex min-h-svh flex-col px-5 py-6 md:px-12 md:py-10">
-          <Logo className="h-8 w-auto self-start md:h-10" />
-          <div className="mt-[8svh]">
-            <h1 className="titre max-w-[13ch]">{premierEcran.titre}</h1>
-            <p className="mt-6 max-w-[44ch] text-xl text-pretty md:text-2xl">{premierEcran.texte}</p>
+        <section className="flex min-h-svh flex-col px-5 pt-24 pb-6 md:px-12 md:pt-32">
+          <div>
+            <div className="voile max-w-fit">
+              <h1>
+                <span className="block text-xl font-semibold md:text-2xl">{premierEcran.accueil} </span>
+                <span className="titre mt-1 block max-w-[9ch]">{premierEcran.nom}</span>
+                <span className="mt-4 block max-w-[26ch] text-2xl font-semibold text-balance text-aube md:text-4xl">
+                  {" "}
+                  {premierEcran.metier}
+                </span>
+              </h1>
+              <p className="mt-6 max-w-[44ch] md:mt-8 text-xl text-pretty md:text-2xl">
+                <strong className="block">{premierEcran.accroche}</strong> {premierEcran.suite}
+              </p>
+            </div>
             <div className="mt-8">
               <Contact emplacement="hero" />
             </div>
@@ -28,7 +42,7 @@ export default function Accueil() {
         <Offres />
         <Deroule />
         <Bertrand />
-        <Questions />
+        <Questions liste={questions.liste} emplacement="faq" />
         <section className="flex min-h-svh flex-col px-5 pt-[18svh] pb-6 md:px-12">
           <h2 className="titre max-w-[11ch]">{fin.titre}</h2>
           <p className="mt-6 text-xl md:text-2xl">{fin.texte}</p>
@@ -37,9 +51,6 @@ export default function Accueil() {
           </div>
         </section>
       </main>
-      <Barre>
-        <Contact emplacement="barre_mobile" className="grid auto-cols-fr grid-flow-col gap-2" />
-      </Barre>
     </>
   );
 }

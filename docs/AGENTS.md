@@ -59,4 +59,6 @@ Rendre : résumé de 10 lignes, commandes lancées, points manquants
 
 ## Skills
 
+Pour toute interface, `docs/DESIGN_SYSTEM.md` passe avant un skill de design.
+
 Chaque agent précharge celui de son métier. Pour le reste, charger seulement l'utile : `copywriting` pour les textes, `cro` pour un formulaire ou une page de vente, `frontend-design` pour une direction visuelle, `gsap-*` pour une animation, `web-design-guidelines` pour une relecture. Chaque skill chargé occupe du contexte et se paie.

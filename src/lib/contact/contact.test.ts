@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { envoyerCourriel } from "./courriel";
-import { LIMITE_PAR_HEURE, traiterRappel, type Services } from "./rappel";
-import { schemaRappel, type Rappel } from "./schema";
+import { courrielDevis, courrielRappel } from "./courriel";
+import { LIMITE_PAR_HEURE, traiterDemande, type Services } from "./demande";
+import { schemaDevis, schemaRappel, type Rappel } from "./schema";
 import { lienWhatsapp } from "./whatsapp";
 
 const demande: Rappel = { telephone: "+33600000000", creneau: "matin", emplacement: "hero" };
@@ -22,7 +22,30 @@ describe("numéro de téléphone", () => {
   });
 });
 
-function services(remplacements: Partial<Services> = {}) {
+describe("demande de devis", () => {
+  const base = { typeProjet: "site", besoin: " Un site pour ma boutique ", nom: "Camille", telephone: "", email: "" };
+
+  it("accepte un téléphone ou un e-mail, et range la saisie", () => {
+    expect(schemaDevis.parse({ ...base, telephone: "06 00 00 00 00" })).toMatchObject({
+      besoin: "Un site pour ma boutique",
+      telephone: "+33600000000",
+      email: undefined,
+    });
+    expect(schemaDevis.safeParse({ ...base, email: "camille@example.com" }).success).toBe(true);
+  });
+
+  it.each([
+    ["reponse", {}],
+    ["telephone", { telephone: "06 00" }],
+    ["email", { email: "camille@" }],
+    ["nom", { nom: "  ", email: "camille@example.com" }],
+    ["besoin", { besoin: "", email: "camille@example.com" }],
+  ])("dit quel champ corriger : %s", (champ, manque) => {
+    expect(schemaDevis.safeParse({ ...base, ...manque }).error?.issues[0]?.path[0]).toBe(champ);
+  });
+});
+
+function services(remplacements: Partial<Services<Rappel>> = {}) {
   return {
     compterRecents: vi.fn(async () => 0),
     enregistrer: vi.fn(async () => "1"),
@@ -30,7 +53,7 @@ function services(remplacements: Partial<Services> = {}) {
     envoyer: vi.fn(async () => {}),
     signaler: vi.fn(),
     ...remplacements,
-  } satisfies Services;
+  } satisfies Services<Rappel>;
 }
 const panne = async () => {
   throw new Error("panne");
@@ -39,31 +62,31 @@ const panne = async () => {
 describe("demande de rappel", () => {
   it("est enregistrée avant l'e-mail", async () => {
     const s = services();
-    expect(await traiterRappel(demande, "x", s)).toEqual({ ok: true, telephone: demande.telephone });
+    expect(await traiterDemande(demande, "x", s)).toEqual({ ok: true });
     expect(s.enregistrer).toHaveBeenCalledBefore(vi.mocked(s.envoyer));
     expect(s.noterCourriel).toHaveBeenCalledWith("1", "envoye");
   });
 
   it("est gardée si l'e-mail échoue", async () => {
     const s = services({ envoyer: panne });
-    expect((await traiterRappel(demande, "x", s)).ok).toBe(true);
+    expect((await traiterDemande(demande, "x", s)).ok).toBe(true);
     expect(s.noterCourriel).toHaveBeenCalledWith("1", "echec");
   });
 
   it("part quand même par e-mail si la base est en panne", async () => {
     const s = services({ compterRecents: panne });
-    expect((await traiterRappel(demande, "x", s)).ok).toBe(true);
+    expect((await traiterDemande(demande, "x", s)).ok).toBe(true);
     expect(s.envoyer).toHaveBeenCalledOnce();
   });
 
   it("dit la vérité si tout échoue", async () => {
     const s = services({ enregistrer: panne, envoyer: panne });
-    expect(await traiterRappel(demande, "x", s)).toEqual({ ok: false, raison: "echec" });
+    expect(await traiterDemande(demande, "x", s)).toEqual({ ok: false, raison: "echec" });
   });
 
   it("s'arrête à la limite par adresse", async () => {
     const s = services({ compterRecents: async () => LIMITE_PAR_HEURE });
-    expect(await traiterRappel(demande, "x", s)).toEqual({ ok: false, raison: "limite" });
+    expect(await traiterDemande(demande, "x", s)).toEqual({ ok: false, raison: "limite" });
     expect(s.enregistrer).not.toHaveBeenCalled();
     expect(s.envoyer).not.toHaveBeenCalled();
   });
@@ -80,19 +103,29 @@ describe("e-mail", () => {
     vi.stubEnv("DEMANDES_EMAIL", "test@example.com");
     const envoi = vi.fn<typeof fetch>(async () => new Response("{}"));
     vi.stubGlobal("fetch", envoi);
-    await envoyerCourriel(demande);
+    await courrielRappel(demande);
     const corps = JSON.parse(String(envoi.mock.calls[0]?.[1]?.body));
     expect(corps.to).toBe("test@example.com");
     expect(corps.text).toContain("+33600000000");
     expect(corps.text).toContain("Matin");
 
     vi.stubGlobal("fetch", async () => new Response("", { status: 500 }));
-    await expect(envoyerCourriel(demande)).rejects.toThrow("Resend 500");
+    await expect(courrielRappel(demande)).rejects.toThrow("Resend 500");
+  });
+
+  it("reprend toute la demande de devis", async () => {
+    vi.stubEnv("RESEND_API_KEY", "cle-de-test");
+    vi.stubEnv("DEMANDES_EMAIL", "test@example.com");
+    const envoi = vi.fn<typeof fetch>(async () => new Response("{}"));
+    vi.stubGlobal("fetch", envoi);
+    await courrielDevis({ typeProjet: "refonte", besoin: "Un site plus clair", nom: "Camille", email: "camille@example.com" });
+    const { text } = JSON.parse(String(envoi.mock.calls[0]?.[1]?.body));
+    for (const attendu of ["Camille", "camille@example.com", "Refaire mon site", "Un site plus clair"]) expect(text).toContain(attendu);
   });
 
   it("échoue clairement sans réglage", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
-    await expect(envoyerCourriel(demande)).rejects.toThrow("non configuré");
+    await expect(courrielRappel(demande)).rejects.toThrow("non configuré");
   });
 });
 

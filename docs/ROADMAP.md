@@ -28,7 +28,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 2.3 | PostHog : événements et test contre les données personnelles. **Fait.** Reste au lancement : poser la clé, puis les tableaux avec de vraies visites | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
 | 2.4 ✓ | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
 | 2.5 ✓ | Sections de l'accueil, bouton « Voir mes tarifs », barre mobile | integrateur, Sonnet | `src/components/sections`, `src/app/page.tsx` | 2.1, 2.4 | captures 390 et 1440 px, un seul bouton plein par écran, `tarifs_ouverts` envoyé |
-| 2.6 | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
+| 2.6 ✓ | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
 
 2.1, 2.2 et 2.4 avancent ensemble.
 
@@ -38,12 +38,13 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
-| 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
-| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
-| 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
-| 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
+| 3.0 ✓ | Design system, icônes Lucide, menu du haut. **Tout lot avec une interface suit `docs/DESIGN_SYSTEM.md`** et le complète s'il ajoute un élément | conversation principale, Opus | `docs/DESIGN_SYSTEM.md`, `src/components/navigation`, `src/components/ui` | 2.6 | aucun élément hors du système |
+| 3.1 ✓ | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
+| 3.2 ✓ | Réalisations, liste et fiches : douze projets, galeries et trois vidéos. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
+| 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
+| 3.4 | `/a-propos` ✓. Mentions légales et confidentialité écrites ; il manque les informations de Bertrand | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
-| 3.6 | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
+| 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
@@ -54,7 +55,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 4.1 | Installer Payload sur une branche, choisir entre la version 3 et la 4 | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
 | 4.2 | Maquettes de l'administration : connexion, tableau de bord, liste, édition | conversation principale, Opus | 4.1 | Bertrand a choisi, captures à 390 et 1440 px |
 | 4.3 | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
-| 4.4 | Habiller l'administration selon la maquette | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
+| 4.4 | Habiller l'administration selon la maquette et le design system | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
 
 Le lancement ne dépend pas de cette phase.
 
@@ -93,8 +94,7 @@ Démonstrations des outils à essayer sans compte, assistant IA, suivi des prosp
 | Numéro WhatsApp, à saisir lui-même dans les réglages Vercel | 2.1 |
 | Clé Resend et adresse qui reçoit les demandes | phase 5 |
 | Deux ou trois avis de clients | 2.4 |
-| Photo, ou refus | 2.5 |
-| Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |
+| Statut, SIRET, adresse, téléphone et e-mail publics, durée de conservation des demandes (proposition : un an) | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
 | Choix de la maquette d'administration | 4.4 |
 | Relecture des trois premiers articles, avec son avis ou son vécu | 6.3 |

@@ -23,6 +23,7 @@ Il faut Node 22 et pnpm 10.
 | [CLAUDE.md](CLAUDE.md) | Règles communes à tous les agents |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Lots de travail, ordre, modèle conseillé, critères de fin |
 | [docs/PRODUIT.md](docs/PRODUIT.md) | Clients visés, offre, parcours vers la prise de contact |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Couleurs, boutons, icônes, navigation, formulaires |
 | [docs/DESIGN.md](docs/DESIGN.md) | Direction artistique et règles d'animation |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technologies, dossiers, budgets de performance, sécurité |
 | [docs/SUIVI.md](docs/SUIVI.md) | Événements PostHog et indicateurs |
