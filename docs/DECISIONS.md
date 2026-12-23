@@ -38,6 +38,9 @@
 | 23/12/2026 | Faits repris des textes de novembre : dix ans de relation client, méthode avec des agents IA, maquette validée avant développement, site au nom du client, mention de TVA | contenu de novembre, à confirmer par Bertrand |
 | 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
 | 23/12/2026 | Mesure dans le projet PostHog de novembre, avec une étiquette `site` : l'offre gratuite n'a droit qu'à un projet | Claude, lot 2.3 |
+| 23/12/2026 | Un blog lié au site : tech, IA, cosmos, nouvelles technologies. Articles écrits, assistés par une IA, ou liens vers d'autres sites | Bertrand |
+| 23/12/2026 | Le référencement est mis en avant parmi les services | Bertrand |
+| 23/12/2026 | Rien n'est publié sans relecture de Bertrand. Un lien vers un autre site n'a pas sa propre page. Pas de résumé d'actualité automatique | Claude, `BLOG.md` |
 
 ## Ouvertes
 
@@ -47,6 +50,8 @@
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
 | Photo de Bertrand | section prévue sans photo | lot 2.4 |
+| Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
+| Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 
 ### Vercel et nom de domaine
 

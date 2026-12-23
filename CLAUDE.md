@@ -12,6 +12,8 @@ Lis seulement ce que ta tâche demande :
 | Texte, page, formulaire | `docs/PRODUIT.md` |
 | Interface, animation, 3D | `docs/DESIGN.md` |
 | Code, dépendance, donnée | `docs/ARCHITECTURE.md` |
+| Référencement, métadonnées | `docs/SEO.md` |
+| Article, blog, veille | `docs/BLOG.md` |
 | Événement de mesure | `docs/SUIVI.md` |
 | Lancer d'autres agents | `docs/AGENTS.md` |
 

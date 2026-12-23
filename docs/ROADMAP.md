@@ -42,7 +42,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
-| 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
+| 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 
 3.1, 3.2 et 3.3 avancent ensemble.
@@ -68,9 +68,23 @@ Seulement si Bertrand est convaincu par le résultat. D'ici là, le site reste u
 | 5.2 | Domaine, offre d'hébergement, Search Console, fiche Google, redirections depuis novembre | Bertrand et integrateur | 5.1 | site indexable à son adresse définitive |
 | 5.3 | Première lecture des chiffres | redacteur, Sonnet | quatre semaines | trois actions tirées de l'entonnoir |
 
+## Phase 6 : blog
+
+Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BLOG.md](BLOG.md). Elle peut se construire avant le lancement ; le lien vers le blog apparaît avec les trois premiers articles.
+
+| Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
+|---|---|---|---|---|---|
+| 6.1 | Collection `articles` dans Payload : champs, brouillons, droits, stockage durable des images | integrateur, Sonnet | collections Payload | 4.3 | un brouillon s'écrit et se publie depuis un téléphone ; un visiteur ne voit aucun brouillon ; sans « relu », pas de publication |
+| 6.2 | Pages `/blog` et `/blog/[slug]`, catégories, flux RSS, plan du site, données structurées, images de partage, contact en fin d'article | integrateur, Sonnet | `src/app/blog`, `src/lib/seo` | 6.1, 3.6 | un article publié apparaît sans redéploiement ; données structurées validées ; captures à 390 et 1440 px |
+| 6.3 | Tri des 18 anciens articles, puis trois premiers articles sourcés | redacteur, Sonnet, relu par Bertrand | contenu dans Payload | 6.1 | chaque fait a sa source, Bertrand a relu les trois |
+| 6.4 | Bouton « Préparer un brouillon » avec une IA | integrateur, Sonnet, revue sécurité sur Opus | administration, `src/lib/redaction` | 6.2 | accès réservé, usage limité, clé hors de la base, toujours un brouillon, faits sans source signalés |
+| 6.5 | Veille : flux choisis, liste « À trier », publication en lien commenté | integrateur, Sonnet | administration, `src/lib/veille` | 6.2 | un lien se publie en moins d'une minute ; rien ne sort sans Bertrand |
+
+6.2 et 6.3 avancent ensemble. 6.4 et 6.5 sont un confort : le blog vit sans eux.
+
 ## Ensuite
 
-Démonstrations des outils à essayer sans compte, assistant IA, blog local, suivi des prospects, portail client. À classer selon les demandes réelles.
+Démonstrations des outils à essayer sans compte, assistant IA, suivi des prospects, portail client. À classer selon les demandes réelles.
 
 ## Ce que Bertrand doit fournir
 
@@ -83,3 +97,5 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 | Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
 | Choix de la maquette d'administration | 4.4 |
+| Relecture des trois premiers articles, avec son avis ou son vécu | 6.3 |
+| Compte et clé du fournisseur d'IA, à saisir lui-même dans Vercel | 6.4 |
