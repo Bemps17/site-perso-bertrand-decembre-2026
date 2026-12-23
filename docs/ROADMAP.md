@@ -38,7 +38,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
-| 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6, montants vérifiés | chaque page répond à un seul besoin et mène au contact |
+| 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés |
 | 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
@@ -74,7 +74,6 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 |---|---|
 | Choix du prototype | 2.2 |
 | Numéro WhatsApp à publier, délai de rappel annoncé | 2.1 |
-| Accord sur les montants des tarifs | 3.1 |
 | Pour chaque réalisation : client ou projet personnel, accord de citation | 1.3 |
 | Deux ou trois avis de clients | 2.4 |
 | Photo, ou refus | 2.5 |

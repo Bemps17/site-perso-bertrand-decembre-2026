@@ -11,6 +11,7 @@
 | 23/12/2026 | Contact : devis, rappel avec le seul numéro, WhatsApp | Bertrand |
 | 23/12/2026 | Pas de paiement en ligne : on échange et on cadre d'abord | Bertrand |
 | 23/12/2026 | Tarifs masqués, révélés par un bouton « Voir mes tarifs » suivi comme signal de conversion | Bertrand |
+| 23/12/2026 | Grille de prix « ajustée », détaillée dans `PRODUIT.md` | Bertrand |
 | 23/12/2026 | Suivi des conversions avec PostHog | Bertrand |
 | 23/12/2026 | Hébergement Vercel, sans nom de domaine pour l'instant | Bertrand |
 
@@ -20,7 +21,6 @@
 |---|---|---|
 | Direction visuelle | « Lever de soleil », voir `DESIGN.md` | lot 2.2 |
 | Porte de contact principale | Être rappelé | lot 2.1 |
-| Montants des tarifs | en cours de vérification, `[À FOURNIR]` | lot 3.1 en production |
 | Numéro WhatsApp à publier, délai de rappel | `[À FOURNIR]` | lot 2.1 en production |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | CMS | aucun au lancement, choix en phase 4 | lot 4.1 |

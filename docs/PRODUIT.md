@@ -30,7 +30,30 @@ Les tarifs ne s'affichent pas d'emblée. Un bouton **« Voir mes tarifs »** les
 - Le bouton est dans les pages d'offre et dans la question « Combien ça coûte ? » de l'accueil. Il est secondaire : « Être rappelé » reste le bouton plein.
 - Aucun numéro ni e-mail n'est demandé pour voir les prix. Un formulaire à cet endroit ferait fuir.
 - Le panneau montre un prix de départ par offre, ce qu'il comprend, la mention de TVA, puis « Être rappelé » et « Demander un devis ».
-- Les montants sont en cours de vérification. Ils iront dans `src/content/tarifs`, à un seul endroit. D'ici là : `[À FOURNIR]`.
+- Les montants vivent dans `src/content/tarifs`, à un seul endroit.
+- Un outil interne s'achète seul, sans site. Le calcul de novembre ajoutait toujours le site : ne pas le reprendre tel quel.
+
+Grille choisie par Bertrand le 23 décembre 2026 :
+
+| Prestation | Prix |
+|---|---|
+| Site d'une page | 750 € |
+| Site de 4 pages | 1 200 € |
+| Refonte | dès 750 € |
+| Application interne, sans site | dès 1 500 € |
+| Mini-CRM, sans site | dès 1 900 € |
+| Espace client | 1 500 € |
+| Suivi de projet en temps réel | 600 € |
+| Back-office chantiers | 500 € |
+| Devis en plusieurs étapes | 450 € |
+| Site installable (PWA) | 400 € |
+| Blog | 350 € |
+| Référencement local | 300 € |
+| Prise de rendez-vous | 250 € |
+| 2 pages en plus | 240 € |
+| Maintenance à la demande | 45 €/h |
+
+Remise de 10 % sur les packs.
 
 ## Parcours
 
