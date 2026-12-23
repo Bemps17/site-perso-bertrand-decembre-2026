@@ -35,6 +35,8 @@ src/components/sections/  sections de page
 src/components/contact/   être rappelé, WhatsApp
 src/components/devis/     demande de devis en trois étapes
 src/scene/          tout le code 3D, chargé en différé
+src/components/page/      gabarit de page, pied de page, pages légales, données structurées
+src/components/realisations/ écrans, galerie, vidéo de démonstration
 src/lib/            mesure, SEO, envoi des demandes
 public/media/       images et vidéos optimisées
 tests/              parcours Playwright
@@ -74,7 +76,7 @@ Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 1. Validation dans le navigateur et sur le serveur avec le même schéma zod.
 2. Protection contre les robots : champ piège, délai minimal, limite par adresse IP, puis Turnstile si nécessaire.
 3. **Enregistrement d'abord, e-mail ensuite** : si Resend tombe, la demande n'est pas perdue. Base : le projet Neon neuf, partagé plus tard avec Payload.
-4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans la page confidentialité.
+4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans `src/content/legal`.
 5. Aucun numéro, nom, e-mail ou message dans PostHog, les journaux ou les URL.
 
 ## Régions

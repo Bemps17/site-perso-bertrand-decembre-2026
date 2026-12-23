@@ -47,6 +47,10 @@
 | 24/12/2026 | Menu classique en haut, qui se cache en descendant. La barre d'onglets, essayée, est écartée du site | Bertrand |
 | 24/12/2026 | Le premier écran présente Bertrand (nom, métier) avant l'accroche | Bertrand |
 | 24/12/2026 | Bertrand demande d'avancer sans validation intermédiaire jusqu'à la version complète ; il fera un retour global | Bertrand |
+| 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
+| 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
+| 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |
+| 24/12/2026 | Blog : pas de lien tant que la page est vide | fil « blog et SEO » |
 | 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
 | 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |
@@ -58,7 +62,6 @@
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
-| Photo de Bertrand | section prévue sans photo | lot 2.4 |
 | Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
 | Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 

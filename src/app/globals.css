@@ -52,6 +52,7 @@
 
 /* Photos qui se fondent dans le noir de la page, sans cadre. */
 @utility fondu-portrait {
+  mix-blend-mode: lighten; /* le noir de la photo disparaît dans celui de la page */
   mask-image: linear-gradient(black 72%, transparent);
 }
 @utility fondu-photo {

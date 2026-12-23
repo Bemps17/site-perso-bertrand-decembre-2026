@@ -198,6 +198,9 @@
   min-height: 4.5rem;
   padding: 0.5rem 1.25rem;
   transition: translate 250ms, background-color 200ms;
+  @media (width < 23.5rem) {
+    padding-inline: 0.75rem;
+  }
   @media (width >= 48rem) {
     padding-inline: 3rem;
   }

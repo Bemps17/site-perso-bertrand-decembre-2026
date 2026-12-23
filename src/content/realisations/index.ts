@@ -63,7 +63,7 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 
 export const pageRealisations = {
   titre: "Mes réalisations",
-  texte: "Douze projets, conçus et développés par moi. La plupart s’essaient en un clic.",
+  texte: "Douze projets, conçus et développés par moi. Cinq s’essaient en un clic.",
   description: "Sites et applis conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, tournoi de billard.",
   detail: "Voir le projet",
   pourQui: "Pour qui",

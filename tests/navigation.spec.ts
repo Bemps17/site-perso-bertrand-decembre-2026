@@ -6,8 +6,12 @@ test("le menu du haut se retire en descendant et revient en remontant", async ({
   await page.goto("/?niveau=fixe");
   const entete = page.getByRole("banner");
   await expect(entete).toBeInViewport();
-  await page.evaluate(() => scrollTo(0, 900));
-  await expect(entete).not.toBeInViewport();
+  // Recommencé tant que la page n'est pas prête à suivre le défilement.
+  await expect(async () => {
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => scrollTo(0, 900));
+    await expect(entete).not.toBeInViewport({ timeout: 800 });
+  }).toPass();
   await page.evaluate(() => scrollTo(0, 800));
   await expect(entete).toBeInViewport({ ratio: 1 });
 });

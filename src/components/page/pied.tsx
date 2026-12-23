@@ -4,7 +4,7 @@ import { pied, site } from "@/content/site";
 /** Les pages que l'on cherche en bas : le menu du haut n'en montre que l'essentiel. */
 export function Pied() {
   return (
-    <footer className="relative border-t border-white/15 bg-ombre px-5 py-10 md:px-12">
+    <footer className="relative border-t border-white/15 bg-nuit px-5 py-10 md:px-12">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
         <p className="text-brume">{site.nom}, La&nbsp;Rochelle</p>
         <nav aria-label={pied.nom}>
