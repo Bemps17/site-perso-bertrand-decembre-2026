@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { contact } from "../src/content/contact";
 
 function relever(page: Page) {
   const erreurs: string[] = [];
@@ -54,4 +55,28 @@ test("le compteur s'affiche en haut à droite, seulement sur demande", async ({ 
 
   await page.goto("/?niveau=fixe&mesures");
   await expect(page.locator("[data-compteur]")).toBeInViewport({ ratio: 1 });
+});
+
+test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dessiner = WebGL2RenderingContext.prototype.drawArrays;
+    const compte = Object.assign(window, { dessins: 0 });
+    WebGL2RenderingContext.prototype.drawArrays = function (...a) {
+      compte.dessins++;
+      return dessiner.apply(this, a);
+    };
+  });
+  const dessins = async () => {
+    const lire = () => page.evaluate(() => (window as unknown as { dessins: number }).dessins);
+    const avant = await lire();
+    await page.waitForTimeout(1500);
+    return (await lire()) - avant;
+  };
+  await page.goto("/?niveau=allege");
+  await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
+  expect(await dessins()).toBeGreaterThan(0);
+  await page.getByRole("button", { name: contact.bouton }).click();
+  await expect.poll(dessins).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect.poll(dessins).toBeGreaterThan(0);
 });

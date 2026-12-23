@@ -6,13 +6,11 @@ import { demanderRappel } from "@/lib/contact/actions";
 import type { RaisonEchec } from "@/lib/contact/rappel";
 import { CRENEAUX, type Creneau, type Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
+import { Refraction } from "@/components/ui/refraction";
 import { LienWhatsapp } from "./lien-whatsapp";
 
 /** Chargé à l'ouverture de la fenêtre, pour ne pas alourdir l'arrivée sur la page. */
 const chargerSchema = () => import("@/lib/contact/schema");
-
-const boutonPlein =
-  "min-h-12 rounded-full bg-aube px-7 font-semibold text-nuit hover:bg-halo disabled:opacity-60";
 
 export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacement; whatsapp?: string }) {
   const id = useId();
@@ -68,7 +66,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
 
   return (
     <>
-      <button type="button" onClick={ouvrir} className={boutonPlein}>
+      <button type="button" onClick={ouvrir} className="bouton-plein">
         {contact.bouton}
       </button>
       <dialog
@@ -76,8 +74,9 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
         aria-labelledby={`${id}-titre`}
         onClose={fermee}
         onClick={(e) => e.target === e.currentTarget && fenetre.current?.close()}
-        className="mx-auto mt-auto mb-0 w-full max-w-none rounded-t-3xl bg-ombre text-lune backdrop:bg-nuit/70 md:mb-auto md:max-w-md md:rounded-3xl"
+        className="verre fenetre mx-auto mt-auto mb-2 w-[calc(100%-1rem)] max-w-md rounded-[1.75rem] text-lune backdrop:bg-black/35 md:mb-auto"
       >
+        <Refraction cible={fenetre} />
         <div className="p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:p-8">
           <div className="flex items-start justify-between gap-4">
             <h2 id={`${id}-titre`} ref={confirmation} tabIndex={-1} className="text-3xl font-bold outline-none">
@@ -117,21 +116,21 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
                 }}
                 aria-invalid={erreur === "telephone"}
                 aria-describedby={`${id}-usage${erreur ? ` ${id}-erreur` : ""}`}
-                className="mt-2 h-14 w-full rounded-xl border border-brume/60 bg-nuit px-4 text-xl tabular-nums aria-invalid:border-aube"
+                className="mt-2 h-14 w-full coins-bouton border border-brume/60 bg-black/50 px-4 text-xl tabular-nums aria-invalid:border-aube"
               />
               <p id={`${id}-usage`} className="mt-2 text-brume">
                 {rappel.usage}
               </p>
               <fieldset className="mt-6">
                 <legend className="font-semibold">{rappel.creneau}</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 grid grid-cols-[1fr_1fr_1.5fr] gap-2">
                   {CRENEAUX.map((c) => (
                     <button
                       key={c}
                       type="button"
                       aria-pressed={creneau === c}
                       onClick={() => setCreneau(creneau === c ? undefined : c)}
-                      className="min-h-11 rounded-full border border-brume/60 px-4 aria-pressed:border-lune aria-pressed:bg-lune aria-pressed:text-nuit"
+                      className="coins-bouton min-h-12 border border-brume/60 bg-white/5 px-2 aria-pressed:border-lune aria-pressed:bg-lune aria-pressed:font-semibold aria-pressed:text-nuit"
                     >
                       {creneaux[c]}
                     </button>
@@ -147,7 +146,7 @@ export function EtreRappele({ emplacement, whatsapp }: { emplacement: Emplacemen
                   </p>
                 )}
               </div>
-              <button type="submit" aria-disabled={enCours} className={`${boutonPlein} mt-6 w-full aria-disabled:opacity-60`}>
+              <button type="submit" aria-disabled={enCours} className="bouton-plein mt-6 w-full aria-disabled:opacity-60">
                 {enCours ? rappel.envoi : rappel.envoyer}
               </button>
               {erreur && erreur !== "telephone" && whatsapp && (

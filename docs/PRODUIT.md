@@ -68,7 +68,7 @@ Le premier geste doit coûter le moins possible.
 Règles :
 
 - « Être rappelé » s'ouvre sur place, sans changer de page. Un seul champ obligatoire.
-- La confirmation dit ce qui va se passer. Le délai de rappel est `[À FOURNIR]`.
+- La confirmation dit ce qui va se passer. Le rappel est promis sous 24 heures.
 - Une phrase sous le champ dit à quoi sert le numéro. Il ne sert à rien d'autre.
 - Un seul bouton plein par écran.
 - Si l'envoi échoue, la saisie est gardée et WhatsApp ou l'e-mail est proposé.

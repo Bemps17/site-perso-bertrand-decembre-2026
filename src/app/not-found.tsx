@@ -11,7 +11,7 @@ export default function Introuvable() {
       <p className="mt-6 text-xl text-brume">{pageIntrouvable.texte}</p>
       <Link
         href="/"
-        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-aube px-6 text-lg font-semibold text-nuit"
+        className="bouton-plein mt-8 text-lg"
       >
         {pageIntrouvable.lien}
       </Link>

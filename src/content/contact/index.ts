@@ -15,7 +15,7 @@ export const rappel = {
   envoi: "Envoi…",
   fermer: "Fermer",
   confirmation: "C’est noté",
-  confirmationTexte: "Je vous rappelle au",
+  confirmationTexte: "Je vous rappelle sous 24 heures au",
 } as const;
 
 export const creneaux: Record<Creneau, string> = {

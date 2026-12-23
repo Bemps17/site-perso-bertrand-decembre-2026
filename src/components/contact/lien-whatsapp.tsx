@@ -13,7 +13,7 @@ export function LienWhatsapp({ href, emplacement, texte = contact.whatsapp }: Pr
       target="_blank"
       rel="noreferrer"
       onClick={() => mesurer("whatsapp_clique", { emplacement })}
-      className="inline-flex min-h-12 items-center rounded-full border border-brume/60 bg-nuit/40 px-6 font-semibold hover:border-lune"
+      className="bouton-verre"
     >
       {texte}
     </a>

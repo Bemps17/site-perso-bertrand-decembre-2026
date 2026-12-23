@@ -36,13 +36,29 @@ Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur
 | Rôle | Valeur | Usage |
 |---|---|---|
 | Nuit | `#07060D` | fond |
-| Ombre violette | `#17112A` | surfaces |
-| Aube | `#F97316` | action principale et lumière, rien d'autre |
-| Halo | `#FFC38A` | bord lumineux dans la 3D |
+| Ombre | `#0F0E13` | panneau plein quand le verre est impossible |
+| Aube | `#FF9A0A` | action principale et lumière, rien d'autre. Orange vif, demandé « style Caterpillar » |
+| Halo | `#FFCB80` | contour de focus, message d'erreur |
 | Lune | `#F2EFF7` | texte |
 | Brume | `#A6A1B5` | texte secondaire |
 
 L'orange porte du texte sombre, pas blanc. Contraste AA partout, à vérifier sur la scène réelle.
+
+## Boutons et panneaux
+
+Demandé par Bertrand le 23 décembre 2026 : noir profond, verre, relief, et pas de boutons en forme de gélule. Les classes sont dans `src/app/globals.css`.
+
+| Classe | Usage |
+|---|---|
+| `bouton-plein` | l'action principale : orange, reflet en haut, tranche sombre en bas. Un seul par écran |
+| `bouton-verre` | l'action secondaire, même forme en verre sombre |
+| `verre` | un panneau posé sur la scène : fenêtre, barre mobile, tarifs. Avec le composant `Refraction`, son bord courbe le décor |
+| `coins-bouton` | l'arrondi des boutons et des champs : un rectangle aux coins souples, à la Apple |
+
+- Le verre se pose sur la scène, pas sur une page de lecture. Jamais un verre dans un verre.
+- Un texte sur du verre garde un contraste de 4,5 au moins, mesuré au-dessus de l'endroit le plus clair de la scène.
+- Le flou n'est jamais animé, et la scène s'arrête quand une fenêtre s'ouvre par-dessus : sinon le téléphone recalcule tout à chaque image.
+- Sans flou possible, ou si la personne demande moins de transparence, le panneau devient plein.
 
 ## Typographie
 
