@@ -1,6 +1,4 @@
 import { Contact } from "@/components/contact/contact";
-import { BarreContact } from "@/components/page/barre-contact";
-import { Entete } from "@/components/page/entete";
 import { Bertrand } from "@/components/sections/bertrand";
 import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
@@ -14,12 +12,20 @@ export default function Accueil() {
     <>
       <Scene />
       <main className="overflow-x-clip">
-        <section className="flex min-h-svh flex-col px-5 py-6 md:px-12 md:py-10">
-          <Entete />
-          <div className="mt-[8svh]">
+        <section className="flex min-h-svh flex-col px-5 pt-24 pb-6 md:px-12 md:pt-32">
+          <div>
             <div className="voile max-w-fit">
-              <h1 className="titre max-w-[13ch]">{premierEcran.titre}</h1>
-              <p className="mt-6 max-w-[44ch] text-xl text-pretty md:text-2xl">{premierEcran.texte}</p>
+              <h1>
+                <span className="block text-xl font-semibold md:text-2xl">{premierEcran.accueil} </span>
+                <span className="titre mt-1 block max-w-[9ch]">{premierEcran.nom}</span>
+                <span className="mt-4 block max-w-[26ch] text-2xl font-semibold text-balance text-aube md:text-4xl">
+                  {" "}
+                  {premierEcran.metier}
+                </span>
+              </h1>
+              <p className="mt-6 max-w-[44ch] md:mt-8 text-xl text-pretty md:text-2xl">
+                <strong className="block">{premierEcran.accroche}</strong> {premierEcran.suite}
+              </p>
             </div>
             <div className="mt-8">
               <Contact emplacement="hero" />
@@ -39,7 +45,6 @@ export default function Accueil() {
           </div>
         </section>
       </main>
-      <BarreContact />
     </>
   );
 }

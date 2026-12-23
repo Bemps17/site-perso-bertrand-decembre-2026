@@ -29,8 +29,8 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
   const bouton = porte(page);
-  // Logo, menu de l'en-tête sur ordinateur, puis le bouton.
-  const liens = (page.viewportSize()?.width ?? 0) < 768 ? 0 : navigation.liens.length;
+  // Logo, puis le bouton du menu ou les liens de l'en-tête, puis le bouton.
+  const liens = (page.viewportSize()?.width ?? 0) < 768 ? 1 : navigation.liens.length;
   for (let i = 0; i < liens + 2; i++) await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();
   await page.keyboard.press("Enter");

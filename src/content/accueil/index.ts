@@ -1,7 +1,10 @@
 /** Textes de l'accueil. Plafonds de mots : docs/PRODUIT.md, vérifiés par `accueil.test.ts`. */
 export const premierEcran = {
-  titre: "Un site qui donne envie de vous appeler.",
-  texte: "Et des applis sur mesure pour gagner du temps. Bertrand Fouquet, designer et développeur web à La Rochelle.",
+  accueil: "Bienvenue, je suis",
+  nom: "Bertrand Fouquet",
+  metier: "UI/UX designer et développeur web freelance à La\u00a0Rochelle",
+  accroche: "Un site qui donne envie de vous appeler.",
+  suite: "Une appli qui vous fait gagner du temps.",
 } as const;
 
 export const travaux = {

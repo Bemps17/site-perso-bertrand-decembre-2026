@@ -16,11 +16,11 @@ const chargerSchema = () => import("@/lib/contact/schema");
 type Props = {
   emplacement: Emplacement;
   whatsapp?: string;
-  /** Dans la barre du téléphone : une icône et un mot court. */
-  onglet?: boolean;
+  /** Habillage du bouton. La fenêtre, elle, ne change pas. */
+  className?: string;
 };
 
-export function EtreRappele({ emplacement, whatsapp, onglet }: Props) {
+export function EtreRappele({ emplacement, whatsapp, className = "bouton-plein" }: Props) {
   const id = useId();
   const fenetre = useRef<HTMLDialogElement>(null);
   const champ = useRef<HTMLInputElement>(null);
@@ -77,11 +77,10 @@ export function EtreRappele({ emplacement, whatsapp, onglet }: Props) {
       <button
         type="button"
         onClick={ouvrir}
-        aria-label={onglet ? `${contact.onglet} : ${contact.bouton}` : undefined}
-        className={onglet ? "onglet onglet-central" : "bouton-plein"}
+        className={className}
       >
-        <Icone nom="rappel" className={onglet ? "size-6" : "size-5"} />
-        {onglet ? contact.onglet : contact.bouton}
+        <Icone nom="rappel" />
+        {contact.bouton}
       </button>
       <dialog
         ref={fenetre}

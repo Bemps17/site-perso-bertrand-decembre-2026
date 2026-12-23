@@ -14,6 +14,6 @@ for (const [i, offre] of [sitesWeb, outils].entries())
     await page.getByRole("button", { name: tarifs.bouton }).click();
     for (const { nom, pour } of tarifs.liste)
       await expect(page.getByText(nom, { exact: true })).toBeVisible({ visible: pour === offre.pour });
-    await page.getByRole("link", { name: tarifs.devis }).click();
+    await page.locator("main").getByRole("link", { name: tarifs.devis }).click();
     await expect(page).toHaveURL(/\/devis$/);
   });

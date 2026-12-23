@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-/** Vrai quand une porte de contact de la page (`data-porte`) est à l'écran : la barre évite alors un second bouton plein. */
+/** Vrai quand une porte de contact de la page (`data-porte`) est à l'écran : l'en-tête évite alors un second bouton plein. */
 export function usePorteVisible(): boolean {
   const adresse = usePathname();
   const [visible, setVisible] = useState(true);
@@ -17,7 +17,7 @@ export function usePorteVisible(): boolean {
       }
       setVisible(visibles.size > 0);
     });
-    const portes = document.querySelectorAll('[data-porte]:not([data-porte="barre_mobile"])');
+    const portes = document.querySelectorAll("[data-porte]");
     if (portes.length === 0) requestAnimationFrame(() => setVisible(false));
     portes.forEach((p) => observateur.observe(p));
     return () => observateur.disconnect();

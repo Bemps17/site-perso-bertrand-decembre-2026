@@ -17,7 +17,7 @@ type Props = {
 /** Le prix d'abord, puis les questions de la page. */
 export function Questions({ liste, emplacement, pour }: Props) {
   return (
-    <section className="px-5 py-24 md:px-12 md:py-36">
+    <section id="questions" className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{questions.titre}</h2>
       <div className="mt-10 max-w-3xl divide-y divide-white/15 border-y border-white/15">
         <Question question={questions.tarifs.question} ouverte>

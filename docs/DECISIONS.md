@@ -39,9 +39,11 @@
 | 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
 | 23/12/2026 | Le nouveau site prend la place de celui de novembre dans PostHog. Novembre est déconnecté | Bertrand |
 | 23/12/2026 | Claude fusionne lui-même ce qui ne se voit pas, une fois les contrôles au vert. Ce qui se voit est montré à Bertrand. La mise en ligne attend toujours son accord | Bertrand |
-| 23/12/2026 | Icônes Lucide (`lucide-react`), environ 6 Ko avec la barre d'onglets sur le JavaScript de départ | Bertrand |
-| 23/12/2026 | Barre d'onglets en bas sur téléphone, « Plus » pour le reste ; « Continuer » à droite, « Revenir » à gauche | Bertrand |
-| 23/12/2026 | Organisation des onglets : Accueil, Projets, Rappel, Devis, Plus | Claude, à valider par Bertrand |
+| 23/12/2026 | Icônes Lucide (`lucide-react`), environ 6 Ko avec le menu sur le JavaScript de départ | Bertrand |
+| 23/12/2026 | « Continuer » à droite, « Revenir » à gauche | Bertrand |
+| 24/12/2026 | Menu classique en haut, qui se cache en descendant. La barre d'onglets, essayée, est écartée du site | Bertrand |
+| 24/12/2026 | Le premier écran présente Bertrand (nom, métier) avant l'accroche | Bertrand |
+| 24/12/2026 | Bertrand demande d'avancer sans validation intermédiaire jusqu'à la version complète ; il fera un retour global | Bertrand |
 | 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
 | 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |

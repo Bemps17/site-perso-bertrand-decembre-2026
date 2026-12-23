@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Onglets } from "@/components/navigation/onglets";
+import { Entete } from "@/components/navigation/entete";
 import { site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { INDEXABLE } from "@/lib/en-tetes";
@@ -28,8 +28,8 @@ export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={archivo.variable}>
       <body className="font-sans antialiased">
+        <Entete whatsapp={lienWhatsapp()} />
         {children}
-        <Onglets whatsapp={lienWhatsapp()} />
       </body>
     </html>
   );

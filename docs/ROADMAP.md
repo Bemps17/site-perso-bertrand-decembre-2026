@@ -38,7 +38,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
-| 3.0 ✓ | Design system, icônes Lucide, barre d'onglets sur téléphone. **Tout lot avec une interface suit `docs/DESIGN_SYSTEM.md`** et le complète s'il ajoute un élément | conversation principale, Opus | `docs/DESIGN_SYSTEM.md`, `src/components/navigation`, `src/components/ui` | 2.6 | aucun élément hors du système |
+| 3.0 ✓ | Design system, icônes Lucide, menu du haut. **Tout lot avec une interface suit `docs/DESIGN_SYSTEM.md`** et le complète s'il ajoute un élément | conversation principale, Opus | `docs/DESIGN_SYSTEM.md`, `src/components/navigation`, `src/components/ui` | 2.6 | aucun élément hors du système |
 | 3.1 ✓ | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 ✓ | Réalisations, liste et fiches. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
