@@ -19,6 +19,8 @@
 | 23/12/2026 | Base de données : Neon, base neuve en Europe, séparée de celle de novembre. Import des contacts possible plus tard | Bertrand |
 | 23/12/2026 | Dépôt public | Bertrand |
 | 23/12/2026 | La règle CSP des scripts garde `'unsafe-inline'` : l'interdire oblige à recalculer chaque page à chaque visite, donc un site plus lent. À revoir avant d'afficher du contenu écrit par des visiteurs | Claude, lot 1.1 |
+| 23/12/2026 | Fluidité de « Lever de soleil » mesurée par Bertrand sur son téléphone : 60 images par seconde, sans descendre. La scène n'est pas allégée | Bertrand (mesure) |
+| 23/12/2026 | Quatre réalisations : paysagiste, GEIQ MCM17, Pointeuse, Budget. BSCL attend un lien vérifié et une vraie capture ; Le Hangar 8 et PoolTimer sont écartés, faute de capture ou de rapport avec les clients visés | Claude, lot 1.3 |
 | 23/12/2026 | Fusionner dans `main` ne publie rien : `vercel.json` coupe le déploiement automatique de `main`. Chaque autre branche a son aperçu. À rouvrir au lancement, avec l'accord écrit de Bertrand | Claude, lot 1.1 |
 | 23/12/2026 | TypeScript 6 et ESLint 9 : versions les plus récentes acceptées par les règles de Next.js 16.5 | Claude, lot 1.1 |
 | 23/12/2026 | Police : Archivo, montrée sur l'aperçu du socle | Bertrand, « ça me plaît bien » |

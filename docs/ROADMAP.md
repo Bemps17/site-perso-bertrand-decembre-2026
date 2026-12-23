@@ -13,7 +13,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 |---|---|---|---|---|---|
 | 1.1 ✓ | Projet Next.js, couleurs, polices, CI, en-têtes de sécurité, `.env.example`, aperçu Vercel en `noindex`, fonctions à Francfort | integrateur, Sonnet | racine, `src/app`, `src/components/ui` | | la CI passe, l'aperçu s'ouvre sur téléphone, page vide dans les budgets |
 | 1.2 ✓ | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
-| 1.3 | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
+| 1.3 ✓ | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
 
 1.2 et 1.3 avancent ensemble.
 
@@ -76,9 +76,8 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 
 | Élément | Pour |
 |---|---|
-| Choix du prototype | 2.2 |
 | Numéro WhatsApp à publier, délai de rappel annoncé | 2.1 |
-| Pour chaque réalisation : client ou projet personnel, accord de citation | 1.3 |
+| Paysagiste et GEIQ : projet client ou non, accord de citation, ce qui manquait au paysagiste | 3.2 |
 | Deux ou trois avis de clients | 2.4 |
 | Photo, ou refus | 2.5 |
 | Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |
