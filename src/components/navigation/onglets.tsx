@@ -17,7 +17,7 @@ const ligne = "coins-bouton flex min-h-13 items-center gap-4 px-4 text-lg font-s
 export function Onglets({ whatsapp }: { whatsapp?: string }) {
   const adresse = usePathname();
   const plein = !usePorteVisible();
-  const menu = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLElement>(null);
   const fermer = () => menu.current?.hidePopover();
   const [accueil, projets, devis] = navigation.onglets;
 
@@ -45,7 +45,7 @@ export function Onglets({ whatsapp }: { whatsapp?: string }) {
           {navigation.ouvrirPlus}
         </button>
       </nav>
-      <div ref={menu} id="plus" popover="auto" className="menu-plus verre">
+      <nav ref={menu} id="plus" aria-label={navigation.ouvrirPlus} popover="auto" className="menu-plus verre">
         <ul className="grid gap-1">
           {navigation.plus.map(({ href, texte, icone }) => (
             <li key={href}>
@@ -73,7 +73,7 @@ export function Onglets({ whatsapp }: { whatsapp?: string }) {
             </li>
           )}
         </ul>
-      </div>
+      </nav>
     </>
   );
 }

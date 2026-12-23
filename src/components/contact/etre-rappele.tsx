@@ -77,7 +77,7 @@ export function EtreRappele({ emplacement, whatsapp, onglet }: Props) {
       <button
         type="button"
         onClick={ouvrir}
-        aria-label={onglet ? contact.bouton : undefined}
+        aria-label={onglet ? `${contact.onglet} : ${contact.bouton}` : undefined}
         className={onglet ? "onglet onglet-central" : "bouton-plein"}
       >
         <Icone nom="rappel" className={onglet ? "size-6" : "size-5"} />
