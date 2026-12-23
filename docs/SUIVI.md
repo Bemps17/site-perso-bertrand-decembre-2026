@@ -2,7 +2,7 @@
 
 PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 million d'événements, 5 000 enregistrements de session, 1 million de requêtes pour les tests A/B, sans carte bancaire ([tarifs](https://posthog.com/pricing), consultés le 23 décembre 2026). Ces quotas sont partagés entre les projets d'un même compte. Un second outil alourdirait la page sans répondre à une question nouvelle.
 
-L'offre gratuite ne permet qu'un projet, déjà pris par le site de novembre (hébergé en Europe). Le nouveau site envoie donc ses événements dans ce même projet, avec la propriété `site = decembre-2026` : **chaque tableau du nouveau site filtre dessus**.
+Le nouveau site reprend le projet PostHog du site de novembre (hébergé en Europe ; l'offre gratuite n'en permet qu'un). Novembre n'y envoie plus rien depuis le 23 décembre 2026, à la demande de Bertrand. La propriété `site = decembre-2026` sépare les nouveaux chiffres des anciens.
 
 ## Mise en route
 

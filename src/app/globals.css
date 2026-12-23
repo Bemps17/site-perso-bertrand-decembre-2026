@@ -45,8 +45,8 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0 -3rem -2.5rem;
-    background: linear-gradient(rgb(7 6 13 / 0.78) calc(100% - 5rem), transparent);
+    inset: -6rem -3rem -2.5rem;
+    background: linear-gradient(transparent, rgb(7 6 13 / 0.78) 12rem calc(100% - 5rem), transparent);
     mask-image: linear-gradient(to right, black 60%, transparent);
   }
 }
