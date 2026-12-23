@@ -13,7 +13,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 |---|---|---|---|---|---|
 | 1.1 ✓ | Projet Next.js, couleurs, polices, CI, en-têtes de sécurité, `.env.example`, aperçu Vercel en `noindex`, fonctions à Francfort | integrateur, Sonnet | racine, `src/app`, `src/components/ui` | | la CI passe, l'aperçu s'ouvre sur téléphone, page vide dans les budgets |
 | 1.2 ✓ | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
-| 1.3 | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
+| 1.3 ✓ | Fiches des 7 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
 
 1.2 et 1.3 avancent ensemble.
 
@@ -23,7 +23,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
-| 2.1 | Base Neon neuve à Francfort. Être rappelé et WhatsApp : fenêtre, action serveur, enregistrement, e-mail, protection contre les robots. **Construit.** L'e-mail est branché en phase 5, à la demande de Bertrand | integrateur, Sonnet | `src/components/contact`, `src/lib/contact` | 1.1 | une demande de test arrive par e-mail et en base ; elle est gardée si l'e-mail échoue ; parcours testé au clavier |
+| 2.1 ✓ | Base Neon neuve à Francfort. Être rappelé et WhatsApp : fenêtre, action serveur, enregistrement, e-mail, protection contre les robots. **Construit.** L'e-mail est branché en phase 5, à la demande de Bertrand | integrateur, Sonnet | `src/components/contact`, `src/lib/contact` | 1.1 | une demande de test arrive par e-mail et en base ; elle est gardée si l'e-mail échoue ; parcours testé au clavier |
 | 2.2 | Scène finale : trois niveaux, défilement, image fixe. **Premier écran fait.** Reste, quand les sections existent (2.5) : effacement sous le texte, arrêt hors écran, retour au-dessus de La Rochelle | scene-3d, Opus | `src/scene` | choix | budgets tenus en mobile, bascule vers l'image fixe testée |
 | 2.3 | PostHog : événements, tableaux, test contre les données personnelles | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
 | 2.4 | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
@@ -39,7 +39,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
 |---|---|---|---|---|---|
 | 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
-| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés |
+| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
 | 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
@@ -76,10 +76,8 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 
 | Élément | Pour |
 |---|---|
-| Choix du prototype | 2.2 |
 | Numéro WhatsApp, à saisir lui-même dans les réglages Vercel | 2.1 |
 | Clé Resend et adresse qui reçoit les demandes | phase 5 |
-| Pour chaque réalisation : client ou projet personnel, accord de citation | 1.3 |
 | Deux ou trois avis de clients | 2.4 |
 | Photo, ou refus | 2.5 |
 | Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |

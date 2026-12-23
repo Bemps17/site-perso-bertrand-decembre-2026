@@ -80,7 +80,7 @@ Règles :
 | `/` | convaincre et faire prendre contact |
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
-| `/realisations` et `/realisations/[slug]` | preuves : 4 à 6 projets, pas 32 |
+| `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
 | `/devis` | formulaire en trois étapes |
 | `/mentions-legales`, `/confidentialite` | obligations |
@@ -101,7 +101,7 @@ Le blog et l'assistant IA du site de novembre attendent l'après-lancement.
 
 ## Preuves
 
-Projets candidats : BSCL, Budget, MaPointeuse, PoolTimer, site d'un paysagiste, Le Hangar 8. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client ou personnel. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
+Sept projets, choisis par Bertrand, dans `src/content/realisations`. L'accueil en montre trois ou quatre, la page les montre tous. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
 
 ## Ton
 

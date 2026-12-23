@@ -19,6 +19,9 @@
 | 23/12/2026 | Base de données : Neon, base neuve en Europe, séparée de celle de novembre. Import des contacts possible plus tard | Bertrand |
 | 23/12/2026 | Dépôt public | Bertrand |
 | 23/12/2026 | La règle CSP des scripts garde `'unsafe-inline'` : l'interdire oblige à recalculer chaque page à chaque visite, donc un site plus lent. À revoir avant d'afficher du contenu écrit par des visiteurs | Claude, lot 1.1 |
+| 23/12/2026 | Fluidité de « Lever de soleil » mesurée par Bertrand sur son téléphone : 60 images par seconde, sans descendre. La scène n'est pas allégée | Bertrand (mesure) |
+| 23/12/2026 | Sept réalisations : Zenith (l'appli Android de Pomodo Task), paysagiste, Pointeuse, Budget, Pool Master One, Pool Story, Coupe du Monde. Montrer aussi les applis Android et les PWA. Pas le GEIQ MCM17 | Bertrand |
+| 23/12/2026 | Le site du paysagiste est un modèle de démonstration, jamais présenté comme un client. Pas de lien : le site nomme une vraie personne | Bertrand pour le statut, Claude pour le lien |
 | 23/12/2026 | Fusionner dans `main` ne publie rien : `vercel.json` coupe le déploiement automatique de `main`. Chaque autre branche a son aperçu. À rouvrir au lancement, avec l'accord écrit de Bertrand | Claude, lot 1.1 |
 | 23/12/2026 | TypeScript 6 et ESLint 9 : versions les plus récentes acceptées par les règles de Next.js 16.5 | Claude, lot 1.1 |
 | 23/12/2026 | Pilote de base `pg` : c'est celui de Payload, et il se teste sur un Postgres ordinaire. Les tables sont dans `db/*.sql` | Claude, lot 2.1 |
