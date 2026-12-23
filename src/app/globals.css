@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Seules ces couleurs existent : la palette de Tailwind est retirée. */
+  --color-*: initial;
+  --color-nuit: #07060d;
+  --color-ombre: #17112a;
+  --color-aube: #f97316;
+  --color-halo: #ffc38a;
+  --color-lune: #f2eff7;
+  --color-brume: #a6a1b5;
+
+  --font-sans: var(--police-archivo), system-ui, sans-serif;
+
+  --text-titre: clamp(2.75rem, 11.5vw, 8.5rem);
+  --text-titre--line-height: 0.98;
+  --text-titre--letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-nuit);
+    color: var(--color-lune);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-halo);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-aube);
+    color: var(--color-nuit);
+  }
+}
+
+/* Archivo élargie : la voix des titres. Le texte courant garde la largeur normale. */
+@utility titre {
+  font-size: var(--text-titre);
+  line-height: var(--text-titre--line-height);
+  letter-spacing: var(--text-titre--letter-spacing);
+  font-weight: 700;
+  font-stretch: 118%;
+  /* Aligne le trait de la première lettre sur le texte courant */
+  margin-inline-start: -0.05em;
+  text-wrap: balance;
+}
+
+/* Aube fixe, sans image ni JavaScript : le bord d'une planète éclairé par derrière. */
+@utility aube-fixe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  /* Lumière dans l'atmosphère */
+  &::before {
+    left: 50%;
+    bottom: -14svh;
+    width: max(150vw, 60rem);
+    height: 70svh;
+    transform: translateX(-32%);
+    background: radial-gradient(
+      closest-side,
+      rgb(255 195 138 / 0.55),
+      rgb(249 115 22 / 0.34) 26%,
+      rgb(120 52 60 / 0.2) 52%,
+      rgb(23 17 42 / 0) 100%
+    );
+  }
+
+  /* Planète, plus sombre que le ciel, avec un liseré de jour */
+  &::after {
+    --rayon: max(230vw, 150rem);
+    left: 50%;
+    top: 76svh;
+    width: var(--rayon);
+    height: var(--rayon);
+    transform: translateX(-50%);
+    background: var(--color-nuit);
+    box-shadow:
+      inset 0 1px 1px rgb(255 195 138 / 0.9),
+      inset 0 10px 34px -8px rgb(249 115 22 / 0.55),
+      0 -2px 26px rgb(255 195 138 / 0.4);
+  }
+}

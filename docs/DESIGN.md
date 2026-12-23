@@ -51,7 +51,7 @@ L'orange porte du texte sombre, pas blanc. Contraste AA partout, à vérifier su
 
 ## Typographie
 
-Deux familles au plus. Le titre porte la personnalité : grand, serré, peu de mots. Space Grotesk et Inter, utilisées en novembre, sont très répandues : le lot 1.1 en propose d'autres. Pas de police à chasse fixe décorative, pas d'étiquette en capitales au-dessus des titres.
+Deux familles au plus. Le titre porte la personnalité : grand, serré, peu de mots. Le lot 1.1 propose une seule famille, **Archivo** : élargie et grasse pour les titres (classe `titre`), largeur normale pour le texte. Un seul fichier de 90 Ko, hébergé avec le site. Space Grotesk et Inter, utilisées en novembre, sont trop répandues. Pas de police à chasse fixe décorative, pas d'étiquette en capitales au-dessus des titres.
 
 ## Mise en page
 

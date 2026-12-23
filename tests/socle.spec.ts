@@ -1,0 +1,44 @@
+import { expect, test } from "@playwright/test";
+import { pageIntrouvable, pageProvisoire } from "../src/content/site";
+
+test("l'accueil s'affiche sans erreur ni débordement", async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  page.on("pageerror", (e) => erreurs.push(e.message));
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(pageProvisoire.titre);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(7, 6, 13)");
+  expect(await page.evaluate(() => [...document.fonts].some((f) => f.status === "loaded"))).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(erreurs).toEqual([]);
+});
+
+test("les en-têtes protègent la page et la cachent des moteurs", async ({ request }) => {
+  const enTetes = (await request.get("/")).headers();
+  expect(enTetes["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(enTetes["content-security-policy"]).not.toContain("unsafe-eval");
+  expect(enTetes["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(enTetes["permissions-policy"]).toContain("camera=()");
+  expect(enTetes["x-content-type-options"]).toBe("nosniff");
+  expect(enTetes["x-robots-tag"]).toContain("noindex");
+  expect(enTetes["x-powered-by"]).toBeUndefined();
+});
+
+test("une adresse inconnue ramène à l'accueil au clavier", async ({ page }) => {
+  const reponse = await page.goto("/nulle-part");
+  expect(reponse?.status()).toBe(404);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: pageIntrouvable.lien })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(pageProvisoire.titre);
+});
+
+test.describe("sans JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("le contenu reste lisible", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText(pageProvisoire.texte)).toBeVisible();
+  });
+});

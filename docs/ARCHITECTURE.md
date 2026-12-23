@@ -2,12 +2,12 @@
 
 ## Technologies
 
-Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 vérifie qu'elles fonctionnent ensemble, puis fige le fichier de verrouillage.
+Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé Next.js, React, TypeScript, Tailwind et les outils de test. Chaque lot ajoute les siennes quand il s'en sert.
 
 | Besoin | Choix | Version |
 |---|---|---|
 | Site | Next.js (App Router) + React | 16.5 / 19.3 |
-| Langage | TypeScript strict | la plus récente que Next.js accepte |
+| Langage | TypeScript strict | 6.0 (les règles ESLint de Next.js refusent la 7) |
 | Styles | Tailwind CSS | 4.3 |
 | 3D | three + @react-three/fiber | 0.188 / 9.8 |
 | Animation | gsap + @gsap/react | 3.15 / 2.1 |
@@ -16,6 +16,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 vérifie qu'elles fo
 | Base de données | Neon Postgres, projet neuf à Francfort | géré par Neon |
 | CMS (phase 4) | Payload | 3.97, compatible Next.js 16.4.5 et plus |
 | Mesure | posthog-js | à figer au lot 2.3 |
+| Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
 | Hébergement | Vercel | voir `DECISIONS.md` |
 
