@@ -1,20 +1,14 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import Aube from "./aube/aube";
 import type { Gestes } from "./gestes";
 import type { Niveau } from "./niveau";
-import type { NomScene } from "./scene";
-
-const scenes = {
-  aube: lazy(() => import("./aube/aube")),
-  atelier: lazy(() => import("./atelier/atelier")),
-};
 
 type Mesure = { images: number; resolution: number };
 
 type Props = {
-  nom: NomScene;
   niveau: Exclude<Niveau, "fixe">;
   gestes: RefObject<Gestes>;
   arret: boolean;
@@ -33,7 +27,7 @@ function Surveillant({
   onAbandon,
   onMesure,
   onResolution,
-}: Omit<Props, "nom" | "niveau" | "gestes" | "arret"> & { onResolution: (resolution: number) => void }) {
+}: Omit<Props, "niveau" | "gestes" | "arret"> & { onResolution: (resolution: number) => void }) {
   const gl = useThree((s) => s.gl);
   const suivi = useRef({ images: 0, debut: 0, pret: false, chauffe: true });
 
@@ -87,8 +81,7 @@ function Surveillant({
   return null;
 }
 
-export default function Toile({ nom, niveau, gestes, arret, ...suivi }: Props) {
-  const Contenu = scenes[nom];
+export default function Toile({ niveau, gestes, arret, ...suivi }: Props) {
   const complet = niveau === "complet";
   const [resolution, setResolution] = useState(() => Math.min(devicePixelRatio, complet ? 2 : 1.5));
   return (
@@ -96,15 +89,12 @@ export default function Toile({ nom, niveau, gestes, arret, ...suivi }: Props) {
       flat
       frameloop={arret ? "demand" : "always"}
       dpr={resolution}
-      camera={{ fov: 32, position: [0, 0, 9], near: 0.1, far: 60 }}
-      gl={{ antialias: nom === "atelier", alpha: nom === "atelier", powerPreference: "high-performance" }}
+      gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
       resize={{ scroll: false }}
     >
-      <Suspense fallback={null}>
-        <Contenu niveau={niveau} gestes={gestes} arret={arret} />
-        <Surveillant {...suivi} onResolution={setResolution} />
-      </Suspense>
+      <Aube niveau={niveau} gestes={gestes} arret={arret} />
+      <Surveillant {...suivi} onResolution={setResolution} />
     </Canvas>
   );
 }

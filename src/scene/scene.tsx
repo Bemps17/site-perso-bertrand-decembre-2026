@@ -7,8 +7,6 @@ import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
 
-export type NomScene = "aube" | "atelier";
-
 export type ProprietesScene = {
   niveau: Exclude<Niveau, "fixe">;
   gestes: RefObject<Gestes>;
@@ -16,23 +14,16 @@ export type ProprietesScene = {
   arret: boolean;
 };
 
-type Images = { portrait: string; paysage: string };
-
-type Props = {
-  nom: NomScene;
-  /** Images fixes : la même scène, déjà installée. */
-  image: Images;
-  /** Décor posé sous une toile transparente. */
-  fond?: Images;
-  /** Affiche le niveau et la fluidité, pour les prototypes. */
-  mesures?: boolean;
-};
-
 const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", fixe: "image fixe" };
 
-export function Scene({ nom, image, fond, mesures = false }: Props) {
+/**
+ * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
+ * `?niveau=complet|allege|fixe` impose un niveau, `&arret` montre l'état final,
+ * `?mesures` affiche la fluidité, pour les essais sur un vrai téléphone.
+ */
+export function Scene() {
   const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0 });
-  const [reglage, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean }>();
+  const [reglage, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
   const [prete, setPrete] = useState(false);
   const [mesure, setMesure] = useState<{ images: number; resolution: number }>();
 
@@ -45,6 +36,7 @@ export function Scene({ nom, image, fond, mesures = false }: Props) {
         niveau: estNiveau(demande) ? demande : choisirNiveau(lireIndices()),
         arret: parametres.has("arret"),
         force: demande !== null,
+        mesures: parametres.has("mesures"),
       });
     });
     const arreter = suivreGestes(gestes.current);
@@ -63,15 +55,13 @@ export function Scene({ nom, image, fond, mesures = false }: Props) {
   return (
     <>
       <div className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete}>
-        {fond && <ImageFixe image={fond} />}
-        {niveau === "fixe" && <ImageFixe image={image} />}
+        {niveau === "fixe" && <ImageFixe />}
         <noscript>
-          <ImageFixe image={image} />
+          <ImageFixe />
         </noscript>
         {niveau && niveau !== "fixe" && (
           <div className={`absolute inset-0 transition-opacity duration-700 ${prete ? "opacity-100" : "opacity-0"}`}>
             <Toile
-              nom={nom}
               niveau={niveau}
               gestes={gestes}
               arret={reglage.arret}
@@ -83,22 +73,23 @@ export function Scene({ nom, image, fond, mesures = false }: Props) {
           </div>
         )}
       </div>
-      {mesures && niveau && (
-        <p className="text-brume">
-          Affichage : {noms[niveau]}
-          {niveau !== "fixe" && mesure && `, ${mesure.images} images par seconde, résolution ${mesure.resolution.toFixed(2)}`}
+      {reglage?.mesures && (
+        <p className="fixed inset-x-0 bottom-0 bg-nuit/80 px-5 py-2 text-sm text-brume">
+          Affichage : {noms[reglage.niveau]}
+          {reglage.niveau !== "fixe" && mesure && `, ${mesure.images} images par seconde, résolution ${mesure.resolution.toFixed(2)}`}
         </p>
       )}
     </>
   );
 }
 
-function ImageFixe({ image }: { image: Images }) {
+/** La même scène, soleil levé. Fabriquée par `scripts/image-fixe.mjs`. */
+function ImageFixe() {
   return (
     <picture>
-      <source media="(orientation: landscape)" srcSet={image.paysage} />
+      <source media="(orientation: landscape)" srcSet="/media/aube/paysage.webp" />
       {/* L'image change de cadrage selon l'écran, ce que next/image ne fait pas. */}
-      <img src={image.portrait} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="/media/aube/portrait.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
     </picture>
   );
 }
