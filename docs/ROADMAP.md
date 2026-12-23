@@ -1,0 +1,82 @@
+# Roadmap
+
+Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte des contacts, puis le reste. Un lot = une branche = une PR. Les modèles sont des conseils, expliqués dans [AGENTS.md](AGENTS.md).
+
+## Phase 0 : cadrage
+
+- [x] Bilan des dépôts, règles, documents, skills, roadmap
+- [ ] Relecture par Bertrand
+
+## Phase 1 : socle et choix visuel
+
+| Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
+|---|---|---|---|---|---|
+| 1.1 | Projet Next.js, couleurs, polices, CI, en-têtes de sécurité, `.env.example`, aperçu Vercel en `noindex` | integrateur, Sonnet | racine, `src/app`, `src/components/ui` | | la CI passe, l'aperçu s'ouvre sur téléphone, page vide dans les budgets |
+| 1.2 | Deux prototypes du premier écran : « Lever de soleil », « Atelier en orbite » | scene-3d, Opus | `src/scene`, `src/app/prototypes` | 1.1 | deux adresses à comparer, niveaux allégé et fixe compris, mesures notées |
+| 1.3 | Fiches des 4 à 6 réalisations : à qui, quel problème, liens testés, captures retenues | contenu, Haiku | `src/content/realisations`, `public/media` | 1.1 | chaque fiche est complète ou marquée `[À FOURNIR]` |
+
+1.2 et 1.3 avancent ensemble.
+
+**Point avec Bertrand : il choisit un prototype sur son téléphone.** Les prototypes sont retirés ensuite.
+
+## Phase 2 : accueil et contact
+
+| Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
+|---|---|---|---|---|---|
+| 2.1 | Être rappelé et WhatsApp : fenêtre, action serveur, enregistrement, e-mail, protection contre les robots | integrateur, Sonnet | `src/components/contact`, `src/lib/contact` | 1.1 | une demande de test arrive par e-mail et en base ; elle est gardée si l'e-mail échoue ; parcours testé au clavier |
+| 2.2 | Scène finale : trois niveaux, défilement, image fixe | scene-3d, Opus | `src/scene` | choix | budgets tenus en mobile, bascule vers l'image fixe testée |
+| 2.3 | PostHog : événements, tableaux, test contre les données personnelles | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
+| 2.4 | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
+| 2.5 | Sections de l'accueil, bouton « Voir mes tarifs », barre mobile | integrateur, Sonnet | `src/components/sections`, `src/app/page.tsx` | 2.1, 2.4 | captures 390 et 1440 px, un seul bouton plein par écran, `tarifs_ouverts` envoyé |
+| 2.6 | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
+
+2.1, 2.2 et 2.4 avancent ensemble.
+
+**Point avec Bertrand : il valide l'accueil.**
+
+## Phase 3 : pages et référencement
+
+| Lot | Travail | Rôle et modèle | Dossiers | Après | Terminé quand |
+|---|---|---|---|---|---|
+| 3.1 | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6, montants vérifiés | chaque page répond à un seul besoin et mène au contact |
+| 3.2 | Réalisations, liste et fiches | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés |
+| 3.3 | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
+| 3.4 | À propos, mentions légales, confidentialité | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
+| 3.5 | Recherche de mots-clés | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
+| 3.6 | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
+
+3.1, 3.2 et 3.3 avancent ensemble.
+
+## Phase 4 : gestion du contenu
+
+| Lot | Travail | Rôle et modèle | Après | Terminé quand |
+|---|---|---|---|---|
+| 4.1 | Essai de Payload sur une branche, comparé à Sanity | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
+| 4.2 | Mise en place du CMS choisi, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | décision | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
+
+Le lancement ne dépend pas de cette phase.
+
+## Phase 5 : lancement
+
+| Lot | Travail | Rôle et modèle | Après | Terminé quand |
+|---|---|---|---|---|
+| 5.1 | Contrôle final : performance, accessibilité, sécurité, vrais téléphones | controle, Haiku, corrections sur Sonnet | phase 3 | budgets et parcours au vert |
+| 5.2 | Domaine, offre d'hébergement, Search Console, fiche Google, redirections depuis novembre | Bertrand et integrateur | 5.1 | site indexable à son adresse définitive |
+| 5.3 | Première lecture des chiffres | redacteur, Sonnet | quatre semaines | trois actions tirées de l'entonnoir |
+
+## Ensuite
+
+Démonstrations des outils à essayer sans compte, assistant IA, blog local, suivi des prospects, portail client. À classer selon les demandes réelles.
+
+## Ce que Bertrand doit fournir
+
+| Élément | Pour |
+|---|---|
+| Choix du prototype | 2.2 |
+| Numéro WhatsApp à publier, délai de rappel annoncé | 2.1 |
+| Accord sur les montants des tarifs | 3.1 |
+| Pour chaque réalisation : client ou projet personnel, accord de citation | 1.3 |
+| Deux ou trois avis de clients | 2.4 |
+| Photo, ou refus | 2.5 |
+| Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |
+| Nom de domaine, offre d'hébergement | 5.2 |
