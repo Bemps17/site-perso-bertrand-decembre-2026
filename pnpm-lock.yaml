@@ -11,9 +11,6 @@ importers:
       '@payloadcms/db-postgres':
         specifier: 3.97.0
         version: 3.97.0(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))
-      '@payloadcms/live-preview-react':
-        specifier: 3.97.0
-        version: 3.97.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@payloadcms/next':
         specifier: 3.97.0
         version: 3.97.0(@types/react@19.3.4)(graphql@16.15.0)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
@@ -1232,15 +1229,6 @@ packages:
     peerDependencies:
       graphql: ^16.8.1
       payload: 3.97.0
-
-  '@payloadcms/live-preview-react@3.97.0':
-    resolution: {integrity: sha512-qHurx6ysF7kUcSwlD62CN6szvafVHEELt4Qc+go81ubTwVCbxdzCHL7QW9JKjws4p9g+9O4Nc9BZcu8VvH/wpQ==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
-
-  '@payloadcms/live-preview@3.97.0':
-    resolution: {integrity: sha512-xcQoOrLF2COmq9mZiBRxEyZuOUDbxaG/P4dkrD34bMTiECrPoHn72wmrQJ3EzwH3auYyByTKB0xrKaBHdJAzCA==}
 
   '@payloadcms/next@3.97.0':
     resolution: {integrity: sha512-nOM887+guWHXLke05nygrhedGZnuSjk6abZHid5zwHkHUAlCNz7tu+dZyofo35O5H1GGWMcZzCb3C7Q0QyIwWw==}
@@ -5121,14 +5109,6 @@ snapshots:
       tsx: 4.23.15
     transitivePeerDependencies:
       - typescript
-
-  '@payloadcms/live-preview-react@3.97.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@payloadcms/live-preview': 3.97.0
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  '@payloadcms/live-preview@3.97.0': {}
 
   '@payloadcms/next@3.97.0(@types/react@19.3.4)(graphql@16.15.0)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)':
     dependencies:

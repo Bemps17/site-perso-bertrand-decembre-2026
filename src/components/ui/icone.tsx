@@ -1,6 +1,6 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Ellipsis,
-  FileText, Globe, House, Images, Leaf, Mail, MessageCircle, PencilRuler, Phone, Plus, RefreshCw, Rocket, Send,
+  ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Clock,
+  FileText, Globe, House, Images, Leaf, Mail, Menu, MessageCircle, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
   Smartphone, Sparkles, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
 
@@ -10,10 +10,11 @@ const ICONES = {
   realisations: Images,
   rappel: Phone,
   devis: FileText,
-  plus: Ellipsis,
+  menu: Menu,
   site: Globe,
   appli: Smartphone,
   whatsapp: MessageCircle,
+  recherche: Search,
   refonte: RefreshCw,
   autre: Sparkles,
   avancer: ArrowRight,
@@ -37,6 +38,8 @@ const ICONES = {
   tranquille: Leaf,
   maquette: PencilRuler,
   lancement: Rocket,
+  lire: Play,
+  pause: Pause,
 } as const;
 
 export type NomIcone = keyof typeof ICONES;

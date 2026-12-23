@@ -132,6 +132,13 @@
           "primaryKey": false,
           "notNull": false
         },
+        "vedette": {
+          "name": "vedette",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "type": {
           "name": "type",
           "type": "enum_realisations_type",
@@ -534,6 +541,13 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_vedette": {
+          "name": "version_vedette",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_type": {
           "name": "version_type",
@@ -2055,14 +2069,26 @@
           "primaryKey": true,
           "notNull": true
         },
-        "premier_ecran_titre": {
-          "name": "premier_ecran_titre",
+        "premier_ecran_accueil": {
+          "name": "premier_ecran_accueil",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
         },
-        "premier_ecran_texte": {
-          "name": "premier_ecran_texte",
+        "premier_ecran_metier": {
+          "name": "premier_ecran_metier",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "premier_ecran_accroche": {
+          "name": "premier_ecran_accroche",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "premier_ecran_suite": {
+          "name": "premier_ecran_suite",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
@@ -2223,14 +2249,26 @@
           "primaryKey": true,
           "notNull": true
         },
-        "version_premier_ecran_titre": {
-          "name": "version_premier_ecran_titre",
+        "version_premier_ecran_accueil": {
+          "name": "version_premier_ecran_accueil",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
         },
-        "version_premier_ecran_texte": {
-          "name": "version_premier_ecran_texte",
+        "version_premier_ecran_metier": {
+          "name": "version_premier_ecran_metier",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version_premier_ecran_accroche": {
+          "name": "version_premier_ecran_accroche",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version_premier_ecran_suite": {
+          "name": "version_premier_ecran_suite",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
@@ -2310,6 +2348,345 @@
         },
         "_textes_v_updated_at_idx": {
           "name": "_textes_v_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "cms.a_propos_etapes": {
+      "name": "a_propos_etapes",
+      "schema": "cms",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "dates": {
+          "name": "dates",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titre": {
+          "name": "titre",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "texte": {
+          "name": "texte",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "a_propos_etapes_order_idx": {
+          "name": "a_propos_etapes_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "a_propos_etapes_parent_id_idx": {
+          "name": "a_propos_etapes_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "a_propos_etapes_parent_id_fk": {
+          "name": "a_propos_etapes_parent_id_fk",
+          "tableFrom": "a_propos_etapes",
+          "tableTo": "a_propos",
+          "schemaTo": "cms",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "cms.a_propos": {
+      "name": "a_propos",
+      "schema": "cms",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "intro": {
+          "name": "intro",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "suite": {
+          "name": "suite",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outils": {
+          "name": "outils",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "cms._a_propos_v_version_etapes": {
+      "name": "_a_propos_v_version_etapes",
+      "schema": "cms",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "dates": {
+          "name": "dates",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titre": {
+          "name": "titre",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "texte": {
+          "name": "texte",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_uuid": {
+          "name": "_uuid",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "_a_propos_v_version_etapes_order_idx": {
+          "name": "_a_propos_v_version_etapes_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_a_propos_v_version_etapes_parent_id_idx": {
+          "name": "_a_propos_v_version_etapes_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_a_propos_v_version_etapes_parent_id_fk": {
+          "name": "_a_propos_v_version_etapes_parent_id_fk",
+          "tableFrom": "_a_propos_v_version_etapes",
+          "tableTo": "_a_propos_v",
+          "schemaTo": "cms",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "cms._a_propos_v": {
+      "name": "_a_propos_v",
+      "schema": "cms",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "version_intro": {
+          "name": "version_intro",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version_suite": {
+          "name": "version_suite",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version_outils": {
+          "name": "version_outils",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version_updated_at": {
+          "name": "version_updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_created_at": {
+          "name": "version_created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "_a_propos_v_created_at_idx": {
+          "name": "_a_propos_v_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_a_propos_v_updated_at_idx": {
+          "name": "_a_propos_v_updated_at_idx",
           "columns": [
             {
               "expression": "updated_at",
@@ -2971,6 +3348,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "60a7f623-6274-4fb9-9947-6eeb429b7682",
+  "id": "86c31879-0fb7-494d-a30a-4a564464e018",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

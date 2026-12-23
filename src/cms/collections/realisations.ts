@@ -68,7 +68,7 @@ export const realisations: CollectionConfig = {
               maxRows: 12,
               admin: {
                 description:
-                  "Les deux premières sont montrées sur l’accueil : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi.",
+                  "Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi. Les suivantes vont dans la galerie.",
               },
             },
           ],
@@ -76,6 +76,13 @@ export const realisations: CollectionConfig = {
         {
           label: "Réglages",
           fields: [
+            {
+              name: "vedette",
+              label: "Montrer sur l’accueil",
+              type: "checkbox",
+              defaultValue: false,
+              admin: { description: "Sept au plus, pour que l’accueil reste court. Les autres sont sur la page des réalisations." },
+            },
             {
               name: "type",
               label: "C’est…",

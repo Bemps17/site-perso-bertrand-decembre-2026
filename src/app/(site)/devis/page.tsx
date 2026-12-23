@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { PageSimple } from "@/components/page/page-simple";
 import { FormulaireDevis } from "@/components/devis/formulaire-devis";
 import { devis } from "@/content/devis";
+import { metadonnees } from "@/lib/seo";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
 
-export const metadata: Metadata = { title: devis.titre, description: devis.description };
+export const metadata = metadonnees({ ...devis, chemin: "/devis" });
 
 export default function PageDevis() {
   return (

@@ -28,6 +28,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"pour_qui" varchar,
   	"probleme" varchar,
   	"reponse" varchar,
+  	"vedette" boolean DEFAULT false,
   	"type" "cms"."enum_realisations_type" DEFAULT 'site',
   	"cadre" varchar DEFAULT 'Projet personnel',
   	"lien" varchar,
@@ -61,6 +62,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"version_pour_qui" varchar,
   	"version_probleme" varchar,
   	"version_reponse" varchar,
+  	"version_vedette" boolean DEFAULT false,
   	"version_type" "cms"."enum__realisations_v_version_type" DEFAULT 'site',
   	"version_cadre" varchar DEFAULT 'Projet personnel',
   	"version_lien" varchar,
@@ -185,8 +187,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "cms"."textes" (
   	"id" serial PRIMARY KEY NOT NULL,
-  	"premier_ecran_titre" varchar NOT NULL,
-  	"premier_ecran_texte" varchar NOT NULL,
+  	"premier_ecran_accueil" varchar NOT NULL,
+  	"premier_ecran_metier" varchar NOT NULL,
+  	"premier_ecran_accroche" varchar NOT NULL,
+  	"premier_ecran_suite" varchar NOT NULL,
   	"bertrand_titre" varchar NOT NULL,
   	"bertrand_texte" varchar NOT NULL,
   	"questions_titre" varchar NOT NULL,
@@ -207,13 +211,54 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "cms"."_textes_v" (
   	"id" serial PRIMARY KEY NOT NULL,
-  	"version_premier_ecran_titre" varchar NOT NULL,
-  	"version_premier_ecran_texte" varchar NOT NULL,
+  	"version_premier_ecran_accueil" varchar NOT NULL,
+  	"version_premier_ecran_metier" varchar NOT NULL,
+  	"version_premier_ecran_accroche" varchar NOT NULL,
+  	"version_premier_ecran_suite" varchar NOT NULL,
   	"version_bertrand_titre" varchar NOT NULL,
   	"version_bertrand_texte" varchar NOT NULL,
   	"version_questions_titre" varchar NOT NULL,
   	"version_fin_titre" varchar NOT NULL,
   	"version_fin_texte" varchar NOT NULL,
+  	"version_updated_at" timestamp(3) with time zone,
+  	"version_created_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL
+  );
+  
+  CREATE TABLE "cms"."a_propos_etapes" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"dates" varchar NOT NULL,
+  	"titre" varchar NOT NULL,
+  	"texte" varchar NOT NULL
+  );
+  
+  CREATE TABLE "cms"."a_propos" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"intro" varchar NOT NULL,
+  	"suite" varchar NOT NULL,
+  	"outils" varchar NOT NULL,
+  	"updated_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone
+  );
+  
+  CREATE TABLE "cms"."_a_propos_v_version_etapes" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"dates" varchar NOT NULL,
+  	"titre" varchar NOT NULL,
+  	"texte" varchar NOT NULL,
+  	"_uuid" varchar
+  );
+  
+  CREATE TABLE "cms"."_a_propos_v" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"version_intro" varchar NOT NULL,
+  	"version_suite" varchar NOT NULL,
+  	"version_outils" varchar NOT NULL,
   	"version_updated_at" timestamp(3) with time zone,
   	"version_created_at" timestamp(3) with time zone,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
@@ -294,6 +339,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "cms"."payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_comptes_fk" FOREIGN KEY ("comptes_id") REFERENCES "cms"."comptes"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "cms"."textes_questions_liste" ADD CONSTRAINT "textes_questions_liste_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."textes"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "cms"."_textes_v_version_questions_liste" ADD CONSTRAINT "_textes_v_version_questions_liste_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."_textes_v"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "cms"."a_propos_etapes" ADD CONSTRAINT "a_propos_etapes_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."a_propos"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "cms"."_a_propos_v_version_etapes" ADD CONSTRAINT "_a_propos_v_version_etapes_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."_a_propos_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "cms"."tarifs_liste" ADD CONSTRAINT "tarifs_liste_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."tarifs"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "cms"."tarifs_options" ADD CONSTRAINT "tarifs_options_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."tarifs"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "cms"."_tarifs_v_version_liste" ADD CONSTRAINT "_tarifs_v_version_liste_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "cms"."_tarifs_v"("id") ON DELETE cascade ON UPDATE no action;
@@ -358,6 +405,12 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_textes_v_version_questions_liste_parent_id_idx" ON "cms"."_textes_v_version_questions_liste" USING btree ("_parent_id");
   CREATE INDEX "_textes_v_created_at_idx" ON "cms"."_textes_v" USING btree ("created_at");
   CREATE INDEX "_textes_v_updated_at_idx" ON "cms"."_textes_v" USING btree ("updated_at");
+  CREATE INDEX "a_propos_etapes_order_idx" ON "cms"."a_propos_etapes" USING btree ("_order");
+  CREATE INDEX "a_propos_etapes_parent_id_idx" ON "cms"."a_propos_etapes" USING btree ("_parent_id");
+  CREATE INDEX "_a_propos_v_version_etapes_order_idx" ON "cms"."_a_propos_v_version_etapes" USING btree ("_order");
+  CREATE INDEX "_a_propos_v_version_etapes_parent_id_idx" ON "cms"."_a_propos_v_version_etapes" USING btree ("_parent_id");
+  CREATE INDEX "_a_propos_v_created_at_idx" ON "cms"."_a_propos_v" USING btree ("created_at");
+  CREATE INDEX "_a_propos_v_updated_at_idx" ON "cms"."_a_propos_v" USING btree ("updated_at");
   CREATE INDEX "tarifs_liste_order_idx" ON "cms"."tarifs_liste" USING btree ("_order");
   CREATE INDEX "tarifs_liste_parent_id_idx" ON "cms"."tarifs_liste" USING btree ("_parent_id");
   CREATE INDEX "tarifs_options_order_idx" ON "cms"."tarifs_options" USING btree ("_order");
@@ -391,6 +444,10 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "cms"."textes" CASCADE;
   DROP TABLE "cms"."_textes_v_version_questions_liste" CASCADE;
   DROP TABLE "cms"."_textes_v" CASCADE;
+  DROP TABLE "cms"."a_propos_etapes" CASCADE;
+  DROP TABLE "cms"."a_propos" CASCADE;
+  DROP TABLE "cms"."_a_propos_v_version_etapes" CASCADE;
+  DROP TABLE "cms"."_a_propos_v" CASCADE;
   DROP TABLE "cms"."tarifs_liste" CASCADE;
   DROP TABLE "cms"."tarifs_options" CASCADE;
   DROP TABLE "cms"."tarifs" CASCADE;

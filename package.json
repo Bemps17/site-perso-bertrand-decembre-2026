@@ -15,11 +15,12 @@
     "test": "vitest run",
     "budget": "node scripts/budget.mjs",
     "e2e": "playwright test",
+    "vercel-build": "if [ \"$CMS_MIGRATION\" = oui ]; then pnpm cms:installer; fi && next build",
+    "cms:installer": "pnpm payload migrate && pnpm payload run src/cms/importer.ts",
     "payload": "PAYLOAD_CONFIG_PATH=src/cms/payload.config.ts payload"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
-    "@payloadcms/live-preview-react": "3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/storage-s3": "3.97.0",
     "@payloadcms/translations": "3.97.0",

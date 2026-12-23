@@ -29,7 +29,7 @@ export const sitesWeb: Offre = {
   description:
     "Un site clair, rapide sur téléphone et à votre nom. Création et refonte par Bertrand Fouquet, designer et développeur à La Rochelle.",
   titre: "Un site clair, qui vous ressemble.",
-  texte: "Vos clients voient tout de suite ce que vous faites et comment vous joindre. Je le dessine, je le développe et je vous le remets.",
+  texte: "Je crée des sites internet à La Rochelle et à distance. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
   preuve: "modele-paysagiste",
   besoins: {
     titre: "Où en êtes-vous ?",
@@ -43,6 +43,11 @@ export const sitesWeb: Offre = {
         icone: "refonte",
         avant: "Votre site a vieilli",
         apres: "On garde ce qui marche et on refait le reste, en commençant par l’affichage sur téléphone.",
+      },
+      {
+        icone: "recherche",
+        avant: "On ne vous trouve pas sur Google",
+        apres: "Je règle votre site et votre fiche Google pour les recherches de votre ville. Personne ne peut garantir une place, mais on part sur de bonnes bases.",
       },
       {
         icone: "rappel",
@@ -69,7 +74,7 @@ export const outils: Offre = {
   description:
     "Une petite appli faite pour votre façon de travailler : heures, clients, budget. Sur téléphone et ordinateur, par Bertrand Fouquet, La Rochelle.",
   titre: "Une appli faite pour votre travail.",
-  texte: "Elle remplace un cahier, un tableau ou des papiers qui se perdent. Seulement ce qu’il vous faut, sur téléphone et ordinateur.",
+  texte: "Une application métier remplace un cahier, un tableau ou des papiers qui se perdent. Seulement ce qu’il vous faut, sur téléphone et ordinateur.",
   preuve: "pointeuse",
   besoins: {
     titre: "Ce qu’elle remplace",

@@ -11,7 +11,7 @@ import { lireRealisations } from "@/content/realisations/lire";
 
 /** Une offre : la promesse et sa preuve, les situations de départ, le déroulé, les prix. */
 export async function PageOffre({ offre }: { offre: Offre }) {
-  const realisations = await lireRealisations();
+  const { toutes: realisations } = await lireRealisations();
   // Une réalisation peut être retirée dans l'administration : une autre du même genre prend sa place.
   const preuve = realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => (r.type === "site") === (offre.pour === "site")) ?? realisations[0]!;
   const exemple = (slug?: string) => realisations.find((r) => r.slug === slug)?.nom;

@@ -2,9 +2,7 @@ import type { Creneau } from "@/lib/contact/valeurs";
 
 export const contact = {
   bouton: "Être rappelé",
-  onglet: "Rappel",
   whatsapp: "WhatsApp",
-  ecrireWhatsapp: "Écrire sur WhatsApp",
   messageWhatsapp: "Bonjour Bertrand, j’ai un projet et j’aimerais vous en parler.",
 } as const;
 

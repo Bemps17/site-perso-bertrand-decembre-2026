@@ -50,6 +50,15 @@
     radial-gradient(60vmax 24vmax at 72% 100%, rgb(255 154 10 / 0.22), transparent) no-repeat;
 }
 
+/* Photos qui se fondent dans le noir de la page, sans cadre. */
+@utility fondu-portrait {
+  mix-blend-mode: lighten; /* le noir de la photo disparaît dans celui de la page */
+  mask-image: linear-gradient(black 72%, transparent);
+}
+@utility fondu-photo {
+  mask-image: linear-gradient(transparent, black 22% 78%, transparent);
+}
+
 /* La ligne qui relie les étapes : verticale sur téléphone, horizontale ensuite. */
 @utility lever-etapes {
   position: relative;

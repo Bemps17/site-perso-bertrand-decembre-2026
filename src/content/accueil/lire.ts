@@ -5,7 +5,7 @@ import { bertrand, fin, premierEcran, questions } from ".";
 
 export type Textes = {
   premierEcran: Record<keyof typeof premierEcran, string>;
-  bertrand: Record<keyof typeof bertrand, string>;
+  bertrand: { titre: string; texte: string };
   questions: { titre: string; liste: readonly { question: string; reponse: string }[] };
   fin: Record<keyof typeof fin, string>;
 };
@@ -14,7 +14,8 @@ export type Textes = {
 export const lireTextes = lire<Textes>(ETIQUETTES.textes, { premierEcran, bertrand, questions, fin }, async (payload) => {
   const t = await payload.findGlobal({ slug: "textes", depth: 0 });
   return {
-    premierEcran: t.premierEcran,
+    // Le nom ne se change pas ici : il sert aussi au logo, à Google et aux mentions légales.
+    premierEcran: { ...t.premierEcran, nom: premierEcran.nom },
     bertrand: t.bertrand,
     questions: { titre: t.questions.titre, liste: (t.questions.liste ?? []).map(({ question, reponse }) => ({ question, reponse })) },
     fin: t.fin,

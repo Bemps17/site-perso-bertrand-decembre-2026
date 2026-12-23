@@ -130,7 +130,16 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 | Une tâche courte à terminer | une fenêtre, avec une croix visible |
 | Plusieurs étapes | une page dédiée, avec la progression |
 
-**La barre d'onglets** (`barre-onglets`, `onglet`) :
+**Site ou application ?** Un site vitrine a un menu en haut, que tout le monde connaît. Une application que l'on ouvre tous les jours a une barre d'onglets en bas.
+
+**Le menu d'un site** (`entete`, `menu-ecran`) :
+
+- Logo à gauche, bouton de menu en haut à droite sur téléphone, liens en clair quand ils tiennent (1 024 px).
+- Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
+- Ouvert, il prend tout l'écran, avec les liens en bas, sous le pouce.
+- Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
+
+**La barre d'onglets d'une application** (`barre-onglets`, `onglet`) :
 
 - De 3 à 5 onglets, un mot chacun, icône au-dessus du mot. Le mot est toujours visible.
 - Le reste va derrière « Plus », avec trois points. Rien d'important ne se trouve seulement là.
@@ -191,6 +200,7 @@ Pour une application Android ou une PWA, en plus du reste :
 - Pas d'apparition en fondu sur chaque section.
 - Tout reste lisible et utilisable avant la fin d'une animation.
 - « Réduire les animations » est respecté partout.
+- Une vidéo de démonstration est muette, courte, avec un bouton pause. Elle ne part seule que lorsqu'on la voit.
 
 ## Textes
 
@@ -217,24 +227,28 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Élément | Fichier |
 |---|---|
 | Styles généraux | `src/app/design-system.css` |
-| Styles propres au site (`voile`, `horizon`, `orbite`, `ecran`, `lever-etapes`) | `src/app/globals.css` |
+| Styles propres au site (`voile`, `horizon`, `orbite`, `ecran`, `lever-etapes`, `fondu-portrait`, `fondu-photo`) | `src/app/globals.css` |
 | Icônes : composant `Icone` | `src/components/ui/icone.tsx` |
 | Bord du verre qui courbe le décor : `Refraction` | `src/components/ui/refraction.tsx` |
-| Barre d'onglets `Onglets`, menu d'ordinateur `Liens` | `src/components/navigation` |
+| Menu du haut `Entete`, menu du téléphone `Menu` | `src/components/navigation` |
+| Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
+| Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Libellés et liens de la navigation | `src/content/site.ts` |
 
 ## Choix du site
 
-- Onglets : Accueil, Projets, **Rappel**, Devis, Plus. « Rappel » est l'action principale du site : il ouvre la fenêtre sans changer de page. Une page de plus va dans `navigation.plus`.
-- Sur ordinateur : menu dans l'en-tête, et barre de contact en haut à droite pendant la lecture.
-- Une zone de contact porte `data-porte="…"`. Quand elle est à l'écran, les barres rendent leur bouton orange discret : il n'y en a jamais deux.
+- Premier écran : qui parle (« Bienvenue, je suis Bertrand Fouquet »), son métier, puis la phrase d'accroche. Le visiteur sait chez qui il est avant de lire une promesse.
+- Menu du haut, pas de barre d'onglets : essayée le 23 décembre 2026, écartée par Bertrand, car elle prenait trop de place.
+- Les pages « Sites web » et « Applis sur mesure » s'ouvrent depuis l'accueil. Le pied de page y mène aussi. Elles ne sont pas dans le menu, où elles faisaient doublon avec les réalisations.
+- Une zone de contact porte `data-porte="…"`. Quand elle est à l'écran, l'en-tête retire son bouton orange : il n'y en a jamais deux.
 - Le téléphone veut dire « être rappelé », le globe « site », le mobile « appli ».
+- Une photo se fond dans le noir de la page, sans cadre. Une capture d'écran a un cadre fin.
 - La scène 3D s'arrête derrière une fenêtre ouverte.
 
 ## Écarts assumés
 
 | Alerte d'`impeccable` | Pourquoi c'est voulu |
 |---|---|
-| `oversized-h1` à l'accueil | la phrase choisie par Bertrand est le sujet du premier écran |
+| `oversized-h1` à l'accueil | le nom de Bertrand est le sujet du premier écran |
 | `side-tab` dans `lever-etapes` | c'est la ligne qui relie les trois étapes, pas la bordure d'une carte |
 | `low-contrast` sur `horizon` | l'outil compare le texte au point le plus vif du dégradé, situé sous le texte |

@@ -2,49 +2,64 @@ import { expect, test } from "@playwright/test";
 import { contact, rappel } from "../src/content/contact";
 import { navigation } from "../src/content/site";
 
-test.beforeEach(({ page }) => {
-  test.skip(page.viewportSize()!.width >= 768, "la barre d'onglets n'existe que sur téléphone");
-});
-
-test("la barre d'onglets mène partout et montre où l'on est", async ({ page }) => {
+test("le menu du haut se retire en descendant et revient en remontant", async ({ page }) => {
   await page.goto("/?niveau=fixe");
-  const barre = page.getByRole("navigation", { name: navigation.nom });
-  await expect(barre.getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
-  await barre.getByRole("link", { name: "Projets" }).click();
-  await expect(page).toHaveURL(/\/realisations$/);
-  await expect(barre.getByRole("link", { name: "Projets" })).toHaveAttribute("aria-current", "page");
-
-  for (const { href, texte } of navigation.plus) {
-    await barre.getByRole("button", { name: navigation.ouvrirPlus }).click();
-    await page.getByRole("link", { name: texte, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
-    await expect(page.locator("#plus")).toBeHidden();
-  }
+  const entete = page.getByRole("banner");
+  await expect(entete).toBeInViewport();
+  // Recommencé tant que la page n'est pas prête à suivre le défilement.
+  await expect(async () => {
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => scrollTo(0, 900));
+    await expect(entete).not.toBeInViewport({ timeout: 800 });
+  }).toPass();
+  await page.evaluate(() => scrollTo(0, 800));
+  await expect(entete).toBeInViewport({ ratio: 1 });
 });
 
-test("« Rappel » ouvre la fenêtre, depuis n'importe quelle page", async ({ page }) => {
-  await page.goto("/devis");
-  await page.getByRole("navigation", { name: navigation.nom }).getByRole("button", { name: contact.bouton }).click();
-  await expect(page.getByRole("dialog", { name: rappel.titre })).toBeVisible();
-  await expect(page.getByLabel(rappel.telephone)).toBeFocused();
-});
+test.describe("sur téléphone", () => {
+  test.beforeEach(({ page }) => {
+    test.skip(page.viewportSize()!.width >= 768, "l'ordinateur montre les liens sans menu à ouvrir");
+  });
 
-test("la barre laisse la place au clavier pendant une saisie", async ({ page }) => {
-  await page.goto("/devis");
-  const barre = page.getByRole("navigation", { name: navigation.nom });
-  await page.getByText("Un nouveau site").click();
-  await expect(barre).toBeVisible();
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.locator("textarea").focus();
-  await expect(barre).toBeHidden();
-});
+  test("le menu mène partout et montre où l'on est", async ({ page }) => {
+    await page.goto("/?niveau=fixe");
+    const menu = page.getByRole("dialog", { name: navigation.menu });
+    for (const { href, texte } of navigation.liens) {
+      await page.getByRole("button", { name: navigation.ouvrir }).click();
+      await menu.getByRole("link", { name: texte }).click();
+      await expect(menu).toBeHidden();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      // Une ancre fait descendre la page : le menu revient dès qu'on remonte.
+      await expect(async () => {
+        await page.evaluate(() => scrollBy(0, -100));
+        await expect(page.getByRole("banner")).toBeInViewport({ timeout: 500 });
+      }).toPass();
+    }
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await expect(menu.getByRole("link", { name: "Demander un devis" })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeFocused();
+  });
 
-test("les cinq onglets tiennent sur 320 px, même avec un grand texte", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto("/realisations");
-  await page.addStyleTag({ content: "html { font-size: 135% }" });
-  const debords = await page
-    .locator(".onglet")
-    .evaluateAll((onglets) => onglets.filter((o) => o.scrollWidth > o.clientWidth).map((o) => o.textContent));
-  expect(debords).toEqual([]);
+  test("« Être rappelé » s'ouvre par-dessus le menu", async ({ page }) => {
+    await page.goto("/devis");
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.getByRole("dialog", { name: navigation.menu }).getByRole("button", { name: contact.bouton }).click();
+    await expect(page.getByRole("dialog", { name: rappel.titre })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: rappel.titre }).getByLabel(rappel.telephone)).toBeFocused();
+  });
+
+  test("l'en-tête et le menu tiennent sur 320 px, même avec un grand texte", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/realisations");
+    await page.addStyleTag({ content: "html { font-size: 135% }" });
+    await page.evaluate(() => scrollTo(0, 900));
+    await page.evaluate(() => scrollTo(0, 800));
+    await expect(page.getByRole("banner").getByRole("button", { name: contact.bouton })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeInViewport({ ratio: 1 });
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    const menu = page.getByRole("dialog", { name: navigation.menu });
+    expect(await menu.evaluate((m) => m.scrollWidth - m.clientWidth)).toBe(0);
+  });
 });

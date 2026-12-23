@@ -1,27 +1,8 @@
-import type { Field, GlobalConfig } from "payload";
+import type { GlobalConfig } from "payload";
 import { bertrand, fin, premierEcran, questions } from "@/content/accueil";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresGlobal } from "../actualiser";
-
-const ligne = (name: string, label: string, defaultValue: string, maxLength: number): Field => ({
-  name,
-  label,
-  type: "text",
-  required: true,
-  // Une fonction : le texte ne s'inscrit pas dans la structure de la base.
-  defaultValue: () => defaultValue,
-  maxLength,
-});
-
-const paragraphe = (name: string, label: string, defaultValue: string, maxLength: number): Field => ({
-  name,
-  label,
-  type: "textarea",
-  required: true,
-  // Une fonction : le texte ne s'inscrit pas dans la structure de la base.
-  defaultValue: () => defaultValue,
-  maxLength,
-});
+import { ligne, paragraphe } from "../champs";
 
 /** Tant que rien n'est enregistré ici, le site montre les textes de `src/content`. */
 export const textes: GlobalConfig = {
@@ -39,7 +20,12 @@ export const textes: GlobalConfig = {
           name: "premierEcran",
           label: "Arrivée",
           description: "Ce que le visiteur lit en premier.",
-          fields: [ligne("titre", "Phrase d’accroche", premierEcran.titre, 80), paragraphe("texte", "Texte dessous", premierEcran.texte, 220)],
+          fields: [
+            ligne("accueil", "Au-dessus de votre nom", premierEcran.accueil, 40),
+            paragraphe("metier", "Votre métier", premierEcran.metier, 90),
+            ligne("accroche", "Phrase d’accroche", premierEcran.accroche, 80),
+            ligne("suite", "Phrase suivante", premierEcran.suite, 100),
+          ],
         },
         {
           name: "bertrand",

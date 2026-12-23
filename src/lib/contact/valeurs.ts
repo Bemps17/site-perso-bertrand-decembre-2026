@@ -10,7 +10,7 @@ export type Echeance = (typeof ECHEANCES)[number];
 /** Emplacements suivis : liste de docs/SUIVI.md. */
 export const EMPLACEMENTS = [
   "hero",
-  "barre_mobile",
+  "entete",
   "menu",
   "offre",
   "realisation",
@@ -18,5 +18,6 @@ export const EMPLACEMENTS = [
   "tarifs",
   "fin_page",
   "devis",
+  "a_propos",
 ] as const;
 export type Emplacement = (typeof EMPLACEMENTS)[number];

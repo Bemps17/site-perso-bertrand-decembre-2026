@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { PageOffre } from "@/components/offres/page-offre";
 import { sitesWeb } from "@/content/offres";
+import { metadonnees } from "@/lib/seo";
 
-export const metadata: Metadata = { title: sitesWeb.recherche, description: sitesWeb.description };
+export const metadata = metadonnees({ titre: sitesWeb.recherche, description: sitesWeb.description, chemin: "/sites-web" });
 
 export default function SitesWeb() {
   return <PageOffre offre={sitesWeb} />;

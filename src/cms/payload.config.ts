@@ -8,6 +8,7 @@ import sharp from "sharp";
 import { comptes } from "./collections/comptes";
 import { images } from "./collections/images";
 import { realisations } from "./collections/realisations";
+import { aPropos } from "./globals/a-propos";
 import { tarifs } from "./globals/tarifs";
 import { textes } from "./globals/textes";
 import { SEAU, adresseImage } from "./stockage";
@@ -44,7 +45,7 @@ export default buildConfig({
     },
   },
   collections: [realisations, images, comptes],
-  globals: [textes, tarifs],
+  globals: [textes, aPropos, tarifs],
   sharp,
   typescript: { outputFile: path.join(dossier, "types.ts") },
   // Payload range ses tables dans son propre tiroir : il ne voit ni `rappels`, ni `devis`.

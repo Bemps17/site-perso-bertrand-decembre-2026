@@ -5,7 +5,7 @@
  */
 import path from "node:path";
 import { getPayload } from "payload";
-import { realisations } from "@/content/realisations";
+import { realisations, vedettes } from "@/content/realisations";
 import config from "./payload.config";
 
 const payload = await getPayload({ config });
@@ -18,12 +18,15 @@ async function image(fichier: string, alt: string): Promise<number> {
   return doc.id;
 }
 
-for (const { captures, formats, ...fiche } of realisations) {
+for (const realisation of realisations) {
+  // La vidéo reste dans le dépôt : voir src/content/realisations/lire.ts.
+  const { slug, nom, resume, type, cadre, pourQui, probleme, reponse, lien, captures, galerie, formats } = realisation;
+  const fiche = { slug, nom, resume, type, cadre, pourQui, probleme, reponse, lien };
   const deja = await payload.count({ collection: "realisations", where: { slug: { equals: fiche.slug } } });
   if (deja.totalDocs > 0) continue;
   const ids: number[] = [];
-  for (const c of captures) ids.push(await image(c.fichier, c.alt));
-  await payload.create({ collection: "realisations", data: { ...fiche, formats: [...formats], captures: ids, _status: "published" } });
+  for (const c of [...captures, ...galerie]) ids.push(await image(c.fichier, c.alt));
+  await payload.create({ collection: "realisations", data: { ...fiche, vedette: vedettes.includes(realisation), formats: [...formats], captures: ids, _status: "published" } });
   payload.logger.info(`Ajoutée : ${fiche.nom}`);
 }
 process.exit(0);

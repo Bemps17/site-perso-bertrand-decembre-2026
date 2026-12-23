@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
-const css = readFileSync(new URL("./globals.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("./design-system.css", import.meta.url), "utf8");
 
 function luminance(nom: string): number {
   const hex = css.match(new RegExp(`--color-${nom}: #([0-9a-f]{6})`))?.[1];

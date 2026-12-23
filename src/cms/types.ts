@@ -91,10 +91,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     textes: Texte;
+    'a-propos': APropo;
     tarifs: Tarif;
   };
   globalsSelect: {
     textes: TextesSelect<false> | TextesSelect<true>;
+    'a-propos': AProposSelect<false> | AProposSelect<true>;
     tarifs: TarifsSelect<false> | TarifsSelect<true>;
   };
   locale: null;
@@ -143,9 +145,13 @@ export interface Realisation {
   probleme: string;
   reponse: string;
   /**
-   * Les deux premières sont montrées sur l’accueil : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi.
+   * Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi. Les suivantes vont dans la galerie.
    */
   captures: (number | Image)[];
+  /**
+   * Sept au plus, pour que l’accueil reste court. Les autres sont sur la page des réalisations.
+   */
+  vedette?: boolean | null;
   type: 'site' | 'outil';
   formats: ('Site web' | 'Appli à installer' | 'Appli Android')[];
   /**
@@ -315,6 +321,7 @@ export interface RealisationsSelect<T extends boolean = true> {
   probleme?: T;
   reponse?: T;
   captures?: T;
+  vedette?: T;
   type?: T;
   formats?: T;
   cadre?: T;
@@ -431,8 +438,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Texte {
   id: number;
   premierEcran: {
-    titre: string;
-    texte: string;
+    accueil: string;
+    metier: string;
+    accroche: string;
+    suite: string;
   };
   bertrand: {
     titre: string;
@@ -452,6 +461,28 @@ export interface Texte {
     titre: string;
     texte: string;
   };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Votre présentation et votre parcours.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "a-propos".
+ */
+export interface APropo {
+  id: number;
+  intro: string;
+  suite: string;
+  outils: string;
+  etapes?:
+    | {
+        dates: string;
+        titre: string;
+        texte: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -499,8 +530,10 @@ export interface TextesSelect<T extends boolean = true> {
   premierEcran?:
     | T
     | {
-        titre?: T;
-        texte?: T;
+        accueil?: T;
+        metier?: T;
+        accroche?: T;
+        suite?: T;
       };
   bertrand?:
     | T
@@ -525,6 +558,26 @@ export interface TextesSelect<T extends boolean = true> {
     | {
         titre?: T;
         texte?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "a-propos_select".
+ */
+export interface AProposSelect<T extends boolean = true> {
+  intro?: T;
+  suite?: T;
+  outils?: T;
+  etapes?:
+    | T
+    | {
+        dates?: T;
+        titre?: T;
+        texte?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

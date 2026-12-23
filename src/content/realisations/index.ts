@@ -4,11 +4,15 @@
  * marquée ne part pas en production.
  */
 export type Capture = {
+  /** Dans `public/`, ou à l'adresse du stockage quand la capture vient de l'administration. */
   fichier: string;
   alt: string;
   largeur: number;
   hauteur: number;
 };
+
+/** Courte démonstration filmée dans l'appli, sans son. */
+export type Video = { fichier: `/media/realisations/${string}.mp4`; affiche: Capture["fichier"]; alt: string };
 
 export type Format = "Site web" | "Appli à installer" | "Appli Android";
 
@@ -27,7 +31,10 @@ export type Realisation = {
   reponse: string;
   /** Absent quand le projet n'a pas d'adresse publique à montrer. */
   lien?: string;
-  captures: readonly [Capture, Capture, ...Capture[]];
+  captures: readonly [Capture, Capture];
+  /** Autres écrans, montrés seulement sur la fiche. */
+  galerie: readonly Capture[];
+  video?: Video;
 };
 
 const ordinateur = (nom: string, alt: string): Capture => ({
@@ -44,14 +51,20 @@ const telephone = (nom: string, alt: string): Capture => ({
   hauteur: 1688,
 });
 
+const video = (nom: string, alt: string): Video => ({
+  fichier: `/media/realisations/${nom}.mp4`,
+  affiche: `/media/realisations/${nom}-video.webp`,
+  alt,
+});
+
 /** « Projet personnel. Appli à installer et appli Android. » */
 export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "formats">): string {
   return `${cadre}. ${formats.join(" et ").replace(" et Appli", " et appli")}.`;
 }
 
 export const pageRealisations = {
-  titre: "Déjà construits",
-  texte: "Sept projets, conçus et développés par moi. La plupart s’essaient en un clic.",
+  titre: "Mes réalisations",
+  texte: "Des projets conçus et développés par moi. Plusieurs s’essaient en un clic.",
   description: "Sites et applis conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, tournoi de billard.",
   detail: "Voir le projet",
   pourQui: "Pour qui",
@@ -59,6 +72,10 @@ export const pageRealisations = {
   reponse: "Ce que ça fait",
   suivante: "Réalisation suivante",
   toutes: "Toutes les réalisations",
+  aussi: "Et aussi",
+  galerie: "D’autres écrans",
+  lire: "Lire la vidéo",
+  pause: "Mettre la vidéo en pause",
 } as const;
 
 export const realisations: readonly Realisation[] = [
@@ -77,6 +94,12 @@ export const realisations: readonly Realisation[] = [
       ordinateur("zenith-ordinateur", "Agenda de la semaine sur ordinateur, avec des tâches d’exemple"),
       telephone("zenith-telephone", "Écran du jour sur téléphone : la tâche à faire maintenant, puis les priorités"),
     ],
+    galerie: [
+      telephone("zenith-taches", "Liste des tâches, avec leur priorité et leur heure"),
+      telephone("zenith-focus", "Minuteur de concentration de 25 minutes, avec des ambiances sonores"),
+      telephone("zenith-agenda", "Semaine en cours sur téléphone, jour par jour"),
+    ],
+    video: video("zenith", "Zenith en action : la journée, la semaine, les tâches, puis le minuteur qui démarre"),
   },
   {
     slug: "modele-paysagiste",
@@ -91,6 +114,10 @@ export const realisations: readonly Realisation[] = [
     captures: [
       ordinateur("paysagiste-ordinateur", "Accueil du modèle de site de paysagiste sur ordinateur, avec le bouton « Demander un devis »"),
       telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
+    ],
+    galerie: [
+      ordinateur("paysagiste-services", "Page des services : création, entretien et arrosage"),
+      ordinateur("paysagiste-tarifs", "Page des formules, avec des prix d’exemple"),
     ],
   },
   {
@@ -107,6 +134,7 @@ export const realisations: readonly Realisation[] = [
       telephone("pointeuse-telephone", "Écran de pointage, avec le total du jour et le compteur de récupération"),
       telephone("pointeuse-historique", "Historique des heures, jour par jour"),
     ],
+    galerie: [telephone("pointeuse-statistiques", "Total de la semaine, compteur de récupération et calendrier des quatre dernières semaines")],
   },
   {
     slug: "budget",
@@ -123,6 +151,12 @@ export const realisations: readonly Realisation[] = [
       ordinateur("budget-ordinateur", "Vue du mois sur ordinateur, avec des montants fictifs"),
       telephone("budget-telephone", "Vue du mois sur téléphone, avec des montants fictifs"),
     ],
+    galerie: [
+      telephone("budget-operations", "Opérations du mois, rangées par catégorie"),
+      telephone("budget-plan", "Plan du mois : revenus, charges et fin de mois prévue"),
+      telephone("budget-patrimoine", "Vue du patrimoine, avec un montant fictif"),
+    ],
+    video: video("budget", "Budget en action : le montant restant flotte sur l’eau, puis les opérations et le plan du mois"),
   },
   {
     slug: "pool-master-one",
@@ -138,6 +172,11 @@ export const realisations: readonly Realisation[] = [
     captures: [
       ordinateur("pool-master-one-ordinateur", "Tournoi à huit joueurs fictifs sur ordinateur : matchs, tableau et classement"),
       telephone("pool-master-one-telephone", "Scoreur sur téléphone, un grand score par joueur"),
+    ],
+    galerie: [
+      telephone("pool-master-one-accueil", "Accueil : scoreur, chrono ou tournoi"),
+      telephone("pool-master-one-chrono", "Chrono de tir, lisible de loin"),
+      telephone("pool-master-one-tournoi", "Matchs d’un tournoi à huit joueurs fictifs"),
     ],
   },
   {
@@ -155,6 +194,11 @@ export const realisations: readonly Realisation[] = [
       ordinateur("pool-story-ordinateur", "Simulateur sur ordinateur : la casse et les trajectoires prévues en pointillés"),
       telephone("pool-story-telephone", "Le même simulateur sur téléphone, avec la force et l’effet à régler"),
     ],
+    galerie: [
+      telephone("pool-story-tutoriels", "Liste des leçons illustrées"),
+      telephone("pool-story-table", "Table libre, où placer les billes du doigt"),
+    ],
+    video: video("pool-story", "Pool Story en action : la casse est jouée et chaque bille suit sa trajectoire"),
   },
   {
     slug: "coupe-du-monde",
@@ -170,5 +214,96 @@ export const realisations: readonly Realisation[] = [
       telephone("coupe-du-monde-tableau", "Tableau de la phase finale sur téléphone"),
       telephone("coupe-du-monde-palmares", "Palmarès de la Coupe du Monde par nation"),
     ],
+    galerie: [telephone("coupe-du-monde-groupes", "Classements des groupes")],
+  },
+  {
+    slug: "suivi-de-devis",
+    resume: "Comparer les devis de ses travaux d’un coup d’œil.",
+    nom: "Suivi de devis",
+    type: "outil",
+    formats: ["Appli à installer"],
+    cadre: "Projet personnel",
+    pourQui: "Un particulier qui demande plusieurs devis pour des travaux.",
+    probleme: "Comparer des devis présentés chacun à leur façon, et ne pas oublier de relancer.",
+    reponse: "Les devis se rangent dans un tableau, avec les prix par poste, le budget à ne pas dépasser et les relances à faire.",
+    captures: [
+      ordinateur("suivi-devis-ordinateur", "Tableau de comparaison des devis sur ordinateur, avec des entreprises fictives"),
+      telephone("suivi-devis-telephone", "Le même tableau sur téléphone"),
+    ],
+    galerie: [telephone("suivi-devis-fiche", "Fiche d’un devis reçu, comparé au budget prévu")],
+  },
+  {
+    slug: "divvy",
+    resume: "Partager les dépenses d’un groupe sans se fâcher.",
+    nom: "Divvy",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Des amis en vacances, une colocation, une association.",
+    probleme: "Savoir qui a payé quoi, et qui doit combien à qui.",
+    reponse: "Chacun ajoute ses dépenses. L’appli calcule les équilibres et propose les remboursements à faire.",
+    captures: [
+      ordinateur("divvy-ordinateur", "Équilibres et remboursements d’un groupe fictif sur ordinateur"),
+      telephone("divvy-telephone", "Les mêmes équilibres sur téléphone"),
+    ],
+    galerie: [
+      telephone("divvy-membres", "Membres du groupe et montant payé par chacun"),
+      telephone("divvy-statistiques", "Dépenses par catégorie et par personne"),
+    ],
+  },
+  {
+    slug: "h8-timer",
+    resume: "Le chrono de tir, lisible du bout de la salle.",
+    nom: "H8 Timer",
+    type: "outil",
+    formats: ["Appli à installer"],
+    cadre: "Projet personnel",
+    pourQui: "Les joueurs et les arbitres de billard.",
+    probleme: "Voir le temps de jeu restant sans quitter la table des yeux.",
+    reponse: "Un compte à rebours en très grand, avec les réglages des formats de jeu, les prolongations et des alertes sonores.",
+    lien: "https://pooltimer.vercel.app",
+    captures: [
+      ordinateur("h8-timer-ordinateur", "Compte à rebours en grand sur ordinateur"),
+      telephone("h8-timer-telephone", "Le même chrono sur téléphone, avant de démarrer"),
+    ],
+    galerie: [telephone("h8-timer-reglages", "Réglages : joueurs, format de jeu, temps de base et prolongation")],
+  },
+  {
+    slug: "jobtrack",
+    resume: "Suivre ses candidatures et relancer au bon moment.",
+    nom: "JobTrack",
+    type: "outil",
+    formats: ["Appli à installer"],
+    cadre: "Projet personnel",
+    pourQui: "Toute personne qui cherche un emploi.",
+    probleme: "Se souvenir de chaque offre, de chaque envoi et de chaque relance.",
+    reponse: "L’accueil dit quoi faire aujourd’hui : les candidatures à envoyer, les entretiens à venir et les relances en retard.",
+    captures: [
+      ordinateur("jobtrack-ordinateur", "Liste des candidatures sur ordinateur, avec des entreprises fictives"),
+      telephone("jobtrack-telephone", "Accueil sur téléphone : ce qu’il y a à faire aujourd’hui"),
+    ],
+    galerie: [
+      telephone("jobtrack-liste", "Candidatures et leur avancement"),
+      telephone("jobtrack-relances", "Relances à faire, les plus en retard d’abord"),
+    ],
+  },
+  {
+    slug: "cv-target",
+    resume: "Un CV adapté à chaque offre.",
+    nom: "CV Target",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Toute personne qui postule à des offres différentes.",
+    probleme: "Réécrire son CV à chaque candidature prend du temps.",
+    reponse: "On remplit son parcours une fois. L’IA propose une version ciblée pour l’offre, à relire puis à exporter en PDF.",
+    captures: [
+      ordinateur("cv-target-ordinateur", "Accueil sur ordinateur : les quatre étapes, de la source à l’export"),
+      telephone("cv-target-telephone", "Le même accueil sur téléphone, avec un profil fictif"),
+    ],
+    galerie: [],
   },
 ];
+
+/** Montrées en grand : sur l'accueil et en tête de la page des réalisations. */
+export const vedettes = realisations.slice(0, 7);
