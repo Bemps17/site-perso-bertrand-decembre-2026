@@ -51,12 +51,16 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 
 | Lot | Travail | Rôle et modèle | Après | Terminé quand |
 |---|---|---|---|---|
-| 4.1 | Essai de Payload sur une branche, comparé à Sanity | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
-| 4.2 | Mise en place du CMS choisi, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | décision | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
+| 4.1 | Installer Payload sur une branche, choisir entre la version 3 et la 4 | integrateur, Sonnet | 2.6 | une réalisation se modifie depuis un téléphone ; poids, vitesse et sécurité notés |
+| 4.2 | Maquettes de l'administration : connexion, tableau de bord, liste, édition | conversation principale, Opus | 4.1 | Bertrand a choisi, captures à 390 et 1440 px |
+| 4.3 | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
+| 4.4 | Habiller l'administration selon la maquette | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
 
 Le lancement ne dépend pas de cette phase.
 
 ## Phase 5 : lancement
+
+Seulement si Bertrand est convaincu par le résultat. D'ici là, le site reste une version de test sur Vercel, en `noindex`.
 
 | Lot | Travail | Rôle et modèle | Après | Terminé quand |
 |---|---|---|---|---|
@@ -78,4 +82,5 @@ Démonstrations des outils à essayer sans compte, assistant IA, blog local, sui
 | Deux ou trois avis de clients | 2.4 |
 | Photo, ou refus | 2.5 |
 | Statut, SIRET, adresse légale, durée de conservation des demandes | 3.4 |
-| Nom de domaine, offre d'hébergement | 5.2 |
+| Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
+| Choix de la maquette d'administration | 4.4 |

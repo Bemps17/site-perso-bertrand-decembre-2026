@@ -13,6 +13,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 vérifie qu'elles fo
 | Animation | gsap + @gsap/react | 3.15 / 2.1 |
 | Validation | zod | 4.6 |
 | E-mail | Resend | 6.51 |
+| CMS (phase 4) | Payload | 3.97, compatible Next.js 16.4.5 et plus |
 | Mesure | posthog-js | à figer au lot 2.3 |
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
 | Hébergement | Vercel | voir `DECISIONS.md` |
@@ -33,7 +34,7 @@ public/media/       images et vidéos optimisées
 tests/              parcours Playwright
 ```
 
-Les pages lisent le contenu par les fonctions de `src/content/`. Au début elles renvoient des fichiers du dépôt ; plus tard, un CMS. Les pages ne changent pas.
+Les pages lisent le contenu par les fonctions de `src/content/`. Au début elles renvoient des fichiers du dépôt ; plus tard, Payload. Les pages ne changent pas.
 
 ## 3D
 

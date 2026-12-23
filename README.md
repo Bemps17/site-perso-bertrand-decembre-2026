@@ -13,6 +13,6 @@ Site qui présente et vend les services de Bertrand Fouquet, designer, intégrat
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technologies, dossiers, budgets de performance, sécurité |
 | [docs/SUIVI.md](docs/SUIVI.md) | Événements PostHog et indicateurs |
 | [docs/AGENTS.md](docs/AGENTS.md) | Quel agent et quel modèle pour quelle tâche |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Décisions prises, questions ouvertes, comparatif CMS |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Décisions prises, questions ouvertes, CMS |
 | [docs/AUDIT.md](docs/AUDIT.md) | Bilan des huit anciens dépôts |
 | [docs/SKILLS.md](docs/SKILLS.md) | Skills installés, origine, licence |

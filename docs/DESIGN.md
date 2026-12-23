@@ -69,6 +69,17 @@ Deux familles au plus. Le titre porte la personnalité : grand, serré, peu de m
 - Mouvement réduit : image fixe de l'aube déjà levée, aussi soignée que l'animation.
 - Vidéos : muettes, moins de 8 secondes, avec image d'attente, chargées à l'approche. Une boucle de plus de 5 secondes a un bouton pause.
 
+## Administration
+
+L'écran où Bertrand gère son site doit donner envie d'y aller, surtout au téléphone. Il reprend les couleurs et la typographie du site, sans la 3D : ici on travaille.
+
+- Le tableau de bord ouvre sur l'utile : nouvelles demandes de contact, puis « Ajouter une réalisation » et « Modifier un texte ».
+- Des mots français du quotidien dans le menu : Demandes, Réalisations, Textes, Tarifs, Images.
+- Champs regroupés par ce que le visiteur verra, réglages rares repliés.
+- Aperçu de la page à côté du formulaire sur ordinateur, à un geste sur téléphone.
+- Un seul bouton plein par écran : Publier.
+- Thèmes clair et sombre lisibles tous les deux.
+
 ## Contrôle avant livraison
 
 1. Sans le logo, reconnaît-on ce site parmi dix portfolios spatiaux ?

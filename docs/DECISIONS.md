@@ -13,7 +13,10 @@
 | 23/12/2026 | Tarifs masqués, révélés par un bouton « Voir mes tarifs » suivi comme signal de conversion | Bertrand |
 | 23/12/2026 | Grille de prix « ajustée », détaillée dans `PRODUIT.md` | Bertrand |
 | 23/12/2026 | Suivi des conversions avec PostHog | Bertrand |
-| 23/12/2026 | Hébergement Vercel, sans nom de domaine pour l'instant | Bertrand |
+| 23/12/2026 | Hébergement Vercel, sans nom de domaine : c'est une version de test, non commerciale | Bertrand |
+| 23/12/2026 | Nom de domaine et mise en service commerciale seulement si le résultat plaît à Bertrand | Bertrand |
+| 23/12/2026 | CMS : Payload, avec une administration redessinée | Bertrand |
+| 23/12/2026 | Dépôt public | Bertrand |
 
 ## Ouvertes
 
@@ -23,9 +26,7 @@
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Numéro WhatsApp à publier, délai de rappel | `[À FOURNIR]` | lot 2.1 en production |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
-| CMS | aucun au lancement, choix en phase 4 | lot 4.1 |
-| Nom de domaine | adresse Vercel, site en `noindex` | lancement |
-| Offre Vercel | gratuite pendant la construction | lancement |
+| Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
 | Photo de Bertrand | section prévue sans photo | lot 2.4 |
 
 ### Vercel et nom de domaine
@@ -34,9 +35,11 @@ L'offre gratuite de Vercel est réservée à un usage « personal or non-commerc
 
 Mieux vaut acheter le domaine avant d'ouvrir le site à Google : le référencement se construit alors directement sur la bonne adresse.
 
-## Comparatif CMS
+## CMS : Payload
 
-Bertrand veut gérer son site « à la WordPress ». Rien ne presse : le contenu passe par `src/content/`, donc le choix ne bloque aucun lot avant la phase 4.
+Choisi par Bertrand le 23 décembre 2026. Le comparatif est gardé pour mémoire.
+
+Bertrand veut gérer son site « à la WordPress ». Le contenu passe par `src/content/`, donc aucun lot n'attend le CMS avant la phase 4.
 
 | | Sanity | Payload | Back-office maison |
 |---|---|---|---|
@@ -50,4 +53,8 @@ Bertrand veut gérer son site « à la WordPress ». Rien ne presse : le contenu
 
 Sur l'inquiétude de Bertrand : un jeu de données public n'est pas une faille pour des textes déjà affichés sur le site. Il devient un problème si l'on y range des demandes de contact ou des documents clients. Règle quel que soit le choix : **aucune donnée de prospect dans un jeu de données public**. Prix et quotas : [Sanity](https://www.sanity.io/pricing), consultés le 23 décembre 2026.
 
-**Recommandation : Payload.** Il donne l'expérience voulue et garde les données chez Bertrand. À confirmer au lot 4.1 par un essai : compatibilité avec la version de Next.js, temps de démarrage sur Vercel, poids. Si l'essai déçoit, repli sur Sanity. Le back-office maison a plus de sens comme produit à vendre que pour gérer ce site.
+**Compatibilité.** Payload 3.97 accepte Next.js à partir de 16.4.5, donc notre version 16.5. Le lot 4.1 vérifie le reste en conditions réelles : temps de démarrage sur Vercel, poids, édition au téléphone.
+
+**Version.** La 4 est en bêta et refait toute l'administration ([annonce](https://payloadcms.com/posts/blog/payload-40-admin-ui-redesign-tanstack-mcp-and-more)). Si elle est stable au moment du lot 4.1, elle sert de base à l'habillage ; sinon, version 3.
+
+**Habillage.** Payload permet de changer les couleurs et les styles, et de remplacer le menu, le logo et le tableau de bord ([composants](https://payloadcms.com/docs/custom-components/root-components), [styles](https://payloadcms.com/docs/admin/customizing-css)). On reste sur ces points prévus par l'outil : modifier ses écrans en profondeur casserait à chaque mise à jour. Les principes sont dans `DESIGN.md`.

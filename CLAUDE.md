@@ -23,7 +23,7 @@ Lis seulement ce que ta tâche demande :
 2. **Rien d'inventé.** Aucun client, avis, chiffre, délai ou garantie sans source. Marque le manque `[À FOURNIR : …]` et liste-le dans la PR. Une PR avec ce marqueur dans une page visible ne part pas en production.
 3. **Peu de texte.** Français, vouvoiement, mots de tous les jours. Les plafonds sont dans `docs/PRODUIT.md`.
 4. **Textes hors des composants**, dans `src/content/`.
-5. **Dépôt destiné à être public.** Ni clé, ni `.env`, ni numéro privé, ni donnée de prospect, y compris dans les tests et les captures.
+5. **Dépôt public.** Ni clé, ni `.env`, ni numéro privé, ni donnée de prospect, y compris dans les tests et les captures.
 6. **Le site fonctionne sans la 3D.** Titre, textes et contact sont dans le HTML ; la 3D arrive ensuite.
 7. **`prefers-reduced-motion` est respecté** par chaque animation, et tout s'utilise au clavier.
 8. **Pas de nouvelle dépendance** hors de la liste de `docs/ARCHITECTURE.md` sans une ligne dans `docs/DECISIONS.md`.
