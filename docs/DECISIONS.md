@@ -21,6 +21,10 @@
 | 23/12/2026 | La règle CSP des scripts garde `'unsafe-inline'` : l'interdire oblige à recalculer chaque page à chaque visite, donc un site plus lent. À revoir avant d'afficher du contenu écrit par des visiteurs | Claude, lot 1.1 |
 | 23/12/2026 | Fusionner dans `main` ne publie rien : `vercel.json` coupe le déploiement automatique de `main`. Chaque autre branche a son aperçu. À rouvrir au lancement, avec l'accord écrit de Bertrand | Claude, lot 1.1 |
 | 23/12/2026 | TypeScript 6 et ESLint 9 : versions les plus récentes acceptées par les règles de Next.js 16.5 | Claude, lot 1.1 |
+| 23/12/2026 | Pilote de base `pg` : c'est celui de Payload, et il se teste sur un Postgres ordinaire. Les tables sont dans `db/*.sql` | Claude, lot 2.1 |
+| 23/12/2026 | E-mail envoyé par un simple appel à l'API de Resend, sans ajouter sa bibliothèque | Claude, lot 2.1 |
+| 23/12/2026 | Limite de 5 demandes par heure et par adresse IP. L'adresse n'est pas gardée, seulement une empreinte qui change chaque jour. Turnstile attendra de vrais abus | Claude, lot 2.1 |
+| 23/12/2026 | Sans numéro WhatsApp dans les réglages, le bouton WhatsApp ne s'affiche pas | Claude, lot 2.1 |
 | 23/12/2026 | Police : Archivo, montrée sur l'aperçu du socle | Bertrand, « ça me plaît bien » |
 | 23/12/2026 | Direction visuelle : « Lever de soleil », choisie après essai de deux prototypes | Bertrand |
 

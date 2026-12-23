@@ -1,3 +1,4 @@
+import { Contact } from "@/components/contact/contact";
 import { Logo } from "@/components/ui/logo";
 import { pageProvisoire } from "@/content/site";
 import { Scene } from "@/scene/scene";
@@ -11,6 +12,9 @@ export default function Accueil() {
         <h1 className="titre">{pageProvisoire.titre}</h1>
         <p className="mt-6 text-xl md:text-2xl">{pageProvisoire.texte}</p>
         <p className="mt-2 text-lg text-brume">{pageProvisoire.etat}</p>
+        <div className="mt-8">
+          <Contact emplacement="hero" />
+        </div>
       </div>
     </main>
   );

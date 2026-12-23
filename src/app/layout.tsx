@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   robots: { index: INDEXABLE, follow: INDEXABLE },
 };
 
-export const viewport: Viewport = { themeColor: "#07060d" };
+// Le clavier du téléphone réduit la page : la fenêtre de contact reste au-dessus de lui.
+export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "resizes-content" };
 
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (

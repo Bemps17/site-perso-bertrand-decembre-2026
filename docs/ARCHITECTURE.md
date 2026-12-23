@@ -11,9 +11,9 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Styles | Tailwind CSS | 4.3 |
 | 3D | three + @react-three/fiber | 0.188 / 9.8 |
 | Animation | gsap + @gsap/react | 3.15 / 2.1 |
-| Validation | zod | 4.6 |
-| E-mail | Resend | 6.51 |
-| Base de données | Neon Postgres, projet neuf à Francfort | géré par Neon |
+| Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
+| E-mail | Resend, par son API | sans bibliothèque |
+| Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
 | CMS (phase 4) | Payload | 3.97, compatible Next.js 16.4.5 et plus |
 | Mesure | posthog-js | à figer au lot 2.3 |
 | Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
