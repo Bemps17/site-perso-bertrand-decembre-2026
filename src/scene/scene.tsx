@@ -19,7 +19,8 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
 /**
  * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
  * `?niveau=complet|allege|fixe` impose un niveau, `&arret` montre l'état final,
- * `?mesures` affiche la fluidité, pour les essais sur un vrai téléphone.
+ * `?mesures` affiche la fluidité en haut à droite. Le compteur est toujours là sur
+ * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
  */
 export function Scene() {
   const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0 });
@@ -36,7 +37,7 @@ export function Scene() {
         niveau: estNiveau(demande) ? demande : choisirNiveau(lireIndices()),
         arret: parametres.has("arret"),
         force: demande !== null,
-        mesures: parametres.has("mesures"),
+        mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
       });
     });
     const arreter = suivreGestes(gestes.current);
@@ -74,10 +75,20 @@ export function Scene() {
         )}
       </div>
       {reglage?.mesures && (
-        <p className="fixed inset-x-0 bottom-0 bg-nuit/80 px-5 py-2 text-sm text-brume">
-          Affichage : {noms[reglage.niveau]}
-          {reglage.niveau !== "fixe" && mesure && `, ${mesure.images} images par seconde, résolution ${mesure.resolution.toFixed(2)}`}
-        </p>
+        <div className="fixed top-4 right-4 z-50 rounded-lg bg-nuit/90 px-4 py-2 text-right text-lune" data-compteur>
+          <p className="text-4xl font-bold tabular-nums">
+            {reglage.niveau === "fixe" ? "Fixe" : (mesure?.images ?? "…")}
+          </p>
+          <p className="text-sm text-brume">
+            {reglage.niveau === "fixe" ? "image sans 3D" : "images par seconde"}
+          </p>
+          {reglage.niveau !== "fixe" && (
+            <p className="text-sm text-brume">
+              {noms[reglage.niveau]}
+              {mesure && `, résolution ${mesure.resolution.toFixed(2)}`}
+            </p>
+          )}
+        </div>
       )}
     </>
   );
