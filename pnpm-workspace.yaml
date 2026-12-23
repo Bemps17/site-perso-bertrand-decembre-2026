@@ -1,3 +1,7 @@
 onlyBuiltDependencies:
   - sharp
   - esbuild
+# Failles corrigées en amont, pas encore reprises par les dépendances de Payload. À retirer quand `pnpm audit` passe sans.
+overrides:
+  "monaco-editor>dompurify": ^3.5.2
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0
