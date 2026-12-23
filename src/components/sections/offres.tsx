@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { offres } from "@/content/accueil";
 
 export function Offres() {
@@ -14,6 +15,9 @@ export function Offres() {
                 <li key={exemple}>{exemple}</li>
               ))}
             </ul>
+            <Link href={offre.page.href} className="bouton-verre mt-8">
+              {offre.page.texte}
+            </Link>
           </div>
         ))}
       </div>

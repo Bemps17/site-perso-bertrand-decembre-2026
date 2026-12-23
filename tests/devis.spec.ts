@@ -3,8 +3,7 @@ import { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
 import { devis, echeances, erreursDevis, typesProjet } from "../src/content/devis";
 
-const base = new Pool({ connectionString: process.env.DATABASE_URL });
-test.afterAll(() => base.end());
+const base = new Pool({ connectionString: process.env.DATABASE_URL, allowExitOnIdle: true });
 
 /** Une adresse et un e-mail fictifs par test, pour ne pas partager la limite d'envoi. */
 const visiteur = () => {

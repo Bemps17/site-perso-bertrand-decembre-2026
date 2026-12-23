@@ -10,6 +10,8 @@ export const navigation = {
   accueil: "Bertrand Fouquet, accueil",
   contact: "Contact rapide",
   liens: [
+    { href: "/sites-web", texte: "Sites" },
+    { href: "/outils-sur-mesure", texte: "Applis" },
     { href: "/realisations", texte: "Réalisations" },
     { href: "/devis", texte: "Devis" },
   ],

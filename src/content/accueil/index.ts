@@ -18,11 +18,13 @@ export const offres = {
     {
       besoin: "« Il me faut un site. »",
       reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
+      page: { href: "/sites-web", texte: "Les sites web" },
       exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
     },
     {
       besoin: "« On perd du temps avec nos papiers. »",
       reponse: "Une petite appli faite pour votre façon de travailler, sur téléphone et ordinateur.",
+      page: { href: "/outils-sur-mesure", texte: "Les applis sur mesure" },
       exemples: ["Pointage des heures", "Suivi des clients et des devis", "Tâches répétitives automatisées"],
     },
   ],

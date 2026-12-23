@@ -3,23 +3,32 @@ import type { ReactNode } from "react";
 import { Contact } from "@/components/contact/contact";
 import { Tarifs } from "@/components/tarifs/tarifs";
 import { questions } from "@/content/accueil";
-import { tarifs } from "@/content/tarifs";
+import { tarifs, type TypeOffre } from "@/content/tarifs";
+import type { Emplacement } from "@/lib/contact/valeurs";
 
-export function Questions() {
+type Props = {
+  liste: readonly { question: string; reponse: string }[];
+  emplacement: Emplacement;
+  /** Limite les prix à une seule offre. */
+  pour?: TypeOffre;
+};
+
+/** Le prix d'abord, puis les questions de la page. */
+export function Questions({ liste, emplacement, pour }: Props) {
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{questions.titre}</h2>
       <div className="mt-10 max-w-3xl divide-y divide-white/15 border-y border-white/15">
         <Question question={questions.tarifs.question} ouverte>
           <p>{questions.tarifs.reponse}</p>
-          <Tarifs emplacement="faq">
+          <Tarifs emplacement={emplacement} pour={pour}>
             <Contact emplacement="tarifs" />
             <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center font-semibold underline decoration-aube underline-offset-4">
               {tarifs.devis}
             </Link>
           </Tarifs>
         </Question>
-        {questions.liste.map((q) => (
+        {liste.map((q) => (
           <Question key={q.question} question={q.question}>
             <p>{q.reponse}</p>
           </Question>

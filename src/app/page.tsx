@@ -6,7 +6,7 @@ import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
-import { fin, premierEcran } from "@/content/accueil";
+import { fin, premierEcran, questions } from "@/content/accueil";
 import { Scene } from "@/scene/scene";
 
 export default function Accueil() {
@@ -30,7 +30,7 @@ export default function Accueil() {
         <Offres />
         <Deroule />
         <Bertrand />
-        <Questions />
+        <Questions liste={questions.liste} emplacement="faq" />
         <section className="flex min-h-svh flex-col px-5 pt-[18svh] pb-6 md:px-12">
           <h2 className="titre max-w-[11ch]">{fin.titre}</h2>
           <p className="mt-6 text-xl md:text-2xl">{fin.texte}</p>

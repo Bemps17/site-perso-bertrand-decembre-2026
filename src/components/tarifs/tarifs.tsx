@@ -1,14 +1,20 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { tarifs } from "@/content/tarifs";
+import { tarifs, type TypeOffre } from "@/content/tarifs";
 import type { Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
 
-/** Les prix ne s'affichent qu'après un clic, sans rien demander. `children` : les portes de contact. */
-export function Tarifs({ emplacement, children }: { emplacement: Emplacement; children: ReactNode }) {
+type Props = { emplacement: Emplacement; pour?: TypeOffre; children: ReactNode };
+
+/**
+ * Les prix ne s'affichent qu'après un clic, sans rien demander.
+ * `pour` : les prix d'une seule offre, options comprises. `children` : les portes de contact.
+ */
+export function Tarifs({ emplacement, pour, children }: Props) {
   const id = useId();
   const [ouvert, setOuvert] = useState(false);
+  const options = tarifs.options.filter((t) => t.pour === pour);
 
   return (
     <>
@@ -25,20 +31,32 @@ export function Tarifs({ emplacement, children }: { emplacement: Emplacement; ch
         {ouvert ? tarifs.fermer : tarifs.bouton}
       </button>
       <div id={id} hidden={!ouvert}>
-        <dl className="mt-6 divide-y divide-white/10">
-          {tarifs.liste.map((t) => (
-            <div key={t.nom} className="flex items-baseline justify-between gap-6 py-3">
-              <dt>{t.nom}</dt>
-              <dd className="shrink-0 text-xl font-semibold tabular-nums">{t.prix}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-4">{tarifs.options}</p>
+        <Prix liste={tarifs.liste.filter((t) => !pour || t.pour === pour)} />
+        {options.length > 0 && (
+          <>
+            <h3 className="mt-8 font-semibold">{tarifs.titreOptions}</h3>
+            <Prix liste={options} />
+          </>
+        )}
+        {!pour && <p className="mt-4">{tarifs.resumeOptions}</p>}
         <p className="mt-3 text-base text-brume">
           {tarifs.aPart} {tarifs.tva}
         </p>
         <div className="mt-6">{children}</div>
       </div>
     </>
+  );
+}
+
+function Prix({ liste }: { liste: typeof tarifs.liste }) {
+  return (
+    <dl className="mt-4 divide-y divide-white/10">
+      {liste.map((t) => (
+        <div key={t.nom} className="flex items-baseline justify-between gap-6 py-3">
+          <dt>{t.nom}</dt>
+          <dd className="shrink-0 text-xl font-semibold tabular-nums">{t.prix}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

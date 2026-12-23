@@ -17,7 +17,7 @@ test("les tarifs sont cachés, puis révélés et comptés une fois", async ({ p
   const recus = await ecouter(page);
   await page.goto("/?niveau=fixe");
   await expect.poll(recus).toEqual([{ nom: "scene_niveau", proprietes: { niveau: "fixe", raison: "impose" } }]);
-  const prix = page.getByText(tarifs.liste[0].prix, { exact: true });
+  const prix = page.getByText(tarifs.liste[0]!.prix, { exact: true });
   await expect(prix).toBeHidden();
   await page.getByRole("button", { name: tarifs.bouton }).click();
   await expect(prix).toBeVisible();
