@@ -13,6 +13,7 @@ export const travaux = {
   precedent: "Réalisation précédente",
   suivant: "Réalisation suivante",
   ouvrir: "L’essayer",
+  toutes: "Toutes mes réalisations",
 } as const;
 
 export const offres = {
@@ -48,6 +49,7 @@ export const bertrand = {
   titre: "Une seule personne au bout du fil",
   texte:
     "J’ai passé plus de dix ans au contact des clients avant de créer des sites. Aujourd’hui, des agents IA écrivent une grande partie du code sous ma direction. Je conçois, je relis, je teste, et c’est moi qui réponds du résultat.",
+  page: { href: "/a-propos", texte: "Qui je suis" },
 } as const;
 
 export const questions = {

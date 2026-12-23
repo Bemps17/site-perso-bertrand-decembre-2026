@@ -18,5 +18,6 @@ export const EMPLACEMENTS = [
   "tarifs",
   "fin_page",
   "devis",
+  "a_propos",
 ] as const;
 export type Emplacement = (typeof EMPLACEMENTS)[number];

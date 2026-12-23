@@ -16,13 +16,13 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
   const fermer = () => fenetre.current?.close();
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label={navigation.ouvrir}
         aria-haspopup="dialog"
         onClick={() => fenetre.current?.showModal()}
-        className="-mr-2 grid size-12 place-items-center"
+        className="-mr-3 grid size-12 place-items-center"
       >
         <Icone nom="menu" className="size-7" />
       </button>

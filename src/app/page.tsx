@@ -5,11 +5,17 @@ import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
 import { fin, premierEcran, questions } from "@/content/accueil";
+import { DonneesStructurees } from "@/components/page/donnees-structurees";
+import { site } from "@/content/site";
+import { donneesSite, metadonnees } from "@/lib/seo";
 import { Scene } from "@/scene/scene";
+
+export const metadata = metadonnees({ titre: site.titre, description: site.description, chemin: "/" });
 
 export default function Accueil() {
   return (
     <>
+      <DonneesStructurees donnees={donneesSite} />
       <Scene />
       <main className="overflow-x-clip">
         <section className="flex min-h-svh flex-col px-5 pt-24 pb-6 md:px-12 md:pt-32">

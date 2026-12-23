@@ -4,9 +4,12 @@ import { notFound } from "next/navigation";
 import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
+import { Galerie } from "@/components/realisations/galerie";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { VueRealisation } from "@/components/realisations/vue-realisation";
 import { pageRealisations as textes, presentation, realisations } from "@/content/realisations";
+import { DonneesStructurees } from "@/components/page/donnees-structurees";
+import { filAriane, metadonnees } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,13 +29,19 @@ async function trouver(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { fiche } = await trouver(params);
-  return { title: fiche.nom, description: `${fiche.resume} ${fiche.reponse}` };
+  return metadonnees({ titre: fiche.nom, description: `${fiche.resume} ${fiche.reponse}`, chemin: `/realisations/${fiche.slug}` });
 }
 
 export default async function FicheRealisation({ params }: Props) {
   const { fiche, suivante } = await trouver(params);
   return (
     <PageSimple>
+      <DonneesStructurees
+        donnees={filAriane([
+          { nom: textes.titre, chemin: "/realisations" },
+          { nom: fiche.nom, chemin: `/realisations/${fiche.slug}` },
+        ])}
+      />
       <VueRealisation slug={fiche.slug} />
       <article>
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
@@ -54,6 +63,7 @@ export default async function FicheRealisation({ params }: Props) {
             </div>
           ))}
         </dl>
+        <Galerie galerie={fiche.galerie} video={fiche.video} />
       </article>
       <nav aria-label={textes.toutes} className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
         <Link href={`/realisations/${suivante.slug}`} className="group text-brume">

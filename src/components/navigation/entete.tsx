@@ -27,7 +27,7 @@ export function Entete({ whatsapp }: { whatsapp?: string }) {
         <span className="text-lg font-bold max-md:hidden">{site.nom}</span>
       </Link>
       <div className="ml-auto flex items-center gap-1 md:gap-2">
-        <nav aria-label={navigation.nom} className="max-md:hidden">
+        <nav aria-label={navigation.nom} className="max-lg:hidden">
           <ul className="flex gap-1">
             {navigation.liens.map(({ href, texte, icone }) => (
               <li key={href}>

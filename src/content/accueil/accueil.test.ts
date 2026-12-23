@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { realisations } from "@/content/realisations";
+import { vedettes } from "@/content/realisations";
 import * as accueil from ".";
 
 function mots(valeur: unknown): number {
@@ -9,7 +9,7 @@ function mots(valeur: unknown): number {
 
 test.each([
   ["premier écran", accueil.premierEcran, 30],
-  ["réalisations", [accueil.travaux.titre, realisations.map((r) => r.resume)], 60],
+  ["réalisations", [accueil.travaux.titre, vedettes.map((r) => r.resume)], 60],
   ["offres", accueil.offres, 80],
   ["déroulé", accueil.deroule, 60],
   ["Bertrand", accueil.bertrand, 60],

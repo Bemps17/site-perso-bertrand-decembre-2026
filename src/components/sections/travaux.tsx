@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { travaux } from "@/content/accueil";
-import { presentation, realisations } from "@/content/realisations";
+import { presentation, vedettes } from "@/content/realisations";
 import { LienDemo } from "@/components/realisations/lien-demo";
+import { Icone } from "@/components/ui/icone";
 import { Orbite } from "./orbite";
 
 /** Les réalisations défilent sur une orbite : l'écran du milieu fait face, les autres tournent. */
@@ -10,7 +11,7 @@ export function Travaux() {
   return (
     <section className="py-24 md:py-36" aria-labelledby="travaux">
       <Orbite titre={travaux.titre}>
-        {realisations.map((r) => (
+        {vedettes.map((r) => (
           <li key={r.slug} className="ecran relative w-(--ecran-l) shrink-0 snap-center">
             <Ecrans {...r} />
             <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -28,6 +29,12 @@ export function Travaux() {
           </li>
         ))}
       </Orbite>
+      <div className="mt-4 px-5 text-center md:px-12">
+        <Link href="/realisations" className="bouton-verre">
+          {travaux.toutes}
+          <Icone nom="avancer" />
+        </Link>
+      </div>
     </section>
   );
 }

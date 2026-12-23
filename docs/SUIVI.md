@@ -34,7 +34,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **A
 | `demo_ouverte` | lien vers un outil en ligne | `slug` |
 | `scene_niveau` | à l'arrivée, puis si la 3D est abandonnée en route | `niveau` : complet, allege, fixe ; `raison` |
 
-`emplacement` : `hero`, `entete`, `menu`, `offre`, `realisation`, `faq`, `tarifs`, `fin_page`.
+`emplacement` : `hero`, `entete`, `menu`, `offre`, `realisation`, `faq`, `tarifs`, `fin_page`, `devis`, `a_propos`.
 
 ## Tableaux
 
