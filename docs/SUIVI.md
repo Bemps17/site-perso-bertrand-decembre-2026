@@ -2,7 +2,15 @@
 
 PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 million d'événements, 5 000 enregistrements de session, 1 million de requêtes pour les tests A/B, sans carte bancaire ([tarifs](https://posthog.com/pricing), consultés le 23 décembre 2026). Ces quotas sont partagés entre les projets d'un même compte. Un second outil alourdirait la page sans répondre à une question nouvelle.
 
-À faire : créer un projet PostHog séparé de celui de novembre, hébergé en Europe.
+L'offre gratuite ne permet qu'un projet, déjà pris par le site de novembre (hébergé en Europe). Le nouveau site envoie donc ses événements dans ce même projet, avec la propriété `site = decembre-2026` : **chaque tableau du nouveau site filtre dessus**.
+
+## Mise en route
+
+La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **Au lancement**, la mettre dans Vercel pour la production seulement : la clé publique est dans PostHog, réglages du projet. Le mode sans cookie y est déjà activé.
+
+## Comment ça marche
+
+`mesurer()` signale un événement dans la page. `src/lib/mesure/envoi.ts` le garde, charge PostHog une fois la page prête, puis transmet. Tout passe par `/ingest`, sur l'adresse du site. Coupés : clics automatiques, enregistrements de session, tests A/B, scripts venus d'ailleurs. Mesurés sans rien faire : pages vues, départs, vitesse (Web Vitals).
 
 ## L'indicateur principal
 
@@ -15,7 +23,7 @@ PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 milli
 | Événement | Quand | Propriétés |
 |---|---|---|
 | `contact_ouvert` | une porte s'ouvre | `porte` : rappel, devis ; `emplacement` |
-| `tarifs_ouverts` | clic sur « Voir mes tarifs » | `emplacement`, `offre` |
+| `tarifs_ouverts` | clic sur « Voir mes tarifs » | `emplacement` |
 | `rappel_commence` | premier caractère saisi | `emplacement` |
 | `rappel_envoye` | confirmé par le serveur | `emplacement`, `creneau_choisi` (oui/non) |
 | `whatsapp_clique` | clic | `emplacement` |
@@ -24,7 +32,7 @@ PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 milli
 | `contact_echec` | envoi raté | `porte`, `raison` (code) |
 | `realisation_vue` | fiche ouverte | `slug` |
 | `demo_ouverte` | lien vers un outil en ligne | `slug` |
-| `scene_niveau` | une fois par visite | `niveau` : complet, allege, fixe ; `raison` |
+| `scene_niveau` | à l'arrivée, puis si la 3D est abandonnée en route | `niveau` : complet, allege, fixe ; `raison` |
 
 `emplacement` : `hero`, `barre_mobile`, `menu`, `offre`, `realisation`, `faq`, `tarifs`, `fin_page`.
 
@@ -39,8 +47,8 @@ PostHog reste l'outil du projet. Son offre gratuite comprend chaque mois 1 milli
 ## Vie privée
 
 - Mode sans cookie, comme en novembre. Les enregistrements de session restent coupés tant que le consentement n'est pas traité : c'est une question juridique, pas un réglage.
-- Aucune donnée personnelle dans un événement. Un test automatique refuse les valeurs qui ressemblent à un e-mail ou un numéro.
-- Mesure active seulement en production.
+- Aucune donnée personnelle dans un événement. `confidentialite.ts` retire ce qui ressemble à un e-mail ou un numéro, même dans l'adresse de la page, et `tests/mesure.spec.ts` le vérifie sur ce qui part vraiment.
+- Mesure active seulement en production : les aperçus n'ont pas la clé.
 
 ## Tests A/B
 

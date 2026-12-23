@@ -8,10 +8,15 @@ export type Indices = {
   memoireGo: number | undefined;
 };
 
-export function choisirNiveau(i: Indices): Niveau {
-  if (i.mouvementReduit || i.economie || !i.webgl2) return "fixe";
-  if (i.tactile || (i.memoireGo !== undefined && i.memoireGo <= 4)) return "allege";
-  return "complet";
+export type Choix = { niveau: Niveau; raison: string };
+
+export function choisirNiveau(i: Indices): Choix {
+  if (i.mouvementReduit) return { niveau: "fixe", raison: "mouvement_reduit" };
+  if (i.economie) return { niveau: "fixe", raison: "economie_donnees" };
+  if (!i.webgl2) return { niveau: "fixe", raison: "sans_webgl2" };
+  if (i.tactile) return { niveau: "allege", raison: "tactile" };
+  if (i.memoireGo !== undefined && i.memoireGo <= 4) return { niveau: "allege", raison: "peu_de_memoire" };
+  return { niveau: "complet", raison: "par_defaut" };
 }
 
 /** Lit l'appareil. À appeler dans le navigateur, avant de télécharger three. */

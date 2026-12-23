@@ -16,13 +16,14 @@ async function ecouter(page: Page) {
 test("les tarifs sont cachés, puis révélés et comptés une fois", async ({ page }) => {
   const recus = await ecouter(page);
   await page.goto("/?niveau=fixe");
+  await expect.poll(recus).toEqual([{ nom: "scene_niveau", proprietes: { niveau: "fixe", raison: "impose" } }]);
   const prix = page.getByText(tarifs.liste[0].prix, { exact: true });
   await expect(prix).toBeHidden();
   await page.getByRole("button", { name: tarifs.bouton }).click();
   await expect(prix).toBeVisible();
   await page.getByRole("button", { name: tarifs.fermer }).click();
   await expect(prix).toBeHidden();
-  expect(await recus()).toEqual([{ nom: "tarifs_ouverts", proprietes: { emplacement: "faq" } }]);
+  expect((await recus()).slice(1)).toEqual([{ nom: "tarifs_ouverts", proprietes: { emplacement: "faq" } }]);
 });
 
 test("jamais deux boutons « Être rappelé » à l'écran en même temps", async ({ page }) => {
