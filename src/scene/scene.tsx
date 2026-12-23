@@ -23,7 +23,9 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
  * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
  */
 export function Scene() {
-  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0 });
+  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0 });
+  const cadre = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
   const [reglage, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
   const [prete, setPrete] = useState(false);
   const [mesure, setMesure] = useState<{ images: number; resolution: number }>();
@@ -40,7 +42,10 @@ export function Scene() {
         mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
       });
     });
-    const arreter = suivreGestes(gestes.current);
+    const arreter = suivreGestes(gestes.current, (presence) => {
+      cadre.current?.style.setProperty("opacity", presence.toFixed(3));
+      setVisible(presence > 0);
+    });
     return () => {
       cancelAnimationFrame(attente);
       arreter();
@@ -55,7 +60,7 @@ export function Scene() {
   const niveau = reglage?.niveau;
   return (
     <>
-      <div className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete}>
+      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete}>
         {niveau === "fixe" && <ImageFixe />}
         <noscript>
           <ImageFixe />
@@ -66,6 +71,7 @@ export function Scene() {
               niveau={niveau}
               gestes={gestes}
               arret={reglage.arret}
+              visible={visible}
               adapter={!reglage.force}
               onPrete={onPrete}
               onAbandon={onAbandon}
@@ -75,7 +81,7 @@ export function Scene() {
         )}
       </div>
       {reglage?.mesures && (
-        <div className="fixed top-4 right-4 z-50 rounded-lg bg-nuit/90 px-4 py-2 text-right text-lune" data-compteur>
+        <div className="fixed top-4 right-4 z-50 md:top-28 rounded-lg bg-nuit/90 px-4 py-2 text-right text-lune" data-compteur>
           <p className="text-4xl font-bold tabular-nums">
             {reglage.niveau === "fixe" ? "Fixe" : (mesure?.images ?? "…")}
           </p>

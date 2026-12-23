@@ -101,7 +101,7 @@ Le blog et l'assistant IA du site de novembre attendent l'après-lancement.
 
 ## Preuves
 
-Sept projets, choisis par Bertrand, dans `src/content/realisations`. L'accueil en montre trois ou quatre, la page les montre tous. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
+Sept projets, choisis par Bertrand, dans `src/content/realisations`. L'accueil les fait défiler ; la page leur donnera chacun une fiche. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
 
 ## Ton
 

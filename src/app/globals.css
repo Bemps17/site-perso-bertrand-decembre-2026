@@ -3,6 +3,9 @@
 @theme {
   /* Seules ces couleurs existent : la palette de Tailwind est retirée. */
   --color-*: initial;
+  /* Seulement pour les voiles et les filets translucides. */
+  --color-white: #fff;
+  --color-black: #000;
   --color-nuit: #07060d;
   --color-ombre: #0f0e13;
   --color-aube: #ff9a0a;
@@ -12,7 +15,7 @@
 
   --font-sans: var(--police-archivo), system-ui, sans-serif;
 
-  --text-titre: clamp(2.75rem, 11.5vw, 8.5rem);
+  --text-titre: clamp(2.75rem, min(11.5vw, 13svh), 6.5rem);
   --text-titre--line-height: 0.98;
   --text-titre--letter-spacing: -0.02em;
 }
@@ -112,7 +115,7 @@
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
     inset 0 1px 1px rgb(255 255 255 / 0.4),
     inset 0 -12px 24px -16px rgb(255 255 255 / 0.18),
-    0 24px 60px rgb(0 0 0 / 0.6);
+    0 6px 20px rgb(0 0 0 / 0.5);
   @supports not (backdrop-filter: blur(1px)) {
     background: var(--color-ombre);
   }
@@ -129,6 +132,66 @@
     @starting-style {
       translate: 0 2rem;
       opacity: 0;
+    }
+  }
+}
+
+/* Titres de section : la même voix que le titre, plus basse. */
+@utility titre-section {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+
+/* Réalisations en orbite : chaque écran tourne selon sa place dans la liste. */
+@utility orbite {
+  --ecran-l: min(84vw, 62rem, 100svh);
+  padding-inline: calc(50vw - var(--ecran-l) / 2);
+  scrollbar-width: none;
+}
+
+@utility ecran {
+  view-timeline: --ecran inline;
+  @media (prefers-reduced-motion: no-preference) {
+    & .ecrans {
+      animation: orbite linear both;
+      animation-timeline: --ecran;
+    }
+  }
+}
+
+@keyframes orbite {
+  from {
+    transform: perspective(70rem) translateZ(-12rem) rotateY(-42deg);
+  }
+  50% {
+    transform: perspective(70rem);
+  }
+  to {
+    transform: perspective(70rem) translateZ(-12rem) rotateY(42deg);
+  }
+}
+
+/* La ligne qui relie les étapes : verticale sur téléphone, horizontale ensuite. */
+@utility lever-etapes {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(var(--sens, to bottom), rgb(255 255 255 / 0.12), var(--color-aube) 80%, var(--color-halo));
+  }
+  @media (min-width: 48rem) {
+    --sens: to right;
+    &::before {
+      inset: 0 0 auto 0;
+      width: auto;
+      height: 3px;
     }
   }
 }

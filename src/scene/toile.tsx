@@ -12,6 +12,8 @@ type Props = {
   niveau: Exclude<Niveau, "fixe">;
   gestes: RefObject<Gestes>;
   arret: boolean;
+  /** Faux quand le décor est effacé derrière les textes : plus rien n'est dessiné. */
+  visible: boolean;
   adapter: boolean;
   onPrete: () => void;
   onAbandon: () => void;
@@ -22,12 +24,13 @@ const DUREE_MESURE = 2;
 
 /** Mesure la fluidité et baisse la résolution si besoin. Ne remonte jamais. */
 function Surveillant({
+  pause,
   adapter,
   onPrete,
   onAbandon,
   onMesure,
   onResolution,
-}: Omit<Props, "niveau" | "gestes" | "arret"> & { onResolution: (resolution: number) => void }) {
+}: Omit<Props, "niveau" | "gestes" | "arret" | "visible"> & { pause: boolean; onResolution: (resolution: number) => void }) {
   const gl = useThree((s) => s.gl);
   const suivi = useRef({ images: 0, debut: 0, pret: false, chauffe: true });
 
@@ -42,13 +45,16 @@ function Surveillant({
     };
     toile.addEventListener("webglcontextlost", perdu);
     document.addEventListener("visibilitychange", revenir);
-    document.addEventListener("toggle", revenir, true);
     return () => {
       toile.removeEventListener("webglcontextlost", perdu);
       document.removeEventListener("visibilitychange", revenir);
-      document.removeEventListener("toggle", revenir, true);
     };
   }, [gl, onAbandon]);
+
+  // Une pause ne compte pas comme une lenteur.
+  useEffect(() => {
+    suivi.current.debut = 0;
+  }, [pause]);
 
   useFrame(() => {
     const s = suivi.current;
@@ -83,14 +89,15 @@ function Surveillant({
   return null;
 }
 
-export default function Toile({ niveau, gestes, arret, ...suivi }: Props) {
+export default function Toile({ niveau, gestes, arret, visible, ...suivi }: Props) {
   const complet = niveau === "complet";
   const [resolution, setResolution] = useState(() => Math.min(devicePixelRatio, complet ? 2 : 1.5));
-  const [pause, setPause] = useState(false);
+  const [fenetre, setFenetre] = useState(false);
+  const pause = fenetre || !visible;
 
   // Une fenêtre en verre recalcule son flou à chaque image : le décor s'arrête derrière elle.
   useEffect(() => {
-    const suivre = () => setPause(document.querySelector("dialog[open]") !== null);
+    const suivre = () => setFenetre(document.querySelector("dialog[open]") !== null);
     document.addEventListener("toggle", suivre, true);
     return () => document.removeEventListener("toggle", suivre, true);
   }, []);
@@ -105,7 +112,7 @@ export default function Toile({ niveau, gestes, arret, ...suivi }: Props) {
       resize={{ scroll: false }}
     >
       <Aube niveau={niveau} gestes={gestes} arret={arret} />
-      <Surveillant {...suivi} onResolution={setResolution} />
+      <Surveillant {...suivi} pause={pause} onResolution={setResolution} />
     </Canvas>
   );
 }

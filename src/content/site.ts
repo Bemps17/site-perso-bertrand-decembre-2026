@@ -5,12 +5,6 @@ export const site = {
   description: "Sites web et outils sur mesure, à La Rochelle.",
 } as const;
 
-export const pageProvisoire = {
-  titre: "Bertrand Fouquet",
-  texte: "Designer et développeur web à La Rochelle.",
-  etat: "Le nouveau site est en construction.",
-} as const;
-
 export const pageIntrouvable = {
   titre: "Page introuvable",
   texte: "Cette adresse ne mène nulle part.",

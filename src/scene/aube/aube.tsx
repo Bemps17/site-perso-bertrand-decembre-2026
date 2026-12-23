@@ -42,7 +42,7 @@ export default function Aube({ niveau, gestes, arret }: ProprietesScene) {
   useEffect(() => () => matiere.dispose(), [matiere]);
   const gl = useThree((s) => s.gl);
   const maillage = useRef<Mesh<BufferGeometry, ShaderMaterial>>(null);
-  const etat = useRef({ temps: arret ? DUREE_LEVER : 0, x: 0, y: 0, defilement: 0 });
+  const etat = useRef({ temps: arret ? DUREE_LEVER : 0, x: 0, y: 0, defilement: 0, fin: 0 });
 
   useFrame((_, brut) => {
     const delta = Math.min(brut, 0.1);
@@ -51,7 +51,9 @@ export default function Aube({ niveau, gestes, arret }: ProprietesScene) {
     e.temps += arret ? 0 : delta;
     e.x = amortir(e.x, g.x, 2.5, delta);
     e.y = amortir(e.y, g.y, 2.5, delta);
-    e.defilement = amortir(e.defilement, g.defilement, 5, delta);
+    // En bas de page, la caméra redescend au premier plan et le soleil se couche.
+    e.fin = amortir(e.fin, g.fin, 5, delta);
+    e.defilement = amortir(e.defilement, g.defilement * (1 - g.fin), 5, delta);
 
     if (!maillage.current) return;
     const u = maillage.current.material.uniforms as Record<string, { value: number }> & {
@@ -64,7 +66,7 @@ export default function Aube({ niveau, gestes, arret }: ProprietesScene) {
     const altitude = 1.09 + e.defilement * 0.1;
 
     // Hauteur du soleil au-dessus de l'horizon, en radians.
-    const hauteur = -0.075 + lever * 0.083 + e.y * 0.012 * lever + e.defilement * 0.2;
+    const hauteur = -0.075 + lever * 0.083 + e.y * 0.012 * lever + e.defilement * 0.2 - e.fin * 0.012;
     const elevation = -Math.acos(1 / altitude) + hauteur;
     const azimut = (portrait ? 0.1 : 0.27) + e.x * (portrait ? 0.12 : 0.22);
     u.uSoleil.value.set(

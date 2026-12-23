@@ -33,6 +33,10 @@
 | 23/12/2026 | Panneaux en verre noir. Boutons orange vif avec du relief, en rectangle aux coins légèrement arrondis | Bertrand |
 | 23/12/2026 | Rappel annoncé sous 24 heures | Bertrand |
 | 23/12/2026 | E-mails automatiques : à la fin du projet. D'ici là, les demandes sont gardées en base | Bertrand |
+| 23/12/2026 | L'accueil montre les sept réalisations dans un défilement « en orbite », au lieu de trois ou quatre : la page dédiée n'existe pas encore | Claude, lot 2.5 |
+| 23/12/2026 | Pas de lien vers Coupe du Monde tant que l'affichage des scores en ligne n'est pas contrôlé | Claude, lot 2.5 |
+| 23/12/2026 | Faits repris des textes de novembre : dix ans de relation client, méthode avec des agents IA, maquette validée avant développement, site au nom du client, mention de TVA | contenu de novembre, à confirmer par Bertrand |
+| 23/12/2026 | Titre de l'accueil : « Un site qui donne envie de vous appeler. » | Bertrand |
 
 ## Ouvertes
 

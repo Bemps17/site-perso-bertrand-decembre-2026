@@ -12,27 +12,31 @@ function visiteur() {
   return { saisie: `06${chiffres}`, telephone: `+336${chiffres}`, ip: `2001:db8::${chiffres.slice(0, 4)}:${chiffres.slice(4)}` };
 }
 
+/** La porte du premier écran : l'accueil en compte plusieurs. */
+const porte = (page: Page) => page.locator('[data-porte="hero"]').getByRole("button", { name: contact.bouton });
+const numero = (page: Page) => page.locator("dialog[open]").getByLabel(rappel.telephone);
+
 async function ouvrir(page: Page, ip: string) {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
-  await page.getByRole("button", { name: contact.bouton }).click();
-  await expect(page.getByLabel(rappel.telephone)).toBeFocused();
+  await porte(page).click();
+  await expect(numero(page)).toBeFocused();
 }
 
 test("être rappelé, entièrement au clavier", async ({ page }) => {
   const { saisie, telephone, ip } = visiteur();
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
-  const bouton = page.getByRole("button", { name: contact.bouton });
+  const bouton = porte(page);
   await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByLabel(rappel.telephone)).toBeFocused();
+  await expect(numero(page)).toBeFocused();
   await page.keyboard.type(saisie, { delay: 120 });
   await page.keyboard.press("Tab");
   await page.keyboard.press("Space");
   await expect(page.getByRole("button", { name: creneaux.matin })).toHaveAttribute("aria-pressed", "true");
-  await page.getByLabel(rappel.telephone).focus();
+  await numero(page).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: rappel.confirmation })).toBeFocused();
   await expect(page.getByRole("dialog")).toContainText(saisie);
@@ -48,30 +52,30 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
 
 test("un numéro incomplet est expliqué, puis corrigé", async ({ page }) => {
   await ouvrir(page, visiteur().ip);
-  await page.getByLabel(rappel.telephone).fill("06 12");
+  await numero(page).fill("06 12");
   await page.getByRole("button", { name: rappel.envoyer }).click();
   await expect(page.getByRole("alert").filter({ hasText: erreursRappel.telephone })).toBeVisible();
-  await expect(page.getByLabel(rappel.telephone)).toBeFocused();
-  await page.getByLabel(rappel.telephone).fill("06 12 3");
+  await expect(numero(page)).toBeFocused();
+  await numero(page).fill("06 12 3");
   await expect(page.getByText(erreursRappel.telephone)).toHaveCount(0);
 });
 
 test("en cas de panne, le numéro reste et WhatsApp est proposé", async ({ page }) => {
   const { saisie, ip } = visiteur();
   await ouvrir(page, ip);
-  await page.getByLabel(rappel.telephone).fill(saisie);
+  await numero(page).fill(saisie);
   await page.route("**/*", (route) => (route.request().method() === "POST" ? route.abort() : route.continue()));
   await page.getByRole("button", { name: rappel.envoyer }).click();
   await expect(page.getByText(erreursRappel.echec)).toBeVisible();
-  await expect(page.getByLabel(rappel.telephone)).toHaveValue(saisie);
+  await expect(numero(page)).toHaveValue(saisie);
   await expect(page.getByRole("link", { name: erreursRappel.secours })).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/);
 });
 
 test("un robot qui remplit le champ piège n'enregistre rien", async ({ page }) => {
   const { saisie, telephone, ip } = visiteur();
   await ouvrir(page, ip);
-  await page.getByLabel(rappel.telephone).fill(saisie);
-  await page.locator("input[name=suite]").evaluate((champ: HTMLInputElement) => (champ.value = "robot"));
+  await numero(page).fill(saisie);
+  await page.locator("dialog[open] input[name=suite]").evaluate((champ: HTMLInputElement) => (champ.value = "robot"));
   await page.waitForTimeout(1100);
   await page.getByRole("button", { name: rappel.envoyer }).click();
   await expect(page.getByText(erreursRappel.echec)).toBeVisible();
@@ -83,9 +87,9 @@ test("la sixième demande de l'heure est refusée", async ({ page }) => {
   await ouvrir(page, ip);
   await page.waitForTimeout(1100);
   for (let i = 0; i < 6; i++) {
-    if (i > 0) await page.getByRole("button", { name: contact.bouton }).click();
+    if (i > 0) await porte(page).click();
     if (i > 0) await page.waitForTimeout(1100);
-    await page.getByLabel(rappel.telephone).fill(saisie);
+    await numero(page).fill(saisie);
     await page.getByRole("button", { name: rappel.envoyer }).click();
     if (i === 5) break;
     await expect(page.getByRole("heading", { name: rappel.confirmation })).toBeVisible();
