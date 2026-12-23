@@ -1,5 +1,5 @@
 export type TypeOffre = "site" | "appli";
-type Tarif = { nom: string; prix: string; pour: TypeOffre };
+export type Tarif = { nom: string; prix: string; pour: TypeOffre };
 
 /** Grille choisie par Bertrand le 23 décembre 2026. Le seul endroit où les prix sont écrits. */
 const liste: readonly Tarif[] = [
@@ -31,3 +31,12 @@ export const tarifs = {
   aPart: "À part, à votre nom : le nom de domaine, environ 15\u00a0€ par an, et l’hébergement, de 0 à 20\u00a0€ par mois.",
   tva: "TVA non applicable, art. 293 B du CGI.",
 } as const;
+
+/** Ce que l'administration peut changer ; les libellés des boutons restent ici. */
+export type Tarifs = Omit<typeof tarifs, "liste" | "options" | "resumeOptions" | "aPart" | "tva"> & {
+  liste: readonly Tarif[];
+  options: readonly Tarif[];
+  resumeOptions: string;
+  aPart: string;
+  tva: string;
+};

@@ -9,7 +9,7 @@ export function Ecrans({ captures, priorite }: Pick<Realisation, "captures"> & {
   if (grande.largeur < TELEPHONE)
     return (
       <div className="ecrans flex aspect-square items-center justify-center gap-[6%] md:aspect-[16/10]">
-        {captures.map((c) => (
+        {[grande, petite].map((c) => (
           <Image
             key={c.fichier}
             src={c.fichier}

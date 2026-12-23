@@ -34,3 +34,8 @@ export const pageIntrouvable = {
   texte: "Cette adresse ne mène nulle part.",
   lien: "Revenir à l’accueil",
 } as const;
+
+export const bandeauApercu = {
+  texte: "Aperçu : vos visiteurs ne voient pas encore cette version.",
+  quitter: "Quitter",
+} as const;

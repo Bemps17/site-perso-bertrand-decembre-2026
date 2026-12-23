@@ -2,17 +2,17 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { Icone } from "@/components/ui/icone";
-import { tarifs, type TypeOffre } from "@/content/tarifs";
+import type { Tarif, Tarifs as Donnees, TypeOffre } from "@/content/tarifs";
 import type { Emplacement } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
 
-type Props = { emplacement: Emplacement; pour?: TypeOffre; children: ReactNode };
+type Props = { tarifs: Donnees; emplacement: Emplacement; pour?: TypeOffre; children: ReactNode };
 
 /**
  * Les prix ne s'affichent qu'après un clic, sans rien demander.
  * `pour` : les prix d'une seule offre, options comprises. `children` : les portes de contact.
  */
-export function Tarifs({ emplacement, pour, children }: Props) {
+export function Tarifs({ tarifs, emplacement, pour, children }: Props) {
   const id = useId();
   const [ouvert, setOuvert] = useState(false);
   const options = tarifs.options.filter((t) => t.pour === pour);
@@ -50,7 +50,7 @@ export function Tarifs({ emplacement, pour, children }: Props) {
   );
 }
 
-function Prix({ liste }: { liste: typeof tarifs.liste }) {
+function Prix({ liste }: { liste: readonly Tarif[] }) {
   return (
     <dl className="mt-4 divide-y divide-white/10">
       {liste.map((t) => (

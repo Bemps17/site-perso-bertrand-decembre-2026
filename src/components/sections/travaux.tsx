@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { travaux } from "@/content/accueil";
-import { presentation, realisations } from "@/content/realisations";
+import { presentation } from "@/content/realisations";
+import { lireRealisations } from "@/content/realisations/lire";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { Orbite } from "./orbite";
 
 /** Les réalisations défilent sur une orbite : l'écran du milieu fait face, les autres tournent. */
-export function Travaux() {
+export async function Travaux() {
+  const realisations = await lireRealisations();
   return (
     <section className="py-24 md:py-36" aria-labelledby="travaux">
       <Orbite titre={travaux.titre}>

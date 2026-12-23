@@ -4,7 +4,8 @@ import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { Tarifs } from "@/components/tarifs/tarifs";
 import { questions } from "@/content/accueil";
-import { tarifs, type TypeOffre } from "@/content/tarifs";
+import type { TypeOffre } from "@/content/tarifs";
+import { lireTarifs } from "@/content/tarifs/lire";
 import type { Emplacement } from "@/lib/contact/valeurs";
 
 type Props = {
@@ -15,14 +16,15 @@ type Props = {
 };
 
 /** Le prix d'abord, puis les questions de la page. */
-export function Questions({ liste, emplacement, pour }: Props) {
+export async function Questions({ liste, emplacement, pour }: Props) {
+  const tarifs = await lireTarifs();
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{questions.titre}</h2>
       <div className="mt-10 max-w-3xl divide-y divide-white/15 border-y border-white/15">
         <Question question={questions.tarifs.question} ouverte>
           <p>{questions.tarifs.reponse}</p>
-          <Tarifs emplacement={emplacement} pour={pour}>
+          <Tarifs tarifs={tarifs} emplacement={emplacement} pour={pour}>
             <Contact emplacement="tarifs" />
             <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4">
               <Icone nom="devis" className="size-4.5" />

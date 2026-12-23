@@ -4,7 +4,7 @@
  * marquée ne part pas en production.
  */
 export type Capture = {
-  fichier: `/media/realisations/${string}.webp`;
+  fichier: string;
   alt: string;
   largeur: number;
   hauteur: number;
@@ -27,7 +27,7 @@ export type Realisation = {
   reponse: string;
   /** Absent quand le projet n'a pas d'adresse publique à montrer. */
   lien?: string;
-  captures: readonly [Capture, Capture];
+  captures: readonly [Capture, Capture, ...Capture[]];
 };
 
 const ordinateur = (nom: string, alt: string): Capture => ({
