@@ -18,6 +18,9 @@
 | 23/12/2026 | CMS : Payload, avec une administration redessinée | Bertrand |
 | 23/12/2026 | Base de données : Neon, base neuve en Europe, séparée de celle de novembre. Import des contacts possible plus tard | Bertrand |
 | 23/12/2026 | Dépôt public | Bertrand |
+| 23/12/2026 | Un blog lié au site : tech, IA, cosmos, nouvelles technologies. Articles écrits, assistés par une IA, ou liens vers d'autres sites | Bertrand |
+| 23/12/2026 | Le référencement est mis en avant parmi les services | Bertrand |
+| 23/12/2026 | Rien n'est publié sans relecture de Bertrand. Un lien vers un autre site n'a pas sa propre page. Pas de résumé d'actualité automatique | Claude, `BLOG.md` |
 | 23/12/2026 | La règle CSP des scripts garde `'unsafe-inline'` : l'interdire oblige à recalculer chaque page à chaque visite, donc un site plus lent. À revoir avant d'afficher du contenu écrit par des visiteurs | Claude, lot 1.1 |
 | 23/12/2026 | Fluidité de « Lever de soleil » mesurée par Bertrand sur son téléphone : 60 images par seconde, sans descendre. La scène n'est pas allégée | Bertrand (mesure) |
 | 23/12/2026 | Sept réalisations : Zenith (l'appli Android de Pomodo Task), paysagiste, Pointeuse, Budget, Pool Master One, Pool Story, Coupe du Monde. Montrer aussi les applis Android et les PWA. Pas le GEIQ MCM17 | Bertrand |
@@ -56,6 +59,8 @@
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
 | Version de Payload | 3 stable ; la 4, en bêta, est regardée au lot 4.1 | lot 4.1 |
 | Photo de Bertrand | section prévue sans photo | lot 2.4 |
+| Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
+| Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 
 ### Vercel et nom de domaine
 

@@ -85,7 +85,7 @@ Règles :
 | `/devis` | formulaire en trois étapes |
 | `/mentions-legales`, `/confidentialite` | obligations |
 
-Le blog et l'assistant IA du site de novembre attendent l'après-lancement.
+Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assistant IA du site de novembre attend l'après-lancement.
 
 ## Accueil
 
@@ -117,5 +117,5 @@ Direct, calme, concret. Bertrand parle à la première personne. Une métaphore 
 
 - Un sujet, un titre et une description par page. Contenu dans le HTML.
 - Requêtes à étudier en premier : création de site internet La Rochelle, refonte de site, application métier sur mesure, logiciel de pointage pour petite entreprise.
-- Données structurées : `ProfessionalService`, `BreadcrumbList`, et `FAQPage` si les questions sont visibles.
+- Règles détaillées, données structurées et mise en avant du service : [SEO.md](SEO.md).
 - Tant que l'adresse est provisoire, le site reste en `noindex`. Au lancement, le site de novembre redirige vers le nouveau pour ne pas se faire concurrence.
