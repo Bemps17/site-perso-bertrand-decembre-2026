@@ -22,6 +22,15 @@ Leurs règles utiles sont résumées dans `DESIGN.md`, « Boutons et panneaux »
 | `liquid-glass` | courber le décor sur le bord du verre | [zettersten/skills](https://github.com/zettersten/skills) | `567c013` | MIT |
 | `frontend-visual-glassmorphism-backdrop` | contraste, coût sur téléphone, repli sans flou | [freekheijting/frontend-design-claude-skill-package](https://github.com/freekheijting/frontend-design-claude-skill-package) | `de9f3e5` | MIT |
 
+## Écartés
+
+| Skill | Raison |
+|---|---|
+| `impeccable` | complet, mais il lance un programme fourni avec le skill. À revoir si Bertrand l'accepte |
+| `react-three-fiber` (claudedesignskills) | surtout des généralités, long à charger ; remplacé par `scene-3d` |
+| `react-best-practices` (Vercel) | utile pour un audit ponctuel, trop volumineux pour chaque tâche |
+| `core-web-vitals` | les budgets de `ARCHITECTURE.md` suffisent au départ |
+
 ## Lus pour le blog et le référencement
 
 Leurs règles utiles sont dans `BLOG.md` et `SEO.md`.
@@ -34,15 +43,6 @@ Leurs règles utiles sont dans `BLOG.md` et `SEO.md`.
 | [`claude-seo`](https://github.com/AgriciDaniel/claude-seo) (`f599db7`), contenu survolé | | même raison. À revoir pour un audit complet après le lancement |
 
 `seo-audit` cite des outils payants et une commande `npx lighthouse` : aucun n'est nécessaire ici. Il vise l'anglais ; garder la méthode, pas ses modèles de titres.
-
-## Écartés
-
-| Skill | Raison |
-|---|---|
-| `impeccable` | complet, mais il lance un programme fourni avec le skill. À revoir si Bertrand l'accepte |
-| `react-three-fiber` (claudedesignskills) | surtout des généralités, long à charger ; remplacé par `scene-3d` |
-| `react-best-practices` (Vercel) | utile pour un audit ponctuel, trop volumineux pour chaque tâche |
-| `core-web-vitals` | les budgets de `ARCHITECTURE.md` suffisent au départ |
 
 ## Mettre à jour
 
