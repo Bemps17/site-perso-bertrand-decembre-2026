@@ -1,5 +1,5 @@
 import * as z from "zod/mini";
-import { CRENEAUX, ECHEANCES, EMPLACEMENTS, TYPES_PROJET } from "./valeurs";
+import { BUDGETS, CRENEAUX, ECHEANCES, EMPLACEMENTS, FONCTIONS, TAILLES, TYPES_PROJET } from "./valeurs";
 
 /** Écrit un numéro au format international : « 06 12 34 56 78 » devient « +33612345678 ». */
 export function normaliserTelephone(saisie: string): string {
@@ -36,6 +36,11 @@ export const schemaDevis = z
     typeProjet: z.enum(TYPES_PROJET),
     besoin: texte(2000),
     echeance: z.optional(z.enum(ECHEANCES)),
+    taille: z.optional(z.enum(TAILLES)),
+    fonctions: z.optional(z.array(z.enum(FONCTIONS)).check(z.maxLength(FONCTIONS.length))),
+    siteActuel: facultatif(texte(200)),
+    budget: z.optional(z.enum(BUDGETS)),
+    entreprise: facultatif(texte(160)),
     nom: texte(100),
     telephone: facultatif(telephone),
     email: facultatif(z.email().check(z.maxLength(200))),

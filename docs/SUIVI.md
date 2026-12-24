@@ -27,7 +27,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. **A
 | `rappel_commence` | premier caractère saisi | `emplacement` |
 | `rappel_envoye` | confirmé par le serveur | `emplacement`, `creneau_choisi` (oui/non) |
 | `whatsapp_clique` | clic | `emplacement` |
-| `devis_etape` | étape validée | `etape`, `type_projet` |
+| `devis_etape` | étape validée | `etape` (projet, precisions, besoin), `type_projet` |
 | `devis_envoye` | confirmé par le serveur | `type_projet` |
 | `contact_echec` | envoi raté | `porte`, `raison` (code) |
 | `realisation_vue` | fiche ouverte | `slug` |

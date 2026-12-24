@@ -6,14 +6,19 @@ import { Icone, type NomIcone } from "@/components/ui/icone";
 import { LienConfidentialite } from "@/components/contact/lien-confidentialite";
 import { LienWhatsapp } from "@/components/contact/lien-whatsapp";
 import { erreursRappel } from "@/content/contact";
-import { devis, echeances, erreursDevis, iconesEcheance, iconesProjet, typesProjet } from "@/content/devis";
+import { budgets, devis, echeances, erreursDevis, fonctions, iconesEcheance, iconesProjet, tailles, typesProjet } from "@/content/devis";
 import { demanderDevis } from "@/lib/contact/actions";
-import { ECHEANCES, TYPES_PROJET, type Echeance, type TypeProjet } from "@/lib/contact/valeurs";
+import { BUDGETS, ECHEANCES, FONCTIONS_PAR_TYPE, TAILLES, TYPES_PROJET, type Budget, type Echeance, type Fonction, type Taille, type TypeProjet } from "@/lib/contact/valeurs";
 import { mesurer } from "@/lib/mesure";
 
 type Saisie = {
   typeProjet?: TypeProjet;
+  taille?: Taille;
+  fonctions: Fonction[];
+  siteActuel: string;
   besoin: string;
+  budget?: Budget;
+  entreprise: string;
   echeance?: Echeance;
   nom: string;
   telephone: string;
@@ -22,17 +27,33 @@ type Saisie = {
 type Erreur = keyof typeof erreursDevis;
 
 const chargerSchema = () => import("@/lib/contact/schema");
-const DERNIERE = 2;
+const tempsDepuis = (debut: number) => performance.now() - debut;
+type Etape = keyof typeof devis.etapes;
+/** « Autre chose » n'a rien à cocher : l'étape des précisions est sautée. */
+const etapesPour = (type?: TypeProjet): Etape[] =>
+  type && FONCTIONS_PAR_TYPE[type].length === 0 ? ["projet", "besoin", "reponse"] : ["projet", "precisions", "besoin", "reponse"];
 /** L'étape où se corrige chaque champ. */
-const ETAPE: Partial<Record<Erreur, number>> = { typeProjet: 0, besoin: 1, nom: 2, reponse: 2, telephone: 2, email: 2 };
+const ETAPE: Partial<Record<Erreur, Etape>> = { typeProjet: "projet", besoin: "besoin", nom: "reponse", reponse: "reponse", telephone: "reponse", email: "reponse" };
 
 const champ = "mt-2 w-full coins-bouton border border-brume/60 bg-black/50 px-4 text-xl aria-invalid:border-aube";
 const choix =
   "coins-bouton flex min-h-14 cursor-pointer items-center gap-3 border border-brume/60 bg-white/5 px-4 py-3 has-checked:border-lune has-checked:bg-lune has-checked:font-semibold has-checked:text-nuit has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-halo";
 
+type PropsChoix<T extends string> = { nom: string; valeurs: readonly T[]; textes: Record<T, string>; choisi?: T; choisir: (v: T) => void; icones?: Record<T, NomIcone>; grand?: boolean };
+
+function Choix<T extends string>({ nom, valeurs, textes, choisi, choisir, icones, grand }: PropsChoix<T>) {
+  return valeurs.map((v) => (
+    <label key={v} className={`${choix} ${grand ? "text-xl" : ""}`}>
+      <input type="radio" name={nom} className="sr-only" checked={choisi === v} onChange={() => choisir(v)} />
+      {icones && <Icone nom={icones[v]} className={grand ? "size-6" : "size-5"} />}
+      {textes[v]}
+    </label>
+  ));
+}
+
 export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
-  const [etape, setEtape] = useState(0);
-  const [saisie, setSaisie] = useState<Saisie>({ besoin: "", nom: "", telephone: "", email: "" });
+  const [etape, setEtape] = useState<Etape>("projet");
+  const [saisie, setSaisie] = useState<Saisie>({ fonctions: [], siteActuel: "", besoin: "", entreprise: "", nom: "", telephone: "", email: "" });
   const [erreur, setErreur] = useState<Erreur>();
   const [envoye, setEnvoye] = useState(false);
   const [enCours, demarrer] = useTransition();
@@ -61,7 +82,10 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
     setErreur(undefined);
   }
 
-  function aller(vers: number) {
+  const etapes = etapesPour(saisie.typeProjet);
+  const rang = etapes.indexOf(etape);
+
+  function aller(vers: Etape) {
     bouge.current = true;
     setErreur(undefined);
     setEtape(vers);
@@ -78,13 +102,14 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
     if (enCours) return;
     const { typeProjet } = saisie;
     if (!typeProjet) return refuser("typeProjet");
-    if (etape >= 1 && !saisie.besoin.trim()) return refuser("besoin");
-    if (etape < DERNIERE) {
-      mesurer("devis_etape", { etape: etape + 1, type_projet: typeProjet });
-      if (etape === 1) chargerSchema().catch(() => {});
-      return aller(etape + 1);
+    if (rang >= etapes.indexOf("besoin") && !saisie.besoin.trim()) return refuser("besoin");
+    const suivante = etapes[rang + 1];
+    if (suivante) {
+      mesurer("devis_etape", { etape, type_projet: typeProjet });
+      if (suivante === "reponse") chargerSchema().catch(() => {});
+      return aller(suivante);
     }
-    const controle = { piege: piege.current?.value ?? "", duree: performance.now() - arrivee.current };
+    const controle = { piege: piege.current?.value ?? "", duree: tempsDepuis(arrivee.current) };
     demarrer(async () => {
       // Si le module ne se charge pas, le serveur vérifie avec le même schéma.
       const schema = await chargerSchema().catch(() => undefined);
@@ -115,35 +140,66 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
   return (
     <form ref={formulaire} onSubmit={valider} noValidate className="mt-12">
       <div className="flex gap-2" aria-hidden="true">
-        {devis.etapes.map((nom, i) => (
-          <span key={nom} className={`h-1 flex-1 rounded-full ${i <= etape ? "bg-aube" : "bg-white/15"}`} />
+        {etapes.map((nom, i) => (
+          <span key={nom} className={`h-1 flex-1 rounded-full ${i <= rang ? "bg-aube" : "bg-white/15"}`} />
         ))}
       </div>
-      <p className="mt-4 text-brume">{devis.etape(etape + 1)}</p>
+      <p className="mt-4 text-brume">{devis.etape(rang + 1, etapes.length)}</p>
       <h2 ref={titre} tabIndex={-1} id="etape" className="mt-1 text-3xl font-bold text-balance outline-none md:text-4xl">
         {devis.etapes[etape]}
       </h2>
 
       <div className="mt-8">
-        {etape === 0 && (
+        {etape === "projet" && (
           <div role="radiogroup" aria-labelledby="etape" aria-invalid={erreur === "typeProjet"} aria-describedby={erreur && "erreur"} className="grid gap-3 sm:grid-cols-2">
-            {TYPES_PROJET.map((t) => (
-              <label key={t} className={`${choix} text-xl`}>
-                <input
-                  type="radio"
-                  name="typeProjet"
-                  className="sr-only"
-                  checked={saisie.typeProjet === t}
-                  onChange={() => changer({ typeProjet: t })}
-                />
-                <Icone nom={iconesProjet[t]} className="size-6" />
-                {typesProjet[t]}
-              </label>
-            ))}
+            <Choix nom="typeProjet" valeurs={TYPES_PROJET} textes={typesProjet} choisi={saisie.typeProjet} choisir={(typeProjet) => changer({ typeProjet })} icones={iconesProjet} grand />
           </div>
         )}
 
-        {etape === 1 && (
+        {etape === "precisions" && saisie.typeProjet && (
+          <div className="grid gap-8">
+            <p className="-mt-4 text-lg text-brume">{devis.facultatif}</p>
+            {saisie.typeProjet === "refonte" && (
+              <Champ id="siteActuel" nom={devis.siteActuel} icone="site">
+                <input
+                  id="siteActuel"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={200}
+                  placeholder={devis.siteActuelExemple}
+                  value={saisie.siteActuel}
+                  onChange={(e) => changer({ siteActuel: e.target.value })}
+                  className={`${champ} h-14 placeholder:text-brume`}
+                />
+              </Champ>
+            )}
+            {saisie.typeProjet === "site" && (
+              <Groupe nom={devis.taille} colonnes="sm:grid-cols-3">
+                <Choix nom="taille" valeurs={TAILLES} textes={tailles} choisi={saisie.taille} choisir={(taille) => changer({ taille })} />
+              </Groupe>
+            )}
+            <Groupe nom={devis.fonctions} colonnes="sm:grid-cols-2">
+              {FONCTIONS_PAR_TYPE[saisie.typeProjet].map((f) => (
+                <label key={f} className={`group ${choix}`}>
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={saisie.fonctions.includes(f)}
+                    onChange={(e) => changer({ fonctions: e.target.checked ? [...saisie.fonctions, f] : saisie.fonctions.filter((x) => x !== f) })}
+                  />
+                  <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-[5px] border-2 border-current">
+                    <Icone nom="valide" className="size-4 opacity-0 group-has-checked:opacity-100" />
+                  </span>
+                  {fonctions[f]}
+                </label>
+              ))}
+            </Groupe>
+          </div>
+        )}
+
+        {etape === "besoin" && (
           <>
             <Champ id="besoin" nom={devis.besoin} aide={devis.exemple}>
               <textarea
@@ -157,28 +213,18 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                 className={`${champ} py-3`}
               />
             </Champ>
-            <fieldset className="mt-8">
-              <legend className="font-semibold">{devis.echeance}</legend>
-              <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                {ECHEANCES.map((e) => (
-                  <label key={e} className={choix}>
-                    <input
-                      type="radio"
-                      name="echeance"
-                      className="sr-only"
-                      checked={saisie.echeance === e}
-                      onChange={() => changer({ echeance: e })}
-                    />
-                    <Icone nom={iconesEcheance[e]} />
-                    {echeances[e]}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <div className="mt-8 grid gap-8">
+              <Groupe nom={devis.echeance} colonnes="sm:grid-cols-3">
+                <Choix nom="echeance" valeurs={ECHEANCES} textes={echeances} choisi={saisie.echeance} choisir={(echeance) => changer({ echeance })} icones={iconesEcheance} />
+              </Groupe>
+              <Groupe nom={devis.budget} colonnes="grid-cols-2">
+                <Choix nom="budget" valeurs={BUDGETS} textes={budgets} choisi={saisie.budget} choisir={(budget) => changer({ budget })} />
+              </Groupe>
+            </div>
           </>
         )}
 
-        {etape === DERNIERE && (
+        {etape === "reponse" && (
           <div className="grid gap-6">
             <Champ id="nom" nom={devis.nom} icone="personne">
               <input
@@ -189,6 +235,16 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
                 aria-invalid={erreur === "nom"}
                 aria-describedby={erreur && "erreur"}
                 onChange={(e) => changer({ nom: e.target.value })}
+                className={`${champ} h-14`}
+              />
+            </Champ>
+            <Champ id="entreprise" nom={devis.entreprise} icone="entreprise">
+              <input
+                id="entreprise"
+                autoComplete="organization"
+                maxLength={160}
+                value={saisie.entreprise}
+                onChange={(e) => changer({ entreprise: e.target.value })}
                 className={`${champ} h-14`}
               />
             </Champ>
@@ -240,15 +296,15 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
       </div>
       {/* « Continuer » sous le pouce droit. S'il manque de place, il passe dessous, toujours à droite. */}
       <div data-porte="devis" className="mt-8 flex flex-wrap items-center gap-3">
-        {etape > 0 && (
-          <button type="button" onClick={() => aller(etape - 1)} className="bouton-verre">
+        {rang > 0 && (
+          <button type="button" onClick={() => aller(etapes[rang - 1]!)} className="bouton-verre">
             <Icone nom="revenir" />
             {devis.precedent}
           </button>
         )}
         <button type="submit" aria-disabled={enCours} className="bouton-plein ml-auto aria-disabled:opacity-60">
-          {etape < DERNIERE ? devis.suivant : enCours ? devis.envoi : devis.envoyer}
-          <Icone nom={etape < DERNIERE ? "avancer" : "envoyer"} />
+          {etape !== "reponse" ? devis.suivant : enCours ? devis.envoi : devis.envoyer}
+          <Icone nom={etape !== "reponse" ? "avancer" : "envoyer"} />
         </button>
       </div>
       {(erreur === "echec" || erreur === "limite") && whatsapp && (
@@ -257,6 +313,15 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
         </div>
       )}
     </form>
+  );
+}
+
+function Groupe({ nom, colonnes, children }: { nom: string; colonnes: string; children: ReactNode }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="font-semibold">{nom}</legend>
+      <div className={`mt-2 grid gap-2 ${colonnes}`}>{children}</div>
+    </fieldset>
   );
 }
 

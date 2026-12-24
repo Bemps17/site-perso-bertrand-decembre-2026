@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
+import { PRESTATIONS, prestationsPour } from "@/content/admin/documents";
+import { FONCTIONS } from "@/lib/contact/valeurs";
 import type { Document } from "./documents";
 import { centimes, depassee, euros, limite, manques, mentions, montantLigne, numeroter, schemaContenu, siretValide, totaux, type Contenu, type Entreprise } from "./regles";
 
@@ -89,5 +91,21 @@ describe("facturer un devis", async () => {
   it("garde un acompte tant que le solde en tient compte", () => {
     expect(soldeQuiBloque(acompte, [acompte, solde])?.id).toBe(3);
     expect(soldeQuiBloque(acompte, [acompte, { ...solde, etat: "annule" }])).toBeUndefined();
+  });
+});
+
+describe("devis préparé d'après une demande", () => {
+  const noms = (...a: Parameters<typeof prestationsPour>) => prestationsPour(...a).map((p) => p.nom);
+  it("coche ce que le client a demandé", () => {
+    expect(noms("site", { taille: "plusieurs", fonctions: ["blog", "google"] }, PRESTATIONS)).toEqual(["Site de 4 pages", "Blog", "Référencement local"]);
+    expect(noms("appli", { fonctions: ["clients", "heures", "installable"] }, PRESTATIONS)).toEqual(["Suivi des clients (mini-CRM)"]);
+    expect(noms("autre", {}, PRESTATIONS)).toEqual([]);
+  });
+  it("ignore une prestation retirée des prix", () => {
+    expect(noms("refonte", { fonctions: ["blog"] }, PRESTATIONS.filter((p) => p.nom !== "Blog"))).toEqual(["Refonte de votre site"]);
+  });
+  it("connaît toutes les prestations qu'il coche", () => {
+    const tout = { taille: "plusieurs", fonctions: [...FONCTIONS] } as const;
+    for (const type of ["site", "refonte"] as const) expect(noms(type, { ...tout, fonctions: [...FONCTIONS] }, PRESTATIONS)).toHaveLength(10);
   });
 });

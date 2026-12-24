@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
-import { devis, echeances, erreursDevis, typesProjet } from "../src/content/devis";
+import { budgets, devis, echeances, erreursDevis, fonctions, tailles, typesProjet } from "../src/content/devis";
 
 const base = new Pool({ connectionString: process.env.DATABASE_URL, allowExitOnIdle: true });
 
@@ -11,21 +11,24 @@ const visiteur = () => {
   return { email: `test${n}@example.com`, ip: `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}` };
 };
 
-async function jusquAuBesoin(page: Page, ip: string) {
+async function jusquAuxPrecisions(page: Page, ip: string) {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/devis");
   await page.waitForLoadState("networkidle");
   await page.getByText(typesProjet.appli).click();
   await page.getByRole("button", { name: devis.suivant }).click();
-  await expect(page.getByRole("heading", { name: devis.etapes[1] })).toBeFocused();
+  await expect(page.getByRole("heading", { name: devis.etapes.precisions })).toBeFocused();
 }
 
 async function jusquAuNom(page: Page, ip: string) {
-  await jusquAuBesoin(page, ip);
+  await jusquAuxPrecisions(page, ip);
+  // Rien n'est coché : on peut continuer.
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await expect(page.getByRole("heading", { name: devis.etapes.besoin })).toBeFocused();
   await page.getByLabel(devis.besoin).fill("Suivre mes chantiers");
   await page.getByText(echeances.trimestre).click();
   await page.getByRole("button", { name: devis.suivant }).click();
-  await expect(page.getByRole("heading", { name: devis.etapes[2] })).toBeFocused();
+  await expect(page.getByRole("heading", { name: devis.etapes.reponse })).toBeFocused();
 }
 
 test("une demande complète arrive dans la base", async ({ page }) => {
@@ -36,10 +39,44 @@ test("une demande complète arrive dans la base", async ({ page }) => {
   await page.waitForTimeout(1100);
   await page.getByRole("button", { name: devis.envoyer }).click();
   await expect(page.getByRole("heading", { name: devis.confirmation })).toBeFocused();
-  const { rows } = await base.query("select type_projet, besoin, echeance, nom, telephone from devis where email = $1", [email]);
+  const { rows } = await base.query("select type_projet, besoin, echeance, nom, telephone, precisions from devis where email = $1", [email]);
   expect(rows).toEqual([
-    { type_projet: "appli", besoin: "Suivre mes chantiers", echeance: "trimestre", nom: "Camille", telephone: null },
+    { type_projet: "appli", besoin: "Suivre mes chantiers", echeance: "trimestre", nom: "Camille", telephone: null, precisions: {} },
   ]);
+});
+
+test("les réponses détaillées arrivent aussi, sans celles d'un projet abandonné", async ({ page }) => {
+  const { email, ip } = visiteur();
+  await jusquAuxPrecisions(page, ip);
+  await page.getByText(fonctions.chantiers).click();
+  await page.getByText(fonctions.installable).click();
+  await page.getByRole("button", { name: devis.precedent }).click();
+  await page.getByText(typesProjet.site, { exact: true }).click();
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByText(tailles.plusieurs).click();
+  await page.getByLabel(fonctions["rendez-vous"]).focus();
+  await page.keyboard.press("Space");
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByLabel(devis.besoin).fill("Mon gîte");
+  await page.getByText(budgets["1000-3000"]).click();
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByLabel(devis.nom).fill("Camille");
+  await page.getByLabel(devis.entreprise).fill("Gîte Modèle");
+  await page.getByLabel(devis.email).fill(email);
+  await page.waitForTimeout(1100);
+  await page.getByRole("button", { name: devis.envoyer }).click();
+  await expect(page.getByRole("heading", { name: devis.confirmation })).toBeFocused();
+  const { rows } = await base.query("select precisions from devis where email = $1", [email]);
+  expect(rows[0].precisions).toEqual({ taille: "plusieurs", fonctions: ["rendez-vous", "installable"], budget: "1000-3000", entreprise: "Gîte Modèle" });
+});
+
+test("« Autre chose » passe directement au besoin", async ({ page }) => {
+  await page.goto("/devis");
+  await page.waitForLoadState("networkidle");
+  await page.getByText(typesProjet.autre).click();
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await expect(page.getByRole("heading", { name: devis.etapes.besoin })).toBeFocused();
+  await expect(page.getByText(devis.etape(2, 3))).toBeVisible();
 });
 
 test("chaque oubli est expliqué et rien n'est perdu", async ({ page }) => {

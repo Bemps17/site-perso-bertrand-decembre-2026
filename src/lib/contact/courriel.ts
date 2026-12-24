@@ -1,5 +1,6 @@
 import { creneaux } from "@/content/contact";
-import { echeances, typesProjet } from "@/content/devis";
+import { echeances, lignesPrecisions, typesProjet } from "@/content/devis";
+import { precisionsDe } from "./precisions";
 import type { Devis, Rappel } from "./schema";
 
 export const courrielRappel = (demande: Rappel) =>
@@ -16,6 +17,7 @@ export const courrielDevis = (demande: Devis) =>
     `E-mail : ${demande.email ?? "pas donné"}`,
     `Projet : ${typesProjet[demande.typeProjet]}`,
     `Échéance : ${demande.echeance ? echeances[demande.echeance] : "pas précisée"}`,
+    ...lignesPrecisions(precisionsDe(demande)),
     "",
     demande.besoin,
   ]);

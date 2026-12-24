@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { Pool } from "pg";
+import { precisionsDe } from "./precisions";
 import type { Devis, Rappel } from "./schema";
 
 type Table = "rappels" | "devis";
@@ -44,9 +45,9 @@ export async function enregistrerRappel(demande: Rappel, empreinte: string): Pro
 export async function enregistrerDevis(demande: Devis, empreinte: string): Promise<string> {
   const { typeProjet, besoin, echeance, nom, telephone, email } = demande;
   const { rows } = await base().query<{ id: string }>(
-    `insert into devis (type_projet, besoin, echeance, nom, telephone, email, empreinte)
-     values ($1, $2, $3, $4, $5, $6, $7) returning id`,
-    [typeProjet, besoin, echeance ?? null, nom, telephone ?? null, email ?? null, empreinte],
+    `insert into devis (type_projet, besoin, echeance, nom, telephone, email, empreinte, precisions)
+     values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`,
+    [typeProjet, besoin, echeance ?? null, nom, telephone ?? null, email ?? null, empreinte, JSON.stringify(precisionsDe(demande))],
   );
   if (!rows[0]) throw new Error("Demande non enregistrée");
   return rows[0].id;
