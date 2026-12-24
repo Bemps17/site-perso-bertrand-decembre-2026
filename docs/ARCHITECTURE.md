@@ -114,6 +114,8 @@ Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 4. Seules les données utiles au rappel sont gardées. Durée de conservation : un an après le dernier échange (confirmé par Bertrand le 24/12/2026), écrite dans `src/content/legal`. Rien ne s'efface tout seul : c'est à faire dans `/admin`.
 5. Aucun numéro, nom, e-mail ou message dans PostHog, les journaux ou les URL.
 
+**Effacement au bout d'un an.** L'administration le rappelle, elle n'efface jamais seule. Un mois avant la date promise, un encart sur l'accueil mène à « À effacer ». Le délai part de l'envoi, ou du dernier « C'est fait » ; « Garder un an de plus » le fait repartir. Une demande effacée reste encore jusqu'à quatre mois dans les sauvegardes du Drive : douze semaines, puis 30 jours de corbeille. La page Confidentialité le dit : la corriger si `SEMAINES_GARDEES` change.
+
 ## Régions
 
 La base et les fonctions Vercel sont à Francfort (`fra1` côté Vercel). Régler la région dès la création du projet Vercel : le site de novembre exécutait ses fonctions aux États-Unis, loin de sa base.

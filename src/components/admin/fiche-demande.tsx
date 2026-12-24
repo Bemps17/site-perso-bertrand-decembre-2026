@@ -1,12 +1,16 @@
 import { creneaux } from "@/content/contact";
 import { echeances, typesProjet } from "@/content/devis";
-import { delaiDeRappel, numeroLisible, quand } from "@/lib/contact/affichage";
+import { DEMANDES } from "@/content/admin/demandes";
+import { delaiDeRappel, jour, numeroLisible, quand } from "@/lib/contact/affichage";
 import type { Demande } from "@/lib/contact/demandes";
 import { marquerTraitee, remettreATraiter, supprimer } from "./actions";
 import { Icone } from "./icone";
 
-/** `principale` : la demande qui attend depuis le plus longtemps porte le seul bouton orange. */
-export function FicheDemande({ demande: d, principale = false }: { demande: Demande; principale?: boolean }) {
+/**
+ * `principale` : la demande qui attend depuis le plus longtemps porte le seul bouton orange.
+ * `effacer` : la demande arrive au bout de l'année promise, il reste à l'effacer ou à la garder.
+ */
+export function FicheDemande({ demande: d, principale = false, effacer = false }: { demande: Demande; principale?: boolean; effacer?: boolean }) {
   const traitee = d.traite_le !== null;
   const delai = delaiDeRappel(d.cree_le);
   const joindre = principale ? "bouton-plein" : "bouton-verre";
@@ -36,7 +40,12 @@ export function FicheDemande({ demande: d, principale = false }: { demande: Dema
       )}
       {d.sorte === "rappel" && d.creneau && <p className="mt-1">Plutôt : {creneaux[d.creneau].toLowerCase()}</p>}
 
-      {traitee ? (
+      {effacer ? (
+        <p className="mt-2 flex items-center gap-2 font-semibold text-halo">
+          <Icone nom="retard" className="size-4.5" />
+          {DEMANDES.effacerAvant(jour(d.effacer_avant))}
+        </p>
+      ) : traitee ? (
         <p className="mt-1 text-brume">Traitée {quand(d.traite_le!)}</p>
       ) : (
         <p className={`mt-2 flex items-center gap-2 ${delai.retard ? "font-semibold text-halo" : "text-brume"}`}>
@@ -46,7 +55,7 @@ export function FicheDemande({ demande: d, principale = false }: { demande: Dema
       )}
 
       <div className="mt-5 flex flex-wrap justify-end gap-3 md:justify-start">
-        {traitee ? (
+        {traitee || effacer ? (
           <>
             <details className="confirmer">
               <summary className="bouton-verre">
@@ -59,11 +68,11 @@ export function FicheDemande({ demande: d, principale = false }: { demande: Dema
                 <button className="bouton-verre mt-2 text-halo">Oui, supprimer</button>
               </form>
             </details>
-            <form action={remettreATraiter}>
+            <form action={effacer ? marquerTraitee : remettreATraiter}>
               {cible}
               <button className="bouton-verre">
                 <Icone nom="remettre" />
-                Remettre à traiter
+                {effacer ? DEMANDES.garder : DEMANDES.remettre}
               </button>
             </form>
           </>

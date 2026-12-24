@@ -2,6 +2,7 @@ import { Link } from "@payloadcms/ui";
 import type { ServerProps } from "payload";
 import { etatDouble } from "@/cms/double-authentification";
 import { SECURITE } from "@/content/admin/acces";
+import { DEMANDES } from "@/content/admin/demandes";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { FicheDemande } from "./fiche-demande";
 import { Icone, type NomIcone } from "./icone";
@@ -15,7 +16,11 @@ const RACCOURCIS: readonly { href: string; icone: NomIcone; titre: string; texte
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const [demandes, double] = await Promise.all([listerDemandes(payload, false), user ? etatDouble(payload, user.id) : undefined]);
+  const [demandes, aEffacer, double] = await Promise.all([
+    listerDemandes(payload, "a-traiter"),
+    listerDemandes(payload, "a-effacer"),
+    user ? etatDouble(payload, user.id) : undefined,
+  ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
   const [premiere] = demandes;
 
@@ -28,6 +33,15 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
           <span>
             <span className="block text-lg font-semibold">{SECURITE.rappelTitre}</span>
             <span className="block text-brume">{SECURITE.rappelTexte}</span>
+          </span>
+        </Link>
+      )}
+      {aEffacer.length > 0 && (
+        <Link href="/admin/demandes?etat=a-effacer" className="rappel-securite" prefetch={false}>
+          <Icone nom="supprimer" className="size-6 text-aube" />
+          <span>
+            <span className="block text-lg font-semibold">{DEMANDES.rappelTitre(aEffacer.length)}</span>
+            <span className="block text-brume">{DEMANDES.rappelTexte}</span>
           </span>
         </Link>
       )}

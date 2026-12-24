@@ -57,6 +57,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 4.3 ✓ | Brancher le contenu sur Payload, accès protégé | integrateur, Sonnet, revue sécurité sur Opus | 4.1 ✓ | aucune page modifiée, seulement `src/content` ; un visiteur n'accède à rien |
 | 4.4 ✓ | Habiller l'administration selon la maquette et le design system | integrateur, Sonnet | 4.2, 4.3 | chaque écran courant est utilisable au pouce, et une mise à jour de Payload passe sans retouche |
 | 4.5 ✓ | Création du compte, connexion, double authentification | conversation principale, Opus | 4.4 ✓ | l'œil montre chaque mot de passe ; aucune session sans le code ; captures à 390 et 1440 px |
+| 4.6 ✓ | Rappel pour effacer les demandes de contact au bout d'un an | conversation principale, Opus | 4.4 ✓ | l'encart apparaît un mois avant ; rien ne s'efface sans un geste. À ajouter au branchement des e-mails : le même rappel par e-mail |
 
 Le lancement ne dépend pas de cette phase.
 
