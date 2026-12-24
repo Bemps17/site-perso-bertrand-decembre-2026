@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { PageSimple } from "@/components/page/page-simple";
+import { VotreAvis } from "@/components/espace/avis";
 import { Conversation } from "@/components/espace/conversation";
 import { Fichiers } from "@/components/espace/fichiers";
 import { Icone } from "@/components/ui/icone";
 import { DOCUMENT, nomEtat } from "@/content/admin/documents";
 import { DOCUMENTS_CLIENT, ECHANGES, ESPACE } from "@/content/espace";
+import { lireAvisDuClient } from "@/lib/avis/avis";
 import { jour } from "@/lib/contact/affichage";
 import { nomDocument } from "@/lib/documents/documents";
 import { depassee, euros } from "@/lib/documents/regles";
@@ -20,7 +22,7 @@ export const metadata: Metadata = { title: ESPACE.titre, description: ESPACE.des
 
 export default async function PageEspace() {
   const { payload, session } = await exigerClient();
-  const [messages, fichiers, documents] = await Promise.all([lireMessages(payload, session.client), lireFichiers(payload, session.client), documentsVisibles(payload, session.client)]);
+  const [messages, fichiers, documents, avis] = await Promise.all([lireMessages(payload, session.client), lireFichiers(payload, session.client), documentsVisibles(payload, session.client), lireAvisDuClient(payload, session.client)]);
   after(() => marquerLu(payload, session.client, true));
 
   return (
@@ -73,6 +75,8 @@ export default async function PageEspace() {
               <h2 id="fichiers">{ECHANGES.fichiers}</h2>
               <Fichiers fichiers={fichiersAffiches(fichiers)} cote="client" adresse="/espace/fichier" actions={{ preparer, confirmer, retirer }} />
             </section>
+
+            {avis && <VotreAvis avis={avis} session={session} />}
           </div>
 
           <section id="messages" aria-labelledby="titre-messages" className="plaque plaque-espace scroll-mt-28">

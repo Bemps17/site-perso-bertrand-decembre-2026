@@ -5,7 +5,9 @@ import { SECURITE } from "@/content/admin/acces";
 import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
 import { DOCUMENTS } from "@/content/admin/documents";
+import { ADMIN_AVIS } from "@/content/avis";
 import { ADMIN_ESPACE } from "@/content/espace";
+import { lireEnAttente } from "@/lib/avis/avis";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { bilan } from "@/lib/documents/documents";
@@ -26,12 +28,13 @@ const RACCOURCIS: readonly Lien[] = [
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const [demandes, aEffacer, clients, { enRetard }, nouveaux, double] = await Promise.all([
+  const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
     compterClients(payload),
     bilan(payload),
     lireNouveaux(payload, 5),
+    lireEnAttente(payload),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
@@ -41,6 +44,7 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
   if (double && !double.active) rappels.push({ href: "/admin/securite", icone: "securite", titre: SECURITE.rappelTitre, texte: SECURITE.rappelTexte });
   for (const n of nouveaux)
     rappels.push({ href: `/admin/clients/${n.client}/espace`, icone: "whatsapp", titre: ADMIN_ESPACE.rappel(n.nom, n.messages > 0), texte: ADMIN_ESPACE.nouveaux(n.messages, n.fichiers) });
+  for (const a of avis) rappels.push({ href: `/admin/clients/${a.client}/espace#avis`, icone: "avis", titre: ADMIN_AVIS.rappel(a.nom, a.avis), texte: ADMIN_AVIS.rappelTexte(a.avis) });
   if (clients.aFaire > 0) rappels.push({ href: "/admin/clients?onglet=a-faire", icone: "clients", titre: CLIENTS.rappel(clients.aFaire), texte: CLIENTS.rappelTexte });
   if (enRetard > 0) rappels.push({ href: "/admin/documents", icone: "retard", titre: DOCUMENTS.rappel(enRetard), texte: DOCUMENTS.rappelTexte });
   if (aEffacer.length > 0) rappels.push({ href: "/admin/demandes?etat=a-effacer", icone: "supprimer", titre: DEMANDES.rappelTitre(aEffacer.length), texte: DEMANDES.rappelTexte });

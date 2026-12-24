@@ -4,12 +4,14 @@ import type { Payload } from "payload";
 import { Conversation } from "@/components/espace/conversation";
 import { Fichiers } from "@/components/espace/fichiers";
 import { ADMIN_ESPACE, ECHANGES } from "@/content/espace";
+import { lireAvisDuClient } from "@/lib/avis/avis";
 import type { Client } from "@/lib/clients/fiches";
 import { jour, quand } from "@/lib/contact/affichage";
 import { lireAcces, type Acces } from "@/lib/espace/acces";
 import { fichiersAffiches, messagesAffiches } from "@/lib/espace/affichage";
 import { lireFichiers, lireMessages, lireNouveaux, marquerLu } from "@/lib/espace/echanges";
 import { Icone } from "../icone";
+import { AvisDuClient } from "./avis";
 import { BoutonEnvoi } from "./bouton";
 import { confirmerPourClient, ecrireAuClient, fermerAcces, preparerPourClient, retirerDuClient } from "./espace-actions";
 import { Confirmer, Section } from "./fiche";
@@ -37,7 +39,7 @@ export async function ResumeEspace({ payload, client }: { payload: Payload; clie
 }
 
 export async function EspaceDuClient({ payload, client: c }: { payload: Payload; client: Client }) {
-  const [acces, messages, fichiers] = await Promise.all([lireAcces(payload, c.id), lireMessages(payload, c.id), lireFichiers(payload, c.id)]);
+  const [acces, messages, fichiers, avis] = await Promise.all([lireAcces(payload, c.id), lireMessages(payload, c.id), lireFichiers(payload, c.id), lireAvisDuClient(payload, c.id)]);
   after(() => marquerLu(payload, c.id, false));
   return (
     <>
@@ -70,6 +72,7 @@ export async function EspaceDuClient({ payload, client: c }: { payload: Payload;
               actions={{ preparer: preparerPourClient.bind(null, c.id), confirmer: confirmerPourClient.bind(null, c.id), retirer: retirerDuClient.bind(null, c.id) }}
             />
           </Section>
+          <AvisDuClient client={c.id} avis={avis} fichiers={fichiers} />
         </div>
       </div>
     </>

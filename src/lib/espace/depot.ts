@@ -38,6 +38,13 @@ export async function tailleRecue(cle: string): Promise<number | null> {
   }
 }
 
+/** Le contenu, pour en faire une image du site. */
+export async function lireContenu(cle: string): Promise<Buffer> {
+  if (!s3) return readFile(local(cle));
+  const { Body } = await s3.send(new GetObjectCommand({ Bucket: SEAU, Key: cle }));
+  return Buffer.from(await Body!.transformToByteArray());
+}
+
 export async function telecharger(cle: string, nom: string, type: string): Promise<Response> {
   const entetes = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
   if (s3) {
