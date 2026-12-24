@@ -24,7 +24,7 @@ export default async function APropos() {
         </div>
         {/* Le fond du portrait est noir : il se fond dans la page, sans cadre. */}
         <Image
-          src="/media/bertrand/portrait-detoure.webp"
+          src="/media/bertrand/bertrand-costume.webp"
           alt={aPropos.portrait}
           width={1024}
           height={1536}
