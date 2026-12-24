@@ -19,18 +19,29 @@ export function choisirNiveau(i: Indices): Choix {
   return { niveau: "complet", raison: "par_defaut" };
 }
 
-/** Lit l'appareil. À appeler dans le navigateur, avant de télécharger three. */
+let carte: boolean | undefined;
+/** Faux sans WebGL 2, ou quand le processeur le calcule à la place de la carte graphique : une scène animée y bloquerait la page. */
+export function carteGraphique(): boolean {
+  if (carte === undefined) {
+    const contexte = document.createElement("canvas").getContext("webgl2");
+    const infos = contexte?.getExtension("WEBGL_debug_renderer_info");
+    const puce = infos ? String(contexte!.getParameter(infos.UNMASKED_RENDERER_WEBGL)) : "";
+    contexte?.getExtension("WEBGL_lose_context")?.loseContext();
+    carte = contexte !== null && !/swiftshader|llvmpipe|software|basic render/i.test(puce);
+  }
+  return carte;
+}
+
+/** Lit l'appareil. À appeler dans le navigateur, avant de télécharger la scène. */
 export function lireIndices(): Indices {
   const nav = navigator as Navigator & {
     connection?: { saveData?: boolean };
     deviceMemory?: number;
   };
-  const contexte = document.createElement("canvas").getContext("webgl2");
-  contexte?.getExtension("WEBGL_lose_context")?.loseContext();
   return {
     mouvementReduit: matchMedia("(prefers-reduced-motion: reduce)").matches,
     economie: nav.connection?.saveData === true,
-    webgl2: contexte !== null,
+    webgl2: carteGraphique(),
     tactile: matchMedia("(pointer: coarse)").matches,
     memoireGo: nav.deviceMemory,
   };

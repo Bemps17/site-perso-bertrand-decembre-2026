@@ -39,6 +39,19 @@ test("sans WebGL, l'image fixe prend le relais", async ({ page }) => {
   expect(erreurs).toEqual([]);
 });
 
+test("sans carte graphique, rien ne s'anime : l'image fixe et un ciel immobile", async ({ page }) => {
+  await page.addInitScript(() => {
+    const lire = WebGL2RenderingContext.prototype.getParameter;
+    WebGL2RenderingContext.prototype.getParameter = function (nom) {
+      return nom === 0x9246 ? "ANGLE (Google, Vulkan (SwiftShader Device))" : lire.call(this, nom);
+    };
+  });
+  await page.goto("/");
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
+  await expect(page.locator("[data-scene] canvas")).toHaveCount(0);
+});
+
 test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ page }) => {
   await page.goto("/?niveau=allege&arret");
   await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
@@ -104,7 +117,7 @@ test("le ciel du fond bouge, et s'immobilise avec les effets allégés", async (
     await page.waitForTimeout(1200);
     return (await lire()) - avant;
   };
-  await page.goto("/a-propos");
+  await page.goto("/a-propos?niveau=allege");
   await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
   await expect.poll(dessins).toBeGreaterThan(0);
   await page.evaluate(() => localStorage.setItem("effets", "legers"));

@@ -102,6 +102,8 @@ Ce sont des objectifs, mesurés sur l'aperçu Vercel en profil mobile, médiane 
 | Médias du premier écran, mobile | 500 Ko |
 | Fluidité sur téléphone milieu de gamme | 50 images/s, jamais sous 30 |
 
+Sans carte graphique (vieil ordinateur, outil de mesure de Google), le décor ne s'anime pas : `carteGraphique()` dans `src/scene/niveau.ts`. Pour l'essayer quand même : `?niveau=allege`.
+
 Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 
 ## Demandes de contact

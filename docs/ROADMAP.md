@@ -66,7 +66,7 @@ Seulement si Bertrand est convaincu par le résultat. D'ici là, le site reste u
 
 | Lot | Travail | Rôle et modèle | Après | Terminé quand |
 |---|---|---|---|---|
-| 5.1 | Contrôle final : performance, accessibilité, sécurité, vrais téléphones | controle, Haiku, corrections sur Sonnet | phase 3 | budgets et parcours au vert |
+| 5.1 | Contrôle final : performance, accessibilité, sécurité, vrais téléphones. **Premier passage fait** le 24 décembre 2026 : toutes les pages, liens internes, accessibilité, petits écrans, décor fixe sans carte graphique. Reste : le même contrôle à l'adresse définitive, et de vrais téléphones | controle, Haiku, corrections sur Sonnet | phase 3 | budgets et parcours au vert |
 | 5.2 | Domaine, offre d'hébergement, Search Console, fiche Google, redirections depuis novembre | Bertrand et integrateur | 5.1 | site indexable à son adresse définitive |
 | 5.3 | Première lecture des chiffres | redacteur, Sonnet | quatre semaines | trois actions tirées de l'entonnoir |
 

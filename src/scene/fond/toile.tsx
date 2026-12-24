@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Mode } from "@/lib/mode";
 import { amortir, placeDesAstres } from "../gestes";
+import { carteGraphique } from "../niveau";
 import { creerDessin, poserImage } from "../webgl";
 import { cosmos } from "./cosmos";
 import { foret } from "./foret";
@@ -24,7 +25,7 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
     if (!dessin) return;
     const { gl, place, tracer } = dessin;
     let image = 0, avant = 0, temps = 7, descente = scrollY / innerHeight;
-    let lent = 0, pas = INTERVALLE, finesse = Math.min(devicePixelRatio, 1.5);
+    let lent = 0, pas = INTERVALLE, finesse = carteGraphique() ? Math.min(devicePixelRatio, 1.5) : 0.5;
     let pret = false, parti = false, fige = immobile;
     const debout = matchMedia("(orientation: portrait)").matches;
 
