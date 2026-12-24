@@ -96,6 +96,7 @@
 | 24/12/2026 | Une dépendance ajoutée, `pdfkit` : un PDF se partage d'un geste depuis le téléphone, une page imprimée non. `pdf-lib` écarté, sans mise à jour depuis 2022 | Claude |
 | 24/12/2026 | Factures en PDF jusqu'au 31 août 2027. Ensuite, une plateforme agréée est obligatoire entre professionnels : à choisir avant l'été 2027 | loi, voir `FACTURATION.md` |
 | 24/12/2026 | Formulaire de devis plus détaillé : cases à cocher, budget et entreprise, tous facultatifs. Le visiteur ne voit ni devis ni prix ; ses réponses cochent d'avance le devis que Bertrand prépare | Bertrand pour le besoin, Claude pour les questions |
+| 24/12/2026 | Troisième offre : identité visuelle (logo, charte, enseigne, échanges avec l'imprimeur). Hangar 8 en preuve, 23 images choisies par Bertrand ; visage, nom et coordonnées floutés | Bertrand (demande et images), Claude pour les textes |
 
 ## Ouvertes
 

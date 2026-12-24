@@ -4,7 +4,7 @@ import type { Budget, Echeance, Fonction, Taille, TypeProjet } from "@/lib/conta
 
 export const devis = {
   titre: "Demander un devis",
-  description: "Demandez un devis gratuit pour un site web ou une appli sur mesure, à La Rochelle ou à distance.",
+  description: "Demandez un devis gratuit pour un site web, une appli sur mesure ou un logo, à La Rochelle ou à distance.",
   texte: "Quelques questions, puis je reviens vers vous. C’est gratuit et sans engagement.",
   etape: (n: number, total: number) => `Étape ${n} sur ${total}`,
   etapes: {
@@ -36,7 +36,7 @@ export const devis = {
   retour: "Voir mes réalisations",
 } as const;
 
-export const iconesProjet: Record<TypeProjet, NomIcone> = { site: "site", refonte: "refonte", appli: "appli", autre: "autre" };
+export const iconesProjet: Record<TypeProjet, NomIcone> = { site: "site", refonte: "refonte", appli: "appli", identite: "identite", autre: "autre" };
 
 export const iconesEcheance: Record<Echeance, NomIcone> = { vite: "vite", trimestre: "trimestre", libre: "tranquille" };
 
@@ -44,6 +44,7 @@ export const typesProjet: Record<TypeProjet, string> = {
   site: "Un nouveau site",
   refonte: "Refaire mon site",
   appli: "Une appli sur mesure",
+  identite: "Un logo, une identité visuelle",
   autre: "Autre chose",
 };
 
@@ -70,6 +71,10 @@ export const fonctions: Record<Fonction, string> = {
   chantiers: "Gérer mes chantiers",
   heures: "Noter les heures de l’équipe",
   "temps-reel": "Suivre l’avancement en direct",
+  logo: "Un logo",
+  charte: "Une charte graphique",
+  enseigne: "Une enseigne, une vitrine",
+  imprimes: "Des cartes, des flyers, des affiches",
 };
 
 export const budgets: Record<Budget, string> = {

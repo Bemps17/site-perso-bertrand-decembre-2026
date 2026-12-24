@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { offres } from "../src/content/accueil";
 import { contact } from "../src/content/contact";
-import { outils, sitesWeb } from "../src/content/offres";
+import { identite, outils, sitesWeb } from "../src/content/offres";
 import { tarifs } from "../src/content/tarifs";
 
 for (const [i, offre] of [sitesWeb, outils].entries())
@@ -17,3 +17,13 @@ for (const [i, offre] of [sitesWeb, outils].entries())
     await page.locator("main").getByRole("link", { name: tarifs.devis }).click();
     await expect(page).toHaveURL(/\/devis$/);
   });
+
+test("l'offre d'identité visuelle montre Hangar 8 et n'annonce aucun prix", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  await page.getByRole("link", { name: offres.liste[2].page.texte }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(identite.titre);
+  await expect(page.getByRole("button", { name: tarifs.bouton })).toHaveCount(0);
+  await expect(page.locator("main").getByText("€")).toHaveCount(0);
+  await page.locator('main figure a[href="/realisations/hangar-8"]').click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangar 8");
+});

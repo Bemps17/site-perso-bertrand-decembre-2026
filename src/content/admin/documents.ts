@@ -171,7 +171,7 @@ export const PDF = {
   page: (n: number, total: number) => `Page ${n} sur ${total}`,
 } as const;
 
-export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", suite: "Après la livraison" } as const;
+export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", suite: "Après la livraison" } as const;
 export type Groupe = keyof typeof GROUPES;
 export type Prestation = { nom: string; detail?: string | null; prix: number; groupe: Groupe };
 
@@ -214,6 +214,8 @@ export function prestationsPour(type: TypeProjet, p: Precisions, prix: readonly 
     refonte: "Refonte de votre site",
     // Le suivi des clients est déjà une appli complète, avec son propre prix.
     appli: fonctions.includes("clients") ? undefined : "Appli sur mesure",
+    // Pas encore de prix choisi pour l'identité visuelle : Bertrand ajoute les lignes lui-même.
+    identite: undefined,
     autre: undefined,
   };
   // Une appli sur mesure s'installe déjà sur le téléphone.

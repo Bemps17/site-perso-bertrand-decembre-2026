@@ -80,6 +80,7 @@ Règles :
 | `/` | convaincre et faire prendre contact |
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
+| `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Aucun prix tant que Bertrand n'en a pas choisi |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
 | `/devis` | formulaire en quatre étapes au plus |
@@ -93,7 +94,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 |---|---|---|---|
 | 1 | Premier écran : nom, « Caméléon du numérique », une phrase, un site qui change selon le métier | Qu'est-ce que c'est ? | 30 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
-| 3 | Deux offres : site, outil interne | Est-ce pour moi ? | 80 |
+| 3 | Trois offres : site, outil interne, identité visuelle | Est-ce pour moi ? | 110 |
 | 4 | Déroulé en trois étapes | Comment ça se passe ? | 60 |
 | 5 | Bertrand, avec photo si accord | À qui je parle ? | 60 |
 | 6 | Quatre questions, dont « Combien ça coûte ? » avec le bouton « Voir mes tarifs » | Et si… ? | 160 |
