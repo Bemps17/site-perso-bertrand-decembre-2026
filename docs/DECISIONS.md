@@ -105,7 +105,9 @@
 | 24/12/2026 | `@aws-sdk/client-s3` et `@aws-sdk/s3-request-presigner` ajoutés : envoi direct des fichiers au stockage privé, au-delà des 4,5 Mo que Vercel laisse passer. Déjà présents par `@payloadcms/storage-s3` | Claude |
 | 24/12/2026 | Offre « coup de main » (IA, automatisation, publication, référencement). Ni le mot ni la forme d’une formation : Bertrand ne veut pas se déclarer formateur. Photos, vidéos et publications seulement en complément d’un projet, sur devis : il n’est ni photographe ni vidéaste. Déplacement au cas par cas. Aucun prix affiché pour l’instant | Bertrand |
 | 24/12/2026 | Une page pour La Rochelle. Bertrand se déplace si le projet s'y prête, pas systématiquement. Elle prend la recherche « création de site internet à La Rochelle », et `/sites-web` garde le site vitrine et la refonte, pour que deux pages ne se fassent pas concurrence | Bertrand pour la page, Claude pour la répartition |
-| 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6), pour plus tard | Bertrand |
+| 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6) | Bertrand |
+| 24/12/2026 | Création d'articles avec l'IA, tout de suite, avec Groq. La clé se colle dans l'administration, chiffrée | Bertrand |
+| 24/12/2026 | Deux modèles : l'un cherche sur Internet, l'autre écrit. Un article avec un point « À VÉRIFIER » ne se publie pas | Claude |
 
 ## Ouvertes
 
@@ -113,7 +115,6 @@
 |---|---|---|
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
-| Fournisseur d'IA pour les brouillons | réglable, au format d'API le plus courant ; Groq, déjà utilisé en novembre, pour commencer | lot 6.4 |
 | Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 
 ### Vercel et nom de domaine

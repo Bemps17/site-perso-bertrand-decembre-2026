@@ -69,16 +69,16 @@ export type Billet = Article | Lien;
 /** Un morceau de texte riche, tel que Payload l'enregistre (Lexical). */
 export type Noeud = { type: string; children?: readonly Noeud[]; [cle: string]: unknown };
 
-/** Une ligne par sorte de bloc ; dans un texte, `[mots](adresse)` fait un lien. */
+/** Une ligne par sorte de bloc ; dans un texte, `[mots](adresse)` fait un lien et `**mots**` du gras. */
 export type Bloc = { h2: string } | { h3: string } | { p: string } | { ul: readonly string[] } | { ol: readonly string[] } | { citation: string } | { encadre: string };
 
 const commun = { version: 1, format: "", indent: 0, direction: "ltr" };
-const mot = (text: string): Noeud => ({ type: "text", text, format: 0, detail: 0, mode: "normal", style: "", version: 1 });
+const mot = (text: string, gras = false): Noeud => ({ type: "text", text, format: gras ? 1 : 0, detail: 0, mode: "normal", style: "", version: 1 });
 
 function phrase(texte: string): Noeud[] {
-  return texte.split(/(\[[^\]]+\]\([^)]+\))/).filter(Boolean).map((morceau) => {
+  return texte.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/).filter(Boolean).map((morceau) => {
     const lien = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(morceau);
-    if (!lien) return mot(morceau);
+    if (!lien) return /^\*\*[^*]+\*\*$/.test(morceau) ? mot(morceau.slice(2, -2), true) : mot(morceau);
     return { ...commun, type: "link", version: 3, fields: { linkType: "custom", newTab: false, url: lien[2] }, children: [mot(lien[1]!)] };
   });
 }

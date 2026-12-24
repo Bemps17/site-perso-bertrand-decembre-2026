@@ -71,7 +71,7 @@ Le temps de lecture est calculé. Un visiteur ne lit que ce qui est publié.
 Ce qu'on ne refait pas :
 
 - **Le résumé quotidien automatique.** Une page par jour, écrite par une machine à partir d'articles d'autrui, est ce que Google appelle un [abus de contenu à grande échelle](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
-- **La clé d'API dans la base**, et le mot de passe de la tâche planifiée dans l'adresse. Les clés restent dans les variables Vercel, le secret passe dans un en-tête.
+- **La clé d'API lisible dans la base**, et le mot de passe de la tâche planifiée dans l'adresse. Celle de Groq est chiffrée (voir plus bas), le secret passe dans un en-tête.
 - **Les images sur le disque de Vercel.** Elles donnaient des erreurs 404 : il faut un stockage durable.
 
 Aucune source sur l'espace dans ces listes : à ajouter au lot 6.5.
@@ -120,11 +120,20 @@ Avant d'écrire, lire les premiers résultats de Google et noter en une phrase c
 
 ## Faire un brouillon avec une IA
 
-Dans l'administration, un bouton « Préparer un brouillon » demande : le sujet, la question du lecteur, la catégorie, les sources, et ce que Bertrand en pense ou a vécu. Ce dernier champ est obligatoire : c'est lui qui rend l'article différent.
+Administration, « Blog », « Écrire avec l'IA, ou coller un texte » (`/admin/rediger`). Deux chemins, un même résultat : un **brouillon** à la mise en page du blog. Rien n'est publié tout seul, et « J'ai tout relu » reste à cocher par Bertrand.
 
-Le serveur vérifie que la personne est connectée, appelle le modèle, contrôle la réponse avec zod, puis crée un **brouillon**. Rien n'est publié tout seul. Fournisseur, adresse et modèle se règlent par variables d'environnement ; la limite d'usage est fixée au lot 6.4.
+**Écrire avec l'IA.** Bertrand donne un sujet, ou demande des idées, puis la longueur et, s'il le veut, son avis et ses sources. Une première IA cherche sur Internet, une seconde écrit à partir de ce qu'elle a trouvé. Les adresses des sources viennent de la recherche, jamais de l'IA qui écrit. Ce qu'elle n'a pas pu vérifier est listé dans l'article, dans un encadré « À VÉRIFIER » : tant qu'il reste, l'article ne se publie pas.
 
-En attendant ce bouton, le cadre ci-dessous se colle dans n'importe quelle IA. Il réunit ceux des anciens dépôts.
+**Coller un texte** (`/admin/rediger/coller`). Texte simple, Markdown, JSON du modèle à copier, ou ancien plan « Lablog ». Tout devient titres, listes, encadrés, questions et sources.
+
+| Réglage | Où |
+|---|---|
+| Fournisseur et modèles | Groq : `gpt-oss-20b` pour chercher, `gpt-oss-120b` pour écrire, dans `src/lib/redaction/groq.ts` |
+| Consignes, longueurs, pages du site à citer | `src/lib/redaction/consignes.ts` |
+| Clé | collée dans l'administration, chiffrée avec `PAYLOAD_SECRET`, gardée dans `cms.payload_kv`. Jamais réaffichée, illisible pour le compte de la sauvegarde. Changer `PAYLOAD_SECRET` oblige à la coller de nouveau |
+| Usage | un article à la fois, à la demande. Les plafonds sont ceux du compte Groq |
+
+Le cadre ci-dessous reste utile pour écrire avec une autre IA. Il réunit ceux des anciens dépôts.
 
 ```text
 Tu prépares un brouillon d'article pour le site de Bertrand Fouquet,

@@ -16,6 +16,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { TitreDeLigne as TitreDeLigne_eea561a133b47d9c58dcb0a8be900e08 } from '../../../components/admin/titre-de-ligne'
+import { Raccourci as Raccourci_52e4ead79c1cac18ae1872920a6e91bf } from '../../../components/admin/rediger/ecran'
 import { CelluleImage as CelluleImage_803adc113617fffb8303feb02ccb4e8b } from '../../../components/admin/cellules'
 import { Navigation as Navigation_e548b4a2314ca3e3770c4f130b88d157 } from '../../../components/admin/navigation'
 import { Icone as Icone_0d3e4161247e9f806f3e78a5d4849050 } from '../../../components/admin/marque'
@@ -26,6 +27,7 @@ import { Securite as Securite_e05ffee210d4c86da2218c5cdd915a38 } from '../../../
 import { TableauDeBord as TableauDeBord_14f27d1a26786590d0c90398270d4f9a } from '../../../components/admin/tableau-de-bord'
 import { Demandes as Demandes_60274418f32ce316fef4a6767a848e53 } from '../../../components/admin/demandes'
 import { Clients as Clients_aa2003e010536473d5cc5551da05e241 } from '../../../components/admin/clients/ecran'
+import { Rediger as Rediger_52e4ead79c1cac18ae1872920a6e91bf } from '../../../components/admin/rediger/ecran'
 import { Documents as Documents_1a6ae7355e18967ff5e91c32499181f6 } from '../../../components/admin/documents/ecran'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
@@ -50,6 +52,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HeadingFeatureClient": HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ParagraphFeatureClient": ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/titre-de-ligne#TitreDeLigne": TitreDeLigne_eea561a133b47d9c58dcb0a8be900e08,
+  "/rediger/ecran#Raccourci": Raccourci_52e4ead79c1cac18ae1872920a6e91bf,
   "/cellules#CelluleImage": CelluleImage_803adc113617fffb8303feb02ccb4e8b,
   "/navigation#Navigation": Navigation_e548b4a2314ca3e3770c4f130b88d157,
   "/marque#Icone": Icone_0d3e4161247e9f806f3e78a5d4849050,
@@ -60,6 +63,7 @@ export const importMap = {
   "/tableau-de-bord#TableauDeBord": TableauDeBord_14f27d1a26786590d0c90398270d4f9a,
   "/demandes#Demandes": Demandes_60274418f32ce316fef4a6767a848e53,
   "/clients/ecran#Clients": Clients_aa2003e010536473d5cc5551da05e241,
+  "/rediger/ecran#Rediger": Rediger_52e4ead79c1cac18ae1872920a6e91bf,
   "/documents/ecran#Documents": Documents_1a6ae7355e18967ff5e91c32499181f6,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
