@@ -6,7 +6,8 @@ export function Deroule() {
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{deroule.titre}</h2>
-      <ol className="lever-etapes mt-14 grid gap-12 pl-8 md:grid-cols-3 md:gap-10 md:pt-10 md:pl-0">
+      <div className="plaque mt-14 p-6 md:p-10">
+      <ol className="lever-etapes grid gap-12 pl-8 md:grid-cols-3 md:gap-10 md:pt-10 md:pl-0">
         {deroule.etapes.map((etape) => (
           <li key={etape.titre} className="relative">
             <Icone nom={etape.icone} className="mb-4 size-8 text-aube" />
@@ -15,6 +16,7 @@ export function Deroule() {
           </li>
         ))}
       </ol>
+      </div>
     </section>
   );
 }

@@ -5,7 +5,7 @@
 type Page = {
   titre: string;
   description: string;
-  sections: readonly { titre: string; textes: readonly string[] }[];
+  sections: readonly { titre: string; textes: readonly string[]; liens?: readonly { href: string; texte: string; credit: string }[] }[];
 };
 
 export const mentionsLegales: Page = {
@@ -28,6 +28,21 @@ export const mentionsLegales: Page = {
       textes: [
         "Les textes, les images et le code de ce site appartiennent à Bertrand Fouquet, sauf mention contraire. Demandez-moi avant de les réutiliser.",
         "Les captures d’écran montrent des données d’exemple. Aucune personne ni entreprise réelle n’y figure.",
+      ],
+    },
+    {
+      titre: "Crédits des images",
+      textes: [
+        "Le fond spatial utilise de vraies photos. Je les ai recadrées, assombries, détourées et animées. Leurs auteurs ne soutiennent ni ce site ni mes services.",
+        "Les photos de Hubble et de James Webb sont sous licence Creative Commons Attribution 4.0 International. La carte de la Lune est publiée par la NASA.",
+      ],
+      liens: [
+        { href: "https://esawebb.org/images/weic2205a/", texte: "Nébuleuse de la Carène", credit: "NASA, ESA, CSA, and STScI" },
+        { href: "https://esahubble.org/images/heic0506a/", texte: "Galaxie du Tourbillon", credit: "NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)" },
+        { href: "https://esahubble.org/images/heic1917a/", texte: "Saturne", credit: "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley)" },
+        { href: "https://esahubble.org/images/heic1914b/", texte: "Jupiter", credit: "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley)" },
+        { href: "https://svs.gsfc.nasa.gov/4720", texte: "Lune", credit: "NASA’s Scientific Visualization Studio, CGI Moon Kit" },
+        { href: "https://creativecommons.org/licenses/by/4.0/deed.fr", texte: "Licence", credit: "Creative Commons Attribution 4.0 International" },
       ],
     },
   ],
@@ -58,7 +73,7 @@ export const confidentialite: Page = {
     },
     {
       titre: "Mesure d’audience",
-      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail."],
+      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
     },
     {
       titre: "Vos droits",

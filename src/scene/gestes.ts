@@ -1,13 +1,21 @@
 /**
- * Lus à chaque image : position du doigt ou de la souris (-1 à 1), défilement du premier écran (0 à 1)
- * et arrivée en bas de page (0 à 1), où la scène revient pour le coucher du soleil.
+ * Lus à chaque image : position du doigt ou de la souris (-1 à 1), défilement du premier écran (0 à 1),
+ * et le coucher du soleil en bas de page. `fin` vaut 1 dès que l'on a quitté le premier écran.
  */
-export type Gestes = { x: number; y: number; defilement: number; fin: number };
+export type Gestes = {
+  x: number;
+  y: number;
+  defilement: number;
+  fin: number;
+  /** Où l'astre se couche : le milieu de l'espace qui lui est réservé (`data-coucher`), en px depuis le haut de l'écran, et son rayon. */
+  coucher: { y: number; rayon: number };
+};
 
 const borner = (t: number) => Math.min(1, Math.max(0, t));
 
-/** `onPresence` reçoit l'opacité du décor : il s'efface derrière les textes à lire. */
-export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => void): () => void {
+/** `onPresence` reçoit l'opacité du décor, et si l'on est sur le premier écran : il s'efface derrière les textes à lire. */
+export function suivreGestes(gestes: Gestes, onPresence: (presence: number, enHaut: boolean) => void): () => void {
+  const place = document.querySelector<HTMLElement>("[data-coucher]");
   const pointer = (x: number, y: number) => {
     gestes.x = (x / innerWidth) * 2 - 1;
     gestes.y = 1 - (y / innerHeight) * 2;
@@ -20,10 +28,14 @@ export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => v
     if (t) pointer(t.clientX, t.clientY);
   };
   const defiler = () => {
-    const reste = document.documentElement.scrollHeight - innerHeight - scrollY;
     gestes.defilement = borner(scrollY / innerHeight);
-    gestes.fin = borner(1 - reste / (innerHeight * 0.7));
-    onPresence(Math.max(borner((0.85 - gestes.defilement) / 0.45), gestes.fin));
+    const arrivee = borner((0.85 - gestes.defilement) / 0.45);
+    gestes.fin = arrivee > 0 ? 0 : 1;
+    // L'astre avance avec la page, dans l'espace vide sous les boutons : il ne passe jamais derrière un mot.
+    const { top = Infinity, height = 0 } = place?.getBoundingClientRect() ?? {};
+    gestes.coucher = { y: top + height * 0.56, rayon: Math.min(innerHeight * 0.088, height * 0.24) };
+    const soir = borner((innerHeight - top) / Math.min(height, innerHeight * 0.3));
+    onPresence(Math.max(arrivee, soir), arrivee > 0);
   };
 
   defiler();
@@ -40,6 +52,16 @@ export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => v
     removeEventListener("scroll", defiler);
     removeEventListener("resize", defiler);
   };
+}
+
+/**
+ * Place laissée aux astres du fond, 0 à 1 : ils ont disparu avant que la scène du soleil n'apparaisse,
+ * en haut comme en bas. Sans scène sur la page, ils ont tout le ciel.
+ */
+export function placeDesAstres(): number {
+  if (!document.querySelector("[data-scene]")) return 1;
+  const bas = document.querySelector("[data-coucher]")?.getBoundingClientRect().top ?? Infinity;
+  return lisser(Math.min((scrollY / innerHeight - 0.85) / 0.35, (bas / innerHeight - 1) / 0.45));
 }
 
 /** Rapproche une valeur de sa cible, au même rythme quelle que soit la fréquence d'écran. */

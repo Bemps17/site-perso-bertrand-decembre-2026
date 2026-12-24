@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { premierEcran, travaux } from "../src/content/accueil";
+import { arrivee, premierEcran, travaux } from "../src/content/accueil";
+import { metiers } from "../src/content/accueil/metiers";
 import { contact } from "../src/content/contact";
 import { realisations } from "../src/content/realisations";
 import { tarifs } from "../src/content/tarifs";
@@ -31,24 +32,38 @@ test("jamais deux boutons pleins à l'écran en même temps", async ({ page }) =
   const entete = page.getByRole("banner");
   const bouton = entete.getByRole("button", { name: contact.bouton });
   await expect(entete).toHaveAttribute("data-contact", "false");
-  await expect(bouton).toBeHidden();
+  await expect(bouton).toBeVisible();
   await page.locator("#travaux").scrollIntoViewIfNeeded();
   await page.evaluate(() => scrollTo(0, innerHeight * 1.8));
   await expect(entete).toHaveAttribute("data-contact", "true");
   await page.evaluate(() => scrollBy(0, -60));
   await expect(bouton).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  await expect(bouton).toBeHidden();
+  await expect(entete).toHaveAttribute("data-contact", "false");
   await expect(page.locator('[data-porte="fin_page"]')).toBeInViewport();
 });
 
 test("on sait tout de suite chez qui l'on est", async ({ page }) => {
   await page.goto("/?niveau=fixe");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
-    `${premierEcran.accueil} ${premierEcran.nom} ${premierEcran.metier.replace("\u00a0", " ")}`,
+    `${premierEcran.nom} ${premierEcran.metier}`,
   );
-  await expect(page.getByText(premierEcran.accroche)).toBeInViewport({ ratio: 1 });
-  await expect(page.locator('[data-porte="hero"]').getByRole("button")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(premierEcran.suite)).toBeInViewport({ ratio: 1 });
+  await page.getByRole("link", { name: arrivee.descendre }).click();
+  await expect(page.locator("#travaux")).toBeInViewport();
+});
+
+test("le site montré prend le métier choisi et y reste", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  const vitrine = page.locator("[data-metier]");
+  for (const { cle, nom } of metiers) {
+    const bouton = page.getByRole("group", { name: arrivee.choisir }).getByRole("button", { name: nom });
+    await bouton.click();
+    await expect(bouton).toHaveAttribute("aria-pressed", "true");
+    await expect(vitrine).toHaveAttribute("data-metier", cle);
+  }
+  await page.waitForTimeout(3000);
+  await expect(vitrine).toHaveAttribute("data-metier", metiers.at(-1)!.cle);
 });
 
 test("les réalisations défilent avec les boutons, sans élargir la page", async ({ page }) => {

@@ -29,7 +29,7 @@ test("rien ne déborde avec un grand texte sur un petit téléphone", async ({ p
     await page.addStyleTag({ content: "html { font-size: 135% }" });
     const dehors = await page.evaluate(() =>
       [...document.querySelectorAll("h1, h2, h3, p, button, a")]
-        .filter((e) => !e.closest(".orbite") && e.getBoundingClientRect().right > innerWidth)
+        .filter((e) => !e.closest(".orbite, .overflow-x-auto") && e.getBoundingClientRect().right > innerWidth)
         .map((e) => e.textContent),
     );
     expect(dehors, adresse).toEqual([]);
@@ -44,4 +44,26 @@ test("la vidéo d'une fiche s'arrête et repart à la demande", async ({ page })
   await expect(pause).toBeVisible();
   await pause.click();
   await expect(lire).toBeVisible();
+});
+
+test("toucher l'image d'un projet ouvre sa fiche, puis l'agrandit", async ({ page }) => {
+  const { nom, slug, captures, galerie } = realisations[0]!;
+  for (const depart of ["/?niveau=fixe", "/realisations"]) {
+    await page.goto(depart);
+    await page.locator(`a.image-lien[href="/realisations/${slug}"]`).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(nom);
+  }
+  await page.getByRole("button", { name: `${pageRealisations.agrandir} : ${captures[0].alt}` }).click();
+  const fenetre = page.getByRole("dialog", { name: pageRealisations.visionneuse });
+  const total = captures.length + galerie.length;
+  await expect(fenetre.getByText(`1 / ${total}`)).toBeVisible();
+  await fenetre.getByRole("button", { name: pageRealisations.prochaine }).click();
+  await expect(fenetre.getByText(`2 / ${total}`)).toBeVisible();
+
+  const image = fenetre.getByRole("button", { name: `${pageRealisations.grossir} : ${captures[1].alt}` });
+  const avant = (await image.boundingBox())!.width;
+  await image.click();
+  await expect.poll(async () => (await image.boundingBox())!.width).toBeGreaterThan(avant * 1.5);
+  await page.keyboard.press("Escape");
+  await expect(fenetre).toBeHidden();
 });

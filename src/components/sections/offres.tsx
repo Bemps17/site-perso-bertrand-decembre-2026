@@ -6,9 +6,9 @@ export function Offres() {
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{offres.titre}</h2>
-      <div className="mt-14 grid gap-16 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/15">
+      <div className="mt-14 grid gap-6 md:grid-cols-2">
         {offres.liste.map((offre) => (
-          <div key={offre.besoin} className="md:px-12 md:first:pl-0 md:last:pr-0">
+          <div key={offre.besoin} className="plaque p-6 md:p-10">
             <Icone nom={offre.icone} className="mb-5 size-10 text-aube" />
             <h3 className="text-3xl font-semibold text-balance md:text-4xl">{offre.besoin}</h3>
             <p className="mt-5 max-w-[34ch] text-xl">{offre.reponse}</p>

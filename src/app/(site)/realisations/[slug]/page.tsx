@@ -6,6 +6,7 @@ import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { Galerie } from "@/components/realisations/galerie";
 import { LienDemo } from "@/components/realisations/lien-demo";
+import { Visionneuse } from "@/components/realisations/visionneuse";
 import { VueRealisation } from "@/components/realisations/vue-realisation";
 import { pageRealisations as textes, presentation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
@@ -44,28 +45,30 @@ export default async function FicheRealisation({ params }: Props) {
         ])}
       />
       <VueRealisation slug={fiche.slug} />
-      <article>
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-          <div>
-            <h1 className="titre-section md:text-7xl">{fiche.nom}</h1>
-            <p className="mt-5 max-w-[34ch] text-xl text-pretty md:text-2xl">{fiche.resume}</p>
-            <p className="mt-2 text-brume">{presentation(fiche)}</p>
-          </div>
-          {fiche.lien && <LienDemo href={fiche.lien} slug={fiche.slug} nom={fiche.nom} />}
-        </div>
-        <div className="mx-auto mt-14 max-w-6xl md:mt-20">
-          <Ecrans {...fiche} priorite />
-        </div>
-        <dl className="mt-20 grid gap-12 md:mt-28 md:grid-cols-3 md:gap-10">
-          {(["pourQui", "probleme", "reponse"] as const).map((cle) => (
-            <div key={cle}>
-              <dt className="text-2xl font-semibold">{textes[cle]}</dt>
-              <dd className="mt-3 max-w-[36ch] text-lg text-pretty">{fiche[cle]}</dd>
+      <Visionneuse images={[...fiche.captures, ...fiche.galerie]}>
+        <article>
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+            <div>
+              <h1 className="titre-section md:text-7xl">{fiche.nom}</h1>
+              <p className="mt-5 max-w-[34ch] text-xl text-pretty md:text-2xl">{fiche.resume}</p>
+              <p className="mt-2 text-brume">{presentation(fiche)}</p>
             </div>
-          ))}
-        </dl>
-        <Galerie galerie={fiche.galerie} video={fiche.video} />
-      </article>
+            {fiche.lien && <LienDemo href={fiche.lien} slug={fiche.slug} nom={fiche.nom} />}
+          </div>
+          <div className="mx-auto mt-14 max-w-6xl md:mt-20">
+            <Ecrans {...fiche} priorite />
+          </div>
+          <dl className="plaque mt-20 grid gap-10 p-6 md:mt-28 md:p-10 md:grid-cols-3 md:gap-10">
+            {(["pourQui", "probleme", "reponse"] as const).map((cle) => (
+              <div key={cle}>
+                <dt className="text-2xl font-semibold">{textes[cle]}</dt>
+                <dd className="mt-3 max-w-[36ch] text-lg text-pretty">{fiche[cle]}</dd>
+              </div>
+            ))}
+          </dl>
+          <Galerie galerie={fiche.galerie} depart={fiche.captures.length} video={fiche.video} />
+        </article>
+      </Visionneuse>
       <nav aria-label={textes.toutes} className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
         <Link href={`/realisations/${suivante.slug}`} className="group text-brume">
           {textes.suivante}

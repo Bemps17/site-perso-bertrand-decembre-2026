@@ -1,21 +1,17 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { mesurer } from "@/lib/mesure";
+import { useCameleon, useEffetsLegers, useMode } from "@/lib/mode";
 import { suivreGestes, type Gestes } from "./gestes";
 import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
 
-export type ProprietesScene = {
-  niveau: Exclude<Niveau, "fixe">;
-  gestes: RefObject<Gestes>;
-  /** Montre directement l'état final, sans mouvement : sert à fabriquer l'image fixe. */
-  arret: boolean;
-};
-
 const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", fixe: "image fixe" };
+
+const rien = () => {};
 
 /**
  * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
@@ -24,10 +20,17 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
  * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
  */
 export function Scene() {
-  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0 });
+  const mode = useMode();
+  const cameleon = useCameleon();
+  const legers = useEffetsLegers();
+  const ouvert = useRef(cameleon);
+  // "posee" : la peau couvre tout, le décor dessous se repose. "non" : elle est partie.
+  const [peau, setPeau] = useState<"non" | "bouge" | "posee">("non");
+  const [enHaut, setEnHaut] = useState(true);
+  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0, coucher: { y: 0, rayon: 60 } });
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [reglage, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
+  const [choisi, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
   const [prete, setPrete] = useState(false);
   const [mesure, setMesure] = useState<{ images: number; resolution: number }>();
 
@@ -45,15 +48,34 @@ export function Scene() {
         mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
       });
     });
-    const arreter = suivreGestes(gestes.current, (presence) => {
-      cadre.current?.style.setProperty("opacity", presence.toFixed(3));
-      setVisible(presence > 0);
+    const arreter = suivreGestes(gestes.current, (presence, haut) => {
+      // En mode caméléon, la forêt va jusqu'au bout : le soleil ne revient pas en bas de page.
+      const opacite = ouvert.current && !haut ? 0 : presence;
+      setEnHaut(haut);
+      cadre.current?.style.setProperty("opacity", opacite.toFixed(3));
+      setVisible(opacite > 0);
+      cadre.current?.style.setProperty("--coucher", haut ? null : `${Math.round(gestes.current.coucher.y)}px`);
+      cadre.current?.style.setProperty("--defile", `${Math.round(scrollY)}px`);
     });
     return () => {
       cancelAnimationFrame(attente);
       arreter();
     };
   }, []);
+
+  // Le visiteur peut demander des effets allégés dans le menu.
+  const reglage = choisi && legers ? { ...choisi, niveau: "fixe" as const } : choisi;
+  useEffect(() => {
+    ouvert.current = cameleon;
+    dispatchEvent(new Event("scroll")); // la présence du décor en dépend
+  }, [cameleon]);
+  const onPose = useCallback((posee: boolean) => setPeau(posee ? "posee" : "non"), []);
+  const [sansPeau, setSansPeau] = useState(false);
+  const onSansPeau = useCallback(() => setSansPeau(true), []);
+  // Elle reste le temps de se retirer.
+  if (cameleon && peau === "non") setPeau("bouge");
+  const immobile = sansPeau || reglage?.niveau === "fixe";
+  if (!cameleon && peau !== "non" && (immobile || peau === "posee")) setPeau(immobile ? "non" : "bouge");
 
   const onPrete = useCallback(() => setPrete(true), []);
   const onAbandon = useCallback(() => {
@@ -64,23 +86,47 @@ export function Scene() {
   const niveau = reglage?.niveau;
   return (
     <>
-      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete}>
+      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete} data-mue={peau === "posee" || undefined}>
         {niveau === "fixe" && <ImageFixe />}
         <noscript>
           <ImageFixe />
         </noscript>
         {niveau && niveau !== "fixe" && (
           <div className={`absolute inset-0 transition-opacity duration-700 ${prete ? "opacity-100" : "opacity-0"}`}>
+            {/* Une toile neuve par mode : un contexte rendu ne se reprend pas. */}
             <Toile
+              key={mode}
+              mode={mode}
               niveau={niveau}
               gestes={gestes}
               arret={reglage.arret}
-              visible={visible}
+              visible={visible && !(peau === "posee" && enHaut)}
               adapter={!reglage.force}
               onPrete={onPrete}
               onAbandon={onAbandon}
               onMesure={setMesure}
             />
+          </div>
+        )}
+        {niveau && peau !== "non" && (
+          <div className="absolute inset-0" hidden={!enHaut} data-peau={peau}>
+            {sansPeau ? (
+              <div className="peau-simple absolute inset-0" />
+            ) : (
+              <Toile
+                mode="cameleon"
+                niveau={niveau === "fixe" ? "allege" : niveau}
+                ouvert={ouvert}
+                onPose={onPose}
+                gestes={gestes}
+                arret={niveau === "fixe" || reglage.arret}
+                visible={enHaut}
+                adapter={!reglage.force}
+                onPrete={rien}
+                onAbandon={onSansPeau}
+                onMesure={setMesure}
+              />
+            )}
           </div>
         )}
       </div>
@@ -104,13 +150,13 @@ export function Scene() {
   );
 }
 
-/** La même scène, soleil levé. Fabriquée par `scripts/image-fixe.mjs`. */
+/** La même scène, astre levé, une image par mode. Fabriquées par `scripts/image-fixe.mjs`. La feuille de style montre celle du mode choisi. */
 function ImageFixe() {
-  return (
-    <picture>
-      <source media="(orientation: landscape)" srcSet="/media/aube/paysage.webp" />
+  return (["sombre", "clair"] as const).map((mode) => (
+    <picture key={mode} data-image={mode}>
+      <source media="(orientation: landscape)" srcSet={`/media/aube/paysage-${mode}.webp`} />
       {/* L'image change de cadrage selon l'écran, ce que next/image ne fait pas. */}
-      <img src="/media/aube/portrait.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={`/media/aube/portrait-${mode}.webp`} alt="" loading="lazy" />
     </picture>
-  );
+  ));
 }

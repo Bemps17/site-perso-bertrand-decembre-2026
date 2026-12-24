@@ -24,12 +24,22 @@ Un plan continu en orbite. Au chargement, le bord d'une planète dans le noir. L
 
 | Défilement | Scène |
 |---|---|
-| Premier écran | l'aube sur l'horizon, la lumière suit le geste |
+| Premier écran | l'aube sur l'horizon, la lumière suit le geste, le bas prend la couleur du métier montré |
 | Réalisations | des écrans flottent en orbite, éclairés par le même soleil, avec de vraies captures |
 | Offres et déroulé | la scène s'efface, fond calme, lecture d'abord |
 | Être rappelé | retour au-dessus de la côte atlantique de nuit, une lumière à La Rochelle |
 
 L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cette scène se fabrique surtout avec des shaders, donc peu de fichiers à télécharger, ce qui la rend jouable sur téléphone.
+
+**En mode clair**, le même lieu en plein jour : une mer de nuages et la lune pâle qui se lève.
+
+**Le ciel du fond**, derrière toutes les pages : système solaire, planètes, galaxies, étoiles, et une fusée qui décolle de temps en temps. Il est dessiné à 40 % de la taille de l'écran puis agrandi : c'est ce qui le rend flou, sans calcul en plus. Trente images par seconde au plus, rien quand une fenêtre ou la scène de l'arrivée le couvre, une image immobile en effets allégés. Sa clarté est plafonnée dans le shader pour que tout texte posé dessus reste lisible (4,5 pour 1).
+
+**Le mode caméléon**, une surprise : tout le site passe en Amazonie. Sur l'arrivée, la peau de l'animal se pose écaille par écaille, avec son œil à la place du soleil. Plus bas et sur les autres pages, une forêt en 3D où l'on s'enfonce en descendant ; par endroits, des écailles prennent la couleur de ce qu'elles cachent. En sombre, la nuit et ses lucioles ; en clair, le jour. Aucun élément du cosmos n'y reste.
+
+**Le fond cosmos**, derrière toutes les pages : de vraies photos, jamais de dessin d'astre. Le ciel est loin et bouge à peine. Les astres sont sur un seul plan, l'un après l'autre : ils ne se croisent pas. Ils s'effacent là où la scène du soleil est visible. Les grandes zones claires sont plafonnées pour que les textes se lisent. Avant d'ajouter une image : vérifier sa licence et compléter les crédits dans `src/content/legal/index.ts`.
+
+L'astre ne passe jamais derrière un texte : il se lève entre les textes et le petit site sur téléphone, sous les textes sur ordinateur. La couleur du métier ne touche que le bas de l'écran.
 
 Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur prototype à « Atelier en orbite » (un site en verre qui s'assemble dans l'espace). Il a aussi aimé du socle son côté « simple et efficace et pas trop chargé » : garder cet esprit.
 
@@ -41,6 +51,10 @@ Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur
 - Le défilement reste naturel : au plus une séquence épinglée par page.
 - Mouvement réduit : image fixe de l'aube déjà levée, aussi soignée que l'animation.
 - Vidéos : muettes, moins de 8 secondes, avec image d'attente, chargées à l'approche. Une boucle de plus de 5 secondes a un bouton pause.
+
+## Le caméléon
+
+Animal totem du site (`Cameleon`, `src/components/ui/cameleon.tsx`). Dans la barre, l'œil s'ouvre d'abord, puis la patte, le dos et tout l'animal. En pied de page, il est perché sur le BF (`Signature`).
 
 ## Administration
 

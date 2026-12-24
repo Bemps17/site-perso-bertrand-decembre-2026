@@ -7,7 +7,7 @@ colors:
   aube: "#FF9A0A"
   halo: "#FFCB80"
   lune: "#F2EFF7"
-  brume: "#A6A1B5"
+  brume: "#D0CCDC"
 typography:
   titre:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -74,9 +74,16 @@ Simple, efficace, pas trop chargé. Noir profond, panneaux en verre, un orange v
 | `aube` | `#FF9A0A` | action principale, icônes qui illustrent |
 | `halo` | `#FFCB80` | contour de focus, message d'erreur |
 | `lune` | `#F2EFF7` | texte |
-| `brume` | `#A6A1B5` | texte secondaire |
+| `brume` | `#D0CCDC` | texte secondaire |
 
-- Aucune autre couleur. L'orange porte du texte sombre, jamais blanc.
+**Mode clair** (`html[data-mode="clair"]`) : les mêmes noms, d'autres valeurs. `nuit` devient `#F3F7FC`, `ombre` blanc, `lune` `#14121C`, `brume` `#4C4A5A`, `aube` `#A84A00`, `halo` `#8F3F00`. `white` et `black` s'échangent aussi.
+
+- Écrire avec les noms, jamais avec une valeur : l'élément marche alors dans les deux modes.
+- `encre` (`#07060D`) est le texte posé sur l'orange vif des boutons. Il ne change pas de mode.
+- `zone-nuit` garde un morceau de page sombre dans les deux modes.
+- Une photo sur fond noir se fond dans la page en sombre. En clair, elle garde son fond et ses bords arrondis.
+
+- Aucune autre couleur, sauf dans le petit site de démonstration du premier écran. L'orange porte du texte sombre, jamais blanc.
 - Contraste d'au moins 4,5 pour le texte et 3 pour les grands titres, mesuré à l'endroit le plus défavorable du fond.
 - Une couleur ne porte jamais un sens toute seule : un mot ou une icône l'accompagne.
 
@@ -94,7 +101,7 @@ Une seule famille, **Archivo** : élargie et grasse pour les titres (`titre`, `t
 | Classe | Usage |
 |---|---|
 | `bouton-plein` | l'action principale, orange. **Un seul à l'écran** |
-| `bouton-verre` | l'action secondaire, même forme en verre sombre |
+| `bouton-verre` | l'action secondaire, même forme en verre |
 | `coins-bouton` | l'arrondi des boutons, des champs et des choix |
 
 - **Avancer à droite, revenir à gauche.** Le bouton principal tombe sous le pouce droit. S'il manque de place, il passe à la ligne et reste à droite.
@@ -132,11 +139,13 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 
 **Site ou application ?** Un site vitrine a un menu en haut, que tout le monde connaît. Une application que l'on ouvre tous les jours a une barre d'onglets en bas.
 
-**Le menu d'un site** (`entete`, `menu-ecran`) :
+**Le menu d'un site** (`entete`, `ilot`, `neon`, dans `src/app/navigation.css`) :
 
-- Logo à gauche, bouton de menu en haut à droite sur téléphone, liens en clair quand ils tiennent (1 024 px).
+- Le logo, seul à gauche, ramène à l'accueil. Un îlot de verre au centre : contact à gauche, caméléon au milieu, trois points à droite. Les liens et l'interrupteur clair ou sombre s'y ajoutent quand ils tiennent (1 024 px).
 - Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
-- Ouvert, il prend tout l'écran, avec les liens en bas, sous le pouce.
+- Le contact est en verre en haut de page. Il devient orange une fois la page entamée, si aucun autre bouton de contact n'est à l'écran.
+- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et les pages secondaires, comme le blog à venir. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
+- Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Il se ferme à la croix ou en le balayant sur le côté : la fenêtre suit le doigt. Un lien choisi brille pendant que les autres s'éteignent.
 - Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
 
 **La barre d'onglets d'une application** (`barre-onglets`, `onglet`) :
@@ -193,6 +202,7 @@ Pour une application Android ou une PWA, en plus du reste :
 - Plus d'espace au-dessus d'un titre qu'en dessous.
 - Chaque section a sa forme : pas deux grilles de cartes à la suite, jamais de carte dans une carte.
 - De vraies images du produit, jamais de remplissage.
+- **Une image se touche.** Dans une liste, elle ouvre la fiche ; dans la fiche, elle s'agrandit en plein écran, avec glissement d'une image à l'autre et grossissement au toucher.
 
 ## Mouvement
 
@@ -230,14 +240,21 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Styles propres au site (`voile`, `horizon`, `orbite`, `ecran`, `lever-etapes`, `fondu-portrait`, `fondu-photo`) | `src/app/globals.css` |
 | Icônes : composant `Icone` | `src/components/ui/icone.tsx` |
 | Bord du verre qui courbe le décor : `Refraction` | `src/components/ui/refraction.tsx` |
-| Menu du haut `Entete`, menu du téléphone `Menu` | `src/components/navigation` |
+| Barre `Entete`, menu en néons `Menu` | `src/components/navigation`, styles dans `src/app/navigation.css` |
+| Premier écran `Vitrine` | `src/components/sections/vitrine.tsx`, styles dans `src/app/arrivee.css` |
+| Logo `Cameleon`, monogramme `Logo`, les deux ensemble `Signature` | `src/components/ui` |
+| Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts` ; `InterrupteurMode` dans `src/components/ui`, `BoutonCameleon` et `Reglages` dans `src/components/navigation` |
+| Fond de toutes les pages `Fond` (cosmos ou forêt), plaque de verre `plaque` | `src/scene/fond`, `src/app/fond.css` |
+| Habillage du mode caméléon | `src/app/cameleon.css` |
+| Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Libellés et liens de la navigation | `src/content/site.ts` |
 
 ## Choix du site
 
-- Premier écran : qui parle (« Bienvenue, je suis Bertrand Fouquet »), son métier, puis la phrase d'accroche. Le visiteur sait chez qui il est avant de lire une promesse.
+- Premier écran : « Bertrand Fouquet », « Caméléon du numérique », une phrase, puis la preuve : un petit site qui change selon le métier (`Vitrine`). Une flèche discrète invite à descendre, sans bouton de contact.
+- Contrôler aussi en 300 px de large : Bertrand utilise un affichage agrandi.
 - Menu du haut, pas de barre d'onglets : essayée le 23 décembre 2026, écartée par Bertrand, car elle prenait trop de place.
 - Les pages « Sites web » et « Applis sur mesure » s'ouvrent depuis l'accueil. Le pied de page y mène aussi. Elles ne sont pas dans le menu, où elles faisaient doublon avec les réalisations.
 - Une zone de contact porte `data-porte="…"`. Quand elle est à l'écran, l'en-tête retire son bouton orange : il n'y en a jamais deux.

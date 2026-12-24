@@ -18,7 +18,7 @@ export default async function Realisations() {
         {vedettes.map((r, i) => (
           <li key={r.slug} className="group grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-16 md:even:grid-cols-[2fr_3fr]">
             <div className="md:group-even:order-last">
-              <Ecrans {...r} priorite={i === 0} />
+              <Ecrans {...r} vers={r.slug} priorite={i === 0} />
             </div>
             <div>
               <h2 className="text-3xl font-bold text-balance md:text-4xl">{r.nom}</h2>
@@ -38,7 +38,7 @@ export default async function Realisations() {
         <ul className="mt-12 grid gap-x-12 gap-y-16 md:mt-16 md:grid-cols-2 md:gap-y-24">
           {autres.map((r) => (
             <li key={r.slug}>
-              <Ecrans {...r} />
+              <Ecrans {...r} vers={r.slug} />
               <h3 className="mt-6 text-2xl font-bold md:text-3xl">{r.nom}</h3>
               <p className="mt-2 text-lg text-pretty">{r.resume}</p>
               <p className="mt-1 text-brume">{presentation(r)}</p>

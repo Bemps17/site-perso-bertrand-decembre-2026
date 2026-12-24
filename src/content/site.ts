@@ -1,7 +1,7 @@
 /** Textes communs à tout le site. Les pages les lisent ici, jamais en dur. */
 export const site = {
   nom: "Bertrand Fouquet",
-  titre: "Bertrand Fouquet, UI/UX designer et développeur web à La Rochelle",
+  titre: "Bertrand Fouquet, sites internet et applis à La Rochelle",
   description: "Création de sites internet et d’applis sur mesure à La Rochelle, par un seul interlocuteur. Laissez votre numéro, je vous rappelle sous 24 heures.",
 } as const;
 
@@ -11,6 +11,10 @@ export const navigation = {
   menu: "Menu",
   ouvrir: "Ouvrir le menu",
   fermer: "Fermer le menu",
+  modeClair: "Mode clair",
+  modeCameleon: "Mode caméléon",
+  effetsLegers: "Effets allégés",
+  reglages: "Réglages",
   retour: { href: "/", texte: "Accueil", icone: "accueil" },
   /** « Mes » lève le doute : le projet du visiteur, lui, passe par le devis. */
   liens: [

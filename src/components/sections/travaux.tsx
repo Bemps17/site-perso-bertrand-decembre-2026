@@ -15,7 +15,7 @@ export async function Travaux() {
       <Orbite titre={travaux.titre}>
         {vedettes.map((r) => (
           <li key={r.slug} className="ecran relative w-(--ecran-l) shrink-0 snap-center">
-            <Ecrans {...r} />
+            <Ecrans {...r} vers={r.slug} />
             <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
               <div>
                 <h3 className="text-2xl font-bold md:text-3xl">

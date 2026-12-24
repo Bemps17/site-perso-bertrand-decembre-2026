@@ -1,10 +1,14 @@
 /** Textes de l'accueil. Plafonds de mots : docs/PRODUIT.md, vérifiés par `accueil.test.ts`. */
+/** Phrase de Bertrand, 24 décembre 2026 : rien d'autre sur le premier écran. */
 export const premierEcran = {
-  accueil: "Bienvenue, je suis",
   nom: "Bertrand Fouquet",
-  metier: "UI/UX designer et développeur web freelance à La\u00a0Rochelle",
-  accroche: "Un site qui donne envie de vous appeler.",
-  suite: "Une appli qui vous fait gagner du temps.",
+  metier: "Caméléon du numérique",
+  suite: "Capable de s’adapter à votre projet et à votre situation.",
+} as const;
+
+export const arrivee = {
+  descendre: "Voir mes réalisations",
+  choisir: "Voir un site s’adapter à un métier",
 } as const;
 
 export const travaux = {

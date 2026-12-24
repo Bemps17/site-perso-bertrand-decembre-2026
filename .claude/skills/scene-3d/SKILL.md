@@ -1,14 +1,15 @@
 ---
 name: scene-3d
-description: Règles de la scène 3D de ce site (three, React Three Fiber, shaders). À utiliser pour créer, modifier ou accélérer tout ce qui est dans src/scene.
+description: Règles de la scène 3D de ce site (WebGL 2 et shaders, sans bibliothèque). À utiliser pour créer, modifier ou accélérer tout ce qui est dans src/scene.
 ---
 
 # Scène 3D
 
 ## Montage
 
-- Un seul `<Canvas>`, chargé par import dynamique sans rendu serveur, après l'affichage du titre.
-- L'image fixe est dans le HTML. Le canvas la recouvre en fondu quand sa première image est prête.
+- Un seul `<canvas>` (`toile.tsx`), chargé par import dynamique sans rendu serveur, après l'affichage du titre. Tout est dessiné par un shader sur un triangle : `aube` pour le mode sombre, `jour` pour le mode clair, `cameleon` pour la peau, sur une seconde toile posée par-dessus.
+- `peindre.ts` place l'astre et l'horizon. `decor.ts` reçoit du premier écran la couleur de la lumière et la hauteur de l'astre : **jamais derrière un texte**.
+- L'image fixe existe par mode et par orientation. Après un changement de cadrage, les refaire avec `scripts/image-fixe.mjs`.
 - Le canvas est `aria-hidden` et sans `pointer-events`. Écoute le pointeur sur la fenêtre, pour ne jamais voler un clic ou un défilement.
 
 ## Niveaux
@@ -17,7 +18,7 @@ Décide avant de télécharger la 3D :
 
 | Condition | Niveau |
 |---|---|
-| `prefers-reduced-motion`, `saveData`, pas de WebGL 2 | fixe, sans charger three |
+| `prefers-reduced-motion`, `saveData`, pas de WebGL 2, « Effets allégés » choisi dans le menu | fixe, sans charger la 3D |
 | écran tactile ou peu de mémoire | allégé |
 | sinon | complet |
 
@@ -28,10 +29,7 @@ Mesure ensuite le temps d'image pendant deux secondes. Trop lent : baisse la ré
 | | Allégé | Complet |
 |---|---|---|
 | Densité de pixels max | 1,5 | 2 |
-| Appels de dessin | 30 | 80 |
-| Triangles | 60 000 | 250 000 |
-| Post-traitement | aucun | un seul passage |
-| Ombres dynamiques | non | non, sauf besoin prouvé |
+| Pas de calcul du shader | réduits | complets |
 
 Ce sont des points de départ : la mesure sur un vrai téléphone décide.
 
@@ -45,12 +43,12 @@ Ce sont des points de départ : la mesure sur un vrai téléphone décide.
 
 ## Boucle de rendu
 
-- Aucun `setState` dans `useFrame`. Modifie les références et les uniformes.
+- Aucun `setState` dans la boucle. Modifie les références et les uniformes.
 - Aucune création d'objet par image : réutilise vecteurs et couleurs.
 - Mouvement calculé avec `delta`, plafonné pour le retour d'onglet.
 - Le défilement écrit une progression de 0 à 1 dans une référence ; la scène la lit et l'amortit. Une seule source de progression.
-- `frameloop="demand"` si rien ne bouge. Arrêt hors écran et onglet caché.
-- Libère géométries, matériaux et textures au démontage.
+- Arrêt hors écran, onglet caché et fenêtre ouverte.
+- Libère le contexte au démontage.
 - Gère la perte du contexte WebGL : retour à l'image fixe.
 
 ## Fichiers

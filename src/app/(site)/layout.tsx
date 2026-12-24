@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { BandeauApercu } from "@/components/apercu/bandeau";
 import { Pied } from "@/components/page/pied";
 import { Entete } from "@/components/navigation/entete";
+import { Fond } from "@/scene/fond/fond";
 import { site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
+import { SCRIPT_MODE } from "@/lib/mode-depart";
 import { INDEXABLE } from "@/lib/en-tetes";
 import { ADRESSE } from "@/lib/seo";
 import "../globals.css";
@@ -17,6 +19,9 @@ const archivo = localFont({
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
+
+// Skranji, réduite aux lettres du français. Téléchargée seulement quand le mode caméléon s'allume.
+const aventure = localFont({ src: "../fonts/aventure.woff2", variable: "--police-aventure", weight: "400", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(ADRESSE),
@@ -30,8 +35,12 @@ export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "r
 
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={archivo.variable}>
+    <html lang="fr" className={`${archivo.variable} ${aventure.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
+      </head>
       <body className="font-sans antialiased">
+        <Fond />
         <Entete whatsapp={lienWhatsapp()} />
         <BandeauApercu />
         {children}

@@ -16,9 +16,9 @@ test("le menu du haut se retire en descendant et revient en remontant", async ({
   await expect(entete).toBeInViewport({ ratio: 1 });
 });
 
-test.describe("sur téléphone", () => {
+test.describe("le menu en plein écran, sur téléphone", () => {
   test.beforeEach(({ page }) => {
-    test.skip(page.viewportSize()!.width >= 768, "l'ordinateur montre les liens sans menu à ouvrir");
+    test.skip(page.viewportSize()!.width >= 1024, "sur ordinateur, les liens sont dans la barre");
   });
 
   test("le menu mène partout et montre où l'on est", async ({ page }) => {
@@ -39,7 +39,37 @@ test.describe("sur téléphone", () => {
     await expect(menu.getByRole("link", { name: "Demander un devis" })).toHaveAttribute("aria-current", "page");
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await menu.getByRole("button", { name: navigation.fermer }).click();
+    await expect(menu).toBeHidden();
     await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeFocused();
+  });
+
+  test("balayer sur le côté ferme le menu, sans ouvrir le lien sous le doigt", async ({ page }) => {
+    await page.goto("/realisations");
+    const menu = page.getByRole("dialog", { name: navigation.menu });
+    const lien = menu.getByRole("link", { name: "Qui je suis" });
+    const balayer = async (distance: number) => {
+      const { x, y, height } = (await lien.boundingBox())!;
+      await page.mouse.move(x + 30, y + height / 2);
+      await page.mouse.down();
+      // Lentement : c'est la distance qui compte ici, pas l'élan.
+      for (let i = 1; i <= 8; i++) {
+        await page.mouse.move(x + 30 + (distance * i) / 8, y + height / 2);
+        await page.waitForTimeout(40);
+      }
+      await page.waitForTimeout(200);
+      await page.mouse.move(x + 31 + distance, y + height / 2);
+      await page.mouse.up();
+    };
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.waitForTimeout(700);
+    await balayer(40);
+    await page.waitForTimeout(500);
+    await expect(menu).toBeVisible();
+    await balayer(220);
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/realisations$/);
   });
 
   test("« Être rappelé » s'ouvre par-dessus le menu", async ({ page }) => {
@@ -62,4 +92,65 @@ test.describe("sur téléphone", () => {
     const menu = page.getByRole("dialog", { name: navigation.menu });
     expect(await menu.evaluate((m) => m.scrollWidth - m.clientWidth)).toBe(0);
   });
+});
+
+test("l'interrupteur du mode clair est dans la barre sur ordinateur, dans les réglages sur téléphone, et se retient", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  const fond = page.locator("html");
+  const interrupteur = page.getByRole("switch", { name: navigation.modeClair });
+  const montrer = async () => {
+    if (page.viewportSize()!.width < 1024) await page.getByRole("button", { name: navigation.ouvrir }).click();
+  };
+  await montrer();
+  await interrupteur.click();
+  await expect(interrupteur).toBeChecked();
+  await expect(fond).toHaveCSS("background-color", "rgb(243, 247, 252)");
+  await page.goto("/realisations");
+  await expect(fond).toHaveAttribute("data-mode", "clair");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#dcebfa");
+  await montrer();
+  await interrupteur.click();
+  await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
+});
+
+test("le logo BF ramène à l'accueil", async ({ page }) => {
+  await page.goto("/realisations");
+  await page.getByRole("banner").getByRole("link", { name: navigation.accueil }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("le mode caméléon change tout le site, d'une page à l'autre, puis se retire", async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  const fond = page.locator("html");
+  const basculer = () => page.getByRole("button", { name: navigation.modeCameleon }).click();
+  await page.goto("/realisations");
+  await basculer();
+  await expect(page).toHaveURL(/\/realisations$/);
+  await expect(fond).toHaveCSS("background-color", "rgb(4, 20, 12)");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /aventure/i);
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached({ timeout: 25_000 });
+
+  await page.goto("/?niveau=allege");
+  await expect(fond).toHaveCSS("background-color", "rgb(4, 20, 12)");
+  await expect(page.locator('[data-peau="posee"] canvas')).toBeVisible({ timeout: 25_000 });
+  // En bas de page, la forêt continue : le soleil ne revient pas.
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator("[data-scene]")).toHaveCSS("opacity", "0");
+  await page.evaluate(() => scrollTo(0, 0));
+  await basculer();
+  await expect(page.locator("[data-peau]")).toHaveCount(0, { timeout: 25_000 });
+  await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
+  expect(erreurs).toEqual([]);
+});
+
+test("les effets allégés remplacent le décor animé et se retiennent", async ({ page }) => {
+  await page.goto("/?niveau=allege");
+  await page.getByRole("button", { name: navigation.ouvrir }).click();
+  const bouton = page.getByRole("switch", { name: navigation.effetsLegers });
+  await bouton.click();
+  await expect(bouton).toBeChecked();
+  await expect(page.locator('[data-scene="fixe"] canvas')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-scene="fixe"]')).toBeAttached();
 });

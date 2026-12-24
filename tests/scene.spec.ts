@@ -22,10 +22,10 @@ test("le mouvement réduit donne l'image fixe, sans télécharger la 3D", async 
   const { erreurs, scripts } = relever(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
   await page.waitForLoadState("networkidle");
   const contenus = await Promise.all(scripts.map(async (s) => (await page.request.get(s)).text()));
-  expect(contenus.some((c) => c.includes("WebGLRenderer"))).toBe(false);
+  expect(contenus.some((c) => c.includes("uSoleil"))).toBe(false);
   expect(erreurs).toEqual([]);
 });
 
@@ -35,7 +35,7 @@ test("sans WebGL, l'image fixe prend le relais", async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto("/");
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
   expect(erreurs).toEqual([]);
 });
 
@@ -43,9 +43,9 @@ test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ pa
   await page.goto("/?niveau=allege&arret");
   await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
   await page.evaluate(() =>
-    document.querySelector("canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
+    document.querySelector<HTMLCanvasElement>("[data-scene] canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
   );
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
 });
 
 test("le compteur s'affiche en haut à droite, seulement sur demande", async ({ page }) => {
@@ -62,7 +62,8 @@ test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ 
     const dessiner = WebGL2RenderingContext.prototype.drawArrays;
     const compte = Object.assign(window, { dessins: 0 });
     WebGL2RenderingContext.prototype.drawArrays = function (...a) {
-      compte.dessins++;
+      // Seulement la scène de l'accueil : le ciel du fond a sa propre toile.
+      if ((this.canvas as HTMLCanvasElement).closest("[data-scene]")) compte.dessins++;
       return dessiner.apply(this, a);
     };
   });
@@ -85,4 +86,30 @@ test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ 
   await expect.poll(dessins).toBe(0);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(dessins).toBeGreaterThan(0);
+});
+
+test("le ciel du fond bouge, et s'immobilise avec les effets allégés", async ({ page }) => {
+  const { erreurs } = relever(page);
+  await page.addInitScript(() => {
+    const dessiner = WebGL2RenderingContext.prototype.drawArrays;
+    const compte = Object.assign(window, { ciel: 0 });
+    WebGL2RenderingContext.prototype.drawArrays = function (...a) {
+      if ((this.canvas as HTMLCanvasElement).closest(".fond")) compte.ciel++;
+      return dessiner.apply(this, a);
+    };
+  });
+  const dessins = async () => {
+    const lire = () => page.evaluate(() => (window as unknown as { ciel: number }).ciel);
+    const avant = await lire();
+    await page.waitForTimeout(1200);
+    return (await lire()) - avant;
+  };
+  await page.goto("/a-propos");
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
+  await expect.poll(dessins).toBeGreaterThan(0);
+  await page.evaluate(() => localStorage.setItem("effets", "legers"));
+  await page.reload();
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
+  await expect.poll(dessins).toBe(0);
+  expect(erreurs).toEqual([]);
 });

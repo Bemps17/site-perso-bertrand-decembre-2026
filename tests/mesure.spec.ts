@@ -37,7 +37,7 @@ test("les clics utiles sont comptés une fois, sans cookie ni donnée personnell
   const { recus, brut, ailleurs, noms } = await intercepter(page);
   await page.goto("/?niveau=fixe&utm_source=carte&tel=0600000000");
 
-  await page.locator('[data-porte="hero"]').getByRole("button", { name: contact.bouton }).click();
+  await page.getByRole("banner").getByRole("button", { name: contact.bouton }).click();
   await page.locator("dialog[open]").getByLabel(rappel.telephone).fill("06 00 00 00 00");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: tarifs.bouton }).click();
@@ -47,7 +47,7 @@ test("les clics utiles sont comptés une fois, sans cookie ni donnée personnell
     expect(noms().filter((n) => n === nom), nom).toHaveLength(1);
   }
   const ouverture = recus.find((e) => e.event === "contact_ouvert");
-  expect(ouverture?.properties).toMatchObject({ porte: "rappel", emplacement: "hero", site: "decembre-2026" });
+  expect(ouverture?.properties).toMatchObject({ porte: "rappel", emplacement: "entete", site: "decembre-2026" });
 
   expect(/06 ?00 ?00 ?00 ?00/.test(brut.join()), "un numéro est parti").toBe(false);
   expect(ailleurs).toEqual([]);
@@ -60,7 +60,7 @@ test("la page marche quand la mesure est bloquée", async ({ page }) => {
   page.on("pageerror", (e) => erreurs.push(e.message));
   await page.route("**/ingest/**", (route) => route.abort());
   await page.goto("/?niveau=fixe");
-  await page.locator('[data-porte="hero"]').getByRole("button", { name: contact.bouton }).click();
+  await page.getByRole("banner").getByRole("button", { name: contact.bouton }).click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   await page.waitForTimeout(4000);
   expect(erreurs).toEqual([]);

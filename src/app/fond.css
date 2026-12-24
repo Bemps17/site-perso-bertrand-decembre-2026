@@ -1,0 +1,38 @@
+/* Le ciel d'espace, derrière tout. Avant qu'il soit dessiné, ou sans WebGL : un dégradé. */
+.fond {
+  position: fixed;
+  z-index: -20;
+  inset: 0 0 auto;
+  height: 100lvh;
+  background:
+    radial-gradient(70vmax 50vmax at 85% 15%, rgb(30 80 190 / 0.22), transparent 70%),
+    radial-gradient(60vmax 40vmax at 5% 90%, rgb(190 80 10 / 0.16), transparent 70%);
+  canvas {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 900ms;
+    &[data-peint] {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Une plaque de verre posée sur le ciel, pour les blocs de texte. Le ciel est déjà flou :
+ * le flou en plus est réservé aux ordinateurs, où il ne coûte rien.
+ */
+@utility plaque {
+  border-radius: 1.75rem;
+  background: var(--plaque-fond);
+  box-shadow: var(--plaque-ombre);
+  @media (width >= 64rem) and (hover: hover) {
+    html:not([data-effets="legers"]) & {
+      backdrop-filter: blur(18px) saturate(1.6);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-ombre);
+    backdrop-filter: none !important;
+  }
+}

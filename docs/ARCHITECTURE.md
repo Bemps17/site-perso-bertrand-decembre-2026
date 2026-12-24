@@ -9,7 +9,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Site | Next.js (App Router) + React | 16.5 / 19.3 |
 | Langage | TypeScript strict | 6.0 (les règles ESLint de Next.js refusent la 7) |
 | Styles | Tailwind CSS | 4.3 |
-| 3D | three + @react-three/fiber | 0.188 / 9.8 |
+| 3D | WebGL 2 et shaders écrits pour le site, sans bibliothèque | |
 | Animation | CSS, dont les animations liées au défilement. gsap + @gsap/react (3.15 / 2.1) seulement si le CSS ne suffit pas | |
 | Icônes | lucide-react, seulement par `src/components/ui/icone.tsx` | 1.96 |
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
@@ -22,7 +22,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
 | Hébergement | Vercel | voir `DECISIONS.md` |
 
-`@react-three/fiber` 9.8 exige React inférieur à 19.4 : ne pas dépasser. `@react-three/drei` s'importe composant par composant, seulement si l'écrire soi-même coûte plus cher. GSAP suffit : pas de seconde bibliothèque d'animation.
+three et React Three Fiber ont été retirés le 24 décembre 2026 : la scène tient dans un shader. GSAP suffit : pas de seconde bibliothèque d'animation.
 
 ## Dossiers
 
