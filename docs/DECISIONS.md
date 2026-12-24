@@ -104,6 +104,8 @@
 | 24/12/2026 | L'espace client s'ouvre par un lien que Bertrand envoie lui-même (WhatsApp ou e-mail) : pas besoin d'attendre Resend ni le nom de domaine | Claude |
 | 24/12/2026 | `@aws-sdk/client-s3` et `@aws-sdk/s3-request-presigner` ajoutés : envoi direct des fichiers au stockage privé, au-delà des 4,5 Mo que Vercel laisse passer. Déjà présents par `@payloadcms/storage-s3` | Claude |
 | 24/12/2026 | Offre « coup de main » (IA, automatisation, publication, référencement). Ni le mot ni la forme d’une formation : Bertrand ne veut pas se déclarer formateur. Photos, vidéos et publications seulement en complément d’un projet, sur devis : il n’est ni photographe ni vidéaste. Déplacement au cas par cas. Aucun prix affiché pour l’instant | Bertrand |
+| 24/12/2026 | Une page pour La Rochelle. Bertrand se déplace si le projet s'y prête, pas systématiquement. Elle prend la recherche « création de site internet à La Rochelle », et `/sites-web` garde le site vitrine et la refonte, pour que deux pages ne se fassent pas concurrence | Bertrand pour la page, Claude pour la répartition |
+| 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6), pour plus tard | Bertrand |
 
 ## Ouvertes
 

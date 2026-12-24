@@ -35,6 +35,7 @@ export const pied = {
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },
     { href: "/identite-visuelle", texte: "Identité visuelle" },
     { href: "/aide-ia", texte: "Aide à l’IA" },
+    { href: "/creation-site-internet-la-rochelle", texte: "Votre site à La Rochelle" },
     { href: "/realisations", texte: "Mes réalisations" },
     { href: "/a-propos", texte: "Qui je suis" },
     { href: "/espace", texte: "Espace client" },

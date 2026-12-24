@@ -1,6 +1,6 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BrainCircuit, Building2, CalendarCheck, CalendarDays, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
-  FileText, Globe, House, Images, Leaf, LifeBuoy, Lightbulb, LockKeyhole, LogOut, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Share2, Signature,
+  FileText, Globe, House, Images, Leaf, LifeBuoy, Lightbulb, LockKeyhole, LogOut, Mail, MapPin, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Share2, Signature,
   Smartphone, Sparkles, Store, Tag, User, Users, Wallet, Workflow, X, Zap,
 } from "lucide-react";
 
@@ -40,6 +40,7 @@ const ICONES = {
   clients: Users,
   entreprise: Building2,
   email: Mail,
+  lieu: MapPin,
   heures: Clock,
   budget: Wallet,
   agenda: CalendarCheck,

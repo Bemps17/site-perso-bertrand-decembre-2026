@@ -100,6 +100,7 @@ Règles :
 |---|---|
 | `/` | convaincre et faire prendre contact |
 | `/sites-web` | vitrine et refonte |
+| `/creation-site-internet-la-rochelle` | clients du coin : premier contact, projet fait tout près. Bertrand se déplace si le projet s'y prête, jamais promis à tous. Lien en pied de page, sur l'accueil et sur les offres, pas dans le menu |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
 | `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
 | `/aide-ia` | IA, automatisation, réseaux, Google |
@@ -108,7 +109,7 @@ Règles :
 | `/devis` | formulaire en quatre étapes au plus |
 | `/mentions-legales`, `/confidentialite` | obligations |
 
-Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assistant IA du site de novembre attend l'après-lancement.
+Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assistant IA du site de novembre n'est pas repris.
 
 ## Accueil
 

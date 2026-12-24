@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
+import { Deplacement } from "@/components/sections/deplacement";
 import { Portrait } from "@/components/ui/portrait";
 import { bertrand as fixe } from "@/content/accueil";
 import { lireTextes } from "@/content/accueil/lire";
@@ -16,6 +17,7 @@ export async function Bertrand() {
           {fixe.page.texte}
           <Icone nom="avancer" />
         </Link>
+        <Deplacement className="mt-6" />
       </div>
     </section>
   );

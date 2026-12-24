@@ -2,10 +2,10 @@ import { Icone } from "@/components/ui/icone";
 import { deroule, type Etape } from "@/content/accueil";
 
 /** Trois étapes reliées par une lumière qui se lève, de la première à la dernière. */
-export function Deroule({ etapes = deroule.etapes }: { etapes?: readonly Etape[] }) {
+export function Deroule({ titre = deroule.titre, etapes = deroule.etapes }: { titre?: string; etapes?: readonly Etape[] }) {
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
-      <h2 className="titre-section">{deroule.titre}</h2>
+      <h2 className="titre-section">{titre}</h2>
       <div className="plaque mt-14 p-6 md:p-10">
       <ol className="lever-etapes grid gap-12 pl-8 md:grid-cols-3 md:gap-10 md:pt-10 md:pl-0">
         {etapes.map((etape) => (
