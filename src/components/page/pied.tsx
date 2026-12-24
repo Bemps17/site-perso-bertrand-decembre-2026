@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Icone } from "@/components/ui/icone";
 import { Signature } from "@/components/ui/logo";
 import { Repas } from "@/components/ui/repas";
 import { pied, site } from "@/content/site";
+import { Remonter } from "./remonter";
 
 /** Les pages que l'on cherche en bas : le menu du haut n'en montre que l'essentiel. */
 export function Pied() {
@@ -25,6 +27,19 @@ export function Pied() {
             ))}
           </ul>
         </nav>
+      </div>
+      <div className="mt-4 flex items-center justify-between">
+        {/* Un lien simple : l'administration est une autre application, avec sa propre mise en page. */}
+        <a
+          href={pied.administration.href}
+          rel="nofollow"
+          aria-label={pied.administration.texte}
+          title={pied.administration.texte}
+          className="-ml-3 inline-flex size-11 items-center justify-center rounded-xl text-brume hover:text-lune"
+        >
+          <Icone nom="cadenas" className="size-4.5" />
+        </a>
+        <Remonter />
       </div>
     </footer>
   );

@@ -119,6 +119,17 @@ test("le logo BF ramène à l'accueil", async ({ page }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
+test("en bas de page, la flèche remonte et le cadenas mène à l'administration", async ({ page }) => {
+  await page.goto("/a-propos");
+  const bas = page.getByRole("contentinfo");
+  await bas.getByRole("link", { name: pied.remonter }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: navigation.accueil })).toBeFocused();
+  await bas.getByRole("link", { name: pied.administration.texte }).click();
+  // Sans connexion, elle demande de s'identifier.
+  await expect(page).toHaveURL(/\/admin\/(login|create-first-user)/, { timeout: 25_000 });
+});
+
 test("le mode caméléon change tout le site, d'une page à l'autre, puis se retire", async ({ page }) => {
   const erreurs: string[] = [];
   page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
