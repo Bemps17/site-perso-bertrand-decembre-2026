@@ -306,6 +306,19 @@ export interface Article {
 export interface Compte {
   id: number;
   nom: string;
+  doubleActive?: boolean | null;
+  doubleSecret?: string | null;
+  doubleAttente?: string | null;
+  doublePas?: number | null;
+  doubleCodes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -525,6 +538,11 @@ export interface ImagesSelect<T extends boolean = true> {
  */
 export interface ComptesSelect<T extends boolean = true> {
   nom?: T;
+  doubleActive?: T;
+  doubleSecret?: T;
+  doubleAttente?: T;
+  doublePas?: T;
+  doubleCodes?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

@@ -5,6 +5,7 @@ import { s3Storage } from "@payloadcms/storage-s3";
 import { fr } from "@payloadcms/translations/languages/fr";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { MESSAGES } from "../content/admin/acces";
 import { articles } from "./collections/articles";
 import { comptes } from "./collections/comptes";
 import { images } from "./collections/images";
@@ -28,7 +29,7 @@ export default buildConfig({
     // Payload parle de « documents » et d'« utilisateurs » : ici, des mots de tous les jours.
     translations: {
       fr: {
-        authentication: { beginCreateFirstUser: "Créez votre compte. Il n’y en aura qu’un au départ : le vôtre.", createFirstUser: "Créer mon compte" },
+        error: { emailOrPasswordIncorrect: MESSAGES.identifiantsFaux, userLocked: MESSAGES.tropDEssais },
         general: {
           createNew: "Ajouter",
           creatingNewLabel: "Nouvelle fiche : {{label}}",
@@ -92,6 +93,9 @@ export default buildConfig({
       graphics: { Logo: "/marque#Marque", Icon: "/marque#Icone" },
       Nav: "/navigation#Navigation",
       views: {
+        login: { Component: "/acces#Connexion" },
+        createFirstUser: { Component: "/acces#PremierCompte" },
+        securite: { Component: "/acces#Securite", path: "/securite", exact: true, meta: { title: "Sécurité" } },
         dashboard: { Component: "/tableau-de-bord#TableauDeBord" },
         demandes: { Component: "/demandes#Demandes", path: "/demandes", exact: true, meta: { title: "Demandes" } },
       },

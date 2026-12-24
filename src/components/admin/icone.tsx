@@ -1,6 +1,6 @@
 import {
-  Check, Ellipsis, FileText, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone, Newspaper, Pencil, Phone, Plus, RotateCcw,
-  Tag, Trash2, TriangleAlert, Type, User,
+  Check, Copy, Ellipsis, Eye, EyeOff, FileText, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone, Newspaper, Pencil, Phone, Plus, RotateCcw,
+  ShieldCheck, Tag, Trash2, TriangleAlert, Type, User,
 } from "lucide-react";
 
 /** Les icônes de l'administration, avec les mêmes sens que sur le site (docs/DESIGN_SYSTEM.md). */
@@ -27,6 +27,10 @@ const ICONES = {
   remettre: RotateCcw,
   supprimer: Trash2,
   retard: TriangleAlert,
+  voir: Eye,
+  cacher: EyeOff,
+  copier: Copy,
+  securite: ShieldCheck,
 } as const;
 
 export type NomIcone = keyof typeof ICONES;

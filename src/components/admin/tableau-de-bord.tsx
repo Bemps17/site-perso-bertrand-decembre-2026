@@ -1,5 +1,7 @@
 import { Link } from "@payloadcms/ui";
 import type { ServerProps } from "payload";
+import { etatDouble } from "@/cms/double-authentification";
+import { SECURITE } from "@/content/admin/acces";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { FicheDemande } from "./fiche-demande";
 import { Icone, type NomIcone } from "./icone";
@@ -13,13 +15,22 @@ const RACCOURCIS: readonly { href: string; icone: NomIcone; titre: string; texte
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const demandes = await listerDemandes(payload, false);
+  const [demandes, double] = await Promise.all([listerDemandes(payload, false), user ? etatDouble(payload, user.id) : undefined]);
   const prenom = user && "nom" in user ? user.nom : undefined;
   const [premiere] = demandes;
 
   return (
     <div className="ecran-maison">
       <h1 className="titre-ecran">Bonjour{prenom ? ` ${prenom}` : ""}</h1>
+      {double && !double.active && (
+        <Link href="/admin/securite" className="rappel-securite" prefetch={false}>
+          <Icone nom="securite" className="size-6 text-aube" />
+          <span>
+            <span className="block text-lg font-semibold">{SECURITE.rappelTitre}</span>
+            <span className="block text-brume">{SECURITE.rappelTexte}</span>
+          </span>
+        </Link>
+      )}
       <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="a-traiter">
           <h2 id="a-traiter" className="text-xl font-semibold">

@@ -192,6 +192,9 @@ Pour une application Android ou une PWA, en plus du reste :
 - Un choix parmi quelques-uns : de grandes lignes à toucher, icône et texte, la ligne choisie en clair.
 - Libellé au-dessus du champ, aide en dessous. Jamais un libellé qui disparaît en écrivant.
 - Le bon clavier pour chaque champ (téléphone, e-mail, nombre), et le remplissage automatique permis.
+- Mot de passe : un œil dans chaque champ, coller permis, gestionnaire de mots de passe permis (`new-password`, `current-password`). Règle de longueur, sans majuscule ni symbole imposés, cochée en direct.
+- Écran de connexion : calé en haut, jamais centré, pour que le clavier du téléphone ne couvre pas le champ. Les couleurs du remplissage automatique sont fixées.
+- Code à usage unique : un seul champ (`one-time-code`, clavier numérique), envoyé au sixième chiffre, avec toujours une issue de secours.
 - Erreur sous le champ, en `halo`, qui dit quoi corriger. Le champ fautif prend le focus.
 - Une saisie n'est jamais perdue, même en cas de panne.
 

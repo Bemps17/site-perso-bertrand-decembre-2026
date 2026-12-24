@@ -44,6 +44,7 @@
 | 23/12/2026 | Claude fusionne lui-même ce qui ne se voit pas, une fois les contrôles au vert. Ce qui se voit est montré à Bertrand. La mise en ligne attend toujours son accord | Bertrand |
 | 23/12/2026 | Icônes Lucide (`lucide-react`), environ 6 Ko avec le menu sur le JavaScript de départ | Bertrand |
 | 23/12/2026 | « Continuer » à droite, « Revenir » à gauche | Bertrand |
+| 24/12/2026 | Sauvegarde du contenu, des demandes et des images dans le Drive de Bertrand, chaque semaine | Bertrand |
 | 24/12/2026 | Menu classique en haut, qui se cache en descendant. La barre d'onglets, essayée, est écartée du site | Bertrand |
 | 24/12/2026 | Le premier écran présente Bertrand (nom, métier) avant l'accroche | Bertrand |
 | 24/12/2026 | Bertrand demande d'avancer sans validation intermédiaire jusqu'à la version complète ; il fera un retour global | Bertrand |
@@ -71,6 +72,7 @@
 | 24/12/2026 | Pied de page : le caméléon serre la barre du F entre ses doigts. Au toucher, il attrape le logo avec sa langue, l'avale, puis le rend | Bertrand |
 | 24/12/2026 | Le portrait est détouré, pour ne rien laisser passer du décor | Claude, sur une remarque de Bertrand |
 | 24/12/2026 | Ciel d'espace flou et animé derrière toutes les pages, textes sur des plaques de verre | Bertrand |
+| 24/12/2026 | Double authentification par application, écrite avec `crypto` de Node ; une dépendance ajoutée, `uqr` (carré à scanner, sans sous-dépendance). `payload-totp` écarté : pas de codes de secours dans sa documentation | Claude |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
