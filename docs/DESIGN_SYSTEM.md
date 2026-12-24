@@ -248,6 +248,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Logo `Cameleon`, monogramme `Logo`, les deux ensemble `Signature` | `src/components/ui` |
 | Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts` ; `InterrupteurMode` dans `src/components/ui`, `BoutonCameleon` et `Reglages` dans `src/components/navigation` |
 | Fond de toutes les pages `Fond` (cosmos ou forêt), plaque de verre `plaque` | `src/scene/fond`, `src/app/fond.css` |
+| Signature du pied de page `Signature`, animée par `Repas` | `src/components/ui/logo.tsx`, `src/components/ui/repas.tsx`, `src/components/ui/repas-scene.ts` (mouvement), `src/app/repas.css` |
 | Habillage du mode caméléon | `src/app/cameleon.css` |
 | Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |

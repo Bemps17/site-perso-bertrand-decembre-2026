@@ -1,0 +1,17 @@
+/* Le caméléon du pied de page mange le logo. Le mouvement est dans `repas-scene.ts`. */
+.repas {
+  flex: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+.repas-langue {
+  fill: #f2566d;
+  stroke: #f2566d;
+}
+.cam-fond {
+  fill: var(--color-nuit);
+  stroke: none;
+}
+.repas:not([data-mange]) :is(.repas-langue, .cam-machoire) {
+  visibility: hidden;
+}

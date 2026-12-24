@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { contact, rappel } from "../src/content/contact";
-import { navigation } from "../src/content/site";
+import { pied, navigation } from "../src/content/site";
 
 test("le menu du haut se retire en descendant et revient en remontant", async ({ page }) => {
   await page.goto("/?niveau=fixe");
@@ -153,4 +153,15 @@ test("les effets allégés remplacent le décor animé et se retiennent", async 
   await expect(page.locator('[data-scene="fixe"] canvas')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('[data-scene="fixe"]')).toBeAttached();
+});
+
+test("au toucher, le caméléon du pied de page mange le logo, puis le rend", async ({ page }) => {
+  await page.goto("/mentions-legales");
+  const repas = page.getByRole("button", { name: pied.nourrir });
+  const lettres = repas.locator(".repas-logo");
+  await expect(lettres).toBeVisible();
+  await repas.click();
+  await expect(lettres).toBeHidden({ timeout: 10_000 });
+  await expect(repas).not.toHaveAttribute("data-mange", { timeout: 20_000 });
+  await expect(lettres).toBeVisible();
 });

@@ -27,6 +27,7 @@ export const navigation = {
 
 export const pied = {
   nom: "Pied de page",
+  nourrir: "Donner le logo à manger au caméléon",
   liens: [
     { href: "/sites-web", texte: "Sites web" },
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },

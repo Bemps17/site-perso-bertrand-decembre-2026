@@ -9,18 +9,38 @@ const TRACES = {
   pied: "M226 324A28 32 0 0 1 282 324",
 } as const;
 
-/** Le caméléon, sans son cadre : à poser dans un `<svg>`. Il prend la couleur du texte. */
-export function Animal() {
+/** Chaque patte serre la barre du F, de 331 à 371 dans ce repère : un doigt passe devant, l'autre derrière. */
+const PRISES = [212, 292];
+export const DOIGTS_DEVANT = PRISES.map((x) => `M${x} 301C${x + 15} 307 ${x + 18} 330 ${x + 16} 352C${x + 14} 380 ${x + 6} 390 ${x - 4} 390`);
+export const DOIGTS_DERRIERE = PRISES.map((x) => `M${x} 301C${x - 15} 307 ${x - 22} 330 ${x - 21} 352C${x - 20} 380 ${x - 14} 390 ${x - 4} 390`);
+
+const PATTES = {
+  arriere: "M208 246C200 266 206 284 212 301",
+  avant: "M272 231C288 250 294 274 292 301",
+  pince1: DOIGTS_DEVANT[0]!,
+  pince2: DOIGTS_DEVANT[1]!,
+};
+
+const { trait, arc1, arc2, ventre } = TRACES;
+const CORPS = { trait, arc1, arc2, ventre, machoire: "M262 195L338 200" };
+
+const traces = (liste: Record<string, string>) =>
+  Object.entries(liste).map(([nom, d]) => <path key={nom} className={`cam-${nom}`} pathLength="1" d={d} />);
+
+/** Le caméléon, sans son cadre : à poser dans un `<svg>`. Il prend la couleur du texte. Perché, il a deux pattes accrochées à la barre du F. */
+export function Animal({ perche = false }: { perche?: boolean }) {
   return (
     <g fill="none" stroke="currentColor" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round">
-      {Object.entries(TRACES).map(([nom, d]) => (
-        <path key={nom} className={`cam-${nom}`} pathLength="1" d={d} />
-      ))}
-      <g strokeWidth="9">
-        <circle className="cam-globe" cx="284" cy="138" r="36" />
-        <circle className="cam-iris" cx="284" cy="138" r="19.5" />
+      {perche && traces(PATTES)}
+      <g className="cam-corps">
+        {perche && <path className="cam-fond" />}
+        {traces(perche ? CORPS : TRACES)}
+        <g strokeWidth="9">
+          <circle className="cam-globe" cx="284" cy="138" r="36" />
+          <circle className="cam-iris" cx="284" cy="138" r="19.5" />
+        </g>
+        <circle className="cam-pupille" cx="284" cy="138" r="7.5" fill="currentColor" stroke="none" />
       </g>
-      <circle className="cam-pupille" cx="284" cy="138" r="7.5" fill="currentColor" stroke="none" />
     </g>
   );
 }
