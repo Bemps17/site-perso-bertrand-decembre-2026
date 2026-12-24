@@ -1,10 +1,11 @@
 import { expect, test } from "vitest";
 import { minutes, texteBrut, texteRiche, typo } from ".";
 import { anciens } from "./anciens";
+import { reecrits } from "./reecrits";
 import { articles } from "./textes";
 
 test("chaque article tient dans les longueurs de l'administration et cite ses sources", () => {
-  for (const a of articles) {
+  for (const a of [...articles, ...reecrits]) {
     expect(a.titre.length, a.slug).toBeLessThanOrEqual(70);
     expect(a.chapo.length, a.slug).toBeLessThanOrEqual(220);
     expect(a.seo.titre.length, a.slug).toBeLessThanOrEqual(60);
@@ -21,8 +22,9 @@ test("les articles de l'ancien site tiennent dans les longueurs, sans prendre un
     expect(a.chapo.length, a.slug).toBeLessThanOrEqual(220);
     expect(texteBrut(texteRiche(a.corps)).length, a.slug).toBeGreaterThan(1000);
   }
-  const adresses = [...articles, ...anciens].map((a) => a.slug);
+  const adresses = [...articles, ...anciens, ...reecrits].map((a) => a.slug);
   expect(new Set(adresses).size).toBe(adresses.length);
+  for (const r of reecrits) expect(anciens.some((a) => a.slug === r.remplace), r.remplace).toBe(true);
 });
 
 test("un texte simple devient un texte riche, liens compris", () => {

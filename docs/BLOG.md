@@ -86,11 +86,12 @@ Les 12 du carnet ne citent aucune source. À régler avant de les publier :
 |---|---|
 | Biotech et IA | parle de premiers résultats encourageants en phase 3, sans dire lesquels. Exemple contraire : Rentosertib n'a [commencé sa phase 3 qu'en septembre 2026](https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx). Sujet de santé : ne pas publier sans source |
 | IA et empreinte carbone | « jusqu'à 40 % » pour le refroidissement ; l'[Agence internationale de l'énergie](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) donne de 7 % à un peu plus de 30 %. Comparaison avec « des pays entiers » sans source |
-| Cloud public vs IA en local | « 80 % des requêtes », obligation d'hébergement pour les données de santé |
 | NPUs et puces IA | « dix à vingt fois moins d'énergie » |
 | Robotique incarnée | essais attribués à Amazon, BMW, Hyundai, Figure et Agility |
 | Spatial computing | précision et délais des casques qui lisent l'activité du cerveau |
-| Informatique quantique, DePIN, cybersécurité, agents, Graph RAG, vibe coding | affirmations générales, vocabulaire de spécialiste |
+| Informatique quantique, DePIN, Graph RAG | affirmations générales, vocabulaire de spécialiste |
+
+**Réécrits le même jour, avec l'accord de Bertrand** : vibe coding, IA en local, cybersécurité et agents IA, en 300 mots environ, pour un artisan, chaque chiffre avec sa source. Textes : `src/content/articles/reecrits.ts`. Les neuf autres restent en brouillon.
 
 L'ancien tri, fait avant cette demande :
 

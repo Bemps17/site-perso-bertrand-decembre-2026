@@ -7,6 +7,7 @@ import path from "node:path";
 import { getPayload } from "payload";
 import { texteRiche } from "@/content/articles";
 import { anciens } from "@/content/articles/anciens";
+import { reecrits } from "@/content/articles/reecrits";
 import { articles } from "@/content/articles/textes";
 import { realisations, vedettes } from "@/content/realisations";
 import config from "./payload.config";
@@ -69,5 +70,18 @@ if ((await payload.count({ collection: "articles", where: { slug: { in: anciens.
     });
     payload.logger.info(`Ancien article à relire : ${article.titre}`);
   }
+}
+
+// Réécritures : seulement à la place d'un ancien brouillon que personne n'a ouvert puis enregistré depuis son import.
+for (const { remplace, corps, sources, ...article } of reecrits) {
+  const { docs: [ancien] } = await payload.find({ collection: "articles", where: { slug: { equals: remplace } }, limit: 1, depth: 0, draft: true });
+  if (!ancien) continue;
+  if (ancien._status === "published" || ancien.relu || Date.parse(ancien.updatedAt) - Date.parse(ancien.createdAt) > 60_000) {
+    payload.logger.warn(`Gardé tel quel, car modifié depuis : ${ancien.titre}`);
+    continue;
+  }
+  await payload.update({ collection: "articles", id: ancien.id, draft: true, data: { ...article, corps: { root: corps } as never, sources: [...sources], _status: "draft" } });
+  if (typeof ancien.couverture === "number") await payload.update({ collection: "images", id: ancien.couverture, data: { alt: `Illustration de l’article : ${article.titre}` } });
+  payload.logger.info(`Article réécrit, à relire : ${article.titre}`);
 }
 process.exit(0);
