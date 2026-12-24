@@ -108,6 +108,7 @@
 | 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6) | Bertrand |
 | 24/12/2026 | Création d'articles avec l'IA, tout de suite, avec Groq. La clé se colle dans l'administration, chiffrée | Bertrand |
 | 24/12/2026 | Deux modèles : l'un cherche sur Internet, l'autre écrit. Un article avec un point « À VÉRIFIER » ne se publie pas | Claude |
+| 25/12/2026 | Un ou plusieurs appareils de confiance pour l'administration, à la demande de Bertrand. 90 jours renouvelés, 12 heures sans la case : l'administration ouvre les données des clients, donc la case n'est pas cochée d'avance. Écrit avec les sessions de Payload, sans dépendance | Bertrand pour le besoin, Claude pour les durées |
 
 ## Ouvertes
 

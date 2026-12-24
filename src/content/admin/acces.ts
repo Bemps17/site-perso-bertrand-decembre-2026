@@ -35,6 +35,8 @@ export const CONNEXION = {
   titre: "Connexion",
   email: "E-mail",
   motDePasse: "Mot de passe",
+  confiance: "Rester connecté sur cet appareil",
+  confianceAide: "Seulement sur un appareil à vous.",
   bouton: "Se connecter",
   attente: "Connexion…",
   codeTitre: "Votre code",
@@ -46,6 +48,16 @@ export const CONNEXION = {
   versCode: "Utiliser mon application",
   valider: "Valider",
   revenir: "Revenir",
+} as const;
+
+export const APPAREILS = {
+  titre: "Appareils de confiance",
+  intro: "Ils restent connectés tant que vous y passez au moins une fois tous les trois mois. Téléphone perdu ? Retirez-le ici.",
+  vide: "Aucun pour l’instant. À la prochaine connexion, cochez « Rester connecté sur cet appareil ».",
+  ici: "Cet appareil",
+  vu: (jour: string) => `Dernière visite le ${jour}`,
+  retirer: "Retirer",
+  retire: (nom: string) => `${nom} est déconnecté.`,
 } as const;
 
 export const VOIR = { afficher: "Afficher le mot de passe", masquer: "Masquer le mot de passe" } as const;

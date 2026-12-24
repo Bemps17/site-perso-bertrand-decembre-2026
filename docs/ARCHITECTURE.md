@@ -72,6 +72,8 @@ Changer la structure :
 
 - Codes à six chiffres (TOTP, RFC 6238), chacun utilisable une fois ; huit codes de secours, gardés sous forme d'empreintes. La clé est chiffrée avec `PAYLOAD_SECRET` : **changer cette variable rend les codes inutilisables**.
 - Cinq essais, puis 15 minutes de blocage, mot de passe et code confondus.
+- **Appareils de confiance** (`src/cms/appareils.ts`) : case « Rester connecté sur cet appareil ». Cochée, la connexion dure 90 jours, repoussés à chaque visite ; sinon 12 heures. La durée est dans le jeton signé, donc tenue par le serveur. Liste et retrait dans `/admin/securite` ; retirer un appareil efface sa session, donc le déconnecte tout de suite. Changer le mot de passe déconnecte tous les autres. Table `espace.appareils`, hors sauvegarde.
+- Une connexion ne vaut que pour une adresse : chaque lien d'aperçu Vercel redemande le mot de passe. Pour tous les jours, l'adresse du site en ligne, suivie de `/admin`.
 - Téléphone et codes de secours perdus : dans la base, `update cms.comptes set double_active = false, double_secret = null, double_codes = null where email = '…';`
 - Pas de code par e-mail tant que Resend n'est pas branché. Clés d'accès (empreinte, visage) : à revoir avec le nom de domaine définitif, car elles y sont liées.
 

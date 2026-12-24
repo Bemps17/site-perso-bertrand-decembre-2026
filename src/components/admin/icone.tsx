@@ -1,5 +1,5 @@
 import {
-  Building2, CalendarDays, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, House, Image as Photo, Images, Inbox, Lightbulb, LogOut, MessageCircle, Mail, Milestone,
+  Building2, CalendarDays, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, House, Image as Photo, Images, Inbox, Lightbulb, LogOut, MessageCircle, Mail, Milestone, MonitorSmartphone,
   Newspaper, Pencil, Phone, Plus, Quote, RotateCcw, Search, Send, ShieldCheck, SlidersHorizontal, Sparkles, StickyNote, Tag, Trash2, TriangleAlert, Type, Upload, User, UserPlus, Users, UserX,
 } from "lucide-react";
 
@@ -44,6 +44,7 @@ const ICONES = {
   cacher: EyeOff,
   copier: Copy,
   securite: ShieldCheck,
+  appareil: MonitorSmartphone,
   avis: Quote,
   ia: Sparkles,
   idee: Lightbulb,
