@@ -3,10 +3,11 @@ import { createHash } from "node:crypto";
 import type { PostgresAdapter } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
 import { ETAPE } from "@/content/admin/clients";
-import { DOCUMENTS, PART, SORTE, TRACE, type Prestation } from "@/content/admin/documents";
+import { DOCUMENTS, PART, SORTE, TRACE, prestationsPour, type Prestation } from "@/content/admin/documents";
 import { changerEtape, fixerSuite, tracer } from "@/lib/clients/fiches";
 import { aMidi, echeanceDans, jourDe } from "@/lib/clients/regles";
 import { ETAPES } from "@/lib/clients/valeurs";
+import { derniereDemandeDeDevis } from "@/lib/contact/demandes";
 import {
   euros, limite, manques, mentions, numeroter, totaux,
   type Contenu, type Destinataire, type Entreprise, type Etat, type Fige, type Ligne, type Moyen, type Part, type Saisie, type Sorte,
@@ -148,9 +149,18 @@ async function inserer(q: Requete, client: number, sorte: Sorte, part: Part, con
   return rows[0]!.id;
 }
 
+/** Le premier devis qui suit une demande du site part de ce que le client a coché. Les suivants partent de zéro. */
+async function lignesDemandees(payload: Payload, client: number, prix: Prestation[]): Promise<Ligne[]> {
+  const demande = await derniereDemandeDeDevis(payload, client);
+  if (!demande) return [];
+  const { rows } = await base(payload).query("select 1 from cms.documents where client_id = $1 and sorte = 'devis' and created_at > $2 limit 1", [client, demande.cree_le]);
+  if (rows.length > 0) return [];
+  return prestationsPour(demande.type_projet, demande.precisions, prix).map((p) => ({ nom: p.nom, detail: p.detail ?? "", quantite: 1, prix: Math.round(p.prix * 100) }));
+}
+
 export async function commencer(payload: Payload, client: number, sorte: "devis" | "facture"): Promise<number> {
-  const { acompte, validite, paiement } = await lireReglages(payload);
-  const contenu = sorte === "devis" ? { ...VIDE, acompte, jours: validite } : { ...VIDE, jours: paiement, realiseLe: jourDe(new Date()) };
+  const { acompte, validite, paiement, prestations } = await lireReglages(payload);
+  const contenu = sorte === "devis" ? { ...VIDE, lignes: await lignesDemandees(payload, client, prestations), acompte, jours: validite } : { ...VIDE, jours: paiement, realiseLe: jourDe(new Date()) };
   return inserer(base(payload), client, sorte, "tout", contenu, null);
 }
 

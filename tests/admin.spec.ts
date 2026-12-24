@@ -180,7 +180,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
 
   // Une demande devient une fiche client, qui se suit jusqu'au contrat.
   const { rows: [devis] } = await base.query(
-    "insert into devis (type_projet, besoin, nom, telephone, email, empreinte) values ('site', 'Un site pour mon gîte', 'Camille Essai', '+33612345678', 'camille@exemple.fr', 'essai') returning id",
+    `insert into devis (type_projet, besoin, nom, telephone, email, empreinte, precisions) values ('site', 'Un site pour mon gîte', 'Camille Essai', '+33612345678', 'camille@exemple.fr', 'essai', '{"taille":"plusieurs","fonctions":["google"],"budget":"1000-3000"}') returning id`,
   );
   await page.goto("/admin/demandes");
   await fiche(devis.id).filter({ hasText: "Camille Essai" }).getByRole("button", { name: "Créer sa fiche" }).tap();
@@ -205,7 +205,11 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await page.getByRole("button", { name: "Nouveau devis" }).tap();
   await expect(page).toHaveURL(/\/admin\/documents\/\d+\/modifier$/);
   await page.getByLabel("Titre", { exact: true }).fill("Site du gîte");
-  await page.getByRole("checkbox", { name: /Site de 4 pages/ }).check();
+  // Sa demande a déjà coché deux prestations ; la seconde n'est finalement pas proposée.
+  await expect(page.getByRole("region", { name: "Sa demande" })).toContainText("Budget : 1");
+  await expect(page.getByRole("checkbox", { name: /Site de 4 pages/ })).toBeChecked();
+  if (process.env.CAPTURE_DEMANDE) await page.screenshot({ path: process.env.CAPTURE_DEMANDE });
+  await page.getByRole("checkbox", { name: /Référencement local/ }).uncheck();
   await page.getByRole("checkbox", { name: /^Blog/ }).check();
   await page.getByRole("checkbox", { name: /^Blog/ }).uncheck();
   await page.getByRole("button", { name: "Ajouter une ligne" }).tap();

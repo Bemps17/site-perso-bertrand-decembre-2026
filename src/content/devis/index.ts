@@ -1,12 +1,25 @@
 import type { NomIcone } from "@/components/ui/icone";
-import type { Echeance, TypeProjet } from "@/lib/contact/valeurs";
+import type { Precisions } from "@/lib/contact/precisions";
+import type { Budget, Echeance, Fonction, Taille, TypeProjet } from "@/lib/contact/valeurs";
 
 export const devis = {
   titre: "Demander un devis",
   description: "Demandez un devis gratuit pour un site web ou une appli sur mesure, à La Rochelle ou à distance.",
-  texte: "Trois questions, puis je reviens vers vous. C’est gratuit et sans engagement.",
-  etape: (n: number) => `Étape ${n} sur 3`,
-  etapes: ["Quel est votre besoin ?", "Racontez-moi en deux mots", "Comment vous répondre ?"],
+  texte: "Quelques questions, puis je reviens vers vous. C’est gratuit et sans engagement.",
+  etape: (n: number, total: number) => `Étape ${n} sur ${total}`,
+  etapes: {
+    projet: "Quel est votre besoin ?",
+    precisions: "Que doit-il y avoir dedans ?",
+    besoin: "Racontez-moi en deux mots",
+    reponse: "Comment vous répondre ?",
+  },
+  facultatif: "Cochez ce que vous savez déjà. Sinon, continuez : on verra ensemble.",
+  taille: "Quelle taille ?",
+  fonctions: "Ce qu’il vous faut",
+  siteActuel: "L’adresse de votre site actuel (facultatif)",
+  siteActuelExemple: "www.exemple.fr",
+  budget: "Votre budget (facultatif)",
+  entreprise: "Votre entreprise ou association (facultatif)",
   besoin: "Votre activité, et ce qui vous manque aujourd’hui",
   exemple: "Exemple : je suis menuisier, mon site date de 2015 et on ne me trouve pas sur téléphone.",
   echeance: "Pour quand ? (facultatif)",
@@ -39,6 +52,42 @@ export const echeances: Record<Echeance, string> = {
   trimestre: "D’ici trois mois",
   libre: "Rien ne presse",
 };
+
+export const tailles: Record<Taille, string> = {
+  "une-page": "Une seule page",
+  plusieurs: "Plusieurs pages",
+  "a-voir": "Je ne sais pas",
+};
+
+export const fonctions: Record<Fonction, string> = {
+  google: "Être trouvé sur Google près de chez moi",
+  "rendez-vous": "Prendre rendez-vous",
+  devis: "Recevoir des demandes de devis",
+  blog: "Publier des actualités",
+  "espace-client": "Donner un accès privé à mes clients",
+  installable: "S’installer sur le téléphone",
+  clients: "Suivre mes clients",
+  chantiers: "Gérer mes chantiers",
+  heures: "Noter les heures de l’équipe",
+  "temps-reel": "Suivre l’avancement en direct",
+};
+
+export const budgets: Record<Budget, string> = {
+  "moins-1000": "Moins de 1\u202f000\u00a0€",
+  "1000-3000": "1\u202f000 à 3\u202f000\u00a0€",
+  "3000-6000": "3\u202f000 à 6\u202f000\u00a0€",
+  "plus-6000": "Plus de 6\u202f000\u00a0€",
+};
+
+/** Les réponses facultatives, pour Bertrand : une ligne chacune, rien pour ce qui manque. */
+export const lignesPrecisions = (p: Precisions): string[] =>
+  [
+    p.entreprise && `Entreprise : ${p.entreprise}`,
+    p.taille && `Taille : ${tailles[p.taille].toLowerCase()}`,
+    p.fonctions && `Souhaite : ${p.fonctions.map((f) => fonctions[f].toLowerCase().replace("google", "Google")).join(", ")}`,
+    p.siteActuel && `Site actuel : ${p.siteActuel}`,
+    p.budget && `Budget : ${budgets[p.budget].toLowerCase()}`,
+  ].filter((l) => typeof l === "string" && l !== "") as string[];
 
 export const erreursDevis = {
   typeProjet: "Choisissez une réponse pour continuer.",

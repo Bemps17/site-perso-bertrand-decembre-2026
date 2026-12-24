@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import * as z from "zod/mini";
 import { exigerConnexion } from "@/cms/session";
 import { ETAPE, FICHE, IMPORT } from "@/content/admin/clients";
-import { echeances, typesProjet } from "@/content/devis";
+import { echeances, lignesPrecisions, typesProjet } from "@/content/devis";
 import { creneaux } from "@/content/contact";
 import { chercherEntreprises } from "@/lib/clients/annuaire";
 import { decoder, lignesDuFichier } from "@/lib/clients/fichier";
@@ -15,7 +15,7 @@ import {
 import { echeanceDans, lireFiche, type ChampFiche, type Fiche } from "@/lib/clients/regles";
 import { CONTACTS, DELAIS, ETAPES, type Delai } from "@/lib/clients/valeurs";
 import { numeroLisible } from "@/lib/contact/affichage";
-import { lireDemande, noterTraitee } from "@/lib/contact/demandes";
+import { lireDemande, noterTraitee, type Demande } from "@/lib/contact/demandes";
 import { lireRecherche } from "./adresses";
 
 const numero = z.coerce.number().check(z.int(), z.positive(), z.maximum(2_147_483_647));
@@ -100,17 +100,25 @@ export async function supprimerFiche(formulaire: FormData) {
   redirect("/admin/clients");
 }
 
+/** Avec une entreprise, la fiche porte son nom et la personne en devient l'interlocuteur. */
+function ficheDeDevis({ nom, telephone, email, precisions: p }: Demande & { sorte: "devis" }): Fiche {
+  const fiche: Fiche = { nom: p.entreprise ?? nom, interlocuteur: p.entreprise && nom, telephone: telephone ?? undefined, email: email?.toLowerCase() };
+  // L'adresse du site est écrite librement par le visiteur : elle reste dans l'historique si elle n'est pas valable.
+  const avecSite = lireFiche({ ...fiche, site: p.siteActuel });
+  return avecSite.ok ? avecSite.fiche : fiche;
+}
+
 export async function creerDepuisDemande(formulaire: FormData) {
   const { payload, id, saisie } = await ouvrir(formulaire);
   const d = await lireDemande(payload, z.enum(["rappel", "devis"]).parse(saisie.sorte), String(id));
   if (!d) return rafraichir();
   const fiche: Fiche =
     d.sorte === "devis"
-      ? { nom: d.nom, telephone: d.telephone ?? undefined, email: d.email?.toLowerCase() }
+      ? ficheDeDevis(d)
       : { nom: d.telephone ? numeroLisible(d.telephone) : "Rappel", telephone: d.telephone ?? undefined };
   const texte =
     d.sorte === "devis"
-      ? [typesProjet[d.type_projet], d.besoin, d.echeance && echeances[d.echeance]].filter(Boolean).join("\n")
+      ? [typesProjet[d.type_projet], d.besoin, ...lignesPrecisions(d.precisions), d.echeance && echeances[d.echeance]].filter(Boolean).join("\n")
       : d.creneau
         ? `Plutôt : ${creneaux[d.creneau].toLowerCase()}`
         : "";

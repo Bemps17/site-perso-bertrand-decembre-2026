@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { AdminViewServerProps } from "payload";
-import { DOCUMENT, DOCUMENTS } from "@/content/admin/documents";
+import { DOCUMENT, DOCUMENTS, EDITEUR } from "@/content/admin/documents";
+import { echeances, lignesPrecisions, typesProjet } from "@/content/devis";
+import { derniereDemandeDeDevis } from "@/lib/contact/demandes";
 import { lireDocument, nomDocument } from "@/lib/documents/documents";
 import { Cadre } from "../cadre";
 import { VueDocument } from "./document";
@@ -19,12 +21,22 @@ export function Documents(props: AdminViewServerProps) {
           if (!complet || (suite && complet.document.etat !== "brouillon")) notFound();
           const fil = [{ label: nomDocument(complet.document), url: `/admin/documents/${page}` }];
           if (!suite) return { fil, ecran: <VueDocument {...complet} /> };
+          const demande = complet.document.sorte === "devis" ? await derniereDemandeDeDevis(payload, complet.document.client) : undefined;
           return {
             fil: [...fil, { label: DOCUMENT.modifier }],
             ecran: (
               <>
                 <h1 className="titre-ecran">{nomDocument(complet.document)}</h1>
                 <p className="mt-2 text-lg text-brume">{complet.client.nom}</p>
+                {demande && (
+                  <section aria-labelledby="demande" className="bloc">
+                    <h2 id="demande">{EDITEUR.demande}</h2>
+                    <p className="max-w-[65ch] whitespace-pre-line break-words">
+                      {[typesProjet[demande.type_projet], demande.besoin, ...lignesPrecisions(demande.precisions), demande.echeance && echeances[demande.echeance]].filter(Boolean).join("\n")}
+                    </p>
+                    <p className="mt-3 text-brume">{EDITEUR.demandeAide}</p>
+                  </section>
+                )}
                 <Editeur document={complet.document} prestations={complet.reglages.prestations} />
               </>
             ),

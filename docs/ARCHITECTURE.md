@@ -36,7 +36,7 @@ src/app/design-system.css   styles réutilisables, décrits dans DESIGN_SYSTEM.m
 src/components/navigation/ en-tête et menu du téléphone
 src/components/sections/  sections de page
 src/components/contact/   être rappelé, WhatsApp
-src/components/devis/     demande de devis en trois étapes
+src/components/devis/     demande de devis en quatre étapes au plus
 src/scene/          tout le code 3D, chargé en différé
 src/components/page/      gabarit de page, pied de page, pages légales, données structurées
 src/components/realisations/ écrans, galerie, vidéo de démonstration

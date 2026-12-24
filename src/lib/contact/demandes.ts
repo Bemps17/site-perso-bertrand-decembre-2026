@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgresAdapter } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
+import type { Precisions } from "./precisions";
 import type { Creneau, Echeance, TypeProjet } from "./valeurs";
 
 export type Demande = {
@@ -12,7 +13,7 @@ export type Demande = {
   effacer_avant: Date;
 } & (
   | { sorte: "rappel"; creneau: Creneau | null }
-  | { sorte: "devis"; nom: string; email: string | null; besoin: string; type_projet: TypeProjet; echeance: Echeance | null }
+  | { sorte: "devis"; nom: string; email: string | null; besoin: string; type_projet: TypeProjet; echeance: Echeance | null; precisions: Precisions }
 );
 
 const TABLES = { rappel: "public.rappels", devis: "public.devis" } as const;
@@ -26,7 +27,7 @@ const ECHANGE = "greatest(cree_le, traite_le)";
 const LIMITE = `${ECHANGE} + interval '1 year' as effacer_avant`;
 const COLONNES: Record<Sorte, string> = {
   rappel: `'rappel' as sorte, id, cree_le, traite_le, telephone, creneau, ${LIMITE}`,
-  devis: `'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance, ${LIMITE}`,
+  devis: `'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance, precisions, ${LIMITE}`,
 };
 const BIENTOT = `${ECHANGE} < now() - interval '11 months'`;
 
@@ -69,6 +70,15 @@ export async function listerDemandes(payload: Payload, etat: Etat, limite = 100)
 
 export async function lireDemande(payload: Payload, sorte: Sorte, id: string): Promise<Demande | undefined> {
   return (await base(payload).query(`select ${COLONNES[sorte]} from ${TABLES[sorte]} where id = $1`, [id])).rows[0] as Demande | undefined;
+}
+
+/** La dernière demande de devis d'un client. Effacée au bout d'un an, elle disparaît d'ici aussi. */
+export async function derniereDemandeDeDevis(payload: Payload, client: number): Promise<(Demande & { sorte: "devis" }) | undefined> {
+  const { rows } = await base(payload).query(
+    `select ${COLONNES.devis} from ${TABLES.devis} where 'devis-' || id in (select demande from cms.echanges where client_id = $1) order by cree_le desc limit 1`,
+    [client],
+  );
+  return rows[0] as (Demande & { sorte: "devis" }) | undefined;
 }
 
 export async function noterTraitee(payload: Payload, sorte: Sorte, id: string, traitee: boolean): Promise<void> {

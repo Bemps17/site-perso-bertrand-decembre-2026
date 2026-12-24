@@ -9,7 +9,7 @@ export type Evenements = {
   tarifs_ouverts: { emplacement: Emplacement };
   realisation_vue: { slug: string };
   demo_ouverte: { slug: string };
-  devis_etape: { etape: number; type_projet: TypeProjet };
+  devis_etape: { etape: "projet" | "precisions" | "besoin" | "reponse"; type_projet: TypeProjet };
   devis_envoye: { type_projet: TypeProjet };
   contact_echec: { porte: "rappel" | "devis"; raison: string };
   scene_niveau: { niveau: "complet" | "allege" | "fixe"; raison: string };

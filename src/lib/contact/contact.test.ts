@@ -1,3 +1,4 @@
+import { precisionsDe } from "./precisions";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { courrielDevis, courrielRappel } from "./courriel";
 import { LIMITE_PAR_HEURE, traiterDemande, type Services } from "./demande";
@@ -42,6 +43,19 @@ describe("demande de devis", () => {
     ["besoin", { besoin: "", email: "camille@example.com" }],
   ])("dit quel champ corriger : %s", (champ, manque) => {
     expect(schemaDevis.safeParse({ ...base, ...manque }).error?.issues[0]?.path[0]).toBe(champ);
+  });
+});
+
+describe("réponses facultatives", () => {
+  it("écarte ce qui ne concerne pas le projet choisi", () => {
+    const tout = { taille: "une-page", fonctions: ["blog", "chantiers"], siteActuel: "exemple.fr", entreprise: "Gîte Modèle" } as const;
+    const d = { ...tout, fonctions: [...tout.fonctions] };
+    expect(precisionsDe({ ...d, typeProjet: "site" })).toEqual({ taille: "une-page", fonctions: ["blog"], entreprise: "Gîte Modèle" });
+    expect(precisionsDe({ ...d, typeProjet: "refonte" })).toEqual({ fonctions: ["blog"], siteActuel: "exemple.fr", entreprise: "Gîte Modèle" });
+    expect(precisionsDe({ ...d, typeProjet: "autre" })).toEqual({ entreprise: "Gîte Modèle" });
+  });
+  it("refuse une case inconnue", () => {
+    expect(schemaDevis.safeParse({ typeProjet: "site", besoin: "x", nom: "x", email: "a@example.com", fonctions: ["inconnue"] }).success).toBe(false);
   });
 });
 

@@ -63,7 +63,7 @@ Le premier geste doit coûter le moins possible.
 |---|---|---|
 | **Être rappelé** (principale) | son numéro, et s'il veut un créneau | en-tête, menu, fin de page |
 | **WhatsApp** | rien, la conversation s'ouvre avec un message prérempli | à côté de la première |
-| **Demander un devis** | trois étapes : besoin, contexte, coordonnées | menu, pages d'offre |
+| **Demander un devis** | quatre étapes au plus : projet, ce qu'il doit contenir (facultatif), besoin, coordonnées. Aucun prix affiché : le devis est fait par Bertrand | menu, pages d'offre |
 
 Règles :
 
@@ -82,7 +82,7 @@ Règles :
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
-| `/devis` | formulaire en trois étapes |
+| `/devis` | formulaire en quatre étapes au plus |
 | `/mentions-legales`, `/confidentialite` | obligations |
 
 Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assistant IA du site de novembre attend l'après-lancement.

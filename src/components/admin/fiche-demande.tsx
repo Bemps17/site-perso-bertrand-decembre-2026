@@ -1,6 +1,6 @@
 import { Link } from "@payloadcms/ui";
 import { creneaux } from "@/content/contact";
-import { echeances, typesProjet } from "@/content/devis";
+import { echeances, lignesPrecisions, typesProjet } from "@/content/devis";
 import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
 import { delaiDeRappel, jour, numeroLisible, quand } from "@/lib/contact/affichage";
@@ -52,6 +52,9 @@ export function FicheDemande({ demande: d, principale = false, effacer = false, 
         <>
           <p className="mt-1 font-semibold">{typesProjet[d.type_projet]}</p>
           <p className="mt-2 max-w-[65ch] text-lg whitespace-pre-line">{d.besoin}</p>
+          {lignesPrecisions(d.precisions).map((l) => (
+            <p key={l} className="mt-1 max-w-[65ch] break-words">{l}</p>
+          ))}
           <p className="mt-2 text-brume">
             {[d.echeance && echeances[d.echeance], d.telephone && numeroLisible(d.telephone), d.email].filter(Boolean).join(" · ")}
           </p>

@@ -1,5 +1,5 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Cpu,
+  ArrowLeft, ArrowRight, ArrowUpRight, Building2, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Cpu,
   FileText, Globe, House, Images, Leaf, Lightbulb, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Rss, Search, Send,
   Smartphone, Sparkles, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
@@ -29,6 +29,7 @@ const ICONES = {
   tarifs: Tag,
   personne: User,
   clients: Users,
+  entreprise: Building2,
   email: Mail,
   heures: Clock,
   budget: Wallet,

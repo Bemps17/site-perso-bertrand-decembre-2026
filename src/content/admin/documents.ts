@@ -1,3 +1,5 @@
+import type { Precisions } from "@/lib/contact/precisions";
+import type { Fonction, TypeProjet } from "@/lib/contact/valeurs";
 import type { Etat, Manque, Moyen, Part, Sorte } from "@/lib/documents/regles";
 
 export const SORTE: Record<Sorte, string> = { devis: "Devis", facture: "Facture", avoir: "Avoir" };
@@ -57,6 +59,8 @@ export const DOCUMENTS = {
 export const EDITEUR = {
   nom: "Titre",
   nomAide: "Création du site de…",
+  demande: "Sa demande",
+  demandeAide: "Pour un premier devis, les prestations qu’il a demandées sont déjà cochées. À vous de corriger.",
   cocher: "Cochez ce que vous proposez",
   lignes: "Prestations",
   lignesVides: "Cochez une prestation, ou ajoutez une ligne.",
@@ -189,6 +193,33 @@ export const PRESTATIONS: readonly Prestation[] = [
   { nom: "Suivi des clients (mini-CRM)", prix: 1900, groupe: "appli" },
   { nom: "Maintenance, l’heure", prix: 45, groupe: "suite" },
 ];
+
+const POUR_FONCTION: Partial<Record<Fonction, string>> = {
+  google: "Référencement local",
+  "rendez-vous": "Prise de rendez-vous",
+  devis: "Devis en plusieurs étapes",
+  blog: "Blog",
+  "espace-client": "Espace client",
+  installable: "Site installable sur le téléphone",
+  clients: "Suivi des clients (mini-CRM)",
+  chantiers: "Gestion des chantiers",
+  "temps-reel": "Suivi en temps réel",
+};
+
+/** Les prestations à cocher d'avance pour une demande du site. Une prestation renommée ou retirée des prix est ignorée. */
+export function prestationsPour(type: TypeProjet, p: Precisions, prix: readonly Prestation[]): Prestation[] {
+  const fonctions = p.fonctions ?? [];
+  const depart: Record<TypeProjet, string | undefined> = {
+    site: p.taille === "une-page" ? "Site d’une page" : p.taille === "plusieurs" ? "Site de 4 pages" : undefined,
+    refonte: "Refonte de votre site",
+    // Le suivi des clients est déjà une appli complète, avec son propre prix.
+    appli: fonctions.includes("clients") ? undefined : "Appli sur mesure",
+    autre: undefined,
+  };
+  // Une appli sur mesure s'installe déjà sur le téléphone.
+  const options = fonctions.filter((f) => !(type === "appli" && f === "installable")).map((f) => POUR_FONCTION[f]);
+  return [depart[type], ...options].flatMap((nom) => prix.find((x) => x.nom === nom) ?? []);
+}
 
 export const REGLAGES = {
   label: "Devis et factures",

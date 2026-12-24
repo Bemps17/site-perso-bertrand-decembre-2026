@@ -76,7 +76,7 @@ export const confidentialite: Page = {
       titre: "Ce que je garde",
       textes: [
         "Pour vous rappeler : votre numéro et, si vous l’indiquez, le moment qui vous convient.",
-        "Pour un devis : votre nom, votre besoin, l’échéance, et le téléphone ou l’e-mail que vous donnez.",
+        "Pour un devis : votre nom, votre besoin, et le téléphone ou l’e-mail que vous donnez. Si vous les indiquez : votre entreprise, votre budget, l’échéance et l’adresse de votre site actuel.",
         "Si nous échangeons : vos coordonnées et quelques notes sur votre projet.",
         "Si je contacte votre entreprise en premier : son nom, son adresse et son activité, tirés de l’annuaire public des entreprises. Dites-le-moi, et je ne vous contacte plus.",
         "Pour bloquer les envois en série : une empreinte de votre adresse IP, qui change chaque jour et ne permet pas de la retrouver.",
