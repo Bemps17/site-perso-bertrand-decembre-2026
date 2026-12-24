@@ -29,7 +29,7 @@ export const laRochelle = {
     },
     {
       question: "Je n’ai pas de photos, c’est grave ?",
-      reponse: "Non. Je peux venir en prendre : votre équipe, votre lieu, votre travail. Un site vit mieux avec de vraies images.",
+      reponse: "Non. Si je crée votre site et que vous n’avez pas le temps, je peux venir en prendre : votre équipe, votre lieu, votre travail. C’est en option, sur devis.",
     },
     {
       question: "Mon site sera-t-il trouvé sur Google ?",
