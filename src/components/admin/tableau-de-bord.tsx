@@ -1,4 +1,5 @@
 import { Link } from "@payloadcms/ui";
+import { after } from "next/server";
 import type { ServerProps } from "payload";
 import { etatDouble } from "@/cms/double-authentification";
 import { SECURITE } from "@/content/admin/acces";
@@ -10,6 +11,7 @@ import { ADMIN_ESPACE } from "@/content/espace";
 import { lireEnAttente } from "@/lib/avis/avis";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
+import { garderPdfs } from "@/lib/documents/copies";
 import { bilan } from "@/lib/documents/documents";
 import { lireNouveaux } from "@/lib/espace/echanges";
 import { FicheDemande } from "./fiche-demande";
@@ -28,6 +30,7 @@ const RACCOURCIS: readonly Lien[] = [
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
+  after(() => garderPdfs(payload));
   const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),

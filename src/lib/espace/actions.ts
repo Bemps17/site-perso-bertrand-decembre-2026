@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import * as z from "zod/mini";
 import { reglesMotDePasse } from "@/cms/regles";
 import { CONNEXION, ECHANGES, INVITATION, SIGNER } from "@/content/espace";
+import { garderPdfs } from "@/lib/documents/copies";
 import { accepterInvitation, connecter, deconnecter, exigerClient, lireInvitation, origineDeLaRequete } from "./acces";
 import { confirmerFichier, envoyerMessage, preparerFichier, retirerFichier, type Envoi } from "./echanges";
 import { MESSAGE_MAX } from "./regles";
@@ -87,6 +89,7 @@ export async function signerDevis(id: number, _: EtatSignature, formulaire: Form
   if (!nom.success) return { erreur: SIGNER.nomFaux, champ: "nom", nom: saisi };
   if (formulaire.get("accord") !== "oui") return { erreur: SIGNER.accordFaux, champ: "accord", nom: saisi };
   if (!(await signer(payload, session, numero.parse(id), nom.data, await origineDeLaRequete()))) return { erreur: SIGNER.echec, nom: saisi };
+  after(() => garderPdfs(payload));
   rafraichir();
   return {};
 }
