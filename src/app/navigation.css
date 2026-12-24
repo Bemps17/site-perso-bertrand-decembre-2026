@@ -350,36 +350,36 @@
   .cameleon[data-apparait="true"] {
     path {
       stroke-dasharray: 1 1;
-      animation: cam-trace 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation: cam-trace 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
     }
     .cam-globe {
-      animation: cam-ouvre 0.5s 0.5s cubic-bezier(0.3, 0, 0.2, 1) both;
+      animation: cam-ouvre 0.33s 0.33s cubic-bezier(0.3, 0, 0.2, 1) both;
     }
     .cam-iris {
-      animation: cam-iris 2.8s 0.8s ease-in-out both;
+      animation: cam-iris 1.87s 0.53s ease-in-out both;
     }
     .cam-pupille {
-      animation: cam-pupille 2.8s 0.8s ease-in-out both;
+      animation: cam-pupille 1.87s 0.53s ease-in-out both;
     }
     .cam-pied {
-      animation-delay: 2.2s;
+      animation-delay: 1.47s;
     }
     .cam-patte {
-      animation-duration: 0.3s;
-      animation-delay: 2.6s;
+      animation-duration: 0.2s;
+      animation-delay: 1.73s;
     }
     .cam-arc2 {
-      animation-delay: 3.1s;
+      animation-delay: 2.07s;
     }
     .cam-arc1 {
-      animation-delay: 3.3s;
+      animation-delay: 2.2s;
     }
     .cam-trait {
-      animation-duration: 1.5s;
-      animation-delay: 3.7s;
+      animation-duration: 1s;
+      animation-delay: 2.47s;
     }
     .cam-ventre {
-      animation-delay: 4.4s;
+      animation-delay: 2.93s;
     }
   }
 }
