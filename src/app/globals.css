@@ -5,6 +5,7 @@
 @import "./images.css";
 @import "./fond.css";
 @import "./cameleon.css";
+@import "./repas.css";
 
 /* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
 @utility voile {

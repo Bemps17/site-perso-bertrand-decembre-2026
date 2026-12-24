@@ -68,6 +68,7 @@
 | 24/12/2026 | Le soleil et la lune défilent avec la page. En bas, ils ont une place réservée, sans texte ; planètes et galaxie s'effacent avant leur arrivée | Bertrand (« pas de superposition »), moyen choisi par Claude |
 | 24/12/2026 | Fond cosmos : de vraies photos de Hubble et de James Webb, en usage commercial permis (CC BY 4.0), créditées dans les mentions légales. Plus de fusée ni d'astre dessiné | Bertrand |
 | 24/12/2026 | La forêt est modelée et calculée en 3D pour ce site (`scripts/foret.py`, Blender) : aucune licence à créditer | Claude |
+| 24/12/2026 | Pied de page : le caméléon serre la barre du F entre ses doigts. Au toucher, il attrape le logo avec sa langue, l'avale, puis le rend | Bertrand |
 | 24/12/2026 | Le portrait est détouré, pour ne rien laisser passer du décor | Claude, sur une remarque de Bertrand |
 | 24/12/2026 | Ciel d'espace flou et animé derrière toutes les pages, textes sur des plaques de verre | Bertrand |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |

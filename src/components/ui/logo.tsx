@@ -1,4 +1,4 @@
-import { Animal } from "./cameleon";
+import { Animal, DOIGTS_DERRIERE, DOIGTS_DEVANT } from "./cameleon";
 
 type Props = { className?: string };
 
@@ -14,14 +14,43 @@ export function Logo({ className }: Props) {
   );
 }
 
-/** La signature : le caméléon perché sur la barre du F. */
+/** La signature : le caméléon accroché à la barre du F. `Repas` anime les groupes « repas- ». */
 export function Signature({ className = "" }: Props) {
+  const animal = "translate(75 -18.3) scale(.72)";
   return (
     <svg viewBox="-20 -22 372 496" className={`cameleon ${className}`} aria-hidden="true">
-      <g className="text-aube" transform="translate(35 -18) scale(.72)">
-        <Animal />
+      {/* Un vide autour des doigts : on voit qu'ils passent devant la barre. */}
+      <mask id="prise" maskUnits="userSpaceOnUse" x="-20" y="180" width="372" height="300">
+        <rect x="-20" y="180" width="372" height="300" fill="#fff" />
+        <g transform={animal} fill="none" stroke="#000" strokeWidth="29" strokeLinecap="round">
+          {DOIGTS_DEVANT.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+      </mask>
+      <g className="repas-animal text-aube">
+        <g transform={animal} fill="none" stroke="currentColor" strokeWidth="15" strokeLinecap="round">
+          {DOIGTS_DERRIERE.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
       </g>
-      <path transform="translate(0 220)" fill="currentColor" fillRule="evenodd" d={BF} />
+      <g className="repas-logo">
+        <g mask="url(#prise)">
+          <path transform="translate(0 220)" fill="currentColor" fillRule="evenodd" d={BF} />
+        </g>
+      </g>
+      <g className="repas-langue" fill="none" strokeLinecap="round">
+        <path pathLength="1" strokeWidth="13" d="M322 121C395 128 400 215 330 236" />
+      </g>
+      <g className="repas-animal text-aube">
+        <g transform={animal}>
+          <Animal perche />
+          <g className="repas-ventre">
+            <path transform="translate(186 172) scale(.2)" fill="currentColor" fillRule="evenodd" d={BF} />
+          </g>
+        </g>
+      </g>
     </svg>
   );
 }
