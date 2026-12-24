@@ -10,6 +10,7 @@ const RACCOURCIS: readonly { href: string; icone: NomIcone; titre: string; texte
   { href: "/admin/collections/realisations/create", icone: "ajouter", titre: "Ajouter une réalisation", texte: "Un nom, quelques phrases, deux captures." },
   { href: "/admin/globals/textes", icone: "modifier", titre: "Modifier un texte", texte: "La page d’accueil et les questions." },
   { href: "/admin/globals/tarifs", icone: "tarifs", titre: "Changer un prix", texte: "Prix de départ et options." },
+  { href: "/admin/collections/articles/create", icone: "blog", titre: "Écrire un article", texte: "Pour le blog. Il reste en brouillon tant que vous ne le publiez pas." },
   { href: "/admin/collections/images/create", icone: "images", titre: "Ajouter une image", texte: "Depuis le téléphone ou l’ordinateur." },
 ];
 

@@ -16,7 +16,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
-| CMS | Payload, avec `@payloadcms/{next,ui,db-postgres,storage-s3,translations}` à la même version, `graphql` (exigé, interface GraphQL coupée) et `sharp` | 3.97 |
+| CMS | Payload, avec `@payloadcms/{next,ui,db-postgres,storage-s3,richtext-lexical,translations}` à la même version, `graphql` (exigé, interface GraphQL coupée) et `sharp` | 3.97 |
 | Images envoyées | Neon Object Storage, compartiment `images`, lecture publique | |
 | Mesure | posthog-js, version réduite, chargée après la page | 1.467 |
 | Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
@@ -53,7 +53,7 @@ Les pages lisent le contenu par les fonctions `lire…()` de `src/content/`.
 ## Administration
 
 - **Adresse** : `/admin`. Le premier compte se crée à la première visite, par la première personne qui arrive : le faire avant toute mise en production.
-- **Modifiable** : réalisations, textes de l'accueil, page « Qui je suis », tarifs, images. Les demandes de rappel et de devis se lisent et se traitent dans l'écran « Demandes ».
+- **Modifiable** : réalisations, articles du blog, textes de l'accueil, page « Qui je suis », tarifs, images. Les demandes de rappel et de devis se lisent et se traitent dans l'écran « Demandes ».
 - **Resté dans le code** : pages d'offres, pages légales, vidéos, libellés des boutons.
 - **Affichage** : les pages publiques restent statiques. Enregistrer dans l'administration vide leur cache (`src/cms/actualiser.ts`). Sans base, elles montrent les textes du dépôt.
 - **Base** : le même projet Neon, schéma `cms`. Les demandes restent dans `public.rappels` et `public.devis`, que Payload ne gère pas.

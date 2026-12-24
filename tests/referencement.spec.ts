@@ -12,7 +12,7 @@ test("chaque page du plan a un titre unique, un seul h1, une adresse de référe
     titres.add(await page.title());
     await expect(page.locator("h1")).toHaveCount(1);
     expect(new URL((await page.locator('link[rel="canonical"]').getAttribute("href"))!).pathname).toBe(chemin);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /partage\.jpg$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", chemin.startsWith("/blog/") ? /\.jpe?g$/ : /partage\.jpg$/);
     for (const json of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(json);
   }
   expect(titres.size).toBe(chemins.length);

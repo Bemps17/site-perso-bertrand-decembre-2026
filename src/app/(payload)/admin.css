@@ -382,6 +382,22 @@ html[data-theme="dark"] .field-type .rs__control input {
   background: var(--color-aube);
 }
 
+/* Le texte d'un article s'écrit dans la police du site. */
+.rich-text-lexical {
+  --font-serif: var(--font-sans);
+  & .ContentEditable__root {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  & .LexicalEditorTheme__link {
+    color: var(--color-aube);
+  }
+}
+html[data-theme="dark"] .rich-text-lexical .fixed-toolbar {
+  background: var(--color-ombre);
+}
+
 /* ---------- Fiche ---------- */
 
 /* La consigne sur l'ordre sert dans la liste ; le déverrouillage de son propre compte ne sert à personne. */

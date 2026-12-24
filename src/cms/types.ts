@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     realisations: Realisation;
+    articles: Article;
     images: Image;
     comptes: Compte;
     'payload-kv': PayloadKv;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     realisations: RealisationsSelect<false> | RealisationsSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
     comptes: ComptesSelect<false> | ComptesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -180,6 +182,11 @@ export interface Image {
    * Une phrase, lue à voix haute aux personnes aveugles et utilisée par Google.
    */
   alt: string;
+  /**
+   * Si la photo n’est pas de vous : l’auteur, puis la licence. Affiché sous l’image dans un article.
+   */
+  credit?: string | null;
+  creditLien?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -202,7 +209,95 @@ export interface Image {
       filesize?: number | null;
       filename?: string | null;
     };
+    partage?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
+}
+/**
+ * Le lien vers le blog apparaît dans le menu à trois points dès le premier article publié.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  format: 'article' | 'lien';
+  titre: string;
+  /**
+   * Répond déjà à la question. Pour un lien : pourquoi vous le conseillez.
+   */
+  chapo: string;
+  categorie: 'web' | 'ia' | 'cosmos' | 'tech';
+  /**
+   * En largeur, de préférence.
+   */
+  couverture?: (number | null) | Image;
+  corps?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  lien?: {
+    adresse: string;
+    site: string;
+    auteur?: string | null;
+    langue: 'fr' | 'en';
+  };
+  /**
+   * Un chiffre, une date ou une citation a toujours sa source.
+   */
+  sources?:
+    | {
+        titre: string;
+        adresse: string;
+        consulteLe: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Sans cette case, rien ne se publie.
+   */
+  relu?: boolean | null;
+  origine?: ('ecrit' | 'assiste') | null;
+  offreLiee?: ('sites-web' | 'outils-sur-mesure') | null;
+  /**
+   * Remplie toute seule à la publication.
+   */
+  publieLe?: string | null;
+  /**
+   * Seulement si le fond a changé.
+   */
+  misAJourLe?: string | null;
+  /**
+   * Facultatif. Vides, le titre et les deux phrases de l’article sont repris.
+   */
+  seo?: {
+    titre?: string | null;
+    description?: string | null;
+  };
+  /**
+   * Remplie toute seule d’après le titre. La changer casse les liens déjà partagés.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -271,6 +366,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'realisations';
         value: number | Realisation;
+      } | null)
+    | ({
+        relationTo: 'articles';
+        value: number | Article;
       } | null)
     | ({
         relationTo: 'images';
@@ -346,10 +445,55 @@ export interface RealisationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles_select".
+ */
+export interface ArticlesSelect<T extends boolean = true> {
+  format?: T;
+  titre?: T;
+  chapo?: T;
+  categorie?: T;
+  couverture?: T;
+  corps?: T;
+  lien?:
+    | T
+    | {
+        adresse?: T;
+        site?: T;
+        auteur?: T;
+        langue?: T;
+      };
+  sources?:
+    | T
+    | {
+        titre?: T;
+        adresse?: T;
+        consulteLe?: T;
+        id?: T;
+      };
+  relu?: T;
+  origine?: T;
+  offreLiee?: T;
+  publieLe?: T;
+  misAJourLe?: T;
+  seo?:
+    | T
+    | {
+        titre?: T;
+        description?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "images_select".
  */
 export interface ImagesSelect<T extends boolean = true> {
   alt?: T;
+  credit?: T;
+  creditLien?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -367,6 +511,16 @@ export interface ImagesSelect<T extends boolean = true> {
     | T
     | {
         vignette?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        partage?:
           | T
           | {
               url?: T;

@@ -2,7 +2,7 @@ import type { CollectionConfig } from "payload";
 import type { Realisation } from "@/content/realisations";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
-import { adresseDepuis } from "../adresse";
+import { adresseDepuis, adresseWeb } from "../adresse";
 
 const TYPES: Record<Realisation["type"], string> = { site: "Un site", outil: "Une appli" };
 const FORMATS: readonly Realisation["formats"][number][] = ["Site web", "Appli à installer", "Appli Android"];
@@ -113,8 +113,7 @@ export const realisations: CollectionConfig = {
               label: "Adresse pour l’essayer",
               type: "text",
               admin: { placeholder: "https://…", description: "Facultatif." },
-              validate: (valeur: string | null | undefined) =>
-                !valeur || /^https:\/\/[^\s]+\.[^\s]+$/.test(valeur) || "L’adresse doit commencer par https://",
+              validate: adresseWeb,
             },
             {
               name: "slug",

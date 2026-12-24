@@ -144,7 +144,7 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 - Le logo, seul à gauche, ramène à l'accueil. Un îlot de verre au centre : contact à gauche, caméléon au milieu, trois points à droite. Les liens et l'interrupteur clair ou sombre s'y ajoutent quand ils tiennent (1 024 px).
 - Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
 - Le contact est en verre en haut de page. Il devient orange une fois la page entamée, si aucun autre bouton de contact n'est à l'écran.
-- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et les pages secondaires, comme le blog à venir. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
+- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et les pages secondaires, comme le blog. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
 - Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Il se ferme à la croix ou en le balayant sur le côté : la fenêtre suit le doigt. Un lien choisi brille pendant que les autres s'éteignent.
 - Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
 
@@ -253,6 +253,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
+| Choix d'un sujet `sujet`, texte d'un article `corps-article`, carte `Carte` | `src/app/blog.css`, `src/components/blog` |
 | Libellés et liens de la navigation | `src/content/site.ts` |
 
 ## Choix du site

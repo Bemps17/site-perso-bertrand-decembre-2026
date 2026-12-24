@@ -8,3 +8,7 @@ export function adresseDepuis(texte: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
 }
+
+/** Accepte un champ vide : c'est `required` qui le refuse, là où il faut. */
+export const adresseWeb = (valeur: string | null | undefined): true | string =>
+  !valeur || /^https:\/\/[^\s]+\.[^\s]+$/.test(valeur) || "L’adresse doit commencer par https://";

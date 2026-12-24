@@ -1,0 +1,91 @@
+/* Le blog : filtre par sujet, sans JavaScript, et texte d'un article. */
+@utility sujet {
+  @apply coins-bouton;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 1rem;
+  font-weight: 600;
+  color: var(--color-lune);
+  background: var(--bouton-verre-fond);
+  box-shadow: var(--bouton-verre-ombre);
+  cursor: pointer;
+  &:has(:checked) {
+    color: var(--color-nuit);
+    background: var(--color-lune);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-halo);
+    outline-offset: 4px;
+  }
+}
+.blog:has(#sujet-web:checked) [data-sujet]:not([data-sujet="web"]),
+.blog:has(#sujet-ia:checked) [data-sujet]:not([data-sujet="ia"]),
+.blog:has(#sujet-cosmos:checked) [data-sujet]:not([data-sujet="cosmos"]),
+.blog:has(#sujet-tech:checked) [data-sujet]:not([data-sujet="tech"]) {
+  display: none;
+}
+
+.corps-article {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  h2 {
+    margin-top: 2.75rem;
+    font-size: clamp(1.625rem, 5vw, 2.125rem);
+    line-height: 1.12;
+    font-weight: 700;
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  h3 {
+    margin-top: 2rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    font-weight: 650;
+  }
+  & > :first-child {
+    margin-top: 0;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ul,
+  ol {
+    padding-left: 1.375rem;
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li + li {
+    margin-top: 0.625rem;
+  }
+  li::marker {
+    color: var(--color-aube);
+    font-weight: 700;
+  }
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-aube);
+    text-underline-offset: 0.25em;
+  }
+  blockquote {
+    font-size: 1.375rem;
+    font-style: italic;
+  }
+}
+/* Ce qu'il faut retenir : une icône et deux filets, pas une carte dans la plaque. */
+.encadre {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  font-weight: 600;
+}
