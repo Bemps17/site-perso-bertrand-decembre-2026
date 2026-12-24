@@ -49,6 +49,7 @@ export const articles: CollectionConfig = {
     defaultColumns: ["titre"],
     listSearchableFields: ["titre", "chapo"],
     hideAPIURL: true,
+    components: { beforeListTable: ["/rediger/ecran#Raccourci"] },
     description: "Le lien vers le blog apparaît dans le menu à trois points dès le premier article publié.",
     preview: (doc) => `/apercu?page=/blog${doc.format !== "lien" && typeof doc.slug === "string" ? `/${doc.slug}` : ""}`,
   },
@@ -148,7 +149,10 @@ export const articles: CollectionConfig = {
               defaultValue: false,
               admin: { description: "Sans cette case, rien ne se publie." },
               // Un brouillon n'est pas contrôlé : cette règle ne joue qu'au moment de publier.
-              validate: (valeur: boolean | null | undefined) => valeur === true || "Relisez, puis cochez cette case pour publier.",
+              validate: (valeur: boolean | null | undefined, { data }: { data: unknown }) =>
+                valeur !== true
+                  ? "Relisez, puis cochez cette case pour publier."
+                  : !JSON.stringify(data).includes("[À VÉRIFIER") || "Il reste « [À VÉRIFIER » dans l’article. Corrigez ces passages, puis publiez.",
             },
             {
               name: "origine",

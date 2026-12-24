@@ -687,6 +687,7 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
   width: 3.5rem;
   display: grid;
   place-items: center;
+  background: none;
   color: var(--color-brume);
 }
 

@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { createServer } from "node:http";
+import { expect, test, type Page } from "@playwright/test";
 import { Pool } from "pg";
 import { blog } from "../src/content/articles";
 import { navigation } from "../src/content/site";
@@ -11,12 +12,75 @@ const base = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, allo
 // Compte jetable, dans une base jetable.
 const compte = { nom: "Essai", email: "essai@exemple.fr", password: "cabane-rouge-sur-la-digue" };
 
+const CLE_GROQ = `gsk_${"essai".repeat(8)}`;
+
+/** Répond comme Groq : la clé, puis la recherche, puis l'article. */
+function fausseIA() {
+  const article = {
+    titre: "Un site pour un gîte : par où commencer", chapo: "Une page suffit pour commencer.", seo: { titre: "", description: "" },
+    blocs: [{ type: "h2", texte: "Que faut-il montrer ?", elements: [] }, { type: "p", texte: "Voir [les sites](/sites-web) ou [ceci](https://invente.exemple/x). [À VÉRIFIER : le nombre de gîtes]", elements: [] }],
+    sources: [{ titre: "Source lue", adresse: "https://exemple.fr/lue" }, { titre: "Source inventée", adresse: "https://invente.exemple/x" }],
+    aVerifier: ["Le nombre de gîtes"],
+  };
+  return createServer((demande, reponse) => {
+    let corps = "";
+    demande.on("data", (d) => (corps += d));
+    demande.on("end", () => {
+      const connue = demande.headers.authorization === `Bearer ${CLE_GROQ}`;
+      const contenu = corps.includes("browser_search") ? "- un fait | Source lue | https://exemple.fr/lue" : JSON.stringify(article);
+      reponse.writeHead(connue ? 200 : 401, { "Content-Type": "application/json" }).end(JSON.stringify(connue ? { choices: [{ message: { content: contenu } }] } : {}));
+    });
+  }).listen(3199, "127.0.0.1");
+}
+
+async function ecrireAvecIA(page: Page) {
+  const ia = fausseIA();
+  await base.query("delete from cms.payload_kv");
+  await page.goto("/admin/collections/articles");
+  await page.getByRole("link", { name: "Écrire avec l’IA, ou coller un texte" }).tap();
+  const cle = page.getByLabel("Clé", { exact: true });
+  await cle.fill(`gsk_${"fausse".repeat(6)}`);
+  await page.getByRole("button", { name: "Essayer et enregistrer" }).tap();
+  await expect(page.getByText("Groq refuse cette clé")).toBeVisible();
+  await cle.fill(CLE_GROQ);
+  await page.getByRole("button", { name: "Essayer et enregistrer" }).tap();
+  await expect(page.getByText("Votre clé Groq est enregistrée.")).toBeVisible();
+  // Chiffrée dans la base, absente de la page.
+  expect(JSON.stringify((await base.query("select data from cms.payload_kv")).rows)).not.toContain(CLE_GROQ);
+  expect(await (await page.request.get("/admin/rediger")).text()).not.toContain(CLE_GROQ);
+
+  await page.getByLabel("Sujet").fill("Un site pour un gîte");
+  await page.getByRole("button", { name: "Écrire le brouillon" }).tap();
+  await expect(page.getByRole("heading", { name: "Votre brouillon est prêt." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Source lue" })).toBeVisible();
+  await expect(page.getByText("Source inventée")).toHaveCount(0);
+  const { rows: [brouillon] } = await base.query("select id, _status, relu, origine, corps::text as corps from cms.articles order by id desc limit 1");
+  expect(brouillon).toMatchObject({ _status: "draft", relu: false, origine: "assiste" });
+  expect(brouillon.corps).toContain("/sites-web");
+  expect(brouillon.corps).not.toContain("invente.exemple");
+  // Même relu, un article avec un point à vérifier ne se publie pas.
+  expect((await page.request.patch(`/api/articles/${brouillon.id}`, { data: { relu: true, _status: "published" } })).status()).toBe(400);
+
+  await page.goto("/admin/rediger/coller");
+  await page.getByLabel("Votre texte").fill("# Mon texte\n\nUn paragraphe.\n\n## Une partie\n\n- un\n- deux");
+  await page.getByRole("button", { name: "Mettre en page" }).tap();
+  // Le même texte une seconde fois ne bute pas sur l'adresse déjà prise.
+  await page.getByRole("button", { name: "En écrire un autre" }).tap();
+  await page.getByLabel("Votre texte").fill("# Mon texte\n\nUn paragraphe.\n\n## Une partie\n\n- un\n- deux");
+  await page.getByRole("button", { name: "Mettre en page" }).tap();
+  await page.getByRole("link", { name: "Ouvrir le brouillon" }).tap();
+  await expect(page.locator("#field-titre")).toHaveValue("Mon texte");
+  await expect(page.locator(".rich-text-lexical h2", { hasText: "Une partie" })).toBeVisible();
+  await base.query("delete from cms.payload_kv");
+  ia.close();
+}
+
 test("un visiteur n'accède à rien", async ({ page, request }) => {
-  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation"])
+  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
@@ -153,6 +217,8 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   const donnees = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(donnees.map((d) => JSON.parse(d)["@type"])).toEqual(["BlogPosting", "BreadcrumbList"]);
   for (const liste of ["/sitemap.xml", "/blog/flux.xml"]) expect(await (await request.get(liste)).text(), liste).toContain(adresse);
+
+  await ecrireAvecIA(page);
 
   await page.goto("/admin/demandes");
   const demande = page.getByRole("listitem").filter({ has: page.locator(`input[name="id"][value="${rows[0].id}"]`), hasText: "Rappel demandé" });
