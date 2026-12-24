@@ -91,12 +91,12 @@ test("une demande d'identité visuelle arrive avec ce qui est coché", async ({ 
   expect(rows).toEqual([{ type_projet: "identite", precisions: { fonctions: ["logo", "enseigne"] } }]);
 });
 
-test("une demande de formation arrive avec ce qui est coché", async ({ page }) => {
+test("une demande de coup de main arrive avec ce qui est coché", async ({ page }) => {
   const { email, ip } = visiteur();
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/devis");
   await page.waitForLoadState("networkidle");
-  await page.getByText(typesProjet.formation).click();
+  await page.getByText(typesProjet.aide).click();
   await page.getByRole("button", { name: devis.suivant }).click();
   await page.getByText(fonctions.ia).click();
   await page.getByText(fonctions.publier).click();
@@ -109,7 +109,7 @@ test("une demande de formation arrive avec ce qui est coché", async ({ page }) 
   await page.getByRole("button", { name: devis.envoyer }).click();
   await expect(page.getByRole("heading", { name: devis.confirmation })).toBeFocused();
   const { rows } = await base.query("select type_projet, precisions from devis where email = $1", [email]);
-  expect(rows).toEqual([{ type_projet: "formation", precisions: { fonctions: ["ia", "publier"] } }]);
+  expect(rows).toEqual([{ type_projet: "aide", precisions: { fonctions: ["ia", "publier"] } }]);
 });
 
 test("« Autre chose » passe directement au besoin", async ({ page }) => {

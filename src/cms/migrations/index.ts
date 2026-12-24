@@ -6,7 +6,7 @@ import * as migration_20261224_193417_documents from './20261224_193417_document
 import * as migration_20261224_202113_espace from './20261224_202113_espace';
 import * as migration_20261224_205324_identite from './20261224_205324_identite';
 import * as migration_20261224_210000_avis from './20261224_210000_avis';
-import * as migration_20261224_212756_contenu_formation from './20261224_212756_contenu_formation';
+import * as migration_20261224_214120_aide from './20261224_214120_aide';
 
 export const migrations = [
   {
@@ -50,8 +50,8 @@ export const migrations = [
     name: '20261224_210000_avis',
   },
   {
-    up: migration_20261224_212756_contenu_formation.up,
-    down: migration_20261224_212756_contenu_formation.down,
-    name: '20261224_212756_contenu_formation'
+    up: migration_20261224_214120_aide.up,
+    down: migration_20261224_214120_aide.down,
+    name: '20261224_214120_aide'
   },
 ];

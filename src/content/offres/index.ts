@@ -57,6 +57,11 @@ export const sitesWeb: Offre = {
         avant: "Vous répétez les mêmes choses au téléphone",
         apres: "Le site prend les rendez-vous et les demandes de devis à votre place.",
       },
+      {
+        icone: "photo",
+        avant: "Vous n’avez pas le temps de le faire vivre",
+        apres: "En complément du site, je peux m’occuper de photos, de petites vidéos et de vos publications. On en discute, et c’est chiffré dans le devis.",
+      },
     ],
   },
   questions: [
@@ -66,7 +71,7 @@ export const sitesWeb: Offre = {
     },
     {
       question: "Je n’ai ni textes ni photos, c’est grave ?",
-      reponse: "Non. On part de ce que vous me racontez au téléphone, et je peux venir prendre les photos quand le projet le demande.",
+      reponse: "Non. On part de ce que vous me racontez au téléphone. Si vous n’avez pas de photos, je peux venir en faire pour le site, quand le projet le demande. Vos employés n’y figurent qu’avec leur accord écrit.",
     },
   ],
 };
@@ -174,67 +179,27 @@ export const identite: Offre = {
   ],
 };
 
-export const contenu: Offre = {
-  pour: "contenu",
-  recherche: "Photos, vidéos et réseaux sociaux à La Rochelle",
+/** Un accompagnement, pas une formation : ni programme, ni évaluation, ni attestation (docs/PRODUIT.md, « Coup de main »). */
+export const aide: Offre = {
+  pour: "aide",
+  recherche: "Accompagnement à l’IA pour entreprises à La Rochelle",
   description:
-    "Photos de votre équipe et de vos lieux, petites vidéos, publications : du contenu pour votre site et vos réseaux. Bertrand Fouquet, La Rochelle.",
-  titre: "Montrez votre travail.",
-  texte: "Je fais des photos et des vidéos pour les entreprises, à La Rochelle, et je les publie sur votre site et vos réseaux sociaux.",
+    "Un coup de main pour vous servir de l’IA et des outils d’aujourd’hui, sur vos propres tâches. Bertrand Fouquet, La Rochelle et à distance.",
+  titre: "L’IA, expliquée simplement.",
+  texte: "J’aide les entreprises à se servir de l’IA et des outils d’aujourd’hui, à La Rochelle et à distance. Je les règle avec vous, et je vous montre ce qui peut vous servir.",
   besoins: {
-    titre: "Ce que je peux faire",
+    titre: "Où je peux vous aider",
     liste: [
-      { icone: "photo", avant: "Vos photos", apres: "Votre équipe, vos lieux, vos gestes. On voit qui vous êtes avant même de vous appeler." },
-      { icone: "video", avant: "Vos petites vidéos", apres: "Un chantier qui avance, un produit, un métier expliqué en quelques secondes." },
-      { icone: "reseaux", avant: "Vos réseaux sociaux", apres: "Je prépare et je publie pour vous, comme un community manager. Vous relisez avant." },
-      { icone: "automatiser", avant: "Vos publications, sans y penser", apres: "On les prépare à l’avance, avec l’aide de l’IA si vous le souhaitez, et elles partent toutes seules aux jours choisis." },
+      { icone: "ia", avant: "Vous servir de l’IA", apres: "Écrire un courrier, résumer un document, chercher une idée. Et savoir ce qu’il ne faut pas lui confier." },
+      { icone: "automatiser", avant: "Automatiser ce qui se répète", apres: "On repère une tâche qui revient chaque semaine, et je règle l’outil qui la fait pour vous." },
+      { icone: "reseaux", avant: "Faire vivre vos réseaux", apres: "Quoi publier, à quel rythme, et comment préparer vos publications à l’avance." },
+      { icone: "recherche", avant: "Être trouvé sur Google", apres: "On met à jour votre fiche Google et vos pages ensemble. Vous savez ensuite quoi y changer." },
     ],
   },
   etapes: [
     deroule.etapes[0],
-    { icone: "photo", titre: "On crée le contenu", texte: "Je viens sur place quand le projet le demande. Sinon, je pars de vos propres images." },
-    { icone: "envoyer", titre: "Vous validez, je publie", texte: "Sur votre site, sur vos réseaux ou sur les deux. Rien ne paraît sans votre accord." },
-  ],
-  questions: [
-    {
-      question: "Venez-vous chez moi ?",
-      reponse: "Oui, quand le projet le demande. On en parle d’abord au téléphone, et le déplacement est prévu dans le devis.",
-    },
-    {
-      question: "Peut-on photographier mes employés ?",
-      reponse: "Oui, si chacun est d’accord. Il faut un accord écrit par personne, qui dit où les images seront montrées. On le prépare avant la séance.",
-    },
-    {
-      question: "Me faut-il aussi un site ?",
-      reponse: "Non. Les photos et les vidéos peuvent servir seulement à vos réseaux, ou à un site que vous avez déjà.",
-    },
-  ],
-};
-
-/**
- * Aucun financement, aucune certification ni aucun diplôme promis : la publicité d’une formation ne doit pas
- * induire en erreur (Code du travail, L6352-13). Démarches de Bertrand : docs/PRODUIT.md, « Formations ».
- */
-export const formations: Offre = {
-  pour: "formation",
-  recherche: "Formation à l’IA pour les entreprises à La Rochelle",
-  description:
-    "Apprendre à se servir de l’IA, à publier sur ses réseaux et à être trouvé sur Google, sur vos propres tâches. Bertrand Fouquet, La Rochelle.",
-  titre: "L’IA, expliquée simplement.",
-  texte: "Je forme les entreprises à l’IA, à La Rochelle et à distance. Je m’en sers pour créer mes sites et mes applis, et je vous montre ce qui peut vous servir.",
-  besoins: {
-    titre: "Ce qu’on peut voir ensemble",
-    liste: [
-      { icone: "ia", avant: "Vous servir de l’IA", apres: "Écrire un courrier, résumer un document, chercher une idée. Et savoir ce qu’il ne faut pas lui confier." },
-      { icone: "automatiser", avant: "Automatiser ce qui se répète", apres: "Repérer les tâches qui reviennent chaque semaine, puis en confier une à un outil." },
-      { icone: "reseaux", avant: "Faire vivre vos réseaux", apres: "Quoi publier, à quel rythme, et comment préparer ses publications à l’avance." },
-      { icone: "recherche", avant: "Être trouvé sur Google", apres: "Votre fiche Google, vos pages, vos textes : ce que vous pouvez améliorer vous-même sur votre site." },
-    ],
-  },
-  etapes: [
-    { icone: "rappel", titre: "On en parle", texte: "Vous me dites où vous en êtes. Vous recevez ensuite un programme et un devis gratuit." },
-    { icone: "maquette", titre: "On part de vos tâches", texte: "Vos courriers, vos photos, votre site servent d’exercices." },
-    { icone: "valide", titre: "Vous pratiquez", texte: "Vous faites, je guide. À distance, ou sur place quand le projet le demande." },
+    { icone: "maquette", titre: "Je règle les outils", texte: "On choisit ceux qui vous servent vraiment, et je les prépare pour votre activité." },
+    { icone: "valide", titre: "Je vous montre", texte: "Directement sur votre travail du jour. À distance, ou sur place quand le projet le demande." },
   ],
   questions: [
     {
@@ -242,12 +207,12 @@ export const formations: Offre = {
       reponse: "Non. Si vous savez envoyer un message, on peut commencer.",
     },
     {
-      question: "Est-ce finançable ?",
-      reponse: "Pas pour le moment : ni par le CPF, ni par un organisme de financement. Vous réglez la formation directement.",
+      question: "Est-ce une formation ?",
+      reponse: "Non, c’est un coup de main sur vos propres outils : pas de programme ni d’attestation. Le CPF ne peut donc pas le payer.",
     },
     {
       question: "Pouvez-vous le faire à ma place ?",
-      reponse: "Oui. Je peux tenir vos réseaux ou créer l’outil qui automatise la tâche. Vous choisissez ce que vous gardez.",
+      reponse: "Souvent, oui. Je peux créer l’outil qui automatise la tâche. Et si je fais votre site, je peux aussi m’occuper de vos publications.",
     },
   ],
 };

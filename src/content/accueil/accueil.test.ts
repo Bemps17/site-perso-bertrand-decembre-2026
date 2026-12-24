@@ -10,7 +10,7 @@ function mots(valeur: unknown): number {
 test.each([
   ["premier écran", accueil.premierEcran, 30],
   ["réalisations", [accueil.travaux.titre, vedettes.map((r) => r.resume)], 60],
-  ["offres", accueil.offres, 150],
+  ["offres", accueil.offres, 135],
   ["déroulé", accueil.deroule, 60],
   ["Bertrand", accueil.bertrand, 60],
   ["questions", { ...accueil.questions, tarifs: { ...accueil.questions.tarifs, surDevis: "" } }, 160],

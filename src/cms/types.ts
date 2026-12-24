@@ -839,7 +839,7 @@ export interface Tarif {
     | {
         nom: string;
         prix: string;
-        pour: 'site' | 'appli' | 'identite' | 'contenu' | 'formation';
+        pour: 'site' | 'appli' | 'identite' | 'aide';
         id?: string | null;
       }[]
     | null;
@@ -850,7 +850,7 @@ export interface Tarif {
     | {
         nom: string;
         prix: string;
-        pour: 'site' | 'appli' | 'identite' | 'contenu' | 'formation';
+        pour: 'site' | 'appli' | 'identite' | 'aide';
         id?: string | null;
       }[]
     | null;
@@ -886,7 +886,7 @@ export interface Facturation {
         nom: string;
         detail?: string | null;
         prix: number;
-        groupe: 'site' | 'option' | 'appli' | 'identite' | 'contenu' | 'formation' | 'suite';
+        groupe: 'site' | 'option' | 'appli' | 'identite' | 'aide' | 'suite';
         id?: string | null;
       }[]
     | null;

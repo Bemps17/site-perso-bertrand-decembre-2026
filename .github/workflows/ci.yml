@@ -43,7 +43,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm types
       - run: pnpm test
-      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/001_rappels.sql -f db/002_devis.sql -f db/003_devis_precisions.sql -f db/004_devis_identite.sql -f db/005_devis_contenu_formation.sql
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/001_rappels.sql -f db/002_devis.sql -f db/003_devis_precisions.sql -f db/004_devis_identite.sql -f db/005_devis_aide.sql
       - run: pnpm cms:installer
       - run: pnpm build
       - run: pnpm budget

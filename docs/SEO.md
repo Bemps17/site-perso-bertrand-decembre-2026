@@ -12,8 +12,7 @@ Hypothèses de départ. **Les volumes n'ont pas été mesurés** : le compte Sem
 | `/sites-web` | création de site internet à La Rochelle | refonte de site, site pour artisan |
 | `/outils-sur-mesure` | application métier sur mesure | logiciel de pointage pour petite entreprise, mini-CRM |
 | `/identite-visuelle` | création de logo et charte graphique à La Rochelle | enseigne, carte de visite, identité visuelle |
-| `/contenu` | photos et vidéos pour entreprise à La Rochelle | community manager, réseaux sociaux |
-| `/formations` | formation à l'IA pour les entreprises à La Rochelle | automatiser, ChatGPT, réseaux sociaux |
+| `/coup-de-main` | accompagnement à l'IA pour les entreprises à La Rochelle | automatiser, ChatGPT, réseaux sociaux |
 | `/realisations` | exemples de sites et d'applis | |
 | `/blog/[slug]` | la question de l'article | |
 

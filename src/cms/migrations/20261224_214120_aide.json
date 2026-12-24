@@ -5453,8 +5453,7 @@
         "site",
         "appli",
         "identite",
-        "contenu",
-        "formation"
+        "aide"
       ]
     },
     "cms.enum_tarifs_options_pour": {
@@ -5464,8 +5463,7 @@
         "site",
         "appli",
         "identite",
-        "contenu",
-        "formation"
+        "aide"
       ]
     },
     "cms.enum__tarifs_v_version_liste_pour": {
@@ -5475,8 +5473,7 @@
         "site",
         "appli",
         "identite",
-        "contenu",
-        "formation"
+        "aide"
       ]
     },
     "cms.enum__tarifs_v_version_options_pour": {
@@ -5486,8 +5483,7 @@
         "site",
         "appli",
         "identite",
-        "contenu",
-        "formation"
+        "aide"
       ]
     },
     "cms.enum_facturation_prestations_groupe": {
@@ -5498,8 +5494,7 @@
         "option",
         "appli",
         "identite",
-        "contenu",
-        "formation",
+        "aide",
         "suite"
       ]
     }
@@ -5516,6 +5511,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "24da22a2-c0c4-496c-b6e7-b55e6a7372de",
+  "id": "2f4efe30-538b-4671-8685-e9894ddcb867",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -1,7 +1,7 @@
 export const CRENEAUX = ["matin", "midi", "soir"] as const;
 export type Creneau = (typeof CRENEAUX)[number];
 
-export const TYPES_PROJET = ["site", "refonte", "appli", "identite", "contenu", "formation", "autre"] as const;
+export const TYPES_PROJET = ["site", "refonte", "appli", "identite", "aide", "autre"] as const;
 export type TypeProjet = (typeof TYPES_PROJET)[number];
 
 export const ECHEANCES = ["vite", "trimestre", "libre"] as const;
@@ -12,19 +12,18 @@ export type Taille = (typeof TAILLES)[number];
 
 export const FONCTIONS = [
   "rendez-vous", "devis", "google", "blog", "espace-client", "installable", "clients", "chantiers", "heures", "temps-reel",
-  "logo", "charte", "enseigne", "imprimes", "photos", "videos", "reseaux", "ia", "automatiser", "publier", "referencement",
+  "logo", "charte", "enseigne", "imprimes", "photos", "reseaux", "ia", "automatiser", "publier", "referencement",
 ] as const;
 export type Fonction = (typeof FONCTIONS)[number];
 
-const POUR_UN_SITE: readonly Fonction[] = ["google", "rendez-vous", "devis", "blog", "espace-client", "installable"];
+const POUR_UN_SITE: readonly Fonction[] = ["google", "rendez-vous", "devis", "blog", "espace-client", "installable", "photos", "reseaux"];
 /** Les cases proposées pour chaque projet, dans l'ordre d'affichage. Aucune : l'étape est sautée. */
 export const FONCTIONS_PAR_TYPE: Record<TypeProjet, readonly Fonction[]> = {
   site: POUR_UN_SITE,
   refonte: POUR_UN_SITE,
   appli: ["clients", "chantiers", "heures", "temps-reel", "espace-client", "installable"],
   identite: ["logo", "charte", "enseigne", "imprimes"],
-  contenu: ["photos", "videos", "reseaux"],
-  formation: ["ia", "automatiser", "publier", "referencement"],
+  aide: ["ia", "automatiser", "publier", "referencement"],
   autre: [],
 };
 

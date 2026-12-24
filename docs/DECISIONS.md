@@ -102,7 +102,7 @@
 | 24/12/2026 | Avis et logos : écrits ou autorisés par le client dans son espace. Tous les avis sont sur `/avis` ; Bertrand choisit ceux de l'accueil, qui dit combien il y en a au total | Claude, à confirmer par Bertrand |
 | 24/12/2026 | L'espace client s'ouvre par un lien que Bertrand envoie lui-même (WhatsApp ou e-mail) : pas besoin d'attendre Resend ni le nom de domaine | Claude |
 | 24/12/2026 | `@aws-sdk/client-s3` et `@aws-sdk/s3-request-presigner` ajoutés : envoi direct des fichiers au stockage privé, au-delà des 4,5 Mo que Vercel laisse passer. Déjà présents par `@payloadcms/storage-s3` | Claude |
-| 24/12/2026 | Deux offres de plus : contenu (photos, vidéos, réseaux sociaux) et formations (IA, automatisation, publication, référencement). Déplacement au cas par cas. Aucun prix affiché pour l’instant, à son choix | Bertrand |
+| 24/12/2026 | Offre « coup de main » (IA, automatisation, publication, référencement). Ni le mot ni la forme d’une formation : Bertrand ne veut pas se déclarer formateur. Photos, vidéos et publications seulement en complément d’un projet, sur devis : il n’est ni photographe ni vidéaste. Déplacement au cas par cas. Aucun prix affiché pour l’instant | Bertrand |
 
 ## Ouvertes
 

@@ -22,8 +22,8 @@ Les outils internes sont l'argument le plus rare de Bertrand : il en a déjà co
 - Application installable (PWA)
 - Outils internes : pointeuse, budget, mini-CRM, portail client
 - Identité visuelle : logo, charte graphique, enseigne, imprimés, échanges avec l'imprimeur
-- Contenu : photos, petites vidéos, réseaux sociaux, publications préparées à l'avance
-- Formations : se servir de l'IA, automatiser, publier, être trouvé sur Google
+- En complément d'un projet, jamais seul : photos, petites vidéos, publications. Sur devis. Bertrand n'est ni photographe ni vidéaste : ne pas le présenter ainsi
+- Coup de main : se servir de l'IA, automatiser, publier, être trouvé sur Google
 - Maintenance à la demande
 
 Bertrand se déplace quand le projet le mérite, jamais systématiquement : ne pas promettre une venue. Le déplacement est prévu dans le devis.
@@ -64,11 +64,13 @@ Grille choisie par Bertrand le 23 décembre 2026, complétée le 24 pour l'ident
 
 Remise de 10 % sur les packs.
 
-### Formations
+### Coup de main, pas formation
 
-- Aucun titre, numéro, financement (CPF, OPCO) ou label annoncé tant que Bertrand ne l'a pas : une publicité ne doit pas induire en erreur sur ces points ([Code du travail, L6352-13](https://code.travail.gouv.fr/code-du-travail/l6352-13)).
-- Déclaration d'activité de formateur à faire dans les trois mois qui suivent la première convention signée, puis un bilan chaque année ([Service-public](https://entreprendre.service-public.gouv.fr/vosdroits/F19087)). Il faut d'abord être immatriculé.
-- La certification Qualiopi n'est obligatoire que pour être payé par un financeur public ou un OPCO ([Bpifrance Création](https://bpifrance-creation.fr/activites-reglementees/organisme-formation-professionnelle)).
+Bertrand ne veut pas se déclarer formateur. La DREETS de Nouvelle-Aquitaine écarte de la formation professionnelle les « actions de conseil, audit, accompagnement, sensibilisation » ; elle retient trois critères réunis : des actifs, un parcours pédagogique qui mène à une montée en compétence mesurable, un objectif professionnel ([FAQ](https://nouvelle-aquitaine.dreets.gouv.fr/sites/nouvelle-aquitaine.dreets.gouv.fr/IMG/pdf/faq_jeveux_medeclarer-2.pdf)). L'administration juge au cas par cas, sur ce qui est fait et pas seulement sur le mot.
+
+- Sur le site, dans les devis et les factures : « accompagnement » ou « coup de main », jamais « formation », « stage » ni « module ».
+- Ce qui est vendu : installer, régler et montrer un outil sur les tâches du client. Ni programme, ni évaluation, ni attestation, ni groupe de stagiaires.
+- Aucun financement annoncé (CPF, OPCO).
 
 ### Photos de salariés
 
@@ -100,8 +102,7 @@ Règles :
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
 | `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
-| `/contenu` | photos, vidéos, réseaux sociaux. Sans réalisation en haut de page tant qu'il n'y a pas d'exemple réel |
-| `/formations` | IA, automatisation, réseaux, Google |
+| `/coup-de-main` | IA, automatisation, réseaux, Google |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
 | `/devis` | formulaire en quatre étapes au plus |
@@ -115,7 +116,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 |---|---|---|---|
 | 1 | Premier écran : nom, « Caméléon du numérique », une phrase, un site qui change selon le métier | Qu'est-ce que c'est ? | 30 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
-| 3 | Trois offres : site, outil interne, identité visuelle. Deux plus discrètes dessous : contenu, formations | Est-ce pour moi ? | 150 |
+| 3 | Trois offres : site, outil interne, identité visuelle. Une plus discrète dessous : le coup de main | Est-ce pour moi ? | 135 |
 | 4 | Déroulé en trois étapes | Comment ça se passe ? | 60 |
 | 5 | Bertrand, avec photo si accord | À qui je parle ? | 60 |
 | 6 | Quatre questions, dont « Combien ça coûte ? » avec le bouton « Voir mes tarifs » | Et si… ? | 160 |

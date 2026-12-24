@@ -3,6 +3,7 @@ import { Icone } from "@/components/ui/icone";
 import { offres } from "@/content/accueil";
 
 export function Offres() {
+  const { suite } = offres;
   return (
     <section className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{offres.titre}</h2>
@@ -27,20 +28,16 @@ export function Offres() {
           </div>
         ))}
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        {offres.suite.map((offre) => (
-          <div key={offre.besoin} className="plaque flex flex-col items-start gap-4 p-6 md:p-8">
-            <h3 className="flex gap-4 text-2xl font-semibold text-balance">
-              <Icone nom={offre.icone} className="size-8 text-aube" />
-              {offre.besoin}
-            </h3>
-            <p className="max-w-[44ch] text-lg">{offre.reponse}</p>
-            <Link href={offre.page.href} className="bouton-verre mt-auto">
-              {offre.page.texte}
-              <Icone nom="avancer" />
-            </Link>
-          </div>
-        ))}
+      <div className="plaque mt-6 flex flex-col items-start gap-x-10 gap-y-4 p-6 md:p-8 lg:flex-row lg:items-center">
+        <h3 className="flex gap-4 text-2xl font-semibold text-balance">
+          <Icone nom={suite.icone} className="size-8 text-aube" />
+          {suite.besoin}
+        </h3>
+        <p className="max-w-[44ch] text-lg">{suite.reponse}</p>
+        <Link href={suite.page.href} className="bouton-verre lg:ml-auto">
+          {suite.page.texte}
+          <Icone nom="avancer" />
+        </Link>
       </div>
     </section>
   );

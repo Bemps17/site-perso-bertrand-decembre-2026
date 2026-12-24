@@ -2,16 +2,11 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TYPE "cms"."enum_tarifs_liste_pour" ADD VALUE 'contenu';
-  ALTER TYPE "cms"."enum_tarifs_liste_pour" ADD VALUE 'formation';
-  ALTER TYPE "cms"."enum_tarifs_options_pour" ADD VALUE 'contenu';
-  ALTER TYPE "cms"."enum_tarifs_options_pour" ADD VALUE 'formation';
-  ALTER TYPE "cms"."enum__tarifs_v_version_liste_pour" ADD VALUE 'contenu';
-  ALTER TYPE "cms"."enum__tarifs_v_version_liste_pour" ADD VALUE 'formation';
-  ALTER TYPE "cms"."enum__tarifs_v_version_options_pour" ADD VALUE 'contenu';
-  ALTER TYPE "cms"."enum__tarifs_v_version_options_pour" ADD VALUE 'formation';
-  ALTER TYPE "cms"."enum_facturation_prestations_groupe" ADD VALUE 'contenu' BEFORE 'suite';
-  ALTER TYPE "cms"."enum_facturation_prestations_groupe" ADD VALUE 'formation' BEFORE 'suite';`)
+   ALTER TYPE "cms"."enum_tarifs_liste_pour" ADD VALUE 'aide';
+  ALTER TYPE "cms"."enum_tarifs_options_pour" ADD VALUE 'aide';
+  ALTER TYPE "cms"."enum__tarifs_v_version_liste_pour" ADD VALUE 'aide';
+  ALTER TYPE "cms"."enum__tarifs_v_version_options_pour" ADD VALUE 'aide';
+  ALTER TYPE "cms"."enum_facturation_prestations_groupe" ADD VALUE 'aide' BEFORE 'suite';`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

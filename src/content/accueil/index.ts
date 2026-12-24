@@ -30,7 +30,7 @@ export const offres = {
       besoin: "« Il me faut un site. »",
       reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
       page: { href: "/sites-web", texte: "Les sites web" },
-      exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
+      exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local", "Photos et vidéos en complément"],
     },
     {
       icone: "appli",
@@ -47,21 +47,13 @@ export const offres = {
       exemples: ["Logo et charte graphique", "Enseigne et vitrine", "Fichiers prêts pour l’imprimeur"],
     },
   ],
-  /** Plus discrètes : elles accompagnent les trois premières. */
-  suite: [
-    {
-      icone: "photo",
-      besoin: "« Mon site ne bouge plus. »",
-      reponse: "Photos, vidéos et publications pour montrer votre travail.",
-      page: { href: "/contenu", texte: "Photos et réseaux" },
-    },
-    {
-      icone: "formation",
-      besoin: "« L’IA, je n’y comprends rien. »",
-      reponse: "Je vous montre comment vous en servir, sur vos propres tâches.",
-      page: { href: "/formations", texte: "Les formations" },
-    },
-  ],
+  /** Plus discrète, sous les trois autres. */
+  suite: {
+    icone: "aide",
+    besoin: "« L’IA, je n’y comprends rien. »",
+    reponse: "Je vous montre comment vous en servir, sur vos propres tâches.",
+    page: { href: "/coup-de-main", texte: "Le coup de main" },
+  },
 } as const;
 
 export type Etape = { icone: NomIcone; titre: string; texte: string };

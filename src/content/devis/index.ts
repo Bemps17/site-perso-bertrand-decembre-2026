@@ -4,7 +4,7 @@ import type { Budget, Echeance, Fonction, Taille, TypeProjet } from "@/lib/conta
 
 export const devis = {
   titre: "Demander un devis",
-  description: "Demandez un devis gratuit pour un site web, une appli, un logo, des photos ou une formation, à La Rochelle ou à distance.",
+  description: "Demandez un devis gratuit pour un site web, une appli, un logo ou un coup de main avec l’IA, à La Rochelle ou à distance.",
   texte: "Quelques questions, puis je reviens vers vous. C’est gratuit et sans engagement.",
   etape: (n: number, total: number) => `Étape ${n} sur ${total}`,
   etapes: {
@@ -36,7 +36,7 @@ export const devis = {
   retour: "Voir mes réalisations",
 } as const;
 
-export const iconesProjet: Record<TypeProjet, NomIcone> = { site: "site", refonte: "refonte", appli: "appli", identite: "identite", contenu: "photo", formation: "formation", autre: "autre" };
+export const iconesProjet: Record<TypeProjet, NomIcone> = { site: "site", refonte: "refonte", appli: "appli", identite: "identite", aide: "aide", autre: "autre" };
 
 export const iconesEcheance: Record<Echeance, NomIcone> = { vite: "vite", trimestre: "trimestre", libre: "tranquille" };
 
@@ -45,8 +45,7 @@ export const typesProjet: Record<TypeProjet, string> = {
   refonte: "Refaire mon site",
   appli: "Une appli sur mesure",
   identite: "Un logo, une identité visuelle",
-  contenu: "Des photos, des vidéos, vos réseaux",
-  formation: "Une formation",
+  aide: "Un coup de main avec l’IA et les outils",
   autre: "Autre chose",
 };
 
@@ -77,9 +76,8 @@ export const fonctions: Record<Fonction, string> = {
   charte: "Une charte graphique",
   enseigne: "Une enseigne, une vitrine",
   imprimes: "Des cartes, des flyers, des affiches",
-  photos: "Des photos",
-  videos: "Des vidéos",
-  reseaux: "De l’aide pour vos réseaux sociaux",
+  photos: "Des photos ou des vidéos pour le site",
+  reseaux: "De l’aide pour mes publications",
   ia: "Me servir de l’IA",
   automatiser: "Automatiser des tâches",
   publier: "Publier sur les réseaux sociaux",
