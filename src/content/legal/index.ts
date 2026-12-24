@@ -27,14 +27,14 @@ export const mentionsLegales: Page = {
       textes: [
         "Bertrand Fouquet, designer et développeur web, directeur de la publication.",
         editeur.statut,
-        `Adresse : ${editeur.adresse}`,
-        `Téléphone : ${editeur.telephone}`,
-        `E-mail : ${editeur.email}`,
+        `Adresse\u00a0: ${editeur.adresse}`,
+        `Téléphone\u00a0: ${editeur.telephone}`,
+        `E-mail\u00a0: ${editeur.email}`,
       ],
     },
     {
       titre: "Hébergeur",
-      textes: ["Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060. Site : vercel.com."],
+      textes: ["Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.", "Téléphone\u00a0: +1\u00a0559\u00a0288\u00a07060", "Site\u00a0: vercel.com"],
     },
     {
       titre: "Contenus",
