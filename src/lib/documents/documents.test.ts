@@ -100,6 +100,9 @@ describe("devis préparé d'après une demande", () => {
   it("coche ce que le client a demandé", () => {
     expect(noms("site", { taille: "plusieurs", fonctions: ["blog", "google"] }, PRESTATIONS)).toEqual(["Site de 4 pages", "Blog", "Référencement local"]);
     expect(noms("appli", { fonctions: ["clients", "heures", "installable"] }, PRESTATIONS)).toEqual(["Suivi des clients (mini-CRM)"]);
+    expect(noms("identite", { fonctions: ["logo", "charte", "enseigne"] }, PRESTATIONS)).toEqual(["Logo et charte graphique", "Projet d’enseigne"]);
+    expect(noms("identite", { fonctions: ["logo", "imprimes"] }, PRESTATIONS)).toEqual(["Logo", "Carte, flyer ou affiche"]);
+    expect(noms("identite", { fonctions: ["charte"] }, PRESTATIONS)).toEqual([]);
     expect(noms("autre", {}, PRESTATIONS)).toEqual([]);
   });
   it("ignore une prestation retirée des prix", () => {
@@ -107,6 +110,6 @@ describe("devis préparé d'après une demande", () => {
   });
   it("connaît toutes les prestations qu'il coche", () => {
     const tout = { taille: "plusieurs", fonctions: [...FONCTIONS] } as const;
-    for (const type of ["site", "refonte"] as const) expect(noms(type, { ...tout, fonctions: [...FONCTIONS] }, PRESTATIONS)).toHaveLength(10);
+    for (const type of ["site", "refonte"] as const) expect(noms(type, { ...tout, fonctions: [...FONCTIONS] }, PRESTATIONS)).toHaveLength(12);
   });
 });

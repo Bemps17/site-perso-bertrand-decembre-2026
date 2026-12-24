@@ -18,19 +18,28 @@ type Props = {
 /** Le prix d'abord, puis les questions de la page. */
 export async function Questions({ liste, emplacement, pour }: Props) {
   const tarifs = await lireTarifs();
+  // Une offre peut ne pas avoir de prix : le bouton des tarifs apparaît dès que l'administration en contient un.
+  const avecPrix = tarifs.liste.some((t) => !pour || t.pour === pour);
+  const versDevis = (
+    <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4">
+      <Icone nom="devis" className="size-4.5" />
+      {tarifs.devis}
+    </Link>
+  );
   return (
     <section id="questions" className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{questions.titre}</h2>
       <div className="plaque mt-10 max-w-3xl divide-y divide-white/15 px-5 md:px-8">
         <Question question={questions.tarifs.question} ouverte>
-          <p>{questions.tarifs.reponse}</p>
-          <Tarifs tarifs={tarifs} emplacement={emplacement} pour={pour}>
-            <Contact emplacement="tarifs" />
-            <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4">
-              <Icone nom="devis" className="size-4.5" />
-              {tarifs.devis}
-            </Link>
-          </Tarifs>
+          <p>{avecPrix ? questions.tarifs.reponse : questions.tarifs.surDevis}</p>
+          {avecPrix ? (
+            <Tarifs tarifs={tarifs} emplacement={emplacement} pour={pour}>
+              <Contact emplacement="tarifs" />
+              {versDevis}
+            </Tarifs>
+          ) : (
+            versDevis
+          )}
         </Question>
         {liste.map((q) => (
           <Question key={q.question} question={q.question}>

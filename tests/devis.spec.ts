@@ -70,6 +70,27 @@ test("les réponses détaillées arrivent aussi, sans celles d'un projet abandon
   expect(rows[0].precisions).toEqual({ taille: "plusieurs", fonctions: ["rendez-vous", "installable"], budget: "1000-3000", entreprise: "Gîte Modèle" });
 });
 
+test("une demande d'identité visuelle arrive avec ce qui est coché", async ({ page }) => {
+  const { email, ip } = visiteur();
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
+  await page.goto("/devis");
+  await page.waitForLoadState("networkidle");
+  await page.getByText(typesProjet.identite).click();
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByText(fonctions.logo, { exact: true }).click();
+  await page.getByText(fonctions.enseigne).click();
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByLabel(devis.besoin).fill("J'ouvre une boulangerie");
+  await page.getByRole("button", { name: devis.suivant }).click();
+  await page.getByLabel(devis.nom).fill("Camille");
+  await page.getByLabel(devis.email).fill(email);
+  await page.waitForTimeout(1100);
+  await page.getByRole("button", { name: devis.envoyer }).click();
+  await expect(page.getByRole("heading", { name: devis.confirmation })).toBeFocused();
+  const { rows } = await base.query("select type_projet, precisions from devis where email = $1", [email]);
+  expect(rows).toEqual([{ type_projet: "identite", precisions: { fonctions: ["logo", "enseigne"] } }]);
+});
+
 test("« Autre chose » passe directement au besoin", async ({ page }) => {
   await page.goto("/devis");
   await page.waitForLoadState("networkidle");

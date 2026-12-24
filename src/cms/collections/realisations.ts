@@ -4,8 +4,8 @@ import { connecte } from "../acces";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
 import { adresseDepuis, adresseWeb } from "../adresse";
 
-const TYPES: Record<Realisation["type"], string> = { site: "Un site", outil: "Une appli" };
-const FORMATS: readonly Realisation["formats"][number][] = ["Site web", "Appli à installer", "Appli Android"];
+const TYPES: Record<Realisation["type"], string> = { site: "Un site", outil: "Une appli", identite: "Une identité visuelle" };
+const FORMATS: readonly Realisation["formats"][number][] = ["Site web", "Appli à installer", "Appli Android", "Identité visuelle"];
 
 export const realisations: CollectionConfig = {
   slug: "realisations",
@@ -65,10 +65,10 @@ export const realisations: CollectionConfig = {
               hasMany: true,
               required: true,
               minRows: 2,
-              maxRows: 12,
+              maxRows: 30,
               admin: {
                 description:
-                  "Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi. Les suivantes vont dans la galerie.",
+                  "Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi, ou une photo puis une affiche. Les suivantes vont dans la galerie.",
               },
             },
           ],

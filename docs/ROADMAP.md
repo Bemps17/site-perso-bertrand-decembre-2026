@@ -45,6 +45,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.4 | `/a-propos` ✓. Mentions légales et confidentialité complètes ; il manque les quatre variables `EDITEUR_…` dans Vercel | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
+| 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
@@ -95,7 +96,7 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.2 ✓ | Devis préparés en cochant des cases, puis transformés en facture | conversation principale, Opus | 7.1 | règles françaises de facturation vérifiées à la source ; un document émis ne change plus. Pour finaliser un document : [À FOURNIR : SIRET et adresse] |
 | 7.5 ✓ | Formulaire de devis plus détaillé ; ses réponses cochent d'avance le devis de Bertrand | conversation principale, Opus | 7.2 | tout ce qui est ajouté est facultatif ; le visiteur ne voit aucun devis ni prix |
 | 7.3 ✓ | Espace client sur invitation : messages, fichiers privés, devis signé en ligne, RIB à copier. Les alertes par e-mail viendront avec la phase 5 | conversation principale, Opus | 7.2 | un client ne voit que ce qui le concerne |
-| 7.6 (à relire) | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
+| 7.6 ✓ | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
 | 7.4 | Tableau de bord des visites, campagnes d'e-mails, assistant IA | à choisir | site en ligne, e-mails, clé d'IA | à préciser avec Bertrand |
 
 ## Ensuite
