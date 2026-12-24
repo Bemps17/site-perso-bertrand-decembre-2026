@@ -84,6 +84,7 @@ export function FormulaireCreation() {
 export function FormulaireConnexion({ suite }: { suite: string }) {
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
+  const [confiance, setConfiance] = useState(false);
   const [code, setCode] = useState("");
   const [etape, setEtape] = useState<"identifiants" | "appli" | "secours">("identifiants");
   const [erreurs, setErreurs] = useState<Erreurs>({});
@@ -101,7 +102,7 @@ export function FormulaireConnexion({ suite }: { suite: string }) {
   async function connecter(saisie?: string) {
     if (envoi) return;
     setEnvoi(true);
-    const r = await appeler("/login", { email: email.trim(), password: motDePasse, code: saisie });
+    const r = await appeler("/login", { email: email.trim(), password: motDePasse, code: saisie, confiance });
     if (r.ok) return window.location.assign(suite);
     setEnvoi(false);
     if (r.etape === "code") {
@@ -161,6 +162,13 @@ export function FormulaireConnexion({ suite }: { suite: string }) {
       <h1>{CONNEXION.titre}</h1>
       <Champ libelle={CONNEXION.email} {...CHAMP_EMAIL} value={email} onChange={(e) => setEmail(e.target.value)} erreur={erreurs.email} />
       <ChampSecret libelle={CONNEXION.motDePasse} name="password" autoComplete="current-password" enterKeyHint="go" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} erreur={erreurs.password} />
+      <label className="confiance">
+        <input type="checkbox" checked={confiance} onChange={(e) => setConfiance(e.target.checked)} />
+        <span>
+          {CONNEXION.confiance}
+          <span className="text-brume">{CONNEXION.confianceAide}</span>
+        </span>
+      </label>
       <Alerte>{erreurs.general}</Alerte>
       <button type="submit" className="bouton-plein" disabled={!pret || envoi}>
         <Icone nom="compte" />

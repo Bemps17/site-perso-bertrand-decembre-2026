@@ -106,6 +106,7 @@
 | 24/12/2026 | Offre « coup de main » (IA, automatisation, publication, référencement). Ni le mot ni la forme d’une formation : Bertrand ne veut pas se déclarer formateur. Photos, vidéos et publications seulement en complément d’un projet, sur devis : il n’est ni photographe ni vidéaste. Déplacement au cas par cas. Aucun prix affiché pour l’instant | Bertrand |
 | 24/12/2026 | Une page pour La Rochelle. Bertrand se déplace si le projet s'y prête, pas systématiquement. Elle prend la recherche « création de site internet à La Rochelle », et `/sites-web` garde le site vitrine et la refonte, pour que deux pages ne se fassent pas concurrence | Bertrand pour la page, Claude pour la répartition |
 | 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6), pour plus tard | Bertrand |
+| 25/12/2026 | Un ou plusieurs appareils de confiance pour l'administration, à la demande de Bertrand. 90 jours renouvelés, 12 heures sans la case : l'administration ouvre les données des clients, donc la case n'est pas cochée d'avance. Écrit avec les sessions de Payload, sans dépendance | Bertrand pour le besoin, Claude pour les durées |
 
 ## Ouvertes
 

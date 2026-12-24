@@ -15,6 +15,7 @@ test("un visiteur n'accède à rien", async ({ page, request }) => {
   for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
+  expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
   for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
@@ -99,6 +100,37 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   const entree = await request.post("/api/comptes/login", { data: { ...identifiants, code: codeDuPas(cle, pas()) } });
   expect(entree.status()).toBe(200);
   expect(await entree.text()).not.toMatch(/double(Active|Secret|Codes)/);
+
+  // Appareil de confiance : la case tient 90 jours, sans elle 12 heures, et un appareil retiré est déconnecté tout de suite.
+  const heures = (jeton: string) => (JSON.parse(Buffer.from(jeton.split(".")[1]!, "base64url").toString()).exp - Date.now() / 1000) / 3600;
+  expect(Math.round(heures((await entree.json()).token))).toBe(12);
+  await base.query("update cms.comptes set double_active = false");
+  await page.context().clearCookies();
+  await page.goto("/admin/login");
+  await page.getByLabel("E-mail").fill(compte.email);
+  await page.getByLabel("Mot de passe", { exact: true }).fill(compte.password);
+  await page.getByLabel("Rester connecté sur cet appareil").check();
+  await page.getByRole("button", { name: "Se connecter" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Bonjour ${compte.nom}`);
+  const jeton = async () => (await page.context().cookies()).find((c) => c.name === "payload-token")!;
+  expect(Math.round(heures((await jeton()).value) / 24)).toBe(90);
+  expect((await jeton()).httpOnly).toBe(true);
+  await base.query("update espace.appareils set vu_le = now() - interval '5 days'");
+  const renouvele = await page.request.post("/api/comptes/refresh-token");
+  expect(Math.round(heures((await renouvele.json()).refreshedToken) / 24), "chaque visite repousse la fin").toBe(90);
+  expect((await base.query("select vu_le > now() - interval '1 minute' as neuf from espace.appareils")).rows[0].neuf).toBe(true);
+  expect(Math.round(heures((await (await request.post("/api/comptes/refresh-token")).json()).refreshedToken)), "un renouvellement ne rend pas de confiance").toBe(12);
+  const perdu = await browser.newContext({ userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" });
+  expect((await perdu.request.post("/api/comptes/login", { data: { ...identifiants, confiance: true } })).status()).toBe(200);
+  expect((await perdu.request.get("/api/realisations")).status()).toBe(200);
+  await page.goto("/admin/securite");
+  await expect(page.locator(".appareils li")).toHaveCount(2);
+  await expect(page.locator(".appareils li").first()).toContainText("Cet appareil");
+  await page.getByRole("button", { name: "Retirer : Chrome sur Windows" }).tap();
+  await expect(page.locator(".appareils li")).toHaveCount(1);
+  expect((await perdu.request.get("/api/realisations")).status(), "déconnecté tout de suite").toBe(403);
+  expect((await perdu.request.post("/api/comptes/refresh-token")).status()).toBe(403);
+  await perdu.close();
 
   // Un prix change : la page déjà construite suit, sans nouvelle mise en ligne.
   await page.goto("/admin/globals/tarifs");
