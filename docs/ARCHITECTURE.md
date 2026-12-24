@@ -12,6 +12,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | 3D | WebGL 2 et shaders écrits pour le site, sans bibliothèque | |
 | Animation | CSS, dont les animations liées au défilement. gsap + @gsap/react (3.15 / 2.1) seulement si le CSS ne suffit pas | |
 | Icônes | lucide-react, seulement par `src/components/ui/icone.tsx` | 1.96 |
+| Carré à scanner (QR) | uqr, seulement par `src/cms/double-authentification.ts` | 0.1.3 |
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
@@ -64,6 +65,13 @@ Changer la structure :
 2. En local, `pnpm cms:installer` applique les migrations et importe les fiches manquantes.
 3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis retirer la variable. Laissée en place, elle ferait revenir les fiches supprimées dans l'administration.
 4. Pour chaque nouvelle table à sauvegarder : `GRANT SELECT ON cms.<table> TO sauvegarde;`. Sans cela, la sauvegarde s'arrête et prévient Bertrand par e-mail.
+
+**Accès.** Écrans maison : `src/components/admin/acces.tsx` et `securite.tsx`, textes dans `src/content/admin/acces.ts`. La double authentification (`src/cms/double-authentification.ts`) est contrôlée dans la connexion de Payload : aucune session sans le code, quel que soit le chemin.
+
+- Codes à six chiffres (TOTP, RFC 6238), chacun utilisable une fois ; huit codes de secours, gardés sous forme d'empreintes. La clé est chiffrée avec `PAYLOAD_SECRET` : **changer cette variable rend les codes inutilisables**.
+- Cinq essais, puis 15 minutes de blocage, mot de passe et code confondus.
+- Téléphone et codes de secours perdus : dans la base, `update cms.comptes set double_active = false, double_secret = null, double_codes = null where email = '…';`
+- Pas de code par e-mail tant que Resend n'est pas branché. Clés d'accès (empreinte, visage) : à revoir avec le nom de domaine définitif, car elles y sont liées.
 
 ## Sauvegarde
 

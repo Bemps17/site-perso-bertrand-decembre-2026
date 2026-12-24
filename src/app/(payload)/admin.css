@@ -59,7 +59,7 @@ html[data-theme="dark"] body {
   text-wrap: balance;
 }
 
-:is(.titre-ecran, .list-header__title, .doc-header__title, .login h1, .create-first-user h1) {
+:is(.titre-ecran, .list-header__title, .doc-header__title) {
   font-size: clamp(2rem, 5vw, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -327,7 +327,7 @@ html[data-theme="dark"] body {
 /* ---------- Formulaires ---------- */
 
 html[data-theme="dark"]
-  :is(.field-type, .search-bar, .login, .create-first-user)
+  :is(.field-type, .search-bar)
   :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, .rs__control) {
   min-height: 3.25rem;
   border: 1px solid rgb(255 255 255 / 0.18);
@@ -533,12 +533,269 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
   }
 }
 
-/* Connexion et premier compte */
-:is(.login, .create-first-user) form .form-submit {
-  margin-top: 1.5rem;
+/* ---------- Création du compte, connexion, sécurité ---------- */
+
+/* Calé en haut et non au milieu : le clavier du téléphone peut s'ouvrir sans recouvrir le champ en cours. */
+.template-minimal:has(.acces) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  & .template-minimal__wrap {
+    width: 100%;
+    max-width: none;
+  }
 }
 
-/* Tant que les e-mails ne sont pas branchés, ce lien ne mènerait à rien. À retirer avec eux. */
-.login a[href$="/forgot"] {
+.acces {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem 3rem;
+  @media (width >= 48rem) {
+    padding-top: 12svh;
+  }
+  & h1 {
+    font-size: 2rem;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+}
+
+:is(.acces-panneau, .securite section, .securite form) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  width: 100%;
+}
+
+:is(.acces, .securite) :is(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+:is(.acces, .securite) button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  &:not([class*="bouton-"]) {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.champ {
+  display: grid;
+  gap: 0.4rem;
+  & label {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  & > p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    &:empty {
+      display: none;
+    }
+  }
+  & input {
+    @apply coins-bouton;
+    width: 100%;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    background: var(--color-ombre);
+    color: var(--color-lune);
+    caret-color: var(--color-aube);
+    font-family: inherit;
+    font-size: 1.125rem;
+    scroll-margin-block: 3rem 8rem;
+    &::placeholder {
+      color: rgb(255 255 255 / 0.35);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-aube);
+      outline-offset: 0;
+    }
+    &[aria-invalid="true"] {
+      border-color: var(--color-halo);
+    }
+    /* Une adresse proposée par le téléphone arrive sinon dans les couleurs du navigateur, parfois illisibles sur le noir. */
+    &:autofill {
+      -webkit-text-fill-color: var(--color-lune);
+      box-shadow: inset 0 0 0 4rem var(--color-ombre);
+    }
+  }
+}
+
+.champ-saisie {
+  position: relative;
+  &:has(.oeil) input {
+    padding-right: 3.75rem;
+  }
+}
+
+.oeil {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3.5rem;
+  display: grid;
+  place-items: center;
+  color: var(--color-brume);
+}
+
+.saisie-code.saisie-code {
+  font-size: 1.75rem;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.regles {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-brume);
+    & svg {
+      opacity: 0.25;
+    }
+    &[data-remplie="true"] {
+      color: var(--color-lune);
+      & svg {
+        opacity: 1;
+        color: var(--color-aube);
+      }
+    }
+  }
+}
+
+.alerte {
+  color: var(--color-halo);
+}
+
+/* « Continuer » à droite, sous le pouce, et plus large que « Revenir ». */
+.acces-actions {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 0.75rem;
+  & > * {
+    padding-inline: 0.75rem;
+  }
+}
+
+.securite {
+  max-width: 38rem;
+  display: grid;
+  gap: 2rem;
+  & section {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+  & h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  & h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  & details form {
+    margin-top: 1rem;
+  }
+}
+
+.etat-actif {
+  margin-left: auto;
+  color: var(--color-aube);
+  font-size: 1rem;
+}
+
+.etapes {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+  & > li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 2.5rem;
+    counter-increment: etape;
+    &::before {
+      content: counter(etape);
+      position: absolute;
+      left: 0;
+      color: var(--color-aube);
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+  }
+  & img {
+    margin-top: 0.75rem;
+    border-radius: 0.8125rem;
+  }
+}
+
+.cle {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  & code {
+    font-family: ui-monospace, monospace;
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+    background: none;
+  }
+}
+
+.codes-secours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 1.125rem;
+}
+
+/* On ne scanne pas son propre écran : le téléphone ouvre l'application, l'ordinateur montre le carré. */
+@media (hover: hover) and (pointer: fine) {
+  .sur-telephone {
+    display: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .sur-ordinateur {
+    display: none;
+  }
+}
+
+.rappel-securite {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-aube);
+  border-radius: 0.8125rem;
+}
+
+/* Le mot de passe se change dans « Sécurité », où l'on voit ce que l'on tape. */
+#change-password {
   display: none;
 }

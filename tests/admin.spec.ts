@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { Pool } from "pg";
+import { codeDuPas } from "../src/cms/codes";
 
 test.skip(!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET, "base ou clé absente : administration non testée");
 test.describe.configure({ mode: "serial" });
 
 const base = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, allowExitOnIdle: true });
 // Compte jetable, dans une base jetable.
-const compte = { nom: "Essai", email: "essai@exemple.fr", password: "motdepasse-essai" };
+const compte = { nom: "Essai", email: "essai@exemple.fr", password: "cabane-rouge-sur-la-digue" };
 
 test("un visiteur n'accède à rien", async ({ page, request }) => {
   for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences"])
@@ -25,12 +26,76 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   test.slow();
   const { rows } = await base.query("insert into rappels (telephone, emplacement, empreinte) values ('+33612345678', 'hero', 'essai') returning id");
 
-  await request.post("/api/comptes/first-register", { data: { ...compte, "confirm-password": compte.password } });
+  // Créer son compte : l'adresse se lit, l'œil montre le mot de passe, une faute se dit sous le champ.
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/create-first-user/);
+  await page.getByLabel("Prénom").fill(compte.nom);
+  await page.getByLabel("E-mail").fill(compte.email);
+  await expect(page.getByLabel("E-mail")).toHaveValue(compte.email);
+  const secret = page.getByLabel("Mot de passe", { exact: true });
+  const confirmation = page.getByLabel("Le même, une seconde fois");
+  await secret.fill("court");
+  await page.getByRole("button", { name: "Créer mon compte" }).tap();
+  await expect(page.getByText("Il faut 12 caractères au moins.")).toBeVisible();
+  await expect(secret).toBeFocused();
+  await secret.fill(compte.password);
+  await confirmation.fill(compte.password);
+  await expect(secret).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Afficher le mot de passe" }).first().tap();
+  await expect(secret).toHaveAttribute("type", "text");
+  await expect(confirmation).toHaveAttribute("type", "password");
+  expect((await request.post("/api/comptes/first-register", { data: { ...compte, password: "motdepasse123" } })).status(), "règle tenue par le serveur").toBe(400);
+  await page.getByRole("button", { name: "Créer mon compte" }).tap();
+
+  // Double authentification, puis déconnexion.
+  await expect(page).toHaveURL(/securite/);
+  await page.getByRole("button", { name: "Activer", exact: true }).tap();
+  const cle = (await page.locator(".cle code").innerText()).replaceAll(" ", "");
+  const pas = () => Math.floor(Date.now() / 30_000);
+  const premier = codeDuPas(cle, pas());
+  await page.getByLabel("Code à 6 chiffres").fill(premier);
+  await page.getByRole("button", { name: "Valider" }).tap();
+  await expect(page.locator(".codes-secours li")).toHaveCount(8);
+  const codes = await page.locator(".codes-secours li").allInnerTexts();
+  const moi = await (await page.request.get("/api/comptes/me")).text();
+  const liste = await (await page.request.get("/api/comptes?showHiddenFields=true")).text();
+  const ecran = await (await page.request.get("/admin/account")).text();
+  expect(ecran).toContain(compte.email);
+  // L'écran connaît le nom des champs, jamais la clé, même chiffrée.
+  expect(ecran).not.toContain((await base.query("select double_secret from cms.comptes")).rows[0].double_secret);
+  for (const reponse of [moi, liste]) expect(reponse).not.toMatch(/double(Active|Secret|Codes|Pas|Attente)/);
+  await page.request.patch(`/api/comptes/${JSON.parse(moi).user.id}`, { data: { doubleActive: false } });
+
+  // Aucun chemin ne donne de session sans un code neuf.
+  const identifiants = { email: compte.email, password: compte.password };
+  const connexion = (code?: unknown) => request.post("/api/comptes/login", { data: { ...identifiants, code } });
+  for (const code of [undefined, "", { a: 1 }, premier]) {
+    const reponse = await connexion(code);
+    expect(reponse.status(), String(code)).toBe(401);
+    expect(await reponse.text()).not.toContain("token");
+    expect(reponse.headers()["set-cookie"]).toBeUndefined();
+  }
+
+  await page.context().clearCookies();
   await page.goto("/admin/login");
   await page.getByLabel("E-mail").fill(compte.email);
-  await page.getByLabel("Mot de passe").fill(compte.password);
+  await page.getByLabel("Mot de passe", { exact: true }).fill(compte.password);
   await page.getByRole("button", { name: "Se connecter" }).tap();
+  await page.getByRole("button", { name: "Je n’ai pas mon téléphone" }).tap();
+  await page.getByLabel("Code de secours").fill(codes[0]!.toLowerCase());
+  await page.getByRole("button", { name: "Valider" }).tap();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Bonjour ${compte.nom}`);
+  expect((await connexion(codes[0])).status(), "un code de secours ne sert qu'une fois").toBe(401);
+
+  // Cent essais en même temps ne contournent pas la limite, et le bon code ne passe plus pendant le blocage.
+  await base.query("update cms.comptes set login_attempts = 0, lock_until = null, double_pas = 0");
+  await Promise.all(Array.from({ length: 12 }, () => connexion("000000")));
+  expect((await base.query("select lock_until > now() as bloque from cms.comptes")).rows[0].bloque).toBe(true);
+  expect((await connexion(codeDuPas(cle, pas()))).status()).toBe(401);
+  await base.query("update cms.comptes set login_attempts = 0, lock_until = null, double_pas = 0");
+  const entree = await request.post("/api/comptes/login", { data: { ...identifiants, code: codeDuPas(cle, pas()) } });
+  expect(entree.status()).toBe(200);
+  expect(await entree.text()).not.toMatch(/double(Active|Secret|Codes)/);
 
   // Un prix change : la page déjà construite suit, sans nouvelle mise en ligne.
   await page.goto("/admin/globals/tarifs");
