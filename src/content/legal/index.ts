@@ -78,6 +78,8 @@ export const confidentialite: Page = {
         "Pour vous rappeler : votre numéro et, si vous l’indiquez, le moment qui vous convient.",
         "Pour un devis : votre nom, votre besoin, et le téléphone ou l’e-mail que vous donnez. Si vous les indiquez : votre entreprise, votre budget, l’échéance et l’adresse de votre site actuel.",
         "Si nous échangeons : vos coordonnées et quelques notes sur votre projet.",
+        "Dans votre espace client : votre e-mail, vos messages et vos fichiers. Votre mot de passe est chiffré, je ne peux pas le lire.",
+        "Si vous signez un devis en ligne : votre nom, votre e-mail, la date, votre adresse IP, votre navigateur et le document signé. C’est la preuve de votre accord.",
         "Si je contacte votre entreprise en premier : son nom, son adresse et son activité, tirés de l’annuaire public des entreprises. Dites-le-moi, et je ne vous contacte plus.",
         "Pour bloquer les envois en série : une empreinte de votre adresse IP, qui change chaque jour et ne permet pas de la retrouver.",
       ],
@@ -93,7 +95,7 @@ export const confidentialite: Page = {
       titre: "Qui y a accès",
       textes: [
         "Bertrand Fouquet, responsable de ces données, est le seul à lire vos demandes.",
-        "Quatre prestataires les traitent pour moi : Vercel héberge le site, Neon enregistre les demandes en Allemagne, Resend m’envoie une alerte par e-mail, Google Drive garde mes sauvegardes.",
+        "Quatre prestataires les traitent pour moi : Vercel héberge le site, Neon enregistre les demandes, les messages et les fichiers en Allemagne, Resend m’envoie une alerte par e-mail, Google Drive garde mes sauvegardes.",
         "Vercel, Resend et Google sont américains et adhèrent au cadre de protection des données entre l’Union européenne et les États-Unis. Pour Neon, un éventuel accès depuis un autre pays suit les clauses types de la Commission européenne.",
         "Si vous choisissez WhatsApp, vos messages passent aussi par ce service, avec ses propres règles.",
       ],
@@ -102,12 +104,12 @@ export const confidentialite: Page = {
       titre: "Combien de temps",
       textes: [
         "J’efface votre demande au plus tard un an après notre dernier échange. Elle peut rester quatre mois de plus dans mes sauvegardes, puis elle disparaît.",
-        "Si nous travaillons ensemble, je garde vos coordonnées le temps de notre relation. La loi m’impose de garder les factures dix ans.",
+        "Si nous travaillons ensemble, je garde vos coordonnées le temps de notre relation. La loi m’impose de garder les factures dix ans. Le devis signé reste avec elles.",
       ],
     },
     {
       titre: "Mesure d’audience",
-      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Pour ne pas compter deux fois la même personne, il calcule une empreinte à partir de l’adresse IP et du navigateur, avec une clé effacée chaque jour. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
+      textes: ["Ce site ne dépose aucun cookie de mesure ni de publicité. Un seul cookie existe : il garde votre espace client ouvert pendant trente jours, seulement si vous vous y connectez. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Pour ne pas compter deux fois la même personne, il calcule une empreinte à partir de l’adresse IP et du navigateur, avec une clé effacée chaque jour. L’espace client n’est pas mesuré. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
     },
     {
       titre: "Vos droits",

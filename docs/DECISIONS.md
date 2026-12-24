@@ -96,6 +96,9 @@
 | 24/12/2026 | Une dépendance ajoutée, `pdfkit` : un PDF se partage d'un geste depuis le téléphone, une page imprimée non. `pdf-lib` écarté, sans mise à jour depuis 2022 | Claude |
 | 24/12/2026 | Factures en PDF jusqu'au 31 août 2027. Ensuite, une plateforme agréée est obligatoire entre professionnels : à choisir avant l'été 2027 | loi, voir `FACTURATION.md` |
 | 24/12/2026 | Formulaire de devis plus détaillé : cases à cocher, budget et entreprise, tous facultatifs. Le visiteur ne voit ni devis ni prix ; ses réponses cochent d'avance le devis que Bertrand prépare | Bertrand pour le besoin, Claude pour les questions |
+| 24/12/2026 | Le devis se signe en ligne dans l'espace client, et la facture y montre le RIB à copier. Bertrand saisit son RIB lui-même dans l'administration | Bertrand |
+| 24/12/2026 | L'espace client s'ouvre par un lien que Bertrand envoie lui-même (WhatsApp ou e-mail) : pas besoin d'attendre Resend ni le nom de domaine | Claude |
+| 24/12/2026 | `@aws-sdk/client-s3` et `@aws-sdk/s3-request-presigner` ajoutés : envoi direct des fichiers au stockage privé, au-delà des 4,5 Mo que Vercel laisse passer. Déjà présents par `@payloadcms/storage-s3` | Claude |
 
 ## Ouvertes
 

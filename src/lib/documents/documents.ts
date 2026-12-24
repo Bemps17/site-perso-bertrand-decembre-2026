@@ -29,13 +29,16 @@ export type Document = {
   limiteLe: Date | null;
   payeLe: Date | null;
   moyen: Moyen | null;
+  /** Signé en ligne par le client, dans son espace. */
+  signe: boolean;
 };
 
-type Requete = { query: <T>(sql: string, valeurs?: unknown[]) => Promise<{ rows: T[] }> };
+export type Requete = { query: <T>(sql: string, valeurs?: unknown[]) => Promise<{ rows: T[] }> };
 const base = (payload: Payload) => (payload.db as unknown as PostgresAdapter).pool;
 
 const COLONNES = `d.id, d.client_id as client, c.nom as "nomClient", d.sorte, d.part, d.etat, d.numero, d.source_id as source, d.contenu, d.fige,
-  d.net::float8 as net, d.emis_le as "emisLe", d.limite_le as "limiteLe", d.paye_le as "payeLe", d.moyen`;
+  d.net::float8 as net, d.emis_le as "emisLe", d.limite_le as "limiteLe", d.paye_le as "payeLe", d.moyen,
+  exists (select 1 from cms.signatures s where s.document_id = d.id) as signe`;
 const DEPUIS = "from cms.documents d join cms.clients c on c.id = d.client_id";
 
 /** Un brouillon n'a pas encore de montant arrêté : il se calcule à la lecture. */
@@ -126,20 +129,31 @@ export async function bilan(payload: Payload): Promise<Bilan> {
 /** Livre des recettes, tenu dans l'ordre des paiements comme l'administration le demande. */
 export const recettes = (payload: Payload) => chercher(base(payload), "where d.paye_le is not null order by d.paye_le, d.numero");
 
-export type Complet = { document: Document; lies: Document[]; client: Destinataire; reglages: Reglages; bloque: boolean };
+export type Signature = { nom: string; email: string; accord: string; signeLe: Date; ip: string; navigateur: string; accesOuvertLe: Date; pdfEmpreinte: string };
+export type Complet = { document: Document; lies: Document[]; client: Destinataire; reglages: Reglages; bloque: boolean; signature: Signature | null };
 
 export async function lireDocument(payload: Payload, id: number): Promise<Complet | null> {
   const q = base(payload);
   const [document] = await chercher(q, "where d.id = $1", [id]);
   if (!document) return null;
-  const [lies, client, reglages] = await Promise.all([
+  const [lies, client, reglages, signature] = await Promise.all([
     chercher(q, "where d.id <> $1 and (d.source_id = $1 or d.id = $2) order by d.id", [id, document.source]),
     destinataire(q, document.client),
     lireReglages(payload),
+    lireSignature(q, document),
   ]);
   // Les autres factures du même devis ne sont pas « liées », mais l'une d'elles peut empêcher l'annulation.
   const soeurs = document.sorte === "facture" && document.source ? await facturesDe(q, document.source) : [];
-  return { document, lies, client, reglages, bloque: soldeQuiBloque(document, soeurs) !== undefined };
+  return { document, lies, client, reglages, bloque: soldeQuiBloque(document, soeurs) !== undefined, signature };
+}
+
+async function lireSignature(q: Requete, d: Document): Promise<Signature | null> {
+  if (!d.signe) return null;
+  const { rows } = await q.query<Signature>(
+    `select nom, email, accord, signe_le as "signeLe", ip, navigateur, acces_ouvert_le as "accesOuvertLe", pdf_empreinte as "pdfEmpreinte" from cms.signatures where document_id = $1`,
+    [d.id],
+  );
+  return rows[0] ?? null;
 }
 
 const VIDE: Contenu = { titre: "", lignes: [], remise: { sorte: "euros", valeur: 0 }, acompte: 0, jours: 30, delai: "", realiseLe: "", commande: "", notes: "", deductions: [] };
@@ -234,18 +248,26 @@ export async function finaliser(payload: Payload, id: number): Promise<void> {
   await fixerSuite(payload, fini.client, { action: TRACE.relance(nomDocument(fini)), actionLe: echeanceDans("semaine") });
 }
 
-export async function repondre(payload: Payload, id: number, reponse: "accepte" | "refuse" | "emis"): Promise<void> {
+type Preuve = (q: Requete, devis: Document) => Promise<boolean>;
+
+/** `prouver` garde la signature en ligne dans la même transaction : pas de devis accepté sans sa preuve, ni l'inverse. */
+export async function repondre(payload: Payload, id: number, reponse: "accepte" | "refuse" | "emis", prouver?: Preuve): Promise<boolean> {
   const d = await transaction(payload, async (q) => {
     await verrouiller(q, id);
     const [devis] = await chercher(q, "where d.id = $1 and d.sorte = 'devis' and d.etat in ('emis', 'accepte', 'refuse')", [id]);
-    if (!devis || devis.etat === reponse || (await facturesDe(q, id)).length > 0) return null;
+    // Une signature ne se défait pas : il faut une nouvelle version du devis.
+    if (!devis || devis.signe || devis.etat === reponse || (await facturesDe(q, id)).length > 0) return null;
+    if (prouver && !(await prouver(q, devis))) return null;
     await q.query("update cms.documents set etat = $2, repondu_le = $3, updated_at = now() where id = $1", [id, reponse, reponse === "emis" ? null : new Date()]);
     return devis;
   });
-  if (!d || reponse === "emis") return;
-  await tracer(payload, d.client, TRACE[reponse](nomDocument(d)));
+  if (!d || reponse === "emis") return d !== null;
+  await tracer(payload, d.client, (prouver ? TRACE.signe : TRACE[reponse])(nomDocument(d)));
   if (reponse === "accepte") await changerEtape(payload, d.client, "gagne", ETAPE.gagne);
   else await fixerSuite(payload, d.client, { action: null, actionLe: null });
+  // Signé en ligne, sans que Bertrand soit là : son tableau de bord le lui dit.
+  if (prouver) await fixerSuite(payload, d.client, { action: TRACE.facturer(nomDocument(d)), actionLe: echeanceDans("aujourd-hui") });
+  return true;
 }
 
 /** Repart d'un devis déjà envoyé, sans toucher à l'original. */

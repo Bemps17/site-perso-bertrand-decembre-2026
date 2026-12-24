@@ -2,9 +2,9 @@ import { Link } from "@payloadcms/ui";
 import type { ReactNode } from "react";
 import { CORRIGER, DOCUMENT, MANQUE, MOYEN, PDF } from "@/content/admin/documents";
 import { jourDe } from "@/lib/clients/regles";
-import { nomDocument, resteAFacturer, type Complet } from "@/lib/documents/documents";
+import { nomDocument, resteAFacturer, type Complet, type Signature } from "@/lib/documents/documents";
 import { FACTURE_ELECTRONIQUE, MOYENS, euros, manques, montantLigne, totaux, type Manque } from "@/lib/documents/regles";
-import { jour } from "@/lib/contact/affichage";
+import { jour, quand } from "@/lib/contact/affichage";
 import { BoutonEnvoi } from "../clients/bouton";
 import { Confirmer, Section } from "../clients/fiche";
 import { Icone } from "../icone";
@@ -117,6 +117,36 @@ function Paiement({ complet: { document: d }, cible }: { complet: Complet; cible
   );
 }
 
+function Preuve({ id, signature: s }: { id: number; signature: Signature }) {
+  const { preuves } = DOCUMENT;
+  const lignes: [string, string][] = [
+    [preuves.accord, s.accord], [preuves.email, s.email], [preuves.acces, jour(s.accesOuvertLe)], [preuves.ip, s.ip], [preuves.navigateur, s.navigateur], [preuves.empreinte, s.pdfEmpreinte],
+  ];
+  return (
+    <Section id="signature" titre={DOCUMENT.signature}>
+      <p className="flex items-center gap-2 text-lg font-semibold">
+        <Icone nom="valide" className="size-5 text-aube" />
+        {DOCUMENT.signePar(s.nom, quand(s.signeLe))}
+      </p>
+      <details className="confirmer">
+        <summary className="lien-fort">{DOCUMENT.preuve}</summary>
+        <dl className="coordonnees mt-3">
+          {lignes.map(([nom, valeur]) => (
+            <div key={nom}>
+              <dt>{nom}</dt>
+              <dd className="[overflow-wrap:anywhere]">{valeur}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href={`/document-pdf/${id}?original`} target="_blank" className="bouton-verre mt-4">
+          <Icone nom="voir" />
+          {DOCUMENT.original}
+        </a>
+      </details>
+    </Section>
+  );
+}
+
 export function VueDocument(complet: Complet) {
   const { document: d, lies } = complet;
   const { contenu } = d;
@@ -175,6 +205,7 @@ export function VueDocument(complet: Complet) {
               </form>
             </Section>
           )}
+          {complet.signature && <Preuve id={d.id} signature={complet.signature} />}
           {d.sorte === "devis" && d.etat === "accepte" && <Facturer complet={complet} cible={cible} />}
           {facture && d.numero && <Paiement complet={complet} cible={cible} />}
           {lies.length > 0 && (
@@ -231,7 +262,7 @@ export function VueDocument(complet: Complet) {
                 </BoutonEnvoi>
               </form>
             )}
-            {d.sorte === "devis" && (d.etat === "accepte" || d.etat === "refuse") && !lies.some((l) => l.sorte === "facture" && l.etat !== "annule") && (
+            {d.sorte === "devis" && (d.etat === "accepte" || d.etat === "refuse") && !d.signe && !lies.some((l) => l.sorte === "facture" && l.etat !== "annule") && (
               <form action={noterReponse}>
                 {cible}
                 <BoutonEnvoi name="reponse" value="emis" className="bouton-verre">

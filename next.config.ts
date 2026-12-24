@@ -1,6 +1,6 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
-import { enTetes, enTetesAdmin } from "./src/lib/en-tetes";
+import { enTetes, enTetesPrives } from "./src/lib/en-tetes";
 
 const developpement = process.env.NODE_ENV === "development";
 // Images envoyées depuis l'administration : voir src/cms/stockage.ts.
@@ -20,7 +20,8 @@ const config: NextConfig = {
   rewrites: async () => [{ source: "/ingest/:chemin*", destination: "https://eu.i.posthog.com/:chemin*" }],
   headers: async () => [
     { source: "/:chemin*", headers: enTetes(developpement) },
-    { source: "/admin/:chemin*", headers: enTetesAdmin(developpement, stockage) },
+    { source: "/admin/:chemin*", headers: enTetesPrives(developpement, stockage) },
+    { source: "/espace/:chemin*", headers: enTetesPrives(developpement, stockage) },
   ],
 };
 
