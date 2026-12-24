@@ -1,0 +1,103 @@
+/* Le caméléon caché : des étoiles, puis l'œil, la patte, le dos et tout l'animal. En partant, il s'efface d'un coup. */
+.cachette {
+  overflow: visible;
+  color: var(--color-aube);
+  -webkit-tap-highlight-color: transparent;
+  .cachette-ciel {
+    color: var(--color-lune);
+    opacity: 0.55;
+    transition: opacity 600ms;
+  }
+  path,
+  circle:is(.cam-globe, .cam-iris, .cam-pupille) {
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+  path {
+    stroke-dasharray: 1 1;
+  }
+  .cam-globe {
+    transform-origin: 284px 138px;
+  }
+  &[data-vu] {
+    .cachette-ciel {
+      opacity: 0.9;
+    }
+    path,
+    circle:is(.cam-globe, .cam-iris, .cam-pupille) {
+      opacity: 1;
+      transition: none;
+    }
+  }
+}
+html[data-mode="clair"]:not([data-cameleon]) .cachette-ciel {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cachette-ciel circle:nth-child(3n) {
+    animation: scintille 4.5s ease-in-out infinite alternate;
+  }
+  .cachette-ciel circle:last-child {
+    animation: scintille 3s ease-in-out infinite alternate;
+  }
+  /* De temps en temps, l'œil s'entrouvre : le seul indice. */
+  .cachette:not([data-vu]) circle:is(.cam-globe, .cam-iris, .cam-pupille) {
+    animation: cachette-indice 9s 1.5s ease-in-out infinite;
+  }
+  .cachette[data-vu] {
+    path {
+      animation: cam-trace 0.45s var(--attente, 0s) cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    .cam-globe {
+      animation: cachette-oeil 0.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+    }
+    .cam-iris {
+      animation: cam-iris 2.4s 0.2s ease-in-out both;
+    }
+    .cam-pupille {
+      animation: cam-pupille 2.4s 0.2s ease-in-out both;
+    }
+    .cam-pied {
+      --attente: 0.8s;
+    }
+    .cam-patte {
+      --attente: 1.05s;
+    }
+    .cam-arc2 {
+      --attente: 1.3s;
+    }
+    .cam-arc1 {
+      --attente: 1.45s;
+    }
+    .cam-trait {
+      --attente: 1.7s;
+      animation-duration: 1.2s;
+    }
+    .cam-ventre {
+      --attente: 2.2s;
+    }
+  }
+}
+@keyframes scintille {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes cachette-oeil {
+  from {
+    scale: 0;
+  }
+  70% {
+    scale: 1.1;
+  }
+}
+@keyframes cachette-indice {
+  6%,
+  15% {
+    opacity: 0.75;
+  }
+  21%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -5,6 +5,7 @@ import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
 import { Vitrine } from "@/components/sections/vitrine";
+import { Cachette } from "@/components/ui/cachette";
 import { Icone } from "@/components/ui/icone";
 import { arrivee } from "@/content/accueil";
 import { lireTextes } from "@/content/accueil/lire";
@@ -37,6 +38,7 @@ export default async function Accueil() {
         </section>
         <Travaux />
         <Offres />
+        <Cachette className="-top-18 right-[10%] h-36 md:-top-24 md:right-[14%] md:h-48" />
         <Deroule />
         <Bertrand />
         <Questions liste={questions.liste} emplacement="faq" />

@@ -165,3 +165,21 @@ test("au toucher, le caméléon du pied de page mange le logo, puis le rend", as
   await expect(repas).not.toHaveAttribute("data-mange", { timeout: 20_000 });
   await expect(lettres).toBeVisible();
 });
+
+test("le caméléon caché apparaît quand on le touche, sans se mettre devant un lien", async ({ page }) => {
+  for (const adresse of ["/?niveau=fixe", "/a-propos", "/realisations"]) {
+    await page.goto(adresse);
+    const cache = page.locator(".cachette");
+    await expect(cache.locator(".cam-trait")).toHaveCSS("opacity", "0");
+    await cache.click();
+    await expect(cache.locator(".cam-trait")).toHaveCSS("opacity", "1");
+    const devant = await cache.evaluate((c) => {
+      const a = c.getBoundingClientRect();
+      return [...document.querySelectorAll("main :is(a, button, summary, h1, h2, h3, p)")].filter((e) => {
+        const b = e.getBoundingClientRect();
+        return b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      }).map((e) => `${e.tagName} ${e.textContent}`);
+    });
+    expect(devant).toEqual([]);
+  }
+});

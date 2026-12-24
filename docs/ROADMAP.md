@@ -88,9 +88,9 @@ Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BL
 
 Démonstrations des outils à essayer sans compte, assistant IA, suivi des prospects, portail client. À classer selon les demandes réelles.
 
-### Pour la fin : le caméléon caché
+### Le caméléon caché ✓
 
-Demande de Bertrand du 24 décembre 2026. À quelques endroits du site, un caméléon se fond dans le décor (sur une branche, par exemple) et se révèle : d'abord l'œil, puis une patte, puis l'animal entier. À l'ordinateur, il apparaît au passage de la souris ; au téléphone, quand on touche l'endroit. Il reste décoratif : ignoré par les lecteurs d'écran, immobile si les animations sont réduites, jamais devant un bouton. Le code commenté vient du travail sur le logo.
+Demande de Bertrand du 24 décembre 2026. À trois endroits (accueil, « Qui je suis », « Mes réalisations »), quelques étoiles forment un caméléon et son œil s'entrouvre de temps en temps. À la souris ou au toucher, il apparaît : l'œil, une patte, puis l'animal entier. Il repart au bout de sept secondes. Décoratif : ignoré par les lecteurs d'écran, immobile si les animations sont réduites, jamais devant un bouton. Composant `Cachette`, dans `src/components/ui`.
 
 ### Gardés pour un autre endroit
 
