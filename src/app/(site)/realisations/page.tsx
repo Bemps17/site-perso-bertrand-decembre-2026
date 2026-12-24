@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Cachette } from "@/components/ui/cachette";
 import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
@@ -33,6 +34,7 @@ export default async function Realisations() {
           </li>
         ))}
       </ul>
+      <Cachette className="right-[6%] top-2 h-24 -scale-x-100 md:top-8 md:h-36" />
       {autres.length > 0 && <section className="mt-28 md:mt-44">
         <h2 className="titre-section">{textes.aussi}</h2>
         <ul className="mt-12 grid gap-x-12 gap-y-16 md:mt-16 md:grid-cols-2 md:gap-y-24">

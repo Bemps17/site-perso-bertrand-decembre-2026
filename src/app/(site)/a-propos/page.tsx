@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
+import { Cachette } from "@/components/ui/cachette";
 import { Icone } from "@/components/ui/icone";
 import { Portrait } from "@/components/ui/portrait";
 import { aPropos } from "@/content/a-propos";
@@ -66,6 +67,8 @@ export default async function APropos() {
         </div>
       </section>
 
+      {/* Posé sur le bord du panneau. */}
+      <Cachette className="right-[8%] bottom-0 h-24 translate-y-[9%] md:h-32" />
       <section className="plaque grid gap-6 p-6 md:p-10 md:grid-cols-[2fr_3fr] md:gap-16">
         <h2 className="titre-section">{outils.titre}</h2>
         <p className="max-w-[46ch] text-xl text-pretty md:text-2xl">{outils.texte}</p>
