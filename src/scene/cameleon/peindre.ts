@@ -17,7 +17,9 @@ export function creerPeau(dessin: Dessin, gestes: Gestes, arret: boolean, ouvert
     const portrait = l < h;
     if (!arret) {
       e.temps += delta;
-      e.eveil = Math.min(1, Math.max(0, e.eveil + (ouvert() ? delta : -delta * 1.6) / DUREE_POSE));
+      // En temps réel : sur une machine lente, la pose saute des étapes mais ne traîne pas.
+      const reel = Math.min(brut, 0.5);
+      e.eveil = Math.min(1, Math.max(0, e.eveil + (ouvert() ? reel : -reel * 1.6) / DUREE_POSE));
     }
     const fini = e.eveil === (ouvert() || arret ? 1 : 0) ? e.eveil === 1 : undefined;
     if (fini !== e.posee) {
