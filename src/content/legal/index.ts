@@ -7,7 +7,7 @@
  */
 const editeur = {
   statut: process.env.EDITEUR_STATUT || "[À FOURNIR : statut et SIRET]",
-  adresse: process.env.EDITEUR_ADRESSE || "[À FOURNIR : adresse professionnelle]",
+  adresse: process.env.EDITEUR_ADRESSE || "17000 La Rochelle [À FOURNIR : numéro et rue]",
   telephone: process.env.EDITEUR_TELEPHONE || "[À FOURNIR : téléphone]",
   email: process.env.EDITEUR_EMAIL || "[À FOURNIR : e-mail de contact]",
 };

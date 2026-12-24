@@ -103,7 +103,7 @@ La peau de caméléon a trouvé sa place : le mode caméléon. Reste l'ouverture
 | Numéro WhatsApp, à saisir lui-même dans les réglages Vercel | 2.1 |
 | Clé Resend et adresse qui reçoit les demandes | phase 5 |
 | Deux ou trois avis de clients | 2.4 |
-| Statut, SIRET, adresse, téléphone et e-mail publics (variables `EDITEUR_…` dans Vercel) ; accord sur l'effacement des demandes après un an | 3.4 |
+| Statut, SIRET, adresse complète, téléphone et e-mail publics (variables `EDITEUR_…` dans Vercel) | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
 | Choix de la maquette d'administration | 4.4 ✓ |
 | Relecture des trois premiers articles, avec son avis ou son vécu | 6.3 |
