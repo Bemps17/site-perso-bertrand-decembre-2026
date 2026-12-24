@@ -55,14 +55,15 @@ export async function Annuaire({ payload, params }: { payload: Payload; params: 
             <ul className="mt-2 divide-y divide-white/15">
               {reponse.entreprises.map((e) => {
                 const deja = connus.has(e.siret);
+                const mention = deja ? ANNUAIRE.deja : e.refus ? ANNUAIRE.refus : e.recente && ANNUAIRE.recente;
                 return (
                   <li key={e.siret}>
                     <label className="ligne-annuaire">
-                      <input type="checkbox" name="siret" value={e.siret} disabled={deja} />
+                      <input type="checkbox" name="siret" value={e.siret} disabled={deja || e.refus} />
                       <span className="min-w-0">
                         <span className="block text-lg font-semibold">{e.nom}</span>
                         <span className="block text-brume">{[e.adresse, [e.codePostal, e.ville].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</span>
-                        {(deja || e.recente) && <span className="block text-aube">{deja ? ANNUAIRE.deja : ANNUAIRE.recente}</span>}
+                        {mention && <span className="block text-aube">{mention}</span>}
                       </span>
                     </label>
                   </li>

@@ -147,6 +147,7 @@ export const ANNUAIRE = {
   chercher: "Chercher",
   ajouter: "Ajouter les fiches cochées",
   deja: "Déjà dans vos fiches",
+  refus: "Refuse le démarchage : ne pas la contacter",
   recente: "Créée il y a moins de six mois",
   aucun: "Aucune entreprise trouvée. Essayez un autre métier ou un code postal voisin.",
   incomplet: "Choisissez au moins un métier, un code postal ou un nom.",

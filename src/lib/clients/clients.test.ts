@@ -81,9 +81,13 @@ describe("annuaire", () => {
     const appel = vi.fn(async () => reponse({ results: [entreprise, { nom_complet: "Sans siège" }, null], total_results: 3, total_pages: 1 }));
     expect(await chercherEntreprises({ metier: "plombier", codePostal: "17000", page: 1 }, appel, avant)).toEqual({
       ok: true, total: 3, pages: 1,
-      entreprises: [{ siret: "12345678900012", nom: "PLOMBERIE ESSAI", adresse: "3 RUE DU PORT", codePostal: "17000", ville: "LA ROCHELLE", naf: "43.22A", metier: "batiment", recente: true }],
+      entreprises: [{ siret: "12345678900012", nom: "PLOMBERIE ESSAI", adresse: "3 RUE DU PORT", codePostal: "17000", ville: "LA ROCHELLE", naf: "43.22A", metier: "batiment", recente: true, refus: false }],
     });
     expect(adresses(appel)).toEqual(["43.22A"]);
+  });
+  it("signale une entreprise qui refuse le démarchage", async () => {
+    const lecture = await chercherEntreprises({ nom: "x", page: 1 }, vi.fn(async () => reponse({ results: [{ ...entreprise, opposition_diffusion_commerciale: true }] })));
+    expect(lecture.ok && lecture.entreprises[0]!.refus).toBe(true);
   });
   it("change de codes le 6 janvier 2027, et essaie l'autre s'il est refusé", async () => {
     const appel = vi.fn(async (a: Parameters<typeof fetch>[0]) => (String(a).includes("43.22G") ? reponse({ erreur: "code" }, 400) : reponse({ results: [] })));

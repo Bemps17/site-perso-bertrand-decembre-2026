@@ -79,7 +79,7 @@ Changer la structure :
 - **Une personne, une fiche** : reconnue par son SIRET, son téléphone ou son e-mail. Une demande du site rejoint sa fiche et ne peut pas en créer deux (`echanges.demande` est unique).
 - **Prospect ou client** : pas de case à part, l'étape « Gagné » fait le client.
 - **Effacement** : un prospect sans échange depuis onze mois apparaît dans « À effacer ». Ni un client, ni une fiche « Ne plus contacter », qui sert à ne pas rappeler la personne par erreur.
-- **Annuaire** : API Recherche d'entreprises, gratuite et sans clé, appelée par le serveur. Les codes d'activité changent dans la nuit du 5 au 6 janvier 2027 : `src/lib/clients/annuaire.ts` porte les anciens et les nouveaux. Retirer les anciens une fois la bascule constatée.
+- **Annuaire** : API Recherche d'entreprises, gratuite et sans clé, appelée par le serveur. Les codes d'activité changent dans la nuit du 5 au 6 janvier 2027 : `src/lib/clients/annuaire.ts` porte les anciens et les nouveaux. Retirer les anciens une fois la bascule constatée. Une entreprise qui a déclaré refuser la prospection (`opposition_diffusion_commerciale`) s'affiche, mais ne peut pas être ajoutée.
 - **Export** : `/exporter-clients`, un CSV que l'import sait relire.
 
 ## Sauvegarde

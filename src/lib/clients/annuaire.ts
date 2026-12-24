@@ -42,6 +42,8 @@ export type Entreprise = {
   naf: string | null;
   metier: Metier | null;
   recente: boolean;
+  /** Opposition à la prospection déclarée au registre (article R.123-320 du Code de commerce) : on ne la contacte pas. */
+  refus: boolean;
 };
 export type Reponse = { ok: true; entreprises: Entreprise[]; total: number; pages: number } | { ok: false };
 
@@ -67,6 +69,7 @@ function lireEntreprise(brut: unknown, maintenant: Date): Entreprise | null {
     naf: naf?.slice(0, 10) ?? null,
     metier: metierDepuisNaf(naf),
     recente: creee !== null && Date.parse(creee) > maintenant.getTime() - SIX_MOIS,
+    refus: e.opposition_diffusion_commerciale === true,
   };
 }
 

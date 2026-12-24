@@ -136,7 +136,7 @@ export async function ajouterEntreprises(formulaire: FormData) {
   const reponse = await chercherEntreprises(recherche);
   if (reponse.ok && coches.size > 0) {
     const fiches = reponse.entreprises
-      .filter((e) => coches.has(e.siret))
+      .filter((e) => coches.has(e.siret) && !e.refus)
       .map(({ siret, nom, adresse, codePostal, ville, metier, naf }) => ({
         naf,
         fiche: { siret, nom, adresse: adresse ?? undefined, codePostal: codePostal ?? undefined, ville: ville ?? undefined, metier: metier ?? undefined },
