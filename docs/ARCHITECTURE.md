@@ -111,7 +111,7 @@ Un dépassement bloque la PR, sauf décision notée dans `DECISIONS.md`.
 1. Validation dans le navigateur et sur le serveur avec le même schéma zod.
 2. Protection contre les robots : champ piège, délai minimal, limite par adresse IP, puis Turnstile si nécessaire.
 3. **Enregistrement d'abord, e-mail ensuite** : si Resend tombe, la demande n'est pas perdue. Base : le projet Neon neuf, partagé plus tard avec Payload.
-4. Seules les données utiles au rappel sont gardées. Durée de conservation : `[À FOURNIR]`, à inscrire dans `src/content/legal`.
+4. Seules les données utiles au rappel sont gardées. Durée de conservation : un an après le dernier échange (hypothèse, Bertrand doit confirmer), écrite dans `src/content/legal`. Rien ne s'efface tout seul : c'est à faire dans `/admin`.
 5. Aucun numéro, nom, e-mail ou message dans PostHog, les journaux ou les URL.
 
 ## Régions

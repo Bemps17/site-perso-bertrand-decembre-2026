@@ -83,6 +83,7 @@
 | 24/12/2026 | Les écailles restent sur l'arrivée et s'effacent en douceur vers la forêt. Elles quittent le fond des pages, où elles ralentissaient sans rien apporter | Bertrand |
 | 24/12/2026 | De vrais animaux dans la forêt : aras, toucan, boa, araignée, papillon. Photos d'iNaturalist (CC BY 4.0 ou domaine public), créditées dans les mentions légales. La forêt elle-même reste faite maison | Bertrand, choix des photos par Claude |
 | 24/12/2026 | Animation du pied de page refaite : le logo ne se voit plus à travers le corps, le ventre grossit, le caméléon retombe pattes ouvertes | Bertrand |
+| 24/12/2026 | Coordonnées des mentions légales dans les variables `EDITEUR_…` de Vercel, pas dans le dépôt : il est public et garde tout en historique | Claude |
 | 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
 | 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |

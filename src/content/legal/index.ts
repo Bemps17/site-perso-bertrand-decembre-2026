@@ -1,7 +1,17 @@
 /**
  * Pages légales. Les marqueurs `[À FOURNIR : …]` attendent Bertrand :
  * tant qu'il en reste un, ces pages ne partent pas en production.
+ *
+ * Ses coordonnées se saisissent dans Vercel, pas ici : le dépôt est public, et
+ * une adresse retirée du code resterait dans son historique. Lues à la compilation.
  */
+const editeur = {
+  statut: process.env.EDITEUR_STATUT || "[À FOURNIR : statut et SIRET]",
+  adresse: process.env.EDITEUR_ADRESSE || "[À FOURNIR : adresse professionnelle]",
+  telephone: process.env.EDITEUR_TELEPHONE || "[À FOURNIR : téléphone]",
+  email: process.env.EDITEUR_EMAIL || "[À FOURNIR : e-mail de contact]",
+};
+
 type Page = {
   titre: string;
   description: string;
@@ -15,13 +25,16 @@ export const mentionsLegales: Page = {
     {
       titre: "Éditeur du site",
       textes: [
-        "Bertrand Fouquet, UI/UX designer et développeur web freelance, responsable de la publication.",
-        "[À FOURNIR : statut de l’entreprise, SIRET, adresse, téléphone et e-mail]",
+        "Bertrand Fouquet, designer et développeur web, directeur de la publication.",
+        editeur.statut,
+        `Adresse : ${editeur.adresse}`,
+        `Téléphone : ${editeur.telephone}`,
+        `E-mail : ${editeur.email}`,
       ],
     },
     {
       titre: "Hébergeur",
-      textes: ["Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis, vercel.com."],
+      textes: ["Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060. Site : vercel.com."],
     },
     {
       titre: "Contenus",
@@ -69,23 +82,36 @@ export const confidentialite: Page = {
     },
     {
       titre: "Pourquoi",
-      textes: ["Seulement pour vous répondre et préparer votre devis, à votre demande. Vos coordonnées ne sont ni vendues, ni prêtées, ni utilisées pour de la publicité."],
+      textes: [
+        "Seulement pour vous répondre et préparer votre devis, à votre demande. Vos coordonnées ne sont ni vendues, ni prêtées, ni utilisées pour de la publicité.",
+        "La loi m’y autorise parce que vous me demandez une réponse ou un devis. Pour l’empreinte et la mesure d’audience, je m’appuie sur mon intérêt légitime : protéger le site et l’améliorer.",
+      ],
     },
     {
-      titre: "Où et combien de temps",
+      titre: "Qui y a accès",
       textes: [
-        "Les demandes sont enregistrées en Allemagne, chez Neon. Le site est hébergé par Vercel, une société américaine.",
-        "[À FOURNIR : durée de conservation. Proposition : un an après notre dernier échange]",
+        "Bertrand Fouquet, responsable de ces données, est le seul à lire vos demandes.",
+        "Trois prestataires les font circuler pour moi : Vercel héberge le site, Neon enregistre les demandes en Allemagne, Resend m’envoie une alerte par e-mail.",
+        "Vercel et Resend sont américains et adhèrent au cadre de protection des données entre l’Union européenne et les États-Unis. Pour Neon, un éventuel accès depuis un autre pays suit les clauses types de la Commission européenne.",
+        "Si vous choisissez WhatsApp, vos messages passent aussi par ce service, avec ses propres règles.",
+      ],
+    },
+    {
+      titre: "Combien de temps",
+      textes: [
+        "J’efface votre demande au plus tard un an après notre dernier échange.",
+        "Si nous travaillons ensemble, la loi m’impose de garder les factures dix ans.",
       ],
     },
     {
       titre: "Mesure d’audience",
-      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
+      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Pour ne pas compter deux fois la même personne, il calcule une empreinte à partir de l’adresse IP et du navigateur, avec une clé effacée chaque jour. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
     },
     {
       titre: "Vos droits",
       textes: [
-        "Vous pouvez demander à voir, corriger ou effacer vos données. Laissez votre numéro avec « Être rappelé », ou écrivez-moi : [À FOURNIR : e-mail de contact].",
+        "Vous pouvez demander à voir, corriger, récupérer ou effacer vos données, à en limiter l’usage, ou vous y opposer.",
+        `Écrivez-moi : ${editeur.email}. Je vous réponds sous un mois.`,
         "Si ma réponse ne vous convient pas, vous pouvez écrire à la CNIL, sur cnil.fr.",
       ],
     },
