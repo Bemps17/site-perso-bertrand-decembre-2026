@@ -15,5 +15,6 @@ export default defineConfig({
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
     { name: "ordinateur", use: { viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: { command: `pnpm start -p ${port}`, port, reuseExistingServer: !process.env.CI },
+  // Une fausse IA, ouverte par tests/admin.spec.ts : aucun essai ne part chez Groq.
+  webServer: { command: `pnpm start -p ${port}`, port, reuseExistingServer: !process.env.CI, env: { GROQ_ADRESSE: "http://127.0.0.1:3199" } },
 });

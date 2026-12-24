@@ -102,6 +102,7 @@ export default buildConfig({
         dashboard: { Component: "/tableau-de-bord#TableauDeBord" },
         demandes: { Component: "/demandes#Demandes", path: "/demandes", exact: true, meta: { title: "Demandes" } },
         clients: { Component: "/clients/ecran#Clients", path: "/clients", exact: false, meta: { title: "Clients" } },
+        rediger: { Component: "/rediger/ecran#Rediger", path: "/rediger", exact: false, meta: { title: "Nouvel article" } },
         documents: { Component: "/documents/ecran#Documents", path: "/documents", exact: false, meta: { title: "Devis et factures" } },
       },
     },
