@@ -46,6 +46,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
+| 3.8 (à relire) | `/creation-site-internet-la-rochelle` : premier contact, rencontre sur place si le projet s'y prête, projet fait tout près | conversation principale | `src/content/la-rochelle`, `src/app/(site)/creation-site-internet-la-rochelle` | 3.7 | Bertrand a validé les textes |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
@@ -82,9 +83,10 @@ Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BL
 | 6.2 ✓ | Pages `/blog` et `/blog/[slug]`, catégories, flux RSS, plan du site, données structurées, images de partage, contact en fin d'article | integrateur, Sonnet | `src/app/blog`, `src/lib/seo` | 6.1, 3.6 | un article publié apparaît sans redéploiement ; données structurées validées ; captures à 390 et 1440 px |
 | 6.3 (à relire) | Reprise des 13 articles du site de novembre, en brouillon, et trois premiers articles sourcés | redacteur, Sonnet, relu par Bertrand | contenu dans Payload | 6.1 | chaque fait a sa source, Bertrand a relu les trois |
 | 6.4 | Bouton « Préparer un brouillon » avec une IA | integrateur, Sonnet, revue sécurité sur Opus | administration, `src/lib/redaction` | 6.2 | accès réservé, usage limité, clé hors de la base, toujours un brouillon, faits sans source signalés |
-| 6.5 | Veille : flux choisis, liste « À trier », publication en lien commenté | integrateur, Sonnet | administration, `src/lib/veille` | 6.2 | un lien se publie en moins d'une minute ; rien ne sort sans Bertrand |
+| 6.5 | Veille (tech, IA, sciences, sciences humaines, psychologie) : flux choisis, liste « À trier », publication en lien commenté | integrateur, Sonnet | administration, `src/lib/veille` | 6.2 | un lien se publie en moins d'une minute ; rien ne sort sans Bertrand |
+| 6.6 | Import d'un article déjà écrit : un texte collé ou un fichier (JSON ou autre) devient un brouillon à la mise en page du blog, titres, sources et encadrés compris | integrateur, Sonnet | administration, `src/cms` | 6.2 | un texte importé ressemble aux autres articles sans retouche ; toujours un brouillon |
 
-6.2 et 6.3 avancent ensemble. 6.4 et 6.5 sont un confort : le blog vit sans eux.
+6.2 et 6.3 avancent ensemble. 6.4, 6.5 et 6.6 viennent plus tard, à la demande de Bertrand : le blog vit sans eux.
 
 ## Phase 7 : gestion des clients
 
@@ -97,7 +99,7 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.5 ✓ | Formulaire de devis plus détaillé ; ses réponses cochent d'avance le devis de Bertrand | conversation principale, Opus | 7.2 | tout ce qui est ajouté est facultatif ; le visiteur ne voit aucun devis ni prix |
 | 7.3 ✓ | Espace client sur invitation : messages, fichiers privés, devis signé en ligne, RIB à copier. Les alertes par e-mail viendront avec la phase 5 | conversation principale, Opus | 7.2 | un client ne voit que ce qui le concerne |
 | 7.6 ✓ | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
-| 7.4 | Tableau de bord des visites, campagnes d'e-mails, assistant IA | à choisir | site en ligne, e-mails, clé d'IA | à préciser avec Bertrand |
+| 7.4 | Tableau de bord des visites | à choisir | site en ligne | à préciser avec Bertrand |
 
 ## Ensuite
 
@@ -110,6 +112,10 @@ Demande de Bertrand du 24 décembre 2026. À trois endroits (accueil, « Qui je 
 ### Gardés pour un autre endroit
 
 La peau de caméléon a trouvé sa place : le mode caméléon. Reste l'ouverture en rouleau d'imprimerie, essayée sur maquette et aimée de Bertrand, mais pas pour l'arrivée. Son code est dans l'historique, au commit `c18ccfa`, dossier `src/prototypes`.
+
+### Retirés de la roadmap
+
+Le 24 décembre 2026, à la demande de Bertrand : les campagnes d'e-mails et l'assistant IA pour les visiteurs.
 
 ## Ce que Bertrand doit fournir
 

@@ -9,13 +9,14 @@ Hypothèses de départ. **Les volumes n'ont pas été mesurés** : le compte Sem
 | Page | Recherche principale | Recherches proches |
 |---|---|---|
 | `/` | Bertrand Fouquet, designer et développeur web à La Rochelle | freelance web La Rochelle |
-| `/sites-web` | création de site internet à La Rochelle | refonte de site, site pour artisan |
+| `/sites-web` | site vitrine et refonte de site internet | site pour artisan |
+| `/creation-site-internet-la-rochelle` | création de site internet à La Rochelle | créateur de site La Rochelle, site pour commerce à La Rochelle |
 | `/outils-sur-mesure` | application métier sur mesure | logiciel de pointage pour petite entreprise, mini-CRM |
 | `/identite-visuelle` | création de logo et charte graphique à La Rochelle | enseigne, carte de visite, identité visuelle |
 | `/realisations` | exemples de sites et d'applis | |
 | `/blog/[slug]` | la question de l'article | |
 
-Deux pages ne visent pas la même recherche. Pas de page par ville avec le même texte : Google les traite comme des [pages satellites](https://developers.google.com/search/docs/essentials/spam-policies#doorway-abuse).
+Deux pages ne visent pas la même recherche. La page de La Rochelle est la seule page de ville : elle dit ce qui n'est vrai que là, on peut se voir sur place. Pas de page par ville avec le même texte : Google les traite comme des [pages satellites](https://developers.google.com/search/docs/essentials/spam-policies#doorway-abuse).
 
 Sur « création site internet La Rochelle », une première recherche fait surtout ressortir des annuaires (Malt, Codeur, Sortlist, La Fabrique du Net). Un profil complet chez eux peut amener des visites avant que le site ne remonte.
 

@@ -102,6 +102,8 @@
 | 24/12/2026 | Avis et logos : écrits ou autorisés par le client dans son espace. Tous les avis sont sur `/avis` ; Bertrand choisit ceux de l'accueil, qui dit combien il y en a au total | Claude, à confirmer par Bertrand |
 | 24/12/2026 | L'espace client s'ouvre par un lien que Bertrand envoie lui-même (WhatsApp ou e-mail) : pas besoin d'attendre Resend ni le nom de domaine | Claude |
 | 24/12/2026 | `@aws-sdk/client-s3` et `@aws-sdk/s3-request-presigner` ajoutés : envoi direct des fichiers au stockage privé, au-delà des 4,5 Mo que Vercel laisse passer. Déjà présents par `@payloadcms/storage-s3` | Claude |
+| 24/12/2026 | Une page pour La Rochelle. Bertrand se déplace si le projet s'y prête, pas systématiquement. Elle prend la recherche « création de site internet à La Rochelle », et `/sites-web` garde le site vitrine et la refonte, pour que deux pages ne se fassent pas concurrence | Bertrand pour la page, Claude pour la répartition |
+| 24/12/2026 | Campagnes d'e-mails et assistant IA retirés de la roadmap. L'import d'un article déjà écrit y entre (6.6), pour plus tard | Bertrand |
 
 ## Ouvertes
 

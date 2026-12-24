@@ -3,6 +3,7 @@ import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
 import { Ecrans } from "@/components/realisations/ecrans";
+import { Deplacement } from "@/components/sections/deplacement";
 import { Deroule } from "@/components/sections/deroule";
 import { Questions } from "@/components/sections/questions";
 import { textesOffres, type Offre } from "@/content/offres";
@@ -24,6 +25,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
       <div className="mt-8">
         <Contact emplacement="offre" />
       </div>
+      <Deplacement className="mt-5" />
       <figure className="mx-auto mt-20 max-w-5xl md:mt-28">
         <Ecrans {...preuve} priorite />
         <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">

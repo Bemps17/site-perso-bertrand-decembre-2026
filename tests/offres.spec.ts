@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { offres } from "../src/content/accueil";
 import { contact } from "../src/content/contact";
+import { deplacement, laRochelle } from "../src/content/la-rochelle";
 import { identite, outils, sitesWeb } from "../src/content/offres";
 import { tarifs } from "../src/content/tarifs";
 
@@ -29,4 +30,13 @@ test("l'offre d'identité visuelle montre Hangar 8, puis ses prix après un clic
   await expect(page.getByText("nom de domaine")).toHaveCount(0);
   await page.locator('main figure a[href="/realisations/hangar-8"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangar 8");
+});
+
+test("l'accueil mène à la page de La Rochelle, qui montre un projet du coin et reste hors du menu", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  await page.locator("main").getByRole("link", { name: deplacement.lien }).click();
+  await expect(page).toHaveURL(new RegExp(`${laRochelle.chemin}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(laRochelle.titre);
+  await expect(page.locator(`header a[href="${laRochelle.chemin}"]`)).toHaveCount(0);
+  await expect(page.locator(`main figure a[href="/realisations/${laRochelle.preuve.slug}"]`)).toBeVisible();
 });

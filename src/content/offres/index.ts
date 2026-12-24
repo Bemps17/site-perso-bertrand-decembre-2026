@@ -28,11 +28,11 @@ export const textesOffres = {
 
 export const sitesWeb: Offre = {
   pour: "site",
-  recherche: "Création et refonte de site internet à La Rochelle",
+  recherche: "Site vitrine et refonte de site internet",
   description:
-    "Un site clair, rapide sur téléphone et à votre nom. Création et refonte par Bertrand Fouquet, designer et développeur à La Rochelle.",
+    "Un site clair, rapide sur téléphone et à votre nom. Site vitrine ou refonte, par Bertrand Fouquet, designer et développeur.",
   titre: "Un site clair, qui vous ressemble.",
-  texte: "Je crée des sites internet à La Rochelle et à distance. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
+  texte: "Je crée votre site vitrine, ou je refais celui que vous avez. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
   preuve: "modele-paysagiste",
   besoins: {
     titre: "Où en êtes-vous ?",
