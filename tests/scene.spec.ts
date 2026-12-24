@@ -61,15 +61,6 @@ test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ pa
   await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
 });
 
-test("le compteur s'affiche en haut à droite, seulement sur demande", async ({ page }) => {
-  await page.goto("/?niveau=fixe");
-  await expect(page.locator('[data-scene="fixe"]')).toBeAttached();
-  await expect(page.locator("[data-compteur]")).toHaveCount(0);
-
-  await page.goto("/?niveau=fixe&mesures");
-  await expect(page.locator("[data-compteur]")).toBeInViewport({ ratio: 1 });
-});
-
 test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ page }) => {
   await page.addInitScript(() => {
     const dessiner = WebGL2RenderingContext.prototype.drawArrays;

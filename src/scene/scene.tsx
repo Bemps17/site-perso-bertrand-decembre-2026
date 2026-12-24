@@ -9,15 +9,11 @@ import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
 
-const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", fixe: "image fixe" };
-
 const rien = () => {};
 
 /**
  * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
- * `?niveau=complet|allege|fixe` impose un niveau, `&arret` montre l'état final,
- * `?mesures` affiche la fluidité en bas à gauche. Le compteur est toujours là sur
- * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
+ * `?niveau=complet|allege|fixe` impose un niveau, `&arret` montre l'état final.
  */
 export function Scene() {
   const mode = useMode();
@@ -30,9 +26,8 @@ export function Scene() {
   const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0, coucher: { y: 0, rayon: 60 } });
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [choisi, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
+  const [choisi, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean }>();
   const [prete, setPrete] = useState(false);
-  const [mesure, setMesure] = useState<{ images: number; resolution: number }>();
 
   useEffect(() => {
     // Attend que la page soit affichée avant de charger la 3D.
@@ -45,7 +40,6 @@ export function Scene() {
         niveau: choix.niveau,
         arret: parametres.has("arret"),
         force: demande !== null,
-        mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
       });
     });
     const arreter = suivreGestes(gestes.current, (presence, haut) => {
@@ -85,68 +79,48 @@ export function Scene() {
 
   const niveau = reglage?.niveau;
   return (
-    <>
-      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete} data-mue={peau === "posee" || undefined}>
-        {niveau === "fixe" && <ImageFixe />}
-        <noscript>
-          <ImageFixe />
-        </noscript>
-        {niveau && niveau !== "fixe" && (
-          <div className={`absolute inset-0 transition-opacity duration-700 ${prete ? "opacity-100" : "opacity-0"}`}>
-            {/* Une toile neuve par mode : un contexte rendu ne se reprend pas. */}
+    <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete} data-mue={peau === "posee" || undefined}>
+      {niveau === "fixe" && <ImageFixe />}
+      <noscript>
+        <ImageFixe />
+      </noscript>
+      {niveau && niveau !== "fixe" && (
+        <div className={`absolute inset-0 transition-opacity duration-700 ${prete ? "opacity-100" : "opacity-0"}`}>
+          {/* Une toile neuve par mode : un contexte rendu ne se reprend pas. */}
+          <Toile
+            key={mode}
+            mode={mode}
+            niveau={niveau}
+            gestes={gestes}
+            arret={reglage.arret}
+            visible={visible && !(peau === "posee" && enHaut)}
+            adapter={!reglage.force}
+            onPrete={onPrete}
+            onAbandon={onAbandon}
+          />
+        </div>
+      )}
+      {niveau && peau !== "non" && (
+        <div className="absolute inset-0" hidden={!enHaut} data-peau={peau}>
+          {sansPeau ? (
+            <div className="peau-simple absolute inset-0" />
+          ) : (
             <Toile
-              key={mode}
-              mode={mode}
-              niveau={niveau}
+              mode="cameleon"
+              niveau={niveau === "fixe" ? "allege" : niveau}
+              ouvert={ouvert}
+              onPose={onPose}
               gestes={gestes}
-              arret={reglage.arret}
-              visible={visible && !(peau === "posee" && enHaut)}
+              arret={niveau === "fixe" || reglage.arret}
+              visible={enHaut}
               adapter={!reglage.force}
-              onPrete={onPrete}
-              onAbandon={onAbandon}
-              onMesure={setMesure}
+              onPrete={rien}
+              onAbandon={onSansPeau}
             />
-          </div>
-        )}
-        {niveau && peau !== "non" && (
-          <div className="absolute inset-0" hidden={!enHaut} data-peau={peau}>
-            {sansPeau ? (
-              <div className="peau-simple absolute inset-0" />
-            ) : (
-              <Toile
-                mode="cameleon"
-                niveau={niveau === "fixe" ? "allege" : niveau}
-                ouvert={ouvert}
-                onPose={onPose}
-                gestes={gestes}
-                arret={niveau === "fixe" || reglage.arret}
-                visible={enHaut}
-                adapter={!reglage.force}
-                onPrete={rien}
-                onAbandon={onSansPeau}
-                onMesure={setMesure}
-              />
-            )}
-          </div>
-        )}
-      </div>
-      {reglage?.mesures && (
-        <div className="fixed bottom-4 left-4 z-50 rounded-lg bg-nuit/90 px-4 py-2 text-lune" data-compteur>
-          <p className="text-4xl font-bold tabular-nums">
-            {reglage.niveau === "fixe" ? "Fixe" : (mesure?.images ?? "…")}
-          </p>
-          <p className="text-sm text-brume">
-            {reglage.niveau === "fixe" ? "image sans 3D" : "images par seconde"}
-          </p>
-          {reglage.niveau !== "fixe" && (
-            <p className="text-sm text-brume">
-              {noms[reglage.niveau]}
-              {mesure && `, résolution ${mesure.resolution.toFixed(2)}`}
-            </p>
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }
 
