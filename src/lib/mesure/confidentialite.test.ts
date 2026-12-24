@@ -22,6 +22,10 @@ describe("rien de personnel ne part vers la mesure", () => {
     expect(nettoyer("https://exemple.fr/?tel=%2B33600000000")).toBe("https://exemple.fr/?tel=[retiré]");
   });
 
+  it("cache les liens d'invitation de l'espace client", () => {
+    expect(nettoyer("https://exemple.fr/espace/invitation/Ab_c-12?x=1")).toBe("https://exemple.fr/espace");
+  });
+
   it("laisse passer le reste", () => {
     const evenement = {
       emplacement: "barre_mobile",

@@ -16,15 +16,15 @@ test("un visiteur n'accède à rien", async ({ page, request }) => {
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/documents", "/admin/documents/1", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
-  for (const adresse of ["/exporter-clients", "/exporter-recettes", "/document-pdf/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
+  for (const adresse of ["/exporter-clients", "/exporter-recettes", "/document-pdf/1", "/document-pdf/1?original", "/fichier-client/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
   expect((await request.get("/apercu?page=//exemple.fr")).status()).toBe(400);
 });
 
-test("depuis un téléphone : modifier le site, garder un brouillon, traiter une demande", async ({ page, request }, { project }) => {
+test("depuis un téléphone : modifier le site, garder un brouillon, traiter une demande", async ({ browser, page, request }, { project }) => {
   test.skip(project.name !== "mobile", "un seul passage : ce parcours change le contenu");
   test.slow();
   const { rows } = await base.query("insert into rappels (telephone, emplacement, empreinte) values ('+33612345678', 'hero', 'essai') returning id");
@@ -317,11 +317,65 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await page.goto(devisFini);
   await page.getByRole("button", { name: "Faire une nouvelle version" }).tap();
   await expect(page).toHaveURL(/modifier$/);
-  for (const adresse of [page.url(), devisFini, "/admin/documents", "/admin/documents/nouveau", "/admin/globals/facturation", client, `${client}/modifier`, "/admin/clients", "/admin/clients/importer", "/admin/clients/annuaire", "/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
+
+  // Espace client : le lien s'affiche une fois, le client choisit son mot de passe, signe et écrit.
+  await page.getByRole("button", { name: "Enregistrer" }).tap();
+  await page.locator("summary", { hasText: "Finaliser" }).tap();
+  await page.getByRole("button", { name: "Oui, finaliser le devis" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Devis D-/);
+  const devisSigne = page.url();
+  await page.goto(client);
+  await page.getByRole("link", { name: "L’inviter" }).tap();
+  await page.getByRole("button", { name: "Créer le lien d’invitation" }).tap();
+  const lien = await page.locator("[data-lien]").innerText();
+  if (process.env.CAPTURE_INVITATION) await page.screenshot({ path: process.env.CAPTURE_INVITATION, fullPage: true });
+  expect((await base.query("select invitation from espace.acces where client_id = $1", [client.split("/").pop()])).rows[0].invitation).not.toBe(lien.split("/").pop());
+  const chezLui = await browser.newContext({ viewport: page.viewportSize(), hasTouch: true, isMobile: true });
+  const sien = await chezLui.newPage();
+  await sien.goto(lien);
+  await expect(sien.getByLabel("E-mail")).toHaveValue("camille@exemple.fr");
+  await sien.getByLabel("Mot de passe", { exact: true }).fill("bateau-vert-sous-la-pluie");
+  await sien.getByRole("button", { name: "Ouvrir mon espace" }).tap();
+  await expect(sien).toHaveURL(/\/espace$/);
+  await sien.getByRole("link", { name: /Lire et signer/ }).tap();
+  await sien.getByLabel("Votre prénom et votre nom").fill("Camille Essai");
+  await sien.getByRole("checkbox").check();
+  await sien.getByRole("button", { name: "Signer le devis" }).tap();
+  await expect(sien.getByText(/^Signé par Camille Essai/)).toBeVisible();
+  await sien.goto("/espace");
+  await sien.getByLabel("Votre message").fill("C’est signé !");
+  await sien.getByRole("button", { name: "Envoyer", exact: true }).tap();
+  await expect(sien.locator(".bulle")).toHaveText("C’est signé !");
+  await page.goto("/admin");
+  await page.getByRole("link", { name: /Camille Essai vous a écrit/ }).tap();
+  await expect(page.locator(".bulle")).toHaveText("C’est signé !");
+  await page.getByLabel("Votre message").fill("Merci, je commence lundi.");
+  await page.getByRole("button", { name: "Envoyer", exact: true }).tap();
+  await expect(page.locator(".bulle")).toHaveCount(2);
+  if (process.env.CAPTURE_ESPACE) await page.screenshot({ path: process.env.CAPTURE_ESPACE, fullPage: true });
+  await page.goto(devisSigne);
+  await expect(page.getByText(/^Signé en ligne par Camille Essai/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Je me suis trompé" })).toHaveCount(0);
+  if (process.env.CAPTURE_PREUVE) await page.screenshot({ path: process.env.CAPTURE_PREUVE, fullPage: true });
+  const original = await page.request.get(`${devisSigne.replace("/admin/documents/", "/document-pdf/")}?original`);
+  expect((await original.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  // Fermer l'accès met le client dehors tout de suite.
+  await page.goto(`${client}/espace`);
+  await page.locator("summary", { hasText: "Fermer l’accès" }).tap();
+  await page.getByRole("button", { name: "Oui, fermer l’accès" }).tap();
+  await expect(page.getByText("Pas encore invité.")).toBeVisible();
+  await sien.goto("/espace");
+  await expect(sien).toHaveURL(/connexion/);
+  await chezLui.close();
+
+  for (const adresse of [`${client}/espace`, devisSigne, devisFini, "/admin/documents", "/admin/documents/nouveau", "/admin/globals/facturation", client, `${client}/modifier`, "/admin/clients", "/admin/clients/importer", "/admin/clients/annuaire", "/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
     await page.goto(adresse);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), adresse).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
   // Les factures d'essai ne s'effacent qu'en levant la garde, ce que le site ne sait pas faire.
+  await base.query("set session_replication_role = replica");
+  await base.query("delete from cms.signatures where email = 'camille@exemple.fr'");
+  await base.query("set session_replication_role = default");
   await base.query("alter table cms.documents disable trigger garder_documents");
   await base.query("delete from cms.documents where client_id in (select id from cms.clients where email = 'camille@exemple.fr')");
   await base.query("alter table cms.documents enable trigger garder_documents");

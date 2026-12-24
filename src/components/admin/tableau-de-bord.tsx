@@ -5,9 +5,11 @@ import { SECURITE } from "@/content/admin/acces";
 import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
 import { DOCUMENTS } from "@/content/admin/documents";
+import { ADMIN_ESPACE } from "@/content/espace";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { bilan } from "@/lib/documents/documents";
+import { lireNouveaux } from "@/lib/espace/echanges";
 import { FicheDemande } from "./fiche-demande";
 import { Icone, type NomIcone } from "./icone";
 
@@ -24,11 +26,12 @@ const RACCOURCIS: readonly Lien[] = [
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const [demandes, aEffacer, clients, { enRetard }, double] = await Promise.all([
+  const [demandes, aEffacer, clients, { enRetard }, nouveaux, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
     compterClients(payload),
     bilan(payload),
+    lireNouveaux(payload, 5),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
@@ -36,6 +39,8 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
   const fiche = premiere && (await fichesDesDemandes(payload, [`${premiere.sorte}-${premiere.id}`])).get(`${premiere.sorte}-${premiere.id}`);
   const rappels: Lien[] = [];
   if (double && !double.active) rappels.push({ href: "/admin/securite", icone: "securite", titre: SECURITE.rappelTitre, texte: SECURITE.rappelTexte });
+  for (const n of nouveaux)
+    rappels.push({ href: `/admin/clients/${n.client}/espace`, icone: "whatsapp", titre: ADMIN_ESPACE.rappel(n.nom, n.messages > 0), texte: ADMIN_ESPACE.nouveaux(n.messages, n.fichiers) });
   if (clients.aFaire > 0) rappels.push({ href: "/admin/clients?onglet=a-faire", icone: "clients", titre: CLIENTS.rappel(clients.aFaire), texte: CLIENTS.rappelTexte });
   if (enRetard > 0) rappels.push({ href: "/admin/documents", icone: "retard", titre: DOCUMENTS.rappel(enRetard), texte: DOCUMENTS.rappelTexte });
   if (aEffacer.length > 0) rappels.push({ href: "/admin/demandes?etat=a-effacer", icone: "supprimer", titre: DEMANDES.rappelTitre(aEffacer.length), texte: DEMANDES.rappelTexte });

@@ -3,7 +3,8 @@ import * as migration_20261224_133513_double_authentification from './20261224_1
 import * as migration_20261224_134250_blog from './20261224_134250_blog';
 import * as migration_20261224_190209_clients from './20261224_190209_clients';
 import * as migration_20261224_193417_documents from './20261224_193417_documents';
-import * as migration_20261224_203938_identite from './20261224_203938_identite';
+import * as migration_20261224_202113_espace from './20261224_202113_espace';
+import * as migration_20261224_205324_identite from './20261224_205324_identite';
 
 export const migrations = [
   {
@@ -32,8 +33,13 @@ export const migrations = [
     name: '20261224_193417_documents',
   },
   {
-    up: migration_20261224_203938_identite.up,
-    down: migration_20261224_203938_identite.down,
-    name: '20261224_203938_identite'
+    up: migration_20261224_202113_espace.up,
+    down: migration_20261224_202113_espace.down,
+    name: '20261224_202113_espace',
+  },
+  {
+    up: migration_20261224_205324_identite.up,
+    down: migration_20261224_205324_identite.down,
+    name: '20261224_205324_identite'
   },
 ];

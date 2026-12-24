@@ -18,7 +18,7 @@ export function Pied() {
           <ul className="flex flex-wrap gap-x-6">
             {pied.liens.map(({ href, texte }) => (
               <li key={href}>
-                <Link href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                <Link href={href} prefetch={href === "/espace" ? false : undefined} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                   {texte}
                 </Link>
               </li>

@@ -6,7 +6,7 @@ export const INDEXABLE: boolean = false;
 
 type EnTete = { key: string; value: string };
 
-/** `stockage` : adresse des images, ouverte seulement à l'administration, qui les montre et les envoie sans détour. */
+/** `stockage` : adresse des images, ouverte seulement à l'administration et à l'espace client, qui envoient leurs fichiers sans détour. */
 export function politiqueDeContenu(developpement: boolean, stockage = ""): string {
   const images = stockage && ` ${new URL(stockage).origin}`;
   return [
@@ -27,7 +27,8 @@ export function politiqueDeContenu(developpement: boolean, stockage = ""): strin
   ].join("; ");
 }
 
-export function enTetesAdmin(developpement: boolean, stockage?: string): EnTete[] {
+/** L'administration et l'espace client : hors des moteurs de recherche, et sans dire leur adresse aux autres sites. */
+export function enTetesPrives(developpement: boolean, stockage?: string): EnTete[] {
   return [
     { key: "Content-Security-Policy", value: politiqueDeContenu(developpement, stockage) },
     { key: "Referrer-Policy", value: "same-origin" },

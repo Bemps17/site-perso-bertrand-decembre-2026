@@ -106,7 +106,12 @@ export const DOCUMENT = {
   supprimerAide: "Ce brouillon disparaîtra pour toujours.",
   supprimerOui: "Oui, supprimer",
   reponse: "Sa réponse",
-  reponseAide: "Le client l’accepte en le signant, ou en vous l’écrivant.",
+  reponseAide: "Le client le signe depuis son espace, ou vous l’écrit. À noter ici seulement s’il vous l’écrit.",
+  signature: "Signature",
+  signePar: (nom: string, quand: string) => `Signé en ligne par ${nom}, ${quand}.`,
+  preuve: "Voir la preuve",
+  preuves: { accord: "Il a accepté", email: "Compte", acces: "Espace ouvert le", ip: "Adresse IP", navigateur: "Appareil", empreinte: "Empreinte du PDF signé" },
+  original: "PDF tel que signé",
   accepte: "Accepté",
   refuse: "Refusé",
   reprendre: "Je me suis trompé",
@@ -138,6 +143,8 @@ export const TRACE = {
   emis: (nom: string, montant: string) => `${nom} : ${montant}`,
   accepte: (nom: string) => `${nom} accepté`,
   refuse: (nom: string) => `${nom} refusé`,
+  signe: (nom: string) => `${nom} signé en ligne`,
+  facturer: (nom: string) => `${nom} signé : préparer la facture`,
   paye: (nom: string, montant: string) => `${nom} payée : ${montant}`,
   relance: (nom: string) => `Demander sa réponse au ${nom.toLowerCase()}`,
 } as const;
@@ -168,6 +175,7 @@ export const PDF = {
   delai: "Délai",
   virement: "Pour payer par virement",
   signature: "Bon pour accord : date, nom et signature du client",
+  signeEnLigne: "Bon pour accord, signé en ligne",
   page: (n: number, total: number) => `Page ${n} sur ${total}`,
 } as const;
 
