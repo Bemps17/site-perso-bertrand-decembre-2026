@@ -131,6 +131,10 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect.poll(async () => (await request.get(adresse)).status()).toBe(404);
   await page.goto(`/admin/collections/articles/${article.id}`);
   await page.getByRole("button", { name: "Publier", exact: true }).last().waitFor();
+  // Une liste ouverte cache ce qu'il y a dessous : son fond n'est pas transparent.
+  await page.locator("#field-categorie .rs__control").tap();
+  await expect(page.locator(".rs__menu")).toHaveCSS("background-color", /^rgb\(/);
+  await page.keyboard.press("Escape");
   const publier = page.locator("#action-save");
   await publier.tap();
   await expect(page.locator(".payload-toast-item.toast-error")).toBeVisible();
