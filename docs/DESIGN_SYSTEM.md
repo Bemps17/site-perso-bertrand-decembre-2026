@@ -7,7 +7,7 @@ colors:
   aube: "#FF9A0A"
   halo: "#FFCB80"
   lune: "#F2EFF7"
-  brume: "#A6A1B5"
+  brume: "#D0CCDC"
 typography:
   titre:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -74,7 +74,7 @@ Simple, efficace, pas trop chargé. Noir profond, panneaux en verre, un orange v
 | `aube` | `#FF9A0A` | action principale, icônes qui illustrent |
 | `halo` | `#FFCB80` | contour de focus, message d'erreur |
 | `lune` | `#F2EFF7` | texte |
-| `brume` | `#A6A1B5` | texte secondaire |
+| `brume` | `#D0CCDC` | texte secondaire |
 
 **Mode clair** (`html[data-mode="clair"]`) : les mêmes noms, d'autres valeurs. `nuit` devient `#F3F7FC`, `ombre` blanc, `lune` `#14121C`, `brume` `#4C4A5A`, `aube` `#A84A00`, `halo` `#8F3F00`. `white` et `black` s'échangent aussi.
 
@@ -244,7 +244,9 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Premier écran `Vitrine` | `src/components/sections/vitrine.tsx`, styles dans `src/app/arrivee.css` |
 | Logo `Cameleon`, monogramme `Logo`, les deux ensemble `Signature` | `src/components/ui` |
 | Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts` ; `InterrupteurMode` dans `src/components/ui`, `BoutonCameleon` et `Reglages` dans `src/components/navigation` |
-| Ciel d'espace `Cosmos`, plaque de verre `plaque` | `src/scene/cosmos`, `src/app/cosmos.css` |
+| Fond de toutes les pages `Fond` (cosmos ou forêt), plaque de verre `plaque` | `src/scene/fond`, `src/app/fond.css` |
+| Habillage du mode caméléon | `src/app/cameleon.css` |
+| Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Libellés et liens de la navigation | `src/content/site.ts` |

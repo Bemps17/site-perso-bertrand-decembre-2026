@@ -119,20 +119,28 @@ test("le logo BF ramène à l'accueil", async ({ page }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("le mode caméléon pose la peau sur l'arrivée, puis la retire", async ({ page }) => {
+test("le mode caméléon change tout le site, d'une page à l'autre, puis se retire", async ({ page }) => {
   const erreurs: string[] = [];
   page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
-  await page.goto("/realisations");
+  const fond = page.locator("html");
   const basculer = () => page.getByRole("button", { name: navigation.modeCameleon }).click();
+  await page.goto("/realisations");
   await basculer();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator("[data-peau]")).toBeAttached();
+  await expect(page).toHaveURL(/\/realisations$/);
+  await expect(fond).toHaveCSS("background-color", "rgb(4, 20, 12)");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /aventure/i);
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached({ timeout: 25_000 });
 
   await page.goto("/?niveau=allege");
-  await basculer();
+  await expect(fond).toHaveCSS("background-color", "rgb(4, 20, 12)");
   await expect(page.locator('[data-peau="posee"] canvas')).toBeVisible({ timeout: 25_000 });
+  // En bas de page, la forêt continue : le soleil ne revient pas.
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator("[data-scene]")).toHaveCSS("opacity", "0");
+  await page.evaluate(() => scrollTo(0, 0));
   await basculer();
   await expect(page.locator("[data-peau]")).toHaveCount(0, { timeout: 25_000 });
+  await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
   expect(erreurs).toEqual([]);
 });
 

@@ -1,5 +1,5 @@
 /* Le ciel d'espace, derrière tout. Avant qu'il soit dessiné, ou sans WebGL : un dégradé. */
-.cosmos {
+.fond {
   position: fixed;
   z-index: -20;
   inset: 0 0 auto;

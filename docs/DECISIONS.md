@@ -62,8 +62,13 @@
 | 24/12/2026 | Mode caméléon : peau d'écailles, œil qui suit le doigt et police d'aventure (Skranji), sur le premier écran seulement. Il s'éteint au rechargement | Bertrand, durée choisie par Claude |
 | 24/12/2026 | Petit menu à trois points sur ordinateur aussi : clair ou sombre, caméléon, effets allégés, puis le blog et les outils à venir. La barre reste réservée aux pages qui vendent | Bertrand |
 | 24/12/2026 | Le logo BF, seul à gauche de la barre, ramène à l'accueil. Le caméléon de la barre allume son mode. L'interrupteur clair ou sombre est dans la barre sur ordinateur, dans les trois points sur téléphone. « Les trois points » = le menu des réglages | Bertrand |
-| 24/12/2026 | Le thème du site reste le cosmos ; le mode caméléon reste une surprise de l'arrivée | Bertrand |
-| 24/12/2026 | Menu du téléphone en plein écran, fermé par la croix ou en balayant. Deux versions à l'essai : mur de néons, mur d'hologramme. Le choix ne se montre que sur les aperçus ; la version écartée est à supprimer | Bertrand, choix attendu |
+| 24/12/2026 | Le thème du site reste le cosmos ; le mode caméléon reste une surprise, déclenchée par le caméléon de la barre | Bertrand |
+| 24/12/2026 | Menu du téléphone en plein écran, fermé par la croix ou en balayant. Version choisie : le mur de néons | Bertrand |
+| 24/12/2026 | Le mode caméléon change **tout** le site : forêt d'Amazonie et écailles en fond, couleurs vertes, lettres d'aventure, plaques et boutons en forme de feuille. Il tient d'une page à l'autre, le temps de la visite. Remplace « premier écran seulement » | Bertrand, durée choisie par Claude |
+| 24/12/2026 | Le soleil et la lune défilent avec la page. En bas, ils ont une place réservée, sans texte ; planètes et galaxie s'effacent avant leur arrivée | Bertrand (« pas de superposition »), moyen choisi par Claude |
+| 24/12/2026 | Fond cosmos : de vraies photos de Hubble et de James Webb, en usage commercial permis (CC BY 4.0), créditées dans les mentions légales. Plus de fusée ni d'astre dessiné | Bertrand |
+| 24/12/2026 | La forêt est modelée et calculée en 3D pour ce site (`scripts/foret.py`, Blender) : aucune licence à créditer | Claude |
+| 24/12/2026 | Le portrait est détouré, pour ne rien laisser passer du décor | Claude, sur une remarque de Bertrand |
 | 24/12/2026 | Ciel d'espace flou et animé derrière toutes les pages, textes sur des plaques de verre | Bertrand |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |

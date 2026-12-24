@@ -27,7 +27,7 @@ export function Scene() {
   // "posee" : la peau couvre tout, le décor dessous se repose. "non" : elle est partie.
   const [peau, setPeau] = useState<"non" | "bouge" | "posee">("non");
   const [enHaut, setEnHaut] = useState(true);
-  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0 });
+  const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0, coucher: { y: 0, rayon: 60 } });
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [choisi, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
@@ -49,9 +49,13 @@ export function Scene() {
       });
     });
     const arreter = suivreGestes(gestes.current, (presence, haut) => {
+      // En mode caméléon, la forêt va jusqu'au bout : le soleil ne revient pas en bas de page.
+      const opacite = ouvert.current && !haut ? 0 : presence;
       setEnHaut(haut);
-      cadre.current?.style.setProperty("opacity", presence.toFixed(3));
-      setVisible(presence > 0);
+      cadre.current?.style.setProperty("opacity", opacite.toFixed(3));
+      setVisible(opacite > 0);
+      cadre.current?.style.setProperty("--coucher", haut ? null : `${Math.round(gestes.current.coucher.y)}px`);
+      cadre.current?.style.setProperty("--defile", `${Math.round(scrollY)}px`);
     });
     return () => {
       cancelAnimationFrame(attente);
@@ -63,6 +67,7 @@ export function Scene() {
   const reglage = choisi && legers ? { ...choisi, niveau: "fixe" as const } : choisi;
   useEffect(() => {
     ouvert.current = cameleon;
+    dispatchEvent(new Event("scroll")); // la présence du décor en dépend
   }, [cameleon]);
   const onPose = useCallback((posee: boolean) => setPeau(posee ? "posee" : "non"), []);
   const [sansPeau, setSansPeau] = useState(false);
@@ -81,7 +86,7 @@ export function Scene() {
   const niveau = reglage?.niveau;
   return (
     <>
-      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete}>
+      <div ref={cadre} className="fixed inset-x-0 top-0 -z-10 h-lvh bg-nuit" aria-hidden="true" data-scene={niveau} data-prete={prete} data-mue={peau === "posee" || undefined}>
         {niveau === "fixe" && <ImageFixe />}
         <noscript>
           <ImageFixe />

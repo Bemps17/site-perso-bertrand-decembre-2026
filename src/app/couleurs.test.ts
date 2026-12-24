@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 const css = readFileSync(new URL("./design-system.css", import.meta.url), "utf8");
 
 const clair = css.slice(css.indexOf('html[data-mode="clair"]'));
+const cameleon = readFileSync(new URL("./cameleon.css", import.meta.url), "utf8");
 const sombre = css.slice(css.indexOf("@theme"));
 
 function luminance(nom: string, source: string): number {
@@ -35,6 +36,9 @@ test.each(paires)("sombre : %s sur %s atteint le contraste AA", (texte, fond) =>
 });
 test.each(paires)("clair : %s sur %s atteint le contraste AA", (texte, fond) => {
   expect(contraste(texte, fond, clair)).toBeGreaterThanOrEqual(4.5);
+});
+test.each(paires)("caméléon : %s sur %s atteint le contraste AA", (texte, fond) => {
+  expect(contraste(texte, fond, cameleon)).toBeGreaterThanOrEqual(4.5);
 });
 test("l'encre des boutons orange se lit", () => {
   expect(contraste("encre", "aube", sombre)).toBeGreaterThanOrEqual(4.5);

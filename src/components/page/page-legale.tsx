@@ -14,6 +14,18 @@ export function PageLegale({ titre, sections }: Pick<typeof confidentialite, "ti
                 {t}
               </p>
             ))}
+            {s.liens && (
+              <ul className="mt-4 grid gap-3 text-lg">
+                {s.liens.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                      {l.texte}
+                    </a>
+                    <span className="block text-brume">{l.credit}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         ))}
       </div>

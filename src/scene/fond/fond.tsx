@@ -2,13 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useEffetsLegers, useMode } from "@/lib/mode";
+import { useCameleon, useEffetsLegers, useMode } from "@/lib/mode";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
 
-/** Le ciel d'espace derrière toutes les pages. Immobile si le visiteur veut moins d'animations ou des effets allégés. */
-export function Cosmos() {
+/** Le ciel d'espace derrière toutes les pages, ou la forêt en mode caméléon. Immobile si le visiteur veut moins d'animations ou des effets allégés. */
+export function Fond() {
   const mode = useMode();
+  const cameleon = useCameleon();
   const legers = useEffetsLegers();
   const [choix, setChoix] = useState<{ calme: boolean }>();
 
@@ -22,9 +23,9 @@ export function Cosmos() {
   }, []);
 
   return (
-    <div className="cosmos" aria-hidden="true">
+    <div className="fond" aria-hidden="true">
       {/* Une toile neuve par mode : un contexte rendu ne se reprend pas. */}
-      {choix && <Toile key={`${mode}${legers}`} mode={mode} immobile={choix.calme || legers} />}
+      {choix && <Toile key={`${mode}${cameleon}${legers}`} mode={mode} cameleon={cameleon} immobile={choix.calme || legers} />}
     </div>
   );
 }

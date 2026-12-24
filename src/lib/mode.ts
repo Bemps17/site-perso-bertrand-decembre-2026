@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { CLE, CLE_EFFETS, CLE_MENU } from "./mode-depart";
+import { CLE, CLE_CAMELEON, CLE_EFFETS } from "./mode-depart";
 
 export type Mode = "sombre" | "clair";
 
@@ -19,21 +19,28 @@ export function useMode(): Mode {
 
 const lireCameleon = () => document.documentElement.dataset.cameleon !== undefined;
 
-/** Le mode caméléon : une surprise du premier écran, le temps de la visite. */
+/** Le mode caméléon : tout le site passe en Amazonie, sur toutes les pages, le temps de la visite. */
 export function useCameleon(): boolean {
   return useSyncExternalStore(suivre, lireCameleon, () => false);
 }
 
 export function basculerCameleon() {
-  document.documentElement.toggleAttribute("data-cameleon", !lireCameleon());
+  const actif = document.documentElement.toggleAttribute("data-cameleon");
+  try {
+    if (actif) sessionStorage.setItem(CLE_CAMELEON, "oui");
+    else sessionStorage.removeItem(CLE_CAMELEON);
+  } catch {
+    // Navigation privée : le mode tient jusqu'au prochain chargement.
+  }
   dispatchEvent(new Event("mode"));
 }
 
 /** Accorde la barre du navigateur au mode choisi. */
 export function useCouleurNavigateur(mode: Mode) {
+  const cameleon = useCameleon();
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", COULEURS[mode]);
-  }, [mode]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", cameleon ? "#04140c" : COULEURS[mode]);
+  }, [mode, cameleon]);
 }
 
 function retenir(cle: string, valeur: string) {
@@ -61,17 +68,4 @@ export function basculerEffets() {
 export function choisirMode(mode: Mode) {
   document.documentElement.dataset.mode = mode;
   retenir(CLE, mode);
-}
-
-const lireMenu = () => document.documentElement.dataset.menu === "hologramme";
-
-/** Le menu du téléphone à l'essai : mur de néons, ou mur d'hologramme. À retirer quand Bertrand aura choisi. */
-export function useMenuHologramme(): boolean {
-  return useSyncExternalStore(suivre, lireMenu, () => false);
-}
-
-export function choisirMenu(hologramme: boolean) {
-  const menu = hologramme ? "hologramme" : "neons";
-  document.documentElement.dataset.menu = menu;
-  retenir(CLE_MENU, menu);
 }

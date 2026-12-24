@@ -1,0 +1,119 @@
+/*
+ * Le mode caméléon : un autre site. Mêmes pages, mêmes textes, mais tout passe en Amazonie :
+ * couleurs, lettres, forme des plaques et des boutons. Le fond est dans `src/scene/fond/foret.ts`.
+ * Les contrastes sont contrôlés dans `couleurs.test.ts`.
+ */
+html[data-cameleon],
+html[data-cameleon] .zone-nuit {
+  color-scheme: dark;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-nuit: #04140c;
+  --color-ombre: #0a2216;
+  --color-aube: #b4e33a;
+  --color-halo: #ffd45c;
+  --color-lune: #fff6dc;
+  --color-brume: #d8e2bf;
+  --bouton-ombre: 0 1px 2px rgb(0 0 0 / 0.6), 0 8px 20px -6px rgb(0 10 4 / 0.8);
+  --bouton-verre-fond: linear-gradient(rgb(200 255 150 / 0.2), rgb(200 255 150 / 0.06)), rgb(3 22 12 / 0.6);
+  --bouton-verre-ombre: inset 0 0 0 1px rgb(200 240 130 / 0.38), inset 0 1px 0 rgb(230 255 190 / 0.4), 0 8px 20px -6px rgb(0 10 4 / 0.8);
+  --verre-fond: linear-gradient(160deg, rgb(180 240 110 / 0.14), rgb(180 240 110 / 0.03) 40%), rgb(3 22 12 / 0.84);
+  --verre-ombre: inset 0 0 0 1px rgb(200 240 130 / 0.26), inset 0 1px 1px rgb(230 255 190 / 0.45), 0 6px 20px rgb(0 10 4 / 0.6);
+  --plaque-fond: linear-gradient(155deg, rgb(180 240 110 / 0.12), rgb(180 240 110 / 0.02) 45%, rgb(255 212 92 / 0.06)), rgb(3 22 12 / 0.62);
+  --plaque-ombre: inset 0 0 0 1px rgb(200 240 130 / 0.24), inset 0 1px 1px rgb(230 255 190 / 0.4), 0 1.5rem 3rem -1.5rem rgb(0 10 4 / 0.8);
+  --ilot-fond: linear-gradient(170deg, rgb(200 255 150 / 0.22), rgb(200 255 150 / 0.04) 45%, rgb(255 212 92 / 0.1)), rgb(3 22 12 / 0.6);
+  --ilot-ombre: inset 0 0 0 0.5px rgb(200 240 130 / 0.5), inset 0 1.5px 1px -0.5px rgb(230 255 190 / 0.8), inset 0 -10px 16px -12px rgb(180 227 58 / 0.6), 0 10px 28px -10px rgb(0 10 4 / 0.8);
+  color: var(--color-lune);
+}
+html[data-cameleon] {
+  ::selection {
+    background: #b4e33a;
+  }
+
+  /* Les lettres d'aventure pour tout ce qui s'annonce ou se touche. Les textes à lire gardent Archivo. */
+  :is(h1, h2, h3, summary, .bouton-plein, .bouton-verre, .ilot-liens, .neon-corps) {
+    font-family: var(--police-aventure), var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+  :is(h1, h2, h3) {
+    color: #fff3d0;
+    text-shadow: 0 2px 0 #04140c, 0 0 1.25rem rgb(0 20 10 / 0.7);
+  }
+
+  /* Des feuilles plutôt que des rectangles : deux coins pointus, deux coins ronds. */
+  .plaque {
+    border-radius: 2.75rem 0.5rem;
+  }
+  :is(.bouton-plein, .bouton-verre) {
+    border-radius: 1.375rem 0.25rem;
+    corner-shape: round;
+  }
+  .bouton-plein,
+  [data-contact="true"] .ilot-rappel {
+    background: linear-gradient(#d3f36b, #b4e33a 48%, #86c41c);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -2px 0 rgb(30 80 0 / 0.5), var(--bouton-ombre);
+  }
+  .fond {
+    background: radial-gradient(60% 40% at 60% 40%, #1d4a26, transparent), linear-gradient(#04140c, #0a2a18);
+  }
+  .horizon {
+    background: none;
+  }
+
+  /* Le menu du téléphone : les mêmes néons, verts comme l'animal. */
+  .mur {
+    background:
+      radial-gradient(90% 55% at 100% 42%, rgb(120 220 30 / 0.42), rgb(60 180 20 / 0.14) 55%, transparent 80%),
+      radial-gradient(60% 40% at 0 100%, rgb(255 190 40 / 0.2), transparent 75%),
+      #020a05;
+    &::before {
+      background: linear-gradient(90deg, #a8ec3c, #fbffe6 45% 60%, #a8ec3c);
+      box-shadow: 0 0 0.5rem #8fe04a, 0 0 1.75rem rgb(130 230 40 / 0.95), 0 0 5rem 0.5rem rgb(80 200 20 / 0.75);
+    }
+  }
+  .neon-corps li a:not([aria-current]) {
+    border-color: #dcffa8;
+    border-radius: 1.5rem 0.375rem;
+    background: linear-gradient(270deg, rgb(120 220 40 / 0.3), rgb(100 200 30 / 0.1));
+    box-shadow: 0 0 0.375rem #7fd420, 0 0 1.375rem rgb(100 210 20 / 0.55), inset 0 0 0.375rem #7fd420, inset 0 0 1.25rem rgb(100 210 20 / 0.36);
+    text-shadow: 0 0 1px #e6ffc0, 0 0 0.625rem #8fe04a, 0 0 1.75rem #4fae10;
+    svg {
+      color: #dcffa8;
+      filter: drop-shadow(0 0 5px #7fd420);
+    }
+  }
+  .neon-corps li a[aria-current] {
+    border-color: #ffeeb0;
+    border-radius: 1.5rem 0.375rem;
+    background: linear-gradient(270deg, rgb(255 200 50 / 0.32), rgb(255 190 40 / 0.1));
+    box-shadow: 0 0 0.375rem #ffc21f, 0 0 1.375rem rgb(255 190 30 / 0.55), inset 0 0 0.375rem #ffc21f, inset 0 0 1.25rem rgb(255 190 30 / 0.36);
+    text-shadow: 0 0 1px #fff0c0, 0 0 0.625rem #ffc21f, 0 0 1.75rem #c88a00;
+    svg {
+      color: #ffeeb0;
+      filter: drop-shadow(0 0 5px #ffc21f);
+    }
+  }
+  [aria-checked="true"] > .bascule:not(.bascule-ciel) {
+    background: #6fae14;
+  }
+  .ilot-marque[aria-pressed="true"] {
+    color: #a8ec3c;
+  }
+}
+@media (width >= 64rem) {
+  html[data-cameleon] .neon {
+    background: linear-gradient(160deg, rgb(140 230 50 / 0.16), transparent 60%), #06180d;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(200 240 130 / 0.35);
+  }
+}
+/* Tout le site mue en même temps : les textes reviennent quand les écailles se retirent. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cameleon] :is(main > :not(.arrivee), footer) {
+    animation: mue 900ms 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes mue {
+  from {
+    opacity: 0;
+  }
+}

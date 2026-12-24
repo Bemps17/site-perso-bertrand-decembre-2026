@@ -10,7 +10,7 @@ export async function Bertrand() {
   return (
     <section className="grid items-center gap-8 px-5 py-24 md:grid-cols-[2fr_3fr] md:gap-16 md:px-12 md:py-36">
       <Image
-        src="/media/bertrand/portrait.webp"
+        src="/media/bertrand/portrait-detoure.webp"
         alt={aPropos.portrait}
         width={1024}
         height={1536}

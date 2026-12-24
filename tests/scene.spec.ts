@@ -94,7 +94,7 @@ test("le ciel du fond bouge, et s'immobilise avec les effets allégés", async (
     const dessiner = WebGL2RenderingContext.prototype.drawArrays;
     const compte = Object.assign(window, { ciel: 0 });
     WebGL2RenderingContext.prototype.drawArrays = function (...a) {
-      if ((this.canvas as HTMLCanvasElement).closest(".cosmos")) compte.ciel++;
+      if ((this.canvas as HTMLCanvasElement).closest(".fond")) compte.ciel++;
       return dessiner.apply(this, a);
     };
   });
@@ -105,11 +105,11 @@ test("le ciel du fond bouge, et s'immobilise avec les effets allégés", async (
     return (await lire()) - avant;
   };
   await page.goto("/a-propos");
-  await expect(page.locator(".cosmos canvas[data-peint]")).toBeAttached();
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
   await expect.poll(dessins).toBeGreaterThan(0);
   await page.evaluate(() => localStorage.setItem("effets", "legers"));
   await page.reload();
-  await expect(page.locator(".cosmos canvas[data-peint]")).toBeAttached();
+  await expect(page.locator(".fond canvas[data-peint]")).toBeAttached();
   await expect.poll(dessins).toBe(0);
   expect(erreurs).toEqual([]);
 });

@@ -3,7 +3,8 @@
 @import "./navigation.css";
 @import "./arrivee.css";
 @import "./images.css";
-@import "./cosmos.css";
+@import "./fond.css";
+@import "./cameleon.css";
 
 /* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
 @utility voile {
@@ -54,15 +55,10 @@
     radial-gradient(60vmax 24vmax at 72% 100%, rgb(255 154 10 / 0.22), transparent) no-repeat;
 }
 
-/* Photos qui se fondent dans le noir de la page, sans cadre. En mode clair, elles gardent leur fond et leurs bords. */
+/* Le portrait est détouré : rien du décor ne passe à travers. Seuls le bas et l'épaule coupée s'effacent. */
 @utility fondu-portrait {
-  mix-blend-mode: lighten; /* le noir de la photo disparaît dans celui de la page */
-  mask-image: linear-gradient(black 72%, transparent);
-  html[data-mode="clair"] & {
-    mix-blend-mode: normal;
-    mask-image: none;
-    border-radius: 1.5rem;
-  }
+  mask-image: linear-gradient(black 74%, transparent), linear-gradient(to right, black 88%, transparent);
+  mask-composite: intersect;
 }
 @utility fondu-photo {
   mask-image: linear-gradient(transparent, black 22% 78%, transparent);
@@ -105,6 +101,21 @@
   object-fit: cover;
   @media (orientation: landscape) {
     height: max(100%, calc(var(--astre, 0px) / 0.75));
+  }
+}
+/* En bas de page, elle glisse pour que son astre tombe à la place réservée. Son haut se fond dans le ciel. */
+[data-scene][style*="--coucher"] {
+  background: #110d11;
+  html[data-mode="clair"] & {
+    background: linear-gradient(#a5cff5, #bfdff9);
+  }
+  [data-image] img {
+    --naturel: max(39.3lvh, var(--astre, 0px));
+    transform: translateY(calc(var(--coucher) - var(--naturel)));
+    mask-image: linear-gradient(transparent, black 22%);
+    @media (orientation: landscape) {
+      --naturel: max(75lvh, var(--astre, 0px));
+    }
   }
 }
 /* Elle suit le mode choisi. */

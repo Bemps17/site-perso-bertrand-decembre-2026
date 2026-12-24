@@ -96,9 +96,22 @@ html[data-cameleon] .arrivee {
     transform: skewX(-14deg) scaleY(0.7);
   }
 }
-/* La peau couvre tout l'écran : sous elle, le fond est sombre, même en mode clair. */
+/* Une fois posée, la peau défile avec la page et se fond dans la forêt : l'œil ne passe derrière aucun titre. */
+[data-mue] {
+  background: none;
+  > :not([data-peau]) {
+    visibility: hidden;
+  }
+}
 [data-peau="posee"] {
   background: #062314;
+  translate: 0 calc(var(--defile, 0px) * -1);
+  mask-image: linear-gradient(black calc(100% - min(45%, var(--defile, 0px))), transparent);
+}
+/* L'image fixe suit la page elle aussi. */
+[data-scene]:not([style*="--coucher"]) [data-image] img {
+  translate: 0 calc(var(--defile, 0px) * -1);
+  mask-image: linear-gradient(black calc(100% - min(45%, var(--defile, 0px))), transparent);
 }
 /* Sans WebGL : la forêt en dégradé. */
 .peau-simple {
