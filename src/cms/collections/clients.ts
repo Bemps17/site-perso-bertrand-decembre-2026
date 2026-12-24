@@ -1,6 +1,8 @@
 import type { CollectionConfig, Field } from "payload";
 import { ECHANGE, ETAPE, METIER, ORIGINE } from "../../content/admin/clients";
 import { connecte } from "../acces";
+import { ETIQUETTES, apresSuppression } from "../actualiser";
+import { retirerLogo } from "../../lib/avis/avis";
 
 const choix = (mots: Record<string, string>) => Object.entries(mots).map(([value, label]) => ({ value, label }));
 const texte = (name: string, label: string, maxLength: number): Field => ({ name, label, type: "text", maxLength });
@@ -16,11 +18,14 @@ export const clients: CollectionConfig = {
   access,
   admin: { hidden: true, useAsTitle: "nom" },
   hooks: {
+    // Son avis et son logo quittent le site avec sa fiche.
+    afterDelete: [apresSuppression(ETIQUETTES.avis)],
     beforeDelete: [
       async ({ id, req }) => {
         // Les devis partent avec la fiche. Une facture, elle, bloque tout : la base refuse de la supprimer.
         await req.payload.delete({ collection: "documents", where: { client: { equals: id } }, req });
         await req.payload.delete({ collection: "echanges", where: { client: { equals: id } }, req });
+        await retirerLogo(req.payload, Number(id));
       },
     ],
   },
