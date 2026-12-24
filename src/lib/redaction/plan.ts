@@ -46,7 +46,7 @@ function premieresPhrases(valeur: string, max: number): string {
 
 const sansMarques = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
 /** Retire les repères de recherche de l'IA (【2†L6】), les tirets longs et les espaces en trop. */
-const nettoyer = (t: string) => t.replace(/【[^】]*】/g, "").replace(/\s+—\s+/g, ", ").replace(/[ \t]+/g, " ").trim();
+const nettoyer = (t: string) => t.replace(/【[^】]*】/g, "").replace(/\u2011/g, "-").replace(/\s+—\s+/g, ", ").replace(/[ \t]+/g, " ").trim();
 
 function versBloc({ type, ...b }: z.infer<typeof bloc>): Bloc | null {
   const t = nettoyer(b.texte || b.text);
@@ -171,6 +171,27 @@ export function garderLiens(plan: Plan, permis: readonly string[]): Plan {
   const trier = (t: string) => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (tout, mots: string, adresse: string) => (permis.includes(adresse) ? tout : mots));
   const blocs = plan.blocs.map((b) => Object.fromEntries(Object.entries(b).map(([cle, v]) => [cle, Array.isArray(v) ? v.map(trier) : trier(v as string)])) as Bloc);
   return { ...plan, blocs };
+}
+
+const NOMBRE = /\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?(?:[ \u00a0\u202f]?%)?/g;
+const nombres = (t: string) => [...new Set(t.replace(/\[À VÉRIFIER[^\]]*\]/g, "").replace(/https?:\/\/\S+|\]\(\/[^)]*\)/g, "").match(NOMBRE) ?? [])];
+const valeur = (n: string) => n.replace(/[ \u00a0\u202f%]/g, "").replace(",", ".");
+
+/**
+ * L'IA peut inventer un chiffre malgré la consigne : celui qui n'est ni dans les notes ni dans la demande reçoit
+ * une marque « À VÉRIFIER », et l'article ne se publie pas tant qu'elle reste. Un chiffre seul (« 3 étapes ») passe.
+ */
+export function signalerChiffres(plan: Plan, appuis: string): Plan {
+  const connus = new Set(nombres(appuis).map(valeur));
+  const aVerifier = [...plan.aVerifier];
+  const marquer = (t: string) => {
+    const inconnus = nombres(t).filter((n) => !/^\d$/.test(n) && !connus.has(valeur(n)));
+    if (!inconnus.length) return t;
+    aVerifier.push(`${inconnus.join(", ")} : absent des sources trouvées`);
+    return `${t} [À VÉRIFIER : ${inconnus.join(", ")}]`;
+  };
+  const blocs = plan.blocs.map((b) => Object.fromEntries(Object.entries(b).map(([cle, v]) => [cle, Array.isArray(v) ? v.map(marquer) : marquer(v as string)])) as Bloc);
+  return { ...plan, blocs, aVerifier };
 }
 
 /** Les champs de la collection `articles`. Toujours un brouillon, jamais « relu ». */

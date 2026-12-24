@@ -122,7 +122,7 @@ Avant d'écrire, lire les premiers résultats de Google et noter en une phrase c
 
 Administration, « Blog », « Écrire avec l'IA, ou coller un texte » (`/admin/rediger`). Deux chemins, un même résultat : un **brouillon** à la mise en page du blog. Rien n'est publié tout seul, et « J'ai tout relu » reste à cocher par Bertrand.
 
-**Écrire avec l'IA.** Bertrand donne un sujet, ou demande des idées, puis la longueur et, s'il le veut, son avis et ses sources. Une première IA cherche sur Internet, une seconde écrit à partir de ce qu'elle a trouvé. Les adresses des sources viennent de la recherche, jamais de l'IA qui écrit. Ce qu'elle n'a pas pu vérifier est listé dans l'article, dans un encadré « À VÉRIFIER » : tant qu'il reste, l'article ne se publie pas.
+**Écrire avec l'IA.** Bertrand donne un sujet, ou demande des idées, puis la longueur et, s'il le veut, son avis et ses sources. Une première IA cherche sur Internet, une seconde écrit à partir de ce qu'elle a trouvé. Les adresses des sources viennent de la recherche, jamais de l'IA qui écrit. Un chiffre absent de la recherche reçoit une marque « [À VÉRIFIER : …] » : tant qu'il en reste une, l'article ne se publie pas. Cela ne remplace pas la relecture : le premier article, le 24 décembre 2026, citait un laboratoire de La Rochelle qu'aucune source ne mentionne.
 
 **Coller un texte** (`/admin/rediger/coller`). Texte simple, Markdown, JSON du modèle à copier, ou ancien plan « Lablog ». Tout devient titres, listes, encadrés, questions et sources.
 

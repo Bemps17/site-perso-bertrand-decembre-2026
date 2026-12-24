@@ -9,7 +9,7 @@ import { CLE, COLLER, PANNES, REDIGER } from "@/content/admin/rediger";
 import { CATEGORIES, type Categorie } from "@/content/articles";
 import { PAGES, SCHEMA_ARTICLE, SCHEMA_IDEES, TAILLES, consignes, idees, recherche, type Taille } from "@/lib/redaction/consignes";
 import { ErreurGroq, chercherSurLeWeb, garderCle, oublierCle, redigerJson } from "@/lib/redaction/groq";
-import { garderLiens, lirePlan, lireTexte, versArticle, type Plan } from "@/lib/redaction/plan";
+import { garderLiens, lirePlan, lireTexte, signalerChiffres, versArticle, type Plan } from "@/lib/redaction/plan";
 
 const rubrique = z.enum(Object.keys(CATEGORIES) as [Categorie, ...Categorie[]]);
 const court = (max: number) => z.string().check(z.trim(), z.maxLength(max));
@@ -98,7 +98,7 @@ export async function ecrireBrouillon(recue: DemandeRecue, notesRecues: string):
     // L'IA peut inventer une adresse : seules celles des notes de recherche passent.
     const sources = plan.sources.filter((s) => notes.includes(s.adresse));
     const propre = garderLiens({ ...plan, sources, categorie: undefined }, [...Object.keys(PAGES), ...sources.map((s) => s.adresse)]);
-    return await ranger(payload, propre, d.categorie, "assiste");
+    return await ranger(payload, signalerChiffres(propre, [notes, d.sujet, d.question, d.avis].join("\n")), d.categorie, "assiste");
   } catch (erreur) {
     return dire(erreur);
   }
