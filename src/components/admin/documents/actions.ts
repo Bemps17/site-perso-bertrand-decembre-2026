@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import * as z from "zod/mini";
 import { exigerConnexion } from "@/cms/session";
 import { EDITEUR } from "@/content/admin/documents";
 import { annulerParAvoir, commencer, enregistrer, facturer, finaliser, payer, refaire, repondre, supprimerBrouillon } from "@/lib/documents/documents";
+import { garderPdfs } from "@/lib/documents/copies";
 import { MOYENS, schemaContenu } from "@/lib/documents/regles";
 
 const numero = z.coerce.number().check(z.int(), z.positive(), z.maximum(2_147_483_647));
@@ -50,6 +52,7 @@ export async function jeterBrouillon(formulaire: FormData) {
 export async function finaliserDocument(formulaire: FormData) {
   const { payload, id } = await ouvrir(formulaire);
   await finaliser(payload, id);
+  after(() => garderPdfs(payload));
   rafraichir();
 }
 
@@ -83,6 +86,7 @@ export async function noterPaiement(formulaire: FormData) {
 export async function annulerFacture(formulaire: FormData) {
   const { payload, id } = await ouvrir(formulaire);
   const avoir = await annulerParAvoir(payload, id);
+  after(() => garderPdfs(payload));
   rafraichir();
   vers(avoir);
 }
