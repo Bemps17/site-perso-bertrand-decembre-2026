@@ -171,6 +171,7 @@
     width: 22px;
     height: 3px;
     translate: none;
+    rotate: var(--fin, 0deg);
     animation: points-croix 380ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
     &:first-child {
       --fin: 45deg;
@@ -191,9 +192,6 @@
     height: 5px;
     translate: 0 var(--y, 0);
     rotate: 0deg;
-  }
-  to {
-    rotate: var(--fin, 0deg);
   }
 }
 @media (width >= 64rem) {
@@ -578,6 +576,23 @@
     }
   }
 }
+/* Le blog : une enseigne comme les autres, bleue et un peu à l'écart. */
+.neon-corps li.neon-blog {
+  margin-top: 0.75rem;
+  a {
+    border-color: #bcd4ff;
+    background: linear-gradient(270deg, rgb(50 120 255 / 0.42), rgb(40 100 255 / 0.14));
+    box-shadow: 0 0 0.375rem #3f86ff, 0 0 1.375rem rgb(50 115 255 / 0.7), inset 0 0 0.375rem #3f86ff, inset 0 0 1.25rem rgb(50 115 255 / 0.5);
+    text-shadow: 0 0 1px #cfe0ff, 0 0 0.625rem #3f86ff, 0 0 1.75rem #1f5cff;
+    svg {
+      color: #cfe0ff;
+      filter: drop-shadow(0 0 5px #3f86ff);
+    }
+    &[aria-current] {
+      background: linear-gradient(270deg, rgb(70 135 255 / 0.75), rgb(50 110 255 / 0.4));
+    }
+  }
+}
 .neon-pied {
   position: relative;
   display: grid;
@@ -617,22 +632,6 @@
   }
 }
 
-/* Le blog : une page secondaire, moins éclairée que les enseignes. */
-.neon .reglages .lien-blog {
-  grid-column: 1 / -1;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 3rem;
-  padding-inline: 0.375rem;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
-  font-size: 1.0625rem;
-  font-stretch: normal;
-  &[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-}
-
 /* Sur ordinateur, les pages sont déjà dans la barre : les trois points ouvrent un petit panneau de réglages. */
 @media (width >= 64rem) {
   .neon {
@@ -656,9 +655,17 @@
   }
   .neon .mur,
   .neon::after,
-  .neon-corps nav,
+  .neon-corps li:not(.neon-blog),
   .neon-pied {
     display: none;
+  }
+  .neon-corps li.neon-blog {
+    margin: 0 0 0.75rem;
+    animation: none;
+    a {
+      min-height: 3.25rem;
+      font-size: 1.1875rem;
+    }
   }
   .neon .reglages {
     grid-template-columns: 1fr;
@@ -673,9 +680,6 @@
       justify-content: flex-start;
       gap: 0.875rem;
       min-height: 3rem;
-    }
-    .lien-blog {
-      justify-content: flex-start;
     }
   }
 }

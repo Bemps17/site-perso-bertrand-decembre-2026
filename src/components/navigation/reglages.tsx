@@ -1,12 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { InterrupteurMode } from "@/components/ui/interrupteur";
 import { navigation } from "@/content/site";
 import { basculerEffets, useEffetsLegers } from "@/lib/mode";
 
-/** Les réglages, dans les trois points, puis les pages secondaires (`children`). Le mode clair n'y est que sur téléphone : sur ordinateur, il est dans la barre. */
-export function Reglages({ children }: { children?: ReactNode }) {
+/** Les réglages, dans les trois points. Le mode clair n'y est que sur téléphone : sur ordinateur, il est dans la barre. */
+export function Reglages() {
   const legers = useEffetsLegers();
   return (
     <div role="group" aria-label={navigation.reglages} className="reglages">
@@ -19,7 +18,6 @@ export function Reglages({ children }: { children?: ReactNode }) {
         </span>
         {navigation.effetsLegers}
       </button>
-      {children}
     </div>
   );
 }
