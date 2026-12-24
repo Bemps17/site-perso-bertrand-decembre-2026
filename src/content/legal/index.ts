@@ -1,16 +1,13 @@
 /**
- * Pages légales. Les marqueurs `[À FOURNIR : …]` attendent Bertrand :
- * tant qu'il en reste un, ces pages ne partent pas en production.
- *
- * Ses coordonnées se saisissent dans Vercel, pas ici : le dépôt est public, et
- * une adresse retirée du code resterait dans son historique. Lues à la compilation.
+ * Pages légales. Les coordonnées de Bertrand se saisissent dans Vercel, pas ici :
+ * le dépôt est public, et une adresse retirée du code resterait dans son historique.
+ * Lues à la compilation. Tant qu'il en manque, la page le dit simplement : le site est
+ * une première version, cachée des moteurs de recherche. Elles sont exigées au lancement.
  */
-const editeur = {
-  statut: process.env.EDITEUR_STATUT || "[À FOURNIR : statut et SIRET]",
-  adresse: process.env.EDITEUR_ADRESSE || "17000 La Rochelle [À FOURNIR : numéro et rue]",
-  telephone: process.env.EDITEUR_TELEPHONE || "[À FOURNIR : téléphone]",
-  email: process.env.EDITEUR_EMAIL || "[À FOURNIR : e-mail de contact]",
-};
+const { EDITEUR_STATUT: statut, EDITEUR_ADRESSE: adresse, EDITEUR_TELEPHONE: telephone, EDITEUR_EMAIL: email } = process.env;
+
+/** Le bouton existe sur toutes les pages. */
+const JOINDRE = "touchez «\u00a0Être rappelé\u00a0» et laissez votre numéro";
 
 type Page = {
   titre: string;
@@ -26,10 +23,11 @@ export const mentionsLegales: Page = {
       titre: "Éditeur du site",
       textes: [
         "Bertrand Fouquet, designer et développeur web, directeur de la publication.",
-        editeur.statut,
-        `Adresse\u00a0: ${editeur.adresse}`,
-        `Téléphone\u00a0: ${editeur.telephone}`,
-        `E-mail\u00a0: ${editeur.email}`,
+        statut || "Ce site est une première version. Mon entreprise n’est pas encore immatriculée : son numéro SIRET s’affichera ici.",
+        `Adresse\u00a0: ${adresse || "17000 La Rochelle"}`,
+        ...(telephone ? [`Téléphone\u00a0: ${telephone}`] : []),
+        ...(email ? [`E-mail\u00a0: ${email}`] : []),
+        ...(telephone || email ? [] : [`Pour me joindre, ${JOINDRE}.`]),
       ],
     },
     {
@@ -116,7 +114,7 @@ export const confidentialite: Page = {
       titre: "Vos droits",
       textes: [
         "Vous pouvez demander à voir, corriger, récupérer ou effacer vos données, à en limiter l’usage, ou vous y opposer.",
-        `Écrivez-moi : ${editeur.email}. Je vous réponds sous un mois.`,
+        `${email ? `Écrivez-moi : ${email}` : `Pour cela, ${JOINDRE}`}. Je vous réponds sous un mois.`,
         "Si ma réponse ne vous convient pas, vous pouvez écrire à la CNIL, sur cnil.fr.",
       ],
     },
