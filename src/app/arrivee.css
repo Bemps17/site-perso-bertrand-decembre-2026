@@ -104,9 +104,18 @@ html[data-cameleon] .arrivee {
   }
 }
 [data-peau="posee"] {
-  background: #062314;
+  --fondu: min(70%, calc(var(--defile, 0px) * 1.6));
+  background: none;
   translate: 0 calc(var(--defile, 0px) * -1);
-  mask-image: linear-gradient(black calc(100% - min(45%, var(--defile, 0px))), transparent);
+  mask-image: linear-gradient(
+    black calc(100% - var(--fondu)),
+    rgb(0 0 0 / 0.93) calc(100% - var(--fondu) * 0.82),
+    rgb(0 0 0 / 0.74) calc(100% - var(--fondu) * 0.64),
+    rgb(0 0 0 / 0.45) calc(100% - var(--fondu) * 0.45),
+    rgb(0 0 0 / 0.2) calc(100% - var(--fondu) * 0.27),
+    rgb(0 0 0 / 0.05) calc(100% - var(--fondu) * 0.12),
+    transparent
+  );
 }
 /* L'image fixe suit la page elle aussi. */
 [data-scene]:not([style*="--coucher"]) [data-image] img {

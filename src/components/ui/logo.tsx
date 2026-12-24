@@ -14,7 +14,7 @@ export function Logo({ className }: Props) {
   );
 }
 
-/** La signature : le caméléon accroché à la barre du F. `Repas` anime les groupes « repas- ». */
+/** La signature : le caméléon accroché à la barre du F. `Repas` l'anime. */
 export function Signature({ className = "" }: Props) {
   const animal = "translate(75 -18.3) scale(.72)";
   return (
@@ -31,7 +31,7 @@ export function Signature({ className = "" }: Props) {
       <g className="repas-animal text-aube">
         <g transform={animal} fill="none" stroke="currentColor" strokeWidth="15" strokeLinecap="round">
           {DOIGTS_DERRIERE.map((d) => (
-            <path key={d} d={d} />
+            <path key={d} className="cam-derriere" d={d} />
           ))}
         </g>
       </g>
@@ -40,15 +40,13 @@ export function Signature({ className = "" }: Props) {
           <path transform="translate(0 220)" fill="currentColor" fillRule="evenodd" d={BF} />
         </g>
       </g>
-      <g className="repas-langue" fill="none" strokeLinecap="round">
-        <path pathLength="1" strokeWidth="13" d="M322 121C395 128 400 215 330 236" />
+      <g className="repas-langue">
+        <path fill="none" strokeWidth="10" strokeLinecap="round" />
+        <circle r="11" />
       </g>
       <g className="repas-animal text-aube">
         <g transform={animal}>
           <Animal perche />
-          <g className="repas-ventre">
-            <path transform="translate(186 172) scale(.2)" fill="currentColor" fillRule="evenodd" d={BF} />
-          </g>
         </g>
       </g>
     </svg>

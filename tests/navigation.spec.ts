@@ -158,10 +158,10 @@ test("les effets allégés remplacent le décor animé et se retiennent", async 
 test("au toucher, le caméléon du pied de page mange le logo, puis le rend", async ({ page }) => {
   await page.goto("/mentions-legales");
   const repas = page.getByRole("button", { name: pied.nourrir });
-  const ventre = repas.locator(".repas-ventre");
-  await expect(ventre).toBeHidden();
+  const lettres = repas.locator(".repas-logo");
+  await expect(lettres).toBeVisible();
   await repas.click();
-  await expect(ventre).toBeVisible();
-  await expect(repas).not.toHaveAttribute("data-mange", { timeout: 10_000 });
-  await expect(ventre).toBeHidden();
+  await expect(lettres).toBeHidden({ timeout: 10_000 });
+  await expect(repas).not.toHaveAttribute("data-mange", { timeout: 20_000 });
+  await expect(lettres).toBeVisible();
 });

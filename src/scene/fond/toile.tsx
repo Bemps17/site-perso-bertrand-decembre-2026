@@ -9,7 +9,6 @@ import { foret } from "./foret";
 
 /** Un fond lent n'a pas besoin de plus : le téléphone garde ses forces pour le défilement. */
 const INTERVALLE = 1000 / 30;
-const DUREE_EVEIL = 1.8;
 
 /** L'opacité de la scène de l'accueil, posée devant : à 1, elle cache tout. */
 const devant = () => Number(document.querySelector<HTMLElement>("[data-scene]")?.style.opacity ?? 0);
@@ -24,14 +23,14 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
     const dessin = creerDessin(t, cameleon ? foret : cosmos);
     if (!dessin) return;
     const { gl, place, tracer } = dessin;
-    let image = 0, avant = 0, temps = 7, descente = scrollY / innerHeight, eveil = immobile ? 1 : 0;
+    let image = 0, avant = 0, temps = 7, descente = scrollY / innerHeight;
     let lent = 0, pas = INTERVALLE, finesse = Math.min(devicePixelRatio, 1.5);
     let pret = false, parti = false, fige = immobile;
     const debout = matchMedia("(orientation: portrait)").matches;
 
     async function charger() {
       const images = cameleon
-        ? { uForet: `foret/${debout ? "portrait" : "paysage"}`, uFeuilles: "foret/feuilles" }
+        ? { uForet: `foret/${debout ? "portrait" : "paysage"}`, uFeuilles: "foret/feuilles", uFaune: "foret/faune" }
         : mode === "clair"
           ? { uLune: "cosmos/lune", uSaturne: "cosmos/saturne", uJupiter: "cosmos/jupiter" }
           : { uNebuleuse: "cosmos/nebuleuse", uGalaxie: "cosmos/galaxie", uSaturne: "cosmos/saturne", uJupiter: "cosmos/jupiter" };
@@ -52,8 +51,6 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
       gl.uniform1f(place("uClair"), mode === "clair" ? 1 : 0);
       if (cameleon) {
         gl.uniform1f(place("uPage"), reste > 0 ? Math.min(1, (descente * innerHeight) / reste) : 0);
-        gl.uniform1f(place("uEveil"), eveil);
-        gl.uniform1f(place("uEcaille"), Math.min(0.036, 26 / t.clientHeight));
       } else {
         gl.uniform1f(place("uPlace"), placeDesAstres());
       }
@@ -64,10 +61,7 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
       image = requestAnimationFrame(tour);
       const ecoule = maintenant - avant;
       if (ecoule < pas - 4) return;
-      if (devant() === 1 && t.dataset.peint === "") {
-        eveil = 1;
-        return;
-      }
+      if (devant() === 1 && t.dataset.peint === "") return;
       // Un appareil qui peine reçoit moins de détails, puis moins d'images, puis un fond immobile : la page passe d'abord.
       if (avant && ecoule > pas + 30) lent += Math.min(5, ecoule / 60);
       else lent = Math.max(0, lent - 0.25);
@@ -79,14 +73,12 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
         } else if (pas === INTERVALLE) pas = 100;
         else {
           fige = true;
-          eveil = 1;
           cancelAnimationFrame(image);
         }
       }
       const delta = Math.min(ecoule / 1000, 0.1);
       avant = maintenant;
       temps += delta;
-      eveil = Math.min(1, eveil + delta / DUREE_EVEIL);
       descente = amortir(descente, scrollY / innerHeight, 9, delta);
       peindre();
     }

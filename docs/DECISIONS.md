@@ -76,6 +76,9 @@
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
 | 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |
 | 24/12/2026 | Blog : pas de lien tant que la page est vide | fil « blog et SEO » |
+| 24/12/2026 | Les écailles restent sur l'arrivée et s'effacent en douceur vers la forêt. Elles quittent le fond des pages, où elles ralentissaient sans rien apporter | Bertrand |
+| 24/12/2026 | De vrais animaux dans la forêt : aras, toucan, boa, araignée, papillon. Photos d'iNaturalist (CC BY 4.0 ou domaine public), créditées dans les mentions légales. La forêt elle-même reste faite maison | Bertrand, choix des photos par Claude |
+| 24/12/2026 | Animation du pied de page refaite : le logo ne se voit plus à travers le corps, le ventre grossit, le caméléon retombe pattes ouvertes | Bertrand |
 | 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
 | 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |

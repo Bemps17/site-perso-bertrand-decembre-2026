@@ -35,6 +35,7 @@ export const mentionsLegales: Page = {
       textes: [
         "Le fond spatial utilise de vraies photos. Je les ai recadrées, assombries, détourées et animées. Leurs auteurs ne soutiennent ni ce site ni mes services.",
         "Les photos de Hubble et de James Webb sont sous licence Creative Commons Attribution 4.0 International. La carte de la Lune est publiée par la NASA.",
+        "Les animaux de la forêt sont aussi de vraies photos, prises sur iNaturalist, puis détourées, assombries et animées. Elles sont sous la même licence, sauf le morpho, qui est dans le domaine public.",
       ],
       liens: [
         { href: "https://esawebb.org/images/weic2205a/", texte: "Nébuleuse de la Carène", credit: "NASA, ESA, CSA, and STScI" },
@@ -42,6 +43,11 @@ export const mentionsLegales: Page = {
         { href: "https://esahubble.org/images/heic1917a/", texte: "Saturne", credit: "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley)" },
         { href: "https://esahubble.org/images/heic1914b/", texte: "Jupiter", credit: "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley)" },
         { href: "https://svs.gsfc.nasa.gov/4720", texte: "Lune", credit: "NASA’s Scientific Visualization Studio, CGI Moon Kit" },
+        { href: "https://www.inaturalist.org/observations/405491028", texte: "Aras rouges", credit: "© Diogo Luiz" },
+        { href: "https://www.inaturalist.org/observations/268607480", texte: "Toucan toco", credit: "© Gabriel Jovêncio Ribeiro" },
+        { href: "https://www.inaturalist.org/observations/402021743", texte: "Boa émeraude", credit: "© Guillaume Delaitre" },
+        { href: "https://www.inaturalist.org/observations/189390391", texte: "Néphile dorée", credit: "© Lucas Schrader" },
+        { href: "https://www.inaturalist.org/observations/332409604", texte: "Morpho", credit: "domaine public (CC0)" },
         { href: "https://creativecommons.org/licenses/by/4.0/deed.fr", texte: "Licence", credit: "Creative Commons Attribution 4.0 International" },
       ],
     },
