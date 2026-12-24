@@ -42,7 +42,7 @@ html[data-mode="clair"]:not([data-cameleon]) .cachette-ciel {
   }
   /* De temps en temps, l'œil s'entrouvre : le seul indice. */
   .cachette:not([data-vu]) circle:is(.cam-globe, .cam-iris, .cam-pupille) {
-    animation: cachette-indice 9s 1.5s ease-in-out infinite;
+    animation: cachette-indice 6s 0.5s ease-in-out infinite;
   }
   .cachette[data-vu] {
     path {
@@ -92,11 +92,11 @@ html[data-mode="clair"]:not([data-cameleon]) .cachette-ciel {
   }
 }
 @keyframes cachette-indice {
-  6%,
-  15% {
-    opacity: 0.75;
+  8%,
+  48% {
+    opacity: 1;
   }
-  21%,
+  58%,
   100% {
     opacity: 0;
   }
