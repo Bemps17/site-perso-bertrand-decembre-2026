@@ -59,8 +59,13 @@
 
 /* Le portrait est détouré : rien du décor ne passe à travers. Seuls le bas et l'épaule coupée s'effacent. */
 @utility fondu-portrait {
-  mask-image: linear-gradient(black 74%, transparent), linear-gradient(to right, transparent, black 14% 86%, transparent);
+  mask-image: linear-gradient(black 74%, transparent), linear-gradient(to right, transparent, black 5% 91%, transparent);
   mask-composite: intersect;
+}
+@utility halo {
+  html[data-cameleon] & {
+    filter: hue-rotate(-105deg);
+  }
 }
 @utility fondu-photo {
   mask-image: linear-gradient(transparent, black 22% 78%, transparent);
