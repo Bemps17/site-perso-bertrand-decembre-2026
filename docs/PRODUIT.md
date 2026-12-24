@@ -21,6 +21,7 @@ Les outils internes sont l'argument le plus rare de Bertrand : il en a déjà co
 - Refonte de site
 - Application installable (PWA)
 - Outils internes : pointeuse, budget, mini-CRM, portail client
+- Identité visuelle : logo, charte graphique, enseigne, imprimés, échanges avec l'imprimeur
 - Automatisations et IA, formation, maintenance à la demande
 
 ### Tarifs
