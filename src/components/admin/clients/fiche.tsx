@@ -121,8 +121,8 @@ function DocumentsDuClient({ client, documents }: { client: number; documents: D
   );
 }
 
-export function FicheClient({ client: c, echanges, documents }: { client: Client; echanges: Echange[]; documents: Document[] }) {
-  const facture = documents.some((d) => d.sorte !== "devis" && d.numero);
+export function FicheClient({ client: c, echanges, documents, espace }: { client: Client; echanges: Echange[]; documents: Document[]; espace: ReactNode }) {
+  const facture = documents.some((d) => d.signe || (d.sorte !== "devis" && d.numero));
   const cible = <input type="hidden" name="id" value={c.id} />;
   const lignes: [string, ReactNode][] = [
     [FICHE.champs.interlocuteur, c.interlocuteur],
@@ -205,6 +205,8 @@ export function FicheClient({ client: c, echanges, documents }: { client: Client
           )}
 
           <DocumentsDuClient client={c.id} documents={documents} />
+
+          {espace}
 
           <Section id="noter" titre={FICHE.noter}>
             {/* La clé vide le formulaire une fois l'échange noté. */}

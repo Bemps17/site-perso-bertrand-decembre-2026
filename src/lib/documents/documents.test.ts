@@ -77,6 +77,7 @@ describe("dates et numéros", () => {
 describe("facturer un devis", async () => {
   const { resteAFacturer, soldeQuiBloque } = await import("./documents");
   const doc = (plus: Partial<Document>): Document => ({
+    signe: false,
     id: 1, client: 1, nomClient: "", sorte: "devis", part: "tout", etat: "accepte", numero: "D-2026-001", source: null, contenu, fige: null, net: 126_750, emisLe: null, limiteLe: null, payeLe: null, moyen: null, ...plus,
   });
   const acompte = doc({ id: 2, sorte: "facture", part: "acompte", etat: "paye", numero: "F-2026-001", source: 1, net: 38_025 });

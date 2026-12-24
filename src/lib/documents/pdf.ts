@@ -2,7 +2,7 @@ import "server-only";
 import PDFDocument from "pdfkit";
 import { BF } from "@/components/ui/logo";
 import { PDF, SORTE, PART } from "@/content/admin/documents";
-import { jour } from "@/lib/contact/affichage";
+import { jour, quand } from "@/lib/contact/affichage";
 import type { Complet } from "./documents";
 import { euros, ibanLisible, mentions, montantLigne, siretLisible, totaux, type Fige } from "./regles";
 
@@ -20,7 +20,7 @@ const quantite = (n: number) => new Intl.NumberFormat("fr-FR", { maximumFraction
 const leJour = (iso: string) => jour(new Date(`${iso}T12:00:00Z`));
 
 /** Le document tel que le client le reçoit. Un brouillon porte la mention BROUILLON sur chaque page. */
-export async function dessiner({ document: d, client, reglages }: Complet): Promise<Buffer> {
+export async function dessiner({ document: d, client, reglages, signature }: Omit<Complet, "lies" | "bloque">): Promise<Buffer> {
   const { contenu } = d;
   const fige: Fige = d.fige ?? { emetteur: reglages.emetteur, destinataire: client, mentions: mentions(d.sorte, reglages.emetteur), reference: null };
   const { emetteur: moi, destinataire: lui } = fige;
@@ -165,8 +165,14 @@ export async function dessiner({ document: d, client, reglages }: Complet): Prom
   if (d.sorte === "devis") {
     y = place(y + 10, 95);
     style(9.5, GRIS);
-    ecrire(PDF.signature, droite, y, LARGEUR / 2);
+    ecrire(signature ? PDF.signeEnLigne : PDF.signature, droite, y, LARGEUR / 2);
     pdf.roundedRect(droite, y + 16, LARGEUR / 2, 70, 5).lineWidth(0.7).strokeColor(TRAIT).stroke();
+    if (signature) {
+      style(13, NOIR, true);
+      pdf.text(propre(signature.nom), droite + 12, y + 30, { width: LARGEUR / 2 - 24, height: 18, ellipsis: true });
+      style(9.5, GRIS);
+      ecrire(quand(signature.signeLe, new Date(0)), droite + 12, y + 50, LARGEUR / 2 - 24);
+    }
   }
 
   const { count } = pdf.bufferedPageRange();
@@ -184,4 +190,11 @@ export async function dessiner({ document: d, client, reglages }: Complet): Prom
   }
   pdf.end();
   return fini;
+}
+
+export function reponsePdf(titre: string, pdf: Buffer): Response {
+  const nom = titre.normalize("NFD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
+  return new Response(new Uint8Array(pdf), {
+    headers: { "Content-Type": "application/pdf", "Content-Disposition": `inline; filename="${nom}.pdf"`, "Cache-Control": "private, no-store" },
+  });
 }

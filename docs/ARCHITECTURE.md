@@ -18,6 +18,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
 | CMS | Payload, avec `@payloadcms/{next,ui,db-postgres,storage-s3,richtext-lexical,translations}` à la même version, `graphql` (exigé, interface GraphQL coupée) et `sharp` | 3.97 |
+| Fichiers des clients | `@aws-sdk/{client-s3,s3-request-presigner}`, seulement par `src/lib/espace/depot.ts`, sur le serveur | 3.1197 |
 | Images envoyées | Neon Object Storage, compartiment `images`, lecture publique | |
 | Mesure | posthog-js, version réduite, chargée après la page | 1.467 |
 | Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
@@ -90,6 +91,17 @@ Changer la structure :
 - **Un document finalisé ne change plus** : la base le refuse elle-même (déclencheur `cms.garder_documents`). Son contenu, l'émetteur, le client et les mentions y sont recopiés. Le PDF est redessiné à chaque ouverture à partir de cette copie.
 - **Numéros sans trou** : `cms.compteurs` avance dans la même transaction que l'émission.
 - **Écriture** : l'API de Payload est fermée pour ces documents ; tout passe par `documents.ts`.
+
+## Espace client
+
+Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`. Code : `src/lib/espace` ; les composants de `src/components/espace` servent aux deux ; textes dans `src/content/espace.ts`.
+
+- **Deux connexions séparées** : un client n'est pas un compte Payload. Son cookie ne vaut que sous `/espace`, et l'API de Payload lui est fermée.
+- **Entrée** : un lien à usage unique, valable sept jours, affiché une fois à Bertrand. La base ne garde que des empreintes : lien, session (30 jours) et mot de passe (scrypt). Mot de passe oublié : un nouveau lien. Cinq essais par compte et vingt par connexion internet, par quart d'heure.
+- **Cloisonnement** : le numéro du client vient toujours de sa session (`exigerClient`), jamais de l'adresse ni du formulaire. Chaque requête le porte. `tests/espace.spec.ts` le vérifie : à compléter avec toute nouvelle donnée.
+- **Données** : messages, fichiers et signatures dans le schéma `cms`, donc dans la sauvegarde du Drive. Accès et sessions dans le schéma `espace`, volontairement hors sauvegarde : après une restauration, il faut réinviter.
+- **Fichiers** : compartiment Neon privé `clients`. Le navigateur envoie et reçoit sans passer par le site, avec des adresses signées de cinq minutes. Leur contenu n'est **pas** dans la sauvegarde du Drive. En local et dans la CI : `medias/clients`. `src/cms/verifier-depot.ts` essaie le tout pendant l'installation.
+- **Mesure** : PostHog ignore `/espace`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
 ## Sauvegarde

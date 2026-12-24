@@ -16,10 +16,12 @@
     "budget": "node scripts/budget.mjs",
     "e2e": "playwright test",
     "vercel-build": "if [ \"$CMS_MIGRATION\" = oui ]; then pnpm cms:installer; fi && next build",
-    "cms:installer": "pnpm payload migrate && pnpm payload run src/cms/importer.ts",
+    "cms:installer": "pnpm payload migrate && pnpm payload run src/cms/importer.ts && pnpm payload run src/cms/verifier-depot.ts",
     "payload": "PAYLOAD_CONFIG_PATH=src/cms/payload.config.ts payload"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1197.0",
+    "@aws-sdk/s3-request-presigner": "3.1197.0",
     "@payloadcms/db-postgres": "3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",

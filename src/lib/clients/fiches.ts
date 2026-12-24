@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgresAdapter } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
+import { effacer } from "@/lib/espace/depot";
 import { aMidi, echeanceDans, etapeApres, jourDe, pourLaBase, type Fiche } from "./regles";
 import type { Contact, Etape, Metier, Origine, SorteEchange } from "./valeurs";
 
@@ -32,7 +33,8 @@ export type Echange = { id: number; sorte: SorteEchange; texte: string | null; l
 const base = (payload: Payload) => (payload.db as unknown as PostgresAdapter).pool;
 
 /** Même promesse que pour les demandes : un an après le dernier échange. Un client gagné ou facturé, ou une personne à ne plus contacter, se garde. */
-const SANS_FACTURE = "not exists (select 1 from cms.documents d where d.client_id = c.id and d.sorte <> 'devis' and d.numero is not null)";
+const SANS_FACTURE = `not exists (select 1 from cms.documents d where d.client_id = c.id
+  and ((d.sorte <> 'devis' and d.numero is not null) or exists (select 1 from cms.signatures s where s.document_id = d.id)))`;
 const A_EFFACER = `(c.etape <> 'gagne' and ${SANS_FACTURE} and c.ne_plus_contacter is null and c.dernier_echange < now() - interval '11 months')`;
 const A_FAIRE = "(c.ne_plus_contacter is null and c.action_le < ((now() at time zone 'Europe/Paris')::date + 1) at time zone 'Europe/Paris')";
 const COLONNES = `c.id, c.nom, c.interlocuteur, c.telephone, c.email, c.site, c.adresse, c.code_postal as "codePostal", c.ville, c.siret, c.metier, c.notes,
@@ -175,10 +177,14 @@ export async function opposer(payload: Payload, id: number, oui: boolean): Promi
   await inscrire(payload, id, "opposition", oui ? null : "Levé");
 }
 
-/** Une facture se garde dix ans, avec le nom de son client : sa fiche aussi. */
+/** Une facture se garde dix ans, un devis signé sert de preuve : la fiche de leur client reste avec eux. */
 export async function supprimerClient(payload: Payload, id: number): Promise<void> {
   const { rows } = await base(payload).query(`select 1 from cms.clients c where c.id = $1 and ${SANS_FACTURE}`, [id]);
-  if (rows.length > 0) await payload.delete({ collection: "clients", id });
+  if (rows.length === 0) return;
+  // Ses fichiers sont rangés hors de la base : il faut noter leurs clés avant qu'elle les oublie.
+  const { rows: fichiers } = await base(payload).query<{ cle: string }>("select cle from cms.fichiers where client_id = $1", [id]);
+  await payload.delete({ collection: "clients", id });
+  await effacer(fichiers.map((f) => f.cle));
 }
 
 /** Les fiches déjà créées, pour les demandes affichées : « devis-12 » → numéro de fiche. */

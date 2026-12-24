@@ -35,6 +35,7 @@ export const pied = {
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },
     { href: "/realisations", texte: "Mes réalisations" },
     { href: "/a-propos", texte: "Qui je suis" },
+    { href: "/espace", texte: "Espace client" },
     { href: "/mentions-legales", texte: "Mentions légales" },
     { href: "/confidentialite", texte: "Confidentialité" },
   ],

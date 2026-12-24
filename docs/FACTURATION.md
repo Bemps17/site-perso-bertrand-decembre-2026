@@ -17,6 +17,12 @@ Vérifiées le 24 décembre 2026. L'outil vaut pour une entreprise individuelle 
 
 L'obligation d'un logiciel de caisse certifié ne concerne pas une entreprise en franchise de TVA ([impots.gouv.fr](https://www.impots.gouv.fr/professionnel/questions/quel-est-le-champ-dapplication-de-lobligation-de-detenir-un-logiciel-de)).
 
+## Signature en ligne du devis
+
+Le client signe depuis son espace. C'est une **signature électronique simple** : valable, car elle ne peut pas être refusée au seul motif qu'elle est électronique (règlement eIDAS, article 25), mais **sans présomption de fiabilité** : en cas de litige, Bertrand doit prouver l'accord. L'[ANSSI](https://cyber.gouv.fr/sites/default/files/document/anssi-eidas-guide-niveau-signature.pdf) la réserve aux cas à faible risque de litige. Pour un gros contrat, passer par un prestataire de signature.
+
+La base garde donc, sans modification ni suppression possible (déclencheur `cms.garder_signatures`) : le PDF exact montré au client et son empreinte, le nom tapé, la phrase acceptée, la date, le compte et sa date d'ouverture, l'adresse IP et l'appareil. Un devis signé ne revient pas en arrière : il faut une nouvelle version. Un acompte versé renforce la preuve ([éléments à garder](https://www.rappli.fr/blog/signature-electronique-devis-validite-preuve.html)).
+
 ## Facture électronique
 
 - **Recevoir** : depuis le 1er septembre 2026, une entreprise doit pouvoir recevoir des factures électroniques par une plateforme agréée, franchise de TVA comprise. À faire dès l'immatriculation, hors de ce site.

@@ -7,7 +7,9 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../design-system.css";
+@import "../espace.css";
 @source "../../components/admin";
+@source "../../components/espace";
 @source "../../components/ui/logo.tsx";
 
 /* ---------- Couleurs et texte ---------- */

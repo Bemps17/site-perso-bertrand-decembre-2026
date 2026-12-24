@@ -93,8 +93,9 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 |---|---|---|---|---|
 | 7.1 ✓ | Espace « Clients » : fiches, étapes, historique, relances, fiche créée depuis une demande, annuaire des entreprises, import et export | conversation principale, Opus | 4.6 ✓ | une demande se suit du premier appel au contrat, au pouce ; un visiteur n'accède à rien |
 | 7.2 ✓ | Devis préparés en cochant des cases, puis transformés en facture | conversation principale, Opus | 7.1 | règles françaises de facturation vérifiées à la source ; un document émis ne change plus. Pour finaliser un document : [À FOURNIR : SIRET et adresse] |
-| 7.5 (à relire) | Formulaire de devis plus détaillé ; ses réponses cochent d'avance le devis de Bertrand | conversation principale, Opus | 7.2 | tout ce qui est ajouté est facultatif ; le visiteur ne voit aucun devis ni prix |
-| 7.3 | Espace client sur invitation : messages, fichiers privés, devis accepté en ligne | à choisir | 7.2, e-mails | un client ne voit que ce qui le concerne |
+| 7.5 ✓ | Formulaire de devis plus détaillé ; ses réponses cochent d'avance le devis de Bertrand | conversation principale, Opus | 7.2 | tout ce qui est ajouté est facultatif ; le visiteur ne voit aucun devis ni prix |
+| 7.3 (à relire) | Espace client sur invitation : messages, fichiers privés, devis signé en ligne, RIB à copier. Les alertes par e-mail viendront avec la phase 5 | conversation principale, Opus | 7.2 | un client ne voit que ce qui le concerne |
+| 7.6 | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
 | 7.4 | Tableau de bord des visites, campagnes d'e-mails, assistant IA | à choisir | site en ligne, e-mails, clé d'IA | à préciser avec Bertrand |
 
 ## Ensuite
