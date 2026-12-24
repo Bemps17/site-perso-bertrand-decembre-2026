@@ -8,6 +8,8 @@ export type Demande = {
   cree_le: Date;
   traite_le: Date | null;
   telephone: string | null;
+  /** Un an après le dernier échange connu : la date promise sur la page Confidentialité. */
+  effacer_avant: Date;
 } & (
   | { sorte: "rappel"; creneau: Creneau | null }
   | { sorte: "devis"; nom: string; email: string | null; besoin: string; type_projet: TypeProjet; echeance: Echeance | null }
@@ -15,6 +17,14 @@ export type Demande = {
 
 const TABLES = { rappel: "public.rappels", devis: "public.devis" } as const;
 export type Sorte = keyof typeof TABLES;
+
+/**
+ * Dernier échange connu du site : l'envoi de la demande, ou le dernier « C'est fait ».
+ * Le rappel commence un mois avant la date promise, pour laisser le temps de le voir.
+ */
+const ECHANGE = "greatest(cree_le, traite_le)";
+const LIMITE = `${ECHANGE} + interval '1 year' as effacer_avant`;
+const BIENTOT = `${ECHANGE} < now() - interval '11 months'`;
 
 /** Les demandes vivent hors de Payload : le formulaire marche même si l'administration est en panne. */
 const base = (payload: Payload) => (payload.db as unknown as PostgresAdapter).pool;
@@ -27,20 +37,33 @@ export async function compterATraiter(payload: Payload): Promise<number> {
   return rows[0]?.total ?? 0;
 }
 
-/** À traiter : la plus ancienne d'abord, c'est elle qui attend. Traitées : la plus récente d'abord. */
-export async function listerDemandes(payload: Payload, traitees: boolean, limite = 100): Promise<Demande[]> {
-  const filtre = traitees ? "traite_le is not null order by traite_le desc" : "traite_le is null order by cree_le";
+export const ETATS = ["a-traiter", "traitees", "a-effacer"] as const;
+export type Etat = (typeof ETATS)[number];
+
+/** À traiter et à effacer : la plus ancienne d'abord, c'est elle qui presse. Traitées : la plus récente d'abord. */
+const FILTRES: Record<Etat, string> = {
+  "a-traiter": "traite_le is null order by cree_le",
+  traitees: "traite_le is not null order by traite_le desc",
+  "a-effacer": `${BIENTOT} order by ${ECHANGE}`,
+};
+
+export async function listerDemandes(payload: Payload, etat: Etat, limite = 100): Promise<Demande[]> {
+  const filtre = FILTRES[etat];
   const [rappels, devis] = await Promise.all([
-    base(payload).query(`select 'rappel' as sorte, id, cree_le, traite_le, telephone, creneau from ${TABLES.rappel} where ${filtre} limit $1`, [limite]),
+    base(payload).query(`select 'rappel' as sorte, id, cree_le, traite_le, telephone, creneau, ${LIMITE} from ${TABLES.rappel} where ${filtre} limit $1`, [limite]),
     base(payload).query(
-      `select 'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance
+      `select 'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance, ${LIMITE}
        from ${TABLES.devis} where ${filtre} limit $1`,
       [limite],
     ),
   ]);
   const toutes = [...rappels.rows, ...devis.rows] as Demande[];
   return toutes
-    .sort((a, b) => (traitees ? b.traite_le!.getTime() - a.traite_le!.getTime() : a.cree_le.getTime() - b.cree_le.getTime()))
+    .sort((a, b) => {
+      if (etat === "traitees") return b.traite_le!.getTime() - a.traite_le!.getTime();
+      if (etat === "a-effacer") return a.effacer_avant.getTime() - b.effacer_avant.getTime();
+      return a.cree_le.getTime() - b.cree_le.getTime();
+    })
     .slice(0, limite);
 }
 
@@ -48,6 +71,7 @@ export async function noterTraitee(payload: Payload, sorte: Sorte, id: string, t
   await base(payload).query(`update ${TABLES[sorte]} set traite_le = ${traitee ? "now()" : "null"} where id = $1`, [id]);
 }
 
+/** Une demande encore à traiter ne s'efface pas par erreur, sauf si elle arrive au bout de l'année. */
 export async function supprimerDemande(payload: Payload, sorte: Sorte, id: string): Promise<void> {
-  await base(payload).query(`delete from ${TABLES[sorte]} where id = $1 and traite_le is not null`, [id]);
+  await base(payload).query(`delete from ${TABLES[sorte]} where id = $1 and (traite_le is not null or ${BIENTOT})`, [id]);
 }

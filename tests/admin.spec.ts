@@ -156,6 +156,27 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(demande).toHaveCount(0);
   expect((await base.query("select traite_le from rappels where id = $1", [rows[0].id])).rows[0].traite_le).not.toBeNull();
 
+  // Une demande de presque un an se rappelle toute seule ; une plus récente non, et l'effacer demande un geste.
+  const vieille = async (telephone: string, age: string, traitee: string | null) =>
+    (await base.query("insert into rappels (telephone, emplacement, empreinte, cree_le, traite_le) values ($1, 'hero', 'essai', now() - $2::interval, now() - $3::interval) returning id", [telephone, age, traitee])).rows[0].id as string;
+  const aEffacer = await vieille("+33611111111", "3 years", "340 days");
+  const jamaisTraitee = await vieille("+33622222222", "340 days", null);
+  const recente = await vieille("+33633333333", "3 years", "300 days");
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "2 demandes à effacer" }).tap();
+  await expect(page).toHaveURL(/etat=a-effacer/);
+  const fiche = (id: string) => page.locator("li", { has: page.locator(`input[name="id"][value="${id}"]`) });
+  await expect(fiche(recente)).toHaveCount(0);
+  await expect(fiche(aEffacer)).toContainText("À effacer avant le");
+  if (process.env.CAPTURE) await page.screenshot({ path: process.env.CAPTURE });
+  await fiche(aEffacer).getByRole("button", { name: "Garder un an de plus" }).tap();
+  await expect(fiche(aEffacer)).toHaveCount(0);
+  await fiche(jamaisTraitee).getByText("Supprimer", { exact: true }).tap();
+  await fiche(jamaisTraitee).getByRole("button", { name: "Oui, supprimer" }).tap();
+  await expect(page.getByText("Rien à effacer.")).toBeVisible();
+  const reste = await base.query("select id from rappels where id = any($1) order by id", [[aEffacer, jamaisTraitee, recente]]);
+  expect(reste.rows.map((r) => r.id)).toEqual([aEffacer, recente]);
+
   for (const adresse of ["/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
     await page.goto(adresse);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), adresse).toBeLessThanOrEqual(0);
