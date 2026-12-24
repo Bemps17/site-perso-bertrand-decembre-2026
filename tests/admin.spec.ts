@@ -12,15 +12,15 @@ const base = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, allo
 const compte = { nom: "Essai", email: "essai@exemple.fr", password: "cabane-rouge-sur-la-digue" };
 
 test("un visiteur n'accède à rien", async ({ page, request }) => {
-  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges"])
+  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/documents", "/admin/documents/1", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
-  expect((await request.get("/exporter-clients")).status()).toBe(401);
+  for (const adresse of ["/exporter-clients", "/exporter-recettes", "/document-pdf/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
   expect((await request.get("/apercu?page=//exemple.fr")).status()).toBe(400);
 });
 
@@ -200,6 +200,68 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(page.getByText("Le relancer", { exact: true })).toBeVisible();
   if (process.env.CAPTURE_FICHE) await page.screenshot({ path: process.env.CAPTURE_FICHE, fullPage: true });
 
+  // Un devis se fait en cochant, puis devient une facture d'acompte et une facture de solde.
+  await base.query("update cms.clients set adresse = '2 quai Modèle', code_postal = '17000', ville = 'La Rochelle' where email = 'camille@exemple.fr'");
+  await page.getByRole("button", { name: "Nouveau devis" }).tap();
+  await expect(page).toHaveURL(/\/admin\/documents\/\d+\/modifier$/);
+  await page.getByLabel("Titre", { exact: true }).fill("Site du gîte");
+  await page.getByRole("checkbox", { name: /Site de 4 pages/ }).check();
+  await page.getByRole("checkbox", { name: /^Blog/ }).check();
+  await page.getByRole("checkbox", { name: /^Blog/ }).uncheck();
+  await page.getByRole("button", { name: "Ajouter une ligne" }).tap();
+  await page.getByLabel("Prestation", { exact: true }).last().fill("Photos sur place");
+  await page.getByLabel("Quantité").last().fill("1,5");
+  await page.getByLabel("Prix (€)").last().fill("200");
+  await page.getByLabel("Remise", { exact: true }).fill("100");
+  await expect(page.locator(".pied-editeur")).toContainText(/1\s400\s€/);
+  if (process.env.CAPTURE_DEVIS) await page.screenshot({ path: process.env.CAPTURE_DEVIS, fullPage: true });
+  await page.getByRole("button", { name: "Enregistrer" }).tap();
+  await expect(page.getByText("il manque")).toContainText("votre SIRET");
+  await page.goto("/admin/globals/facturation");
+  await page.locator("#field-siret").fill("12345678200002");
+  await page.locator("#field-adresse").fill("1 rue de l’Exemple");
+  await page.locator("#field-email").fill("contact@exemple.fr");
+  await page.locator("#action-save").tap();
+  await expect(page.getByText("C’est enregistré.")).toBeVisible();
+  await page.goto("/admin/documents");
+  await page.getByRole("link", { name: /Camille Essai/ }).tap();
+  await page.locator("summary", { hasText: "Finaliser" }).tap();
+  await page.getByRole("button", { name: "Oui, finaliser le devis" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Devis D-\d{4}-\d{3,}$/);
+  const devisFini = page.url();
+  const pdf = await page.request.get(devisFini.replace("/admin/documents/", "/document-pdf/"));
+  expect(pdf.headers()["content-type"]).toBe("application/pdf");
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.getByRole("button", { name: "Accepté" }).tap();
+  await page.getByRole("button", { name: /Facturer l’acompte de 420/ }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Facture d’acompte (brouillon)");
+  const finaliser = async () => {
+    await page.locator("summary", { hasText: "Finaliser" }).tap();
+    await page.getByRole("button", { name: "Oui, finaliser la facture" }).tap();
+  };
+  await finaliser();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Facture d’acompte F-/);
+  await page.getByRole("button", { name: "C’est payé" }).tap();
+  await expect(page.getByText(/^Payée le/)).toBeVisible();
+  await page.goto(devisFini);
+  await page.getByRole("button", { name: /Facturer le solde de 980/ }).tap();
+  await finaliser();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Facture du solde F-/);
+  if (process.env.CAPTURE_FACTURE) await page.screenshot({ path: process.env.CAPTURE_FACTURE, fullPage: true });
+  // La base elle-même refuse qu'une facture change ou disparaisse.
+  await expect(base.query("update cms.documents set net = 1 where sorte = 'facture' and numero is not null")).rejects.toThrow("ne change plus");
+  await expect(base.query("delete from cms.documents where sorte = 'facture'")).rejects.toThrow("ne se supprime pas");
+  await base.query("update cms.documents set etat = 'emis' where etat = 'emis'");
+  await page.locator("summary", { hasText: "Annuler avec un avoir" }).tap();
+  await page.getByRole("button", { name: "Oui, créer l’avoir" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Avoir A-/);
+  await page.goto(devisFini);
+  await expect(page.getByRole("button", { name: /Facturer le solde de 980/ })).toBeVisible();
+  expect(await (await page.request.get("/exporter-recettes")).text()).toMatch(/Facture d’acompte F-.*;420,00;Virement/);
+  await page.goto(client);
+  await expect(page.getByRole("region", { name: "Historique" })).toContainText(/Facture d’acompte F-.* payée/);
+  await expect(page.getByText("Supprimer", { exact: true })).toHaveCount(0);
+
   // La même personne ne peut pas avoir deux fiches, et une faute se dit sous le champ.
   await page.goto("/admin/clients/nouveau");
   await page.getByLabel("Entreprise ou nom").fill("Doublon");
@@ -244,10 +306,18 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await page.getByRole("button", { name: "Oui, ne plus contacter" }).tap();
   await expect(page.getByRole("link", { name: "Appeler" })).toHaveCount(0);
 
-  for (const adresse of [client, `${client}/modifier`, "/admin/clients", "/admin/clients/importer", "/admin/clients/annuaire", "/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
+  await page.goto(devisFini);
+  await page.getByRole("button", { name: "Faire une nouvelle version" }).tap();
+  await expect(page).toHaveURL(/modifier$/);
+  for (const adresse of [page.url(), devisFini, "/admin/documents", "/admin/documents/nouveau", "/admin/globals/facturation", client, `${client}/modifier`, "/admin/clients", "/admin/clients/importer", "/admin/clients/annuaire", "/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
     await page.goto(adresse);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), adresse).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), adresse).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
+  // Les factures d'essai ne s'effacent qu'en levant la garde, ce que le site ne sait pas faire.
+  await base.query("alter table cms.documents disable trigger garder_documents");
+  await base.query("delete from cms.documents where client_id in (select id from cms.clients where email = 'camille@exemple.fr')");
+  await base.query("alter table cms.documents enable trigger garder_documents");
+  await base.query("delete from cms.facturation");
   await base.query("delete from cms.echanges where client_id in (select id from cms.clients where email = 'camille@exemple.fr')");
   await base.query("delete from cms.clients where email = 'camille@exemple.fr'");
   await base.query("delete from devis where empreinte = 'essai'");

@@ -9,9 +9,11 @@ import { MESSAGES } from "../content/admin/acces";
 import { articles } from "./collections/articles";
 import { clients, echanges } from "./collections/clients";
 import { comptes } from "./collections/comptes";
+import { documents } from "./collections/documents";
 import { images } from "./collections/images";
 import { realisations } from "./collections/realisations";
 import { aPropos } from "./globals/a-propos";
+import { facturation } from "./globals/facturation";
 import { tarifs } from "./globals/tarifs";
 import { textes } from "./globals/textes";
 import { SEAU, adresseImage } from "./stockage";
@@ -47,8 +49,8 @@ export default buildConfig({
       },
     },
   },
-  collections: [realisations, articles, images, clients, echanges, comptes],
-  globals: [textes, aPropos, tarifs],
+  collections: [realisations, articles, images, clients, echanges, documents, comptes],
+  globals: [textes, aPropos, tarifs, facturation],
   sharp,
   typescript: { outputFile: path.join(dossier, "types.ts") },
   // Payload range ses tables dans son propre tiroir : il ne voit ni `rappels`, ni `devis`.
@@ -100,6 +102,7 @@ export default buildConfig({
         dashboard: { Component: "/tableau-de-bord#TableauDeBord" },
         demandes: { Component: "/demandes#Demandes", path: "/demandes", exact: true, meta: { title: "Demandes" } },
         clients: { Component: "/clients/ecran#Clients", path: "/clients", exact: false, meta: { title: "Clients" } },
+        documents: { Component: "/documents/ecran#Documents", path: "/documents", exact: false, meta: { title: "Devis et factures" } },
       },
     },
   },

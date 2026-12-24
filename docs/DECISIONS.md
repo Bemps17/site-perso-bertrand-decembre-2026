@@ -92,6 +92,9 @@
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |
 | 24/12/2026 | Le site devient aussi l'outil de gestion : CRM d'abord, puis devis et factures, puis espace client. C'est Bertrand qui fait le devis, pas le visiteur | Bertrand |
 | 24/12/2026 | Un espace « Clients » à part, dans la même administration et avec la même connexion, plutôt qu'un second outil | Claude, accepté par Bertrand |
+| 24/12/2026 | Devis faits en cochant les prestations, avec des lignes libres. Un devis accepté devient une facture d'acompte puis de solde, ou une seule facture | Bertrand (demande), détail par Claude |
+| 24/12/2026 | Une dépendance ajoutée, `pdfkit` : un PDF se partage d'un geste depuis le téléphone, une page imprimée non. `pdf-lib` écarté, sans mise à jour depuis 2022 | Claude |
+| 24/12/2026 | Factures en PDF jusqu'au 31 août 2027. Ensuite, une plateforme agréée est obligatoire entre professionnels : à choisir avant l'été 2027 | loi, voir `FACTURATION.md` |
 
 ## Ouvertes
 

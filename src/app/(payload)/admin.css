@@ -211,7 +211,18 @@ html[data-theme="dark"] body {
 }
 
 .step-nav {
+  /* Un long fil d'Ariane se raccourcit : il n'élargit pas la page. */
+  min-width: 0;
+  max-width: 100%;
   font-size: 1rem;
+  & > :not(:last-child) {
+    flex: none;
+  }
+  & > :last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   & a {
     text-decoration: none;
   }
@@ -821,6 +832,10 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
 }
 
 .espace-clients {
+  /* Un bouton atteint au clavier ne doit pas rester caché sous la barre d'onglets. */
+  & :is(a, button, summary, input, select, textarea) {
+    scroll-margin-block: 5rem 8rem;
+  }
   & .champ textarea {
     height: auto;
     padding-block: 0.8rem;
@@ -1084,6 +1099,205 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
   display: flex;
   justify-content: flex-end;
   margin-top: 1.5rem;
+}
+
+/* ---------- Devis et factures ---------- */
+
+.etiquette {
+  &:is([data-etat="accepte"], [data-etat="paye"]) {
+    color: var(--color-aube);
+    background: color-mix(in oklab, var(--color-aube) 16%, transparent);
+  }
+  &[data-etat="retard"] {
+    color: var(--color-nuit);
+    background: var(--color-halo);
+  }
+}
+
+.actions-document {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  @media (width >= 48rem) {
+    justify-content: flex-start;
+  }
+}
+
+.sommes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1.5rem;
+  & dt {
+    color: var(--color-brume);
+  }
+  & dd {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.resume-document {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  & > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    overflow-wrap: anywhere;
+    & > :last-child {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.paiement {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  max-width: 30rem;
+  & > button {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+.editeur {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 60rem;
+  margin-top: 1.75rem;
+  & .formulaire-fiche {
+    max-width: none;
+    margin-top: 0;
+  }
+  & .bloc {
+    margin-top: 0;
+  }
+}
+
+.cocher {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  & legend {
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  & h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-brume);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+.cases {
+  display: grid;
+  gap: 0.5rem;
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+  & label {
+    @apply coins-bouton;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.25rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    font-weight: 600;
+    cursor: pointer;
+    &:has(:checked) {
+      border-color: var(--color-aube);
+      background: color-mix(in oklab, var(--color-aube) 16%, transparent);
+    }
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-halo);
+      outline-offset: 3px;
+    }
+  }
+  & input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    outline: none;
+    accent-color: var(--color-aube);
+  }
+}
+
+.lignes-document {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+  & > li {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    gap: 0.75rem;
+    align-items: end;
+    & > :first-child,
+    & > .detail {
+      grid-column: 1 / -1;
+    }
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 6.5rem 9rem auto;
+      & > :first-child {
+        grid-column: auto;
+      }
+    }
+  }
+  & > li + li {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+}
+.retirer {
+  @apply coins-bouton;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: var(--color-brume);
+  background: none;
+  cursor: pointer;
+  &:hover {
+    color: var(--color-halo);
+  }
+}
+
+/* Le total suit le pouce, au-dessus de la barre d'onglets sur téléphone. */
+.pied-editeur {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  background: var(--color-nuit);
+  @media (width < 48rem) {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+  & > p {
+    flex: 1 0 auto;
+  }
+  & > :is(a, button) {
+    padding-inline: 1rem;
+  }
 }
 
 /* Le mot de passe se change dans « Sécurité », où l'on voit ce que l'on tape. */

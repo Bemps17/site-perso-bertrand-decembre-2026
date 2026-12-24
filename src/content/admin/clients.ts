@@ -37,6 +37,7 @@ export const ECHANGE: Record<SorteEchange, string> = {
   demande: "Demande reçue",
   etape: "Étape",
   opposition: "Ne plus contacter",
+  document: "Devis ou facture",
 };
 export const CONTACT_CHOIX: Record<Contact, string> = { appel: "Appel", message: "Message", email: "E-mail", rdv: "Rendez-vous", note: "Simple note" };
 
@@ -107,7 +108,8 @@ export const FICHE = {
   oppositionOui: "Oui, ne plus contacter",
   oppositionLever: "Contacter à nouveau",
   supprimer: "Supprimer",
-  supprimerAide: "La fiche et son historique disparaîtront pour toujours.",
+  supprimerNon: "Cette fiche a une facture. La loi demande de garder les factures dix ans : la fiche reste avec elles.",
+  supprimerAide: "La fiche, son historique et ses devis disparaîtront pour toujours.",
   supprimerOui: "Oui, supprimer",
   effacer: "Pas d’échange depuis presque un an. Supprimez cette fiche, ou gardez-la si vous vous êtes parlé depuis.",
   double: "Cette personne a déjà une fiche :",

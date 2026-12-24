@@ -11,6 +11,8 @@ const config: NextConfig = {
     localPatterns: [{ pathname: "/media/**" }, { pathname: "/api/images/file/**" }],
     remotePatterns: stockage ? [new URL(`${stockage}/images/**`)] : [],
   },
+  // PDFKit lit ses polices à côté de son code : il ne doit pas être regroupé avec le nôtre.
+  serverExternalPackages: ["pdfkit"],
   poweredByHeader: false,
   devIndicators: false,
   // La mesure passe par l'adresse du site : même règle de sécurité, et moins de blocages.

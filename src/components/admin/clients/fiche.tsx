@@ -1,20 +1,24 @@
 import { Link } from "@payloadcms/ui";
 import type { ReactNode } from "react";
 import { CLIENTS, CONTACT_CHOIX, DELAI, ECHANGE, ETAPE, FICHE, METIER, ORIGINE } from "@/content/admin/clients";
+import { DOCUMENTS } from "@/content/admin/documents";
 import type { Client, Echange } from "@/lib/clients/fiches";
 import { echeanceLisible, jourDe } from "@/lib/clients/regles";
 import { CONTACTS, DELAIS, ETAPES, type Delai, type SorteEchange } from "@/lib/clients/valeurs";
 import { jour, numeroLisible, quand } from "@/lib/contact/affichage";
+import type { Document } from "@/lib/documents/documents";
+import { creer } from "../documents/actions";
+import { LigneDocument } from "../documents/ligne";
 import { Icone, type NomIcone } from "../icone";
 import { choisirEtape, garder, noter, noterOpposition, prevoir, suiteFaite, supprimerFiche } from "./actions";
 import { BoutonEnvoi } from "./bouton";
 
 const delais = Object.keys(DELAIS) as Delai[];
 const ICONES: Record<SorteEchange, NomIcone> = {
-  appel: "rappel", message: "whatsapp", email: "email", rdv: "calendrier", note: "note", demande: "demandes", etape: "etape", opposition: "opposition",
+  appel: "rappel", message: "whatsapp", email: "email", rdv: "calendrier", note: "note", demande: "demandes", etape: "etape", opposition: "opposition", document: "devis",
 };
 
-function Section({ id, titre, children }: { id: string; titre: string; children: ReactNode }) {
+export function Section({ id, titre, children }: { id: string; titre: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="bloc">
       <h2 id={id}>{titre}</h2>
@@ -23,10 +27,10 @@ function Section({ id, titre, children }: { id: string; titre: string; children:
   );
 }
 
-function Confirmer({ icone, bouton, aide, children }: { icone: NomIcone; bouton: string; aide: string; children: ReactNode }) {
+export function Confirmer({ icone, bouton, aide, principal = false, children }: { icone: NomIcone; bouton: string; aide: string; principal?: boolean; children: ReactNode }) {
   return (
     <details className="confirmer">
-      <summary className="bouton-verre">
+      <summary className={principal ? "bouton-plein" : "bouton-verre"}>
         <Icone nom={icone} />
         {bouton}
       </summary>
@@ -93,7 +97,32 @@ function Suite({ client: c }: { client: Client }) {
   );
 }
 
-export function FicheClient({ client: c, echanges }: { client: Client; echanges: Echange[] }) {
+function DocumentsDuClient({ client, documents }: { client: number; documents: Document[] }) {
+  return (
+    <Section id="documents" titre={DOCUMENTS.fiche}>
+      {documents.length === 0 ? (
+        <p className="text-brume">{DOCUMENTS.ficheVide}</p>
+      ) : (
+        <ul className="divide-y divide-white/15">
+          {documents.map((d) => (
+            <LigneDocument key={d.id} document={d} avecClient={false} />
+          ))}
+        </ul>
+      )}
+      <form action={creer} className="flex flex-wrap justify-end gap-3 md:justify-start">
+        <input type="hidden" name="client" value={client} />
+        <BoutonEnvoi name="sorte" value="facture" className="bouton-verre">{DOCUMENTS.nouvelleFacture}</BoutonEnvoi>
+        <BoutonEnvoi name="sorte" value="devis" className="bouton-verre">
+          <Icone nom="devis" />
+          {DOCUMENTS.nouveauDevis}
+        </BoutonEnvoi>
+      </form>
+    </Section>
+  );
+}
+
+export function FicheClient({ client: c, echanges, documents }: { client: Client; echanges: Echange[]; documents: Document[] }) {
+  const facture = documents.some((d) => d.sorte !== "devis" && d.numero);
   const cible = <input type="hidden" name="id" value={c.id} />;
   const lignes: [string, ReactNode][] = [
     [FICHE.champs.interlocuteur, c.interlocuteur],
@@ -174,6 +203,8 @@ export function FicheClient({ client: c, echanges }: { client: Client; echanges:
               <Suite client={c} />
             </Section>
           )}
+
+          <DocumentsDuClient client={c.id} documents={documents} />
 
           <Section id="noter" titre={FICHE.noter}>
             {/* La clé vide le formulaire une fois l'échange noté. */}
@@ -257,12 +288,16 @@ export function FicheClient({ client: c, echanges }: { client: Client; echanges:
           </Section>
 
           <div className="mt-8 flex flex-wrap items-start gap-3">
-            <Confirmer icone="supprimer" bouton={FICHE.supprimer} aide={FICHE.supprimerAide}>
-              <form action={supprimerFiche} className="mt-2">
-                {cible}
-                <BoutonEnvoi className="bouton-verre text-halo">{FICHE.supprimerOui}</BoutonEnvoi>
-              </form>
-            </Confirmer>
+            {facture ? (
+              <p className="max-w-[45ch] text-brume">{FICHE.supprimerNon}</p>
+            ) : (
+              <Confirmer icone="supprimer" bouton={FICHE.supprimer} aide={FICHE.supprimerAide}>
+                <form action={supprimerFiche} className="mt-2">
+                  {cible}
+                  <BoutonEnvoi className="bouton-verre text-halo">{FICHE.supprimerOui}</BoutonEnvoi>
+                </form>
+              </Confirmer>
+            )}
             {c.nePlusContacter ? (
               <form action={noterOpposition}>
                 {cible}

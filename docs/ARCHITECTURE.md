@@ -13,6 +13,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | Animation | CSS, dont les animations liées au défilement. gsap + @gsap/react (3.15 / 2.1) seulement si le CSS ne suffit pas | |
 | Icônes | lucide-react, seulement par `src/components/ui/icone.tsx` | 1.96 |
 | Carré à scanner (QR) | uqr, seulement par `src/cms/double-authentification.ts` | 0.1.3 |
+| PDF des devis et factures | pdfkit, seulement par `src/lib/documents/pdf.ts`, sur le serveur | 0.21 |
 | Validation | zod, version `zod/mini`, chargée à l'ouverture du formulaire | 4.6 |
 | E-mail | Resend, par son API | sans bibliothèque |
 | Base de données | Neon Postgres 18, projet neuf à Francfort, avec `pg` | 8.23 |
@@ -81,6 +82,15 @@ Changer la structure :
 - **Effacement** : un prospect sans échange depuis onze mois apparaît dans « À effacer ». Ni un client, ni une fiche « Ne plus contacter », qui sert à ne pas rappeler la personne par erreur.
 - **Annuaire** : API Recherche d'entreprises, gratuite et sans clé, appelée par le serveur. Les codes d'activité changent dans la nuit du 5 au 6 janvier 2027 : `src/lib/clients/annuaire.ts` porte les anciens et les nouveaux. Retirer les anciens une fois la bascule constatée. Une entreprise qui a déclaré refuser la prospection (`opposition_diffusion_commerciale`) s'affiche, mais ne peut pas être ajoutée.
 - **Export** : `/exporter-clients`, un CSV que l'import sait relire.
+
+## Devis et factures
+
+Écrans dans `/admin/documents`, règles et sources dans [`FACTURATION.md`](FACTURATION.md). Code : `src/lib/documents` (`regles.ts` calcule, `documents.ts` écrit, `pdf.ts` dessine), écrans dans `src/components/admin/documents`, textes et prix de départ dans `src/content/admin/documents.ts`.
+
+- **Un document finalisé ne change plus** : la base le refuse elle-même (déclencheur `cms.garder_documents`). Son contenu, l'émetteur, le client et les mentions y sont recopiés. Le PDF est redessiné à chaque ouverture à partir de cette copie.
+- **Numéros sans trou** : `cms.compteurs` avance dans la même transaction que l'émission.
+- **Écriture** : l'API de Payload est fermée pour ces documents ; tout passe par `documents.ts`.
+- **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
 ## Sauvegarde
 

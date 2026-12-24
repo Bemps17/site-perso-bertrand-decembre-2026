@@ -72,6 +72,7 @@ export interface Config {
     images: Image;
     clients: Client;
     echanges: Echange;
+    documents: Document;
     comptes: Compte;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -85,6 +86,7 @@ export interface Config {
     images: ImagesSelect<false> | ImagesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     echanges: EchangesSelect<false> | EchangesSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     comptes: ComptesSelect<false> | ComptesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -99,11 +101,13 @@ export interface Config {
     textes: Texte;
     'a-propos': APropo;
     tarifs: Tarif;
+    facturation: Facturation;
   };
   globalsSelect: {
     textes: TextesSelect<false> | TextesSelect<true>;
     'a-propos': AProposSelect<false> | AProposSelect<true>;
     tarifs: TarifsSelect<false> | TarifsSelect<true>;
+    facturation: FacturationSelect<false> | FacturationSelect<true>;
   };
   locale: null;
   widgets: {
@@ -339,10 +343,50 @@ export interface Client {
 export interface Echange {
   id: number;
   client: number | Client;
-  sorte: 'appel' | 'message' | 'email' | 'rdv' | 'note' | 'demande' | 'etape' | 'opposition';
+  sorte: 'appel' | 'message' | 'email' | 'rdv' | 'note' | 'demande' | 'etape' | 'opposition' | 'document';
   texte?: string | null;
   le: string;
   demande?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  client: number | Client;
+  sorte: 'devis' | 'facture' | 'avoir';
+  part: 'tout' | 'acompte' | 'solde';
+  etat: 'brouillon' | 'emis' | 'accepte' | 'refuse' | 'paye' | 'annule';
+  numero?: string | null;
+  source?: (number | null) | Document;
+  contenu:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  fige?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  net?: number | null;
+  empreinte?: string | null;
+  emisLe?: string | null;
+  limiteLe?: string | null;
+  reponduLe?: string | null;
+  payeLe?: string | null;
+  moyen?: ('virement' | 'cheque' | 'especes' | 'carte') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -429,6 +473,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'echanges';
         value: number | Echange;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
         relationTo: 'comptes';
@@ -629,6 +677,29 @@ export interface EchangesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  client?: T;
+  sorte?: T;
+  part?: T;
+  etat?: T;
+  numero?: T;
+  source?: T;
+  contenu?: T;
+  fige?: T;
+  net?: T;
+  empreinte?: T;
+  emisLe?: T;
+  limiteLe?: T;
+  reponduLe?: T;
+  payeLe?: T;
+  moyen?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "comptes_select".
  */
 export interface ComptesSelect<T extends boolean = true> {
@@ -790,6 +861,43 @@ export interface Tarif {
   createdAt?: string | null;
 }
 /**
+ * Vos informations sont imprimées sur chaque document. Les anciens ne changent pas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facturation".
+ */
+export interface Facturation {
+  id: number;
+  nom?: string | null;
+  siret?: string | null;
+  /**
+   * Le document porte alors « SIRET en cours d’attribution ».
+   */
+  enCours?: boolean | null;
+  adresse?: string | null;
+  codePostal?: string | null;
+  ville?: string | null;
+  email?: string | null;
+  telephone?: string | null;
+  iban?: string | null;
+  bic?: string | null;
+  prestations?:
+    | {
+        nom: string;
+        detail?: string | null;
+        prix: number;
+        groupe: 'site' | 'option' | 'appli' | 'suite';
+        id?: string | null;
+      }[]
+    | null;
+  acompte: number;
+  validite: number;
+  paiement: number;
+  autresMentions?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "textes_select".
  */
@@ -874,6 +982,38 @@ export interface TarifsSelect<T extends boolean = true> {
   resumeOptions?: T;
   aPart?: T;
   tva?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facturation_select".
+ */
+export interface FacturationSelect<T extends boolean = true> {
+  nom?: T;
+  siret?: T;
+  enCours?: T;
+  adresse?: T;
+  codePostal?: T;
+  ville?: T;
+  email?: T;
+  telephone?: T;
+  iban?: T;
+  bic?: T;
+  prestations?:
+    | T
+    | {
+        nom?: T;
+        detail?: T;
+        prix?: T;
+        groupe?: T;
+        id?: T;
+      };
+  acompte?: T;
+  validite?: T;
+  paiement?: T;
+  autresMentions?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
