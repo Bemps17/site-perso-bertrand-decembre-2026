@@ -80,6 +80,7 @@ export const confidentialite: Page = {
         "Si nous échangeons : vos coordonnées et quelques notes sur votre projet.",
         "Dans votre espace client : votre e-mail, vos messages et vos fichiers. Votre mot de passe est chiffré, je ne peux pas le lire.",
         "Si vous signez un devis en ligne : votre nom, votre e-mail, la date, votre adresse IP, votre navigateur et le document signé. C’est la preuve de votre accord.",
+        "Si vous me laissez un avis ou l’accord de montrer votre logo : ce que vous avez choisi d’afficher, et la date. Vous le retirez vous-même, à tout moment, dans votre espace.",
         "Si je contacte votre entreprise en premier : son nom, son adresse et son activité, tirés de l’annuaire public des entreprises. Dites-le-moi, et je ne vous contacte plus.",
         "Pour bloquer les envois en série : une empreinte de votre adresse IP, qui change chaque jour et ne permet pas de la retrouver.",
       ],

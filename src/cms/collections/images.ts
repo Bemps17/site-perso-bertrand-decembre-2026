@@ -10,8 +10,8 @@ export const images: CollectionConfig = {
   access: { create: connecte, read: () => true, update: connecte, delete: connecte },
   admin: { useAsTitle: "alt", defaultColumns: ["alt"], hideAPIURL: true },
   hooks: {
-    afterChange: [apresCollection(ETIQUETTES.realisations, ETIQUETTES.articles)],
-    afterDelete: [apresSuppression(ETIQUETTES.realisations, ETIQUETTES.articles)],
+    afterChange: [apresCollection(ETIQUETTES.realisations, ETIQUETTES.articles, ETIQUETTES.avis)],
+    afterDelete: [apresSuppression(ETIQUETTES.realisations, ETIQUETTES.articles, ETIQUETTES.avis)],
   },
   upload: {
     staticDir: "medias",

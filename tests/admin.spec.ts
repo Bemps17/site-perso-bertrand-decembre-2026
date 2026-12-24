@@ -359,6 +359,67 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   if (process.env.CAPTURE_PREUVE) await page.screenshot({ path: process.env.CAPTURE_PREUVE, fullPage: true });
   const original = await page.request.get(`${devisSigne.replace("/admin/documents/", "/document-pdf/")}?original`);
   expect((await original.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  // Avis et logo : Bertrand demande, le client répond, le site ne montre que ce qui est accepté et publié.
+  await expect(async () => expect((await sien.request.get("/avis")).status()).toBe(404)).toPass();
+  await page.goto(`${client}/espace`);
+  await page.getByLabel("Quel travail ?").fill("Site d’essai");
+  await page.getByRole("button", { name: "Demander un avis" }).tap();
+  await expect(page.getByText("Pas encore d’avis.")).toBeVisible();
+  await sien.goto("/espace");
+  await sien.locator("input[type=file]").setInputFiles("public/partage.jpg");
+  await expect(sien.getByRole("link", { name: "Télécharger partage.jpg" })).toBeVisible();
+  await sien.getByRole("textbox", { name: "Votre avis" }).fill("Site clair, livré à l’heure.\nLes photos ont pris du temps.");
+  await sien.getByRole("button", { name: "Envoyer mon avis" }).tap();
+  await expect(sien.locator("#erreur-avis")).toHaveText("Cochez la case pour que je puisse le publier.");
+  await expect(sien.getByRole("textbox", { name: "Votre avis" })).toHaveValue(/livré à l’heure/);
+  await sien.getByRole("checkbox").check();
+  if (process.env.CAPTURE_AVIS_CLIENT) await sien.locator("#avis").screenshot({ path: process.env.CAPTURE_AVIS_CLIENT });
+  await sien.getByRole("button", { name: "Envoyer mon avis" }).tap();
+  await expect(sien.getByText("Merci. Je le lis")).toBeVisible();
+  await sien.getByRole("button", { name: "Donner mon accord" }).tap();
+  await expect(sien.getByText(/^Vous avez donné votre accord/)).toBeVisible();
+  expect((await sien.request.get("/avis")).status()).toBe(404);
+
+  await page.goto("/admin");
+  await page.getByRole("link", { name: /a laissé un avis/ }).tap();
+  await expect(page.locator("#avis")).toBeVisible();
+  // Le client change son texte pendant la lecture : l'ancienne version ne part pas.
+  await base.query("update cms.avis set texte = texte || ' Merci.' where client_id = $1", [client.split("/").pop()]);
+  await page.getByRole("button", { name: "Publier", exact: true }).tap();
+  await expect(page.getByText(/vient de modifier son avis/)).toBeVisible();
+  await page.getByRole("button", { name: "Publier", exact: true }).tap();
+  await expect(page.getByText(/^En ligne depuis/)).toBeVisible();
+  await page.getByRole("button", { name: "Montrer sur l’accueil" }).tap();
+  await expect(page.getByRole("button", { name: "Retirer de l’accueil" })).toBeVisible();
+  await page.getByLabel("Votre réponse, affichée sous l’avis").fill("Merci à vous.");
+  await page.getByRole("button", { name: "Enregistrer la réponse" }).tap();
+  await expect.poll(async () => (await base.query("select reponse from cms.avis where client_id = $1", [client.split("/").pop()])).rows[0].reponse).toBe("Merci à vous.");
+  await page.getByRole("button", { name: "Montrer sur le site" }).tap();
+  await expect(page.getByText("Le logo est sur l’accueil.")).toBeVisible();
+  if (process.env.CAPTURE_AVIS_ADMIN) await page.screenshot({ path: process.env.CAPTURE_AVIS_ADMIN, fullPage: true });
+
+  await sien.goto("/");
+  const confiance = sien.getByRole("region", { name: "Ils m’ont fait confiance" });
+  await expect(confiance.getByText("Site clair, livré à l’heure.")).toBeVisible();
+  await expect(confiance.getByText("Merci à vous.")).toBeVisible();
+  await expect(confiance.getByRole("img")).toHaveCount(1);
+  await confiance.getByRole("link", { name: "Voir la page des avis" }).tap();
+  await expect(sien.getByRole("heading", { level: 1 })).toHaveText("Avis de mes clients");
+  await expect(sien.getByText(/^Publié le/)).toBeVisible();
+  expect(await sien.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(sien.viewportSize()!.width);
+
+  // Le client reprend tout : le site l'oublie aussitôt, image comprise.
+  await sien.goto("/espace");
+  await sien.locator("summary", { hasText: "Retirer mon avis" }).tap();
+  await sien.getByRole("button", { name: "Oui, le retirer" }).tap();
+  await expect(sien.getByRole("button", { name: "Envoyer mon avis" })).toBeVisible();
+  await sien.locator("summary", { hasText: "Retirer mon accord" }).tap();
+  await sien.getByRole("button", { name: "Oui, retirer", exact: true }).tap();
+  await expect(sien.getByRole("button", { name: "Donner mon accord" })).toBeVisible();
+  expect((await sien.request.get("/avis")).status()).toBe(404);
+  expect(await (await sien.request.get("/")).text()).not.toContain("Ils m’ont fait confiance");
+  expect((await base.query("select 1 from cms.images where alt like 'Logo de %'")).rows).toHaveLength(0);
+
   // Fermer l'accès met le client dehors tout de suite.
   await page.goto(`${client}/espace`);
   await page.locator("summary", { hasText: "Fermer l’accès" }).tap();

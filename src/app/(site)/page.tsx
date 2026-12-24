@@ -1,5 +1,6 @@
 import { Contact } from "@/components/contact/contact";
 import { Bertrand } from "@/components/sections/bertrand";
+import { Confiance } from "@/components/sections/confiance";
 import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
@@ -37,6 +38,7 @@ export default async function Accueil() {
           </a>
         </section>
         <Travaux />
+        <Confiance />
         <Offres />
         <Cachette className="-top-18 right-[10%] h-36 md:-top-24 md:right-[14%] md:h-48" />
         <Deroule />

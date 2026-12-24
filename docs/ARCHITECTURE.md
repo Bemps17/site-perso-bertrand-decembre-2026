@@ -104,6 +104,16 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 - **Mesure** : PostHog ignore `/espace`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
+## Avis et logos
+
+Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace`, montrés sur l'accueil et sur `/avis`. Code : `src/lib/avis` ; textes dans `src/content/avis.ts`. Table `cms.avis`, une ligne par client.
+
+- **Personne n'écrit à la place du client** : aucune fonction ne crée ni ne corrige un avis côté administration, et l'API de Payload ignore la table. La phrase acceptée et la date sont gardées.
+- **On ne publie que ce qu'on a lu** : la publication porte l'empreinte du texte affiché. Un avis modifié repasse par la relecture.
+- **Avis négatifs** : `/avis` les montre tous. L'accueil en montre trois au plus, choisis par Bertrand, et dit combien il y en a. Refuser demande une raison parmi trois, que le client voit. Il n'y a volontairement pas de bouton « négatif ».
+- **Logo** : copié d'un fichier privé du client vers les images publiques, seulement avec son accord. S'il le retire, l'image est effacée.
+- **Règles suivies** : dates de l'avis et du travail, contrôle, classement, contrepartie, durée et motifs de refus affichés ([articles D.111-16 à D.111-19](https://www.inc-conso.fr/content/avis-en-ligne-ce-qui-change-au-1er-janvier-2018), [fiche DGCCRF](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/avis-en-ligne-attention-aux-faux-commentaires)). Aucune donnée structurée d'avis pour Google : un site ne peut pas se noter lui-même.
+
 ## Sauvegarde
 
 `scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. L'adresse de la base n'est que dans sa copie privée du script, jamais dans ce dépôt.
