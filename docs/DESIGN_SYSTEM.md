@@ -144,7 +144,7 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 - Le logo, seul à gauche, ramène à l'accueil. Un îlot de verre au centre : contact à gauche, caméléon au milieu, trois points à droite. Les liens et l'interrupteur clair ou sombre s'y ajoutent quand ils tiennent (1 024 px).
 - Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
 - Le contact est en verre en haut de page. Il devient orange une fois la page entamée, si aucun autre bouton de contact n'est à l'écran.
-- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et les pages secondaires, comme le blog. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
+- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et le blog, une enseigne bleue de même taille que les autres pages, un peu à l'écart. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
 - Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Il se ferme à la croix ou en le balayant sur le côté : la fenêtre suit le doigt. Un lien choisi brille pendant que les autres s'éteignent.
 - Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
 

@@ -1,13 +1,13 @@
 /**
  * Le repas du caméléon : il vise le logo, le décroche avec sa langue, perd son perchoir et tombe les pattes ouvertes.
- * Son ventre gonfle, puis il rend le logo et se raccroche. Les points sont ceux de `cameleon.tsx`.
+ * Il l'avale, savoure, puis rend le logo et se raccroche. Les points sont ceux de `cameleon.tsx`.
  */
 type Point = readonly [number, number];
 type Trace = readonly Point[];
 
-const DUREE = 6.6;
-/** L'instant montré à qui ne veut pas d'animation : le ventre plein. */
-const REPU = 3.9;
+const DUREE = 5.4;
+/** L'instant montré à qui ne veut pas d'animation : le logo avalé. */
+const REPU = 3;
 /** Le sol, sous le perchoir, et l'échelle de l'animal dans la signature. */
 const CHUTE = 216, ECHELLE = 0.72, COIN: Point = [75, -18.3];
 const PIVOT: Point = [240, 250];
@@ -34,7 +34,6 @@ const tourner = ([x, y]: Point, degres: number, [cx, cy]: Point): Point => {
 };
 
 const VENTRE: Trace = [[300, 194], [295, 212], [283, 225], [266.5, 233.5], [250, 242], [229, 246], [206, 246]];
-const VENTRE_PLEIN: Trace = [[308, 194], [374, 204], [394, 288], [336, 328], [292, 360], [196, 358], [168, 282]];
 /** Du museau à la base de la queue, pour cacher ce qui passe derrière lui. */
 const DOS = "M258 194H348C366 192 376 178 370 160C350 106 300 58 226 38C238 72 230 104 200 104C112 104 44 156 44 262A62 62 0 0 0 168 262";
 
@@ -54,8 +53,8 @@ const POSES = {
   serre: [patte([208, 246], [200, 274], [212, 301], serree(212)), patte([272, 231], [294, 262], [292, 301], serree(292))],
   // En l'air, tout s'écarte.
   vol: [patte([210, 246], [212, 288], [184, 326], ouverte([184, 326], 32)), patte([276, 229], [322, 236], [346, 276], ouverte([346, 276], -44))],
-  // Au sol, le ventre entre les pattes.
-  sol: [patte([200, 300], [168, 318], [172, 352], ouverte([172, 352], 0)), patte([322, 290], [368, 306], [362, 352], ouverte([362, 352], 0))],
+  // Au sol, bien campé.
+  sol: [patte([208, 246], [172, 292], [176, 352], ouverte([176, 352], 0)), patte([274, 230], [332, 276], [326, 352], ouverte([326, 352], 0))],
 } satisfies Record<string, Patte[]>;
 const melerPatte = (a: Patte, b: Patte, x: number): Patte => {
   const [hanche, genou, cheville] = meler([a.hanche, a.genou, a.cheville], [b.hanche, b.genou, b.cheville], x) as [Point, Point, Point];
@@ -80,40 +79,29 @@ function preparer(racine: Element) {
 
   function poser(t: number) {
     // Le corps entier : la chute, le bond de retour, puis la barre qui plie.
-    const tombe = entre(t, 1.42, 1.84) ** 2, saut = entre(t, 4.98, 5.62);
+    const tombe = entre(t, 1.42, 1.84) ** 2, saut = entre(t, 3.78, 4.42);
     const arc = 4 * saut * (1 - saut) * 74;
-    const barre = 9 * choc(t - 5.62, 15, 5);
+    const barre = 9 * choc(t - 4.42, 15, 5);
     const y = CHUTE * tombe * (1 - saut) - arc + barre;
 
-    // Le ventre se remplit de la gorge vers la queue.
-    const vide = 1 - passage(t, 4.86, 5.14);
-    const gorge = (freine(entre(t, 2.62, 2.95)) + 0.16 * choc(t - 2.95, 17, 4.5)) * vide;
-    const panse = (freine(entre(t, 2.8, 3.25)) + 0.2 * choc(t - 3.25, 15, 3.5)) * vide;
-    const souffle = 0.03 * Math.sin(t * 5) * passage(t, 3.3, 3.6) * vide;
-    const hoquet = 0.14 * passage(t, 4.5, 4.8) * vide;
-    const v = VENTRE.map((p, i) => {
-      const plein = (i < 3 ? gorge : panse) + souffle - hoquet;
-      return meler([p], [VENTRE_PLEIN[i]!], plein)[0]!;
-    });
-
     // Au sol, il s'écrase et se redresse ; avant de rendre le logo, il prend son élan.
-    const pose = passage(t, 1.84, 1.9) * (1 - passage(t, 4.98, 5.06));
-    const ecrase = 30 * choc(t - 1.84, 11, 4.2) * pose + 16 * passage(t, 4.6, 4.92) * (1 - passage(t, 4.94, 5.04)) - 12 * panse * pose;
+    const pose = passage(t, 1.84, 1.9) * (1 - passage(t, 3.78, 3.86));
+    const ecrase = 30 * choc(t - 1.84, 11, 4.2) * pose + 16 * passage(t, 3.4, 3.72) * (1 - passage(t, 3.74, 3.84));
     const vise = passage(t, 0.05, 0.45) * (1 - passage(t, 0.86, 1.2));
     const tire = passage(t, 0.86, 1.22) * (1 - passage(t, 1.36, 1.6));
-    const penche = 13 * vise - 9 * tire + 1.2 * tire * Math.sin(t * 70) + 8 * entre(t, 1.5, 1.84) * (1 - passage(t, 1.84, 2.2)) - 7 * passage(t, 4.55, 4.9) * (1 - saut) + 5 * choc(t - 5.62, 13, 5);
+    const penche = 13 * vise - 9 * tire + 1.2 * tire * Math.sin(t * 70) - 11 * passage(t, 2.02, 2.34) * (1 - passage(t, 2.4, 2.85)) + 8 * entre(t, 1.5, 1.84) * (1 - passage(t, 1.84, 2.2)) - 7 * passage(t, 3.35, 3.7) * (1 - saut) + 5 * choc(t - 4.42, 13, 5);
     const place = (p: Point): Point => {
       const [a, b] = tourner(p, penche, PIVOT);
       return [a, b + ecrase];
     };
 
     // Les pattes lâchent la barre, s'ouvrent, se plantent au sol, puis se referment.
-    const lache = passage(t, 1.36, 1.56) * (1 - passage(t, 5.4, 5.62));
-    const auSol = passage(t, 1.7, 1.86) * (1 - passage(t, 4.98, 5.14));
+    const lache = passage(t, 1.36, 1.56) * (1 - passage(t, 4.2, 4.42));
+    const auSol = passage(t, 1.7, 1.86) * (1 - passage(t, 3.78, 3.94));
     const agite = 9 * Math.sin(t * 34) * lache * (1 - auSol);
     POSES.serre.forEach((serre, i) => {
       const p = melerPatte(serre, melerPatte(POSES.vol[i]!, POSES.sol[i]!, auSol), lache);
-      const h = place(auSol > 0 ? meler([p.hanche], [v[i ? 3 : 5]!], auSol * (1 - panse) * 0.8)[0]! : p.hanche);
+      const h = place(p.hanche);
       const deplace = (q: Point): Point => tourner(q, i ? agite : -agite, h);
       const genou = deplace(p.genou), cheville = deplace(p.cheville);
       membres[i]!.setAttribute("d", courbe([h, meler([h], [genou], 0.75)[0]!, genou, cheville]));
@@ -121,18 +109,17 @@ function preparer(racine: Element) {
       derriere[i]!.setAttribute("d", courbe(p.derriere.map(deplace)));
     });
 
-    // La gueule : elle s'ouvre pour tirer, mâche, avale, puis rend.
-    const machonne = t > 2.12 && t < 2.62 ? Math.abs(Math.sin((t - 2.12) * 12.6)) * 9 : 0;
-    const gueule = 26 * passage(t, 0.42, 0.58) * (1 - passage(t, 2.0, 2.1)) + machonne + 30 * passage(t, 4.84, 4.96) * (1 - passage(t, 5.2, 5.4));
+    // La gueule : elle s'ouvre pour tirer, se ferme sur le logo, puis le rend.
+    const gueule = 26 * passage(t, 0.42, 0.58) * (1 - passage(t, 2.0, 2.1)) + 30 * passage(t, 3.64, 3.76) * (1 - passage(t, 4, 4.2));
     machoire.setAttribute("transform", `rotate(${gueule.toFixed(2)} 262 195)`);
 
     const bouche = place([336, 203]), dehors: Point = [COIN[0] + bouche[0] * ECHELLE, COIN[1] + bouche[1] * ECHELLE + y];
 
     // Le logo : il résiste, cède, suit la langue ; au retour il jaillit et reprend sa place.
-    const cede = entre(t, 1.36, 2.0), revient = entre(t, 4.92, 5.5), avale = t >= 2.0 && t < 4.92;
+    const cede = entre(t, 1.36, 2.0), revient = entre(t, 3.72, 4.3), avale = t >= 2.0 && t < 3.72;
     const colle = passage(t, 0.74, 0.76) * (1 - saut);
     const soulage = tire * (1 - cede);
-    let prise: Point = [BOUT_DU_F[0] + 3 * soulage, BOUT_DU_F[1] - 7 * soulage + barre * (t > 5.5 ? 1 : 0)];
+    let prise: Point = [BOUT_DU_F[0] + 3 * soulage, BOUT_DU_F[1] - 7 * soulage + barre * (t > 4.3 ? 1 : 0)];
     let taille = 1, tourne = -2.5 * soulage + 0.5 * soulage * Math.sin(t * 70);
     if (cede > 0 && t < 2.0) {
       const x = doux(cede), vol = Math.sin(Math.PI * cede);
@@ -168,22 +155,22 @@ function preparer(racine: Element) {
     }
 
     // L'œil suit ce qui se passe ; repu, il se ferme à moitié.
-    const bas = vise + tire * 0.9 + passage(t, 1.5, 1.7) * (1 - passage(t, 2.0, 2.3)) + passage(t, 5.0, 5.2) * (1 - passage(t, 5.7, 6.1));
-    const repu = passage(t, 3.3, 3.6) * (1 - passage(t, 4.4, 4.6)), surpris = passage(t, 1.4, 1.5) * (1 - passage(t, 2.1, 2.3)) + passage(t, 4.6, 4.8) * (1 - passage(t, 5.2, 5.5));
+    const bas = vise + tire * 0.9 + passage(t, 1.5, 1.7) * (1 - passage(t, 2.0, 2.3)) + passage(t, 3.8, 4) * (1 - passage(t, 4.5, 4.9));
+    const repu = passage(t, 2.35, 2.7) * (1 - passage(t, 3.1, 3.4)), surpris = passage(t, 1.4, 1.5) * (1 - passage(t, 2.1, 2.3)) + passage(t, 3.4, 3.6) * (1 - passage(t, 4, 4.3));
     const o = borner(bas);
     iris.style.transform = `translate(${mele(8.7, 4, o)}px, ${mele(mele(-2.2, 9.5, o), 6, repu)}px)`;
     pupille.style.transform = `translate(${mele(13.6, 6, o)}px, ${mele(mele(-3.4, 15, o), 9, repu)}px)`;
     globe.style.transform = `scale(${1 + 0.09 * surpris}, ${1 + 0.09 * surpris - 0.22 * repu})`;
 
     // La peau vire au vert pendant qu'il digère.
-    const vert = Math.round(100 * passage(t, 2.9, 3.6) * (1 - passage(t, 4.7, 5.3)));
+    const vert = Math.round(100 * passage(t, 2.05, 2.8) * (1 - passage(t, 3.5, 4.1)));
     for (const a of animal) {
       a.style.transform = `translateY(${y.toFixed(1)}px)`;
       a.style.color = vert ? `color-mix(in oklab, #2fbf71 ${vert}%, var(--color-aube))` : "";
     }
     corps.setAttribute("transform", `translate(0 ${ecrase.toFixed(1)}) rotate(${penche.toFixed(2)} ${PIVOT.join(" ")})`);
-    ventre.setAttribute("d", courbe(v));
-    fond.setAttribute("d", `${DOS}L${courbe([...v].reverse()).slice(1)}Z`);
+    ventre.setAttribute("d", courbe(VENTRE));
+    fond.setAttribute("d", `${DOS}L${courbe([...VENTRE].reverse()).slice(1)}Z`);
   }
 
   function ranger() {

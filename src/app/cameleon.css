@@ -71,7 +71,10 @@ html[data-cameleon] {
       box-shadow: 0 0 0.5rem #8fe04a, 0 0 1.75rem rgb(130 230 40 / 0.95), 0 0 5rem 0.5rem rgb(80 200 20 / 0.75);
     }
   }
-  .neon-corps li a:not([aria-current]) {
+  .neon-corps .neon-blog a {
+    border-radius: 1.5rem 0.375rem;
+  }
+  .neon-corps li:not(.neon-blog) a:not([aria-current]) {
     border-color: #dcffa8;
     border-radius: 1.5rem 0.375rem;
     background: linear-gradient(270deg, rgb(120 220 40 / 0.3), rgb(100 200 30 / 0.1));
@@ -82,7 +85,7 @@ html[data-cameleon] {
       filter: drop-shadow(0 0 5px #7fd420);
     }
   }
-  .neon-corps li a[aria-current] {
+  .neon-corps li:not(.neon-blog) a[aria-current] {
     border-color: #ffeeb0;
     border-radius: 1.5rem 0.375rem;
     background: linear-gradient(270deg, rgb(255 200 50 / 0.32), rgb(255 190 40 / 0.1));

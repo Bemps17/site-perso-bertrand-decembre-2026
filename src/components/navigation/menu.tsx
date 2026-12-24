@@ -18,10 +18,11 @@ const SORTIE = { ferme: 260, part: 560 } as const;
 /**
  * Le menu. Sur téléphone, un mur de lumière en plein écran : il se ferme à la croix ou en le balayant sur le côté.
  * Choisir une page fait briller son nom pendant qu'elle se charge derrière.
- * Sur ordinateur, où les pages sont dans la barre, il ne garde que les réglages, dans un petit panneau.
+ * Sur ordinateur, où les pages sont dans la barre, il ne garde que le blog et les réglages, dans un petit panneau.
  */
 export function Menu({ whatsapp, blog }: { whatsapp?: string; blog: boolean }) {
   const adresse = usePathname();
+  const pages = [navigation.retour, ...navigation.liens, ...(blog ? [navigation.blog] : [])];
   const mode = useMode();
   useCouleurNavigateur(mode);
   const fenetre = useRef<HTMLDialogElement>(null);
@@ -83,8 +84,8 @@ export function Menu({ whatsapp, blog }: { whatsapp?: string; blog: boolean }) {
         <div className="neon-corps">
           <nav aria-label={navigation.menu}>
             <ul>
-              {[navigation.retour, ...navigation.liens].map(({ href, texte, icone }, i) => (
-                <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi}>
+              {pages.map(({ href, texte, icone }, i) => (
+                <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi} className={href === navigation.blog.href ? "neon-blog" : undefined}>
                   <Link href={href} draggable={false} onClick={(e) => suivre(e, href)} aria-current={estActive(adresse, href) ? "page" : undefined}>
                     <Icone nom={icone} className="size-6" />
                     <span>{texte}</span>
@@ -93,14 +94,7 @@ export function Menu({ whatsapp, blog }: { whatsapp?: string; blog: boolean }) {
               ))}
             </ul>
           </nav>
-          <Reglages>
-            {blog && (
-              <Link href={navigation.blog.href} draggable={false} onClick={(e) => suivre(e, navigation.blog.href)} aria-current={estActive(adresse, navigation.blog.href) ? "page" : undefined} className="lien-blog">
-                <Icone nom={navigation.blog.icone} />
-                {navigation.blog.texte}
-              </Link>
-            )}
-          </Reglages>
+          <Reglages />
         </div>
         <div className="neon-pied">
           <EtreRappele emplacement="menu" whatsapp={whatsapp} className="bouton-verre w-full" />
