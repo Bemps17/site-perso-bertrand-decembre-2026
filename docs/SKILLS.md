@@ -25,6 +25,10 @@ Leurs règles utiles sont résumées dans `DESIGN_SYSTEM.md`, partie 1. Les copi
 | `mobile-nav-plan` | choisir entre onglet, page, panneau et fenêtre | [draftbit/mobile-taste-skill](https://github.com/draftbit/mobile-taste-skill) | `eb58d98` | MIT |
 | `mobile-design-system` | règles de la barre d'onglets, pastilles, clavier | [Ludi-Herry/mobile-design-system-skill](https://github.com/Ludi-Herry/mobile-design-system-skill) | `74232ec` | MIT |
 | `frontend-visual-glassmorphism-backdrop` | contraste, coût sur téléphone, repli sans flou | [freekheijting/frontend-design-claude-skill-package](https://github.com/freekheijting/frontend-design-claude-skill-package) | `de9f3e5` | MIT |
+| `ux-login-signup` | séparer création et connexion, œil, règles visibles en direct, erreurs claires | [Uxcel-Lab/product-skills](https://github.com/Uxcel-Lab/product-skills) | 1.0.0, résumé de la page lu, pas le fichier | MIT |
+| `two-factor-authentication-best-practices` | clé chiffrée, codes de secours à usage unique, limite d'essais | [better-auth/skills](https://github.com/better-auth/skills) | résumé de la page lu, pas le fichier | non vérifiée |
+
+Pour la création de compte, aussi : [web.dev, formulaire d'inscription](https://web.dev/articles/sign-up-form-best-practices).
 
 ## Utiliser `impeccable`
 

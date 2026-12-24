@@ -211,6 +211,19 @@ export interface Image {
 export interface Compte {
   id: number;
   nom: string;
+  doubleActive?: boolean | null;
+  doubleSecret?: string | null;
+  doubleAttente?: string | null;
+  doublePas?: number | null;
+  doubleCodes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -371,6 +384,11 @@ export interface ImagesSelect<T extends boolean = true> {
  */
 export interface ComptesSelect<T extends boolean = true> {
   nom?: T;
+  doubleActive?: T;
+  doubleSecret?: T;
+  doubleAttente?: T;
+  doublePas?: T;
+  doubleCodes?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -438,10 +456,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Texte {
   id: number;
   premierEcran: {
-    accueil: string;
     metier: string;
-    accroche: string;
     suite: string;
+    accueil: string;
+    accroche: string;
   };
   bertrand: {
     titre: string;
@@ -530,10 +548,10 @@ export interface TextesSelect<T extends boolean = true> {
   premierEcran?:
     | T
     | {
-        accueil?: T;
         metier?: T;
-        accroche?: T;
         suite?: T;
+        accueil?: T;
+        accroche?: T;
       };
   bertrand?:
     | T

@@ -71,6 +71,7 @@
 | 24/12/2026 | La forêt est modelée et calculée en 3D pour ce site (`scripts/foret.py`, Blender) : aucune licence à créditer | Claude |
 | 24/12/2026 | Le portrait est détouré, pour ne rien laisser passer du décor | Claude, sur une remarque de Bertrand |
 | 24/12/2026 | Ciel d'espace flou et animé derrière toutes les pages, textes sur des plaques de verre | Bertrand |
+| 24/12/2026 | Double authentification par application, écrite avec `crypto` de Node ; une dépendance ajoutée, `uqr` (carré à scanner, sans sous-dépendance). `payload-totp` écarté : pas de codes de secours dans sa documentation | Claude |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
