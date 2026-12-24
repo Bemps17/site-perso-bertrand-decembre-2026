@@ -34,7 +34,7 @@ export const pied = {
     { href: "/sites-web", texte: "Sites web" },
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },
     { href: "/identite-visuelle", texte: "Identité visuelle" },
-    { href: "/coup-de-main", texte: "Coup de main IA" },
+    { href: "/aide-ia", texte: "Aide à l’IA" },
     { href: "/realisations", texte: "Mes réalisations" },
     { href: "/a-propos", texte: "Qui je suis" },
     { href: "/espace", texte: "Espace client" },

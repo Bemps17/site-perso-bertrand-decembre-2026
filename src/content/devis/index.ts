@@ -4,7 +4,7 @@ import type { Budget, Echeance, Fonction, Taille, TypeProjet } from "@/lib/conta
 
 export const devis = {
   titre: "Demander un devis",
-  description: "Demandez un devis gratuit pour un site web, une appli, un logo ou un coup de main avec l’IA, à La Rochelle ou à distance.",
+  description: "Demandez un devis gratuit pour un site web, une appli, un logo ou de l’aide avec l’IA, à La Rochelle ou à distance.",
   texte: "Quelques questions, puis je reviens vers vous. C’est gratuit et sans engagement.",
   etape: (n: number, total: number) => `Étape ${n} sur ${total}`,
   etapes: {
@@ -45,7 +45,7 @@ export const typesProjet: Record<TypeProjet, string> = {
   refonte: "Refaire mon site",
   appli: "Une appli sur mesure",
   identite: "Un logo, une identité visuelle",
-  aide: "Un coup de main avec l’IA et les outils",
+  aide: "De l’aide pour utiliser l’IA",
   autre: "Autre chose",
 };
 

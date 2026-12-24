@@ -46,7 +46,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
-| 3.8 ✓ | `/coup-de-main` (IA, automatisation, réseaux, Google), un choix de plus dans le devis. Photos, vidéos et publications proposées en complément d'un site | conversation principale | `src/app/(site)/coup-de-main`, `src/content/offres` | 3.7 | aucun prix ni financement annoncé |
+| 3.8 ✓ | `/aide-ia` (IA, automatisation, réseaux, Google), un choix de plus dans le devis. Photos, vidéos et publications proposées en complément d'un site | conversation principale | `src/app/(site)/aide-ia`, `src/content/offres` | 3.7 | aucun prix ni financement annoncé |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 

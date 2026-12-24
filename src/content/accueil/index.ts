@@ -52,7 +52,7 @@ export const offres = {
     icone: "aide",
     besoin: "« L’IA, je n’y comprends rien. »",
     reponse: "Je vous montre comment vous en servir, sur vos propres tâches.",
-    page: { href: "/coup-de-main", texte: "Le coup de main" },
+    page: { href: "/aide-ia", texte: "Se faire aider avec l’IA" },
   },
 } as const;
 

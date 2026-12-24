@@ -179,7 +179,7 @@ export const PDF = {
   page: (n: number, total: number) => `Page ${n} sur ${total}`,
 } as const;
 
-export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", aide: "Coup de main IA et outils", suite: "Après la livraison" } as const;
+export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", aide: "Aide à l’IA et aux outils", suite: "Après la livraison" } as const;
 export type Groupe = keyof typeof GROUPES;
 export type Prestation = { nom: string; detail?: string | null; prix: number; groupe: Groupe };
 
