@@ -42,11 +42,12 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.1 ✓ | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 ✓ | Réalisations, liste et fiches : douze projets, galeries et trois vidéos. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
-| 3.4 | `/a-propos` ✓. Mentions légales et confidentialité complètes ; il manque les quatre variables `EDITEUR_…` dans Vercel | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
+| 3.4 | `/a-propos` ✓. Mentions légales et confidentialité complètes ; il manque les quatre variables `EDITEUR_…` dans Vercel ; d'ici là, la page dit que l'entreprise n'est pas encore immatriculée | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | les quatre variables sont remplies |
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
-| 3.8 (à relire) | `/creation-site-internet-la-rochelle` : premier contact, rencontre sur place si le projet s'y prête, projet fait tout près | conversation principale | `src/content/la-rochelle`, `src/app/(site)/creation-site-internet-la-rochelle` | 3.7 | Bertrand a validé les textes |
+| 3.8 ✓ | `/aide-ia` (IA, automatisation, réseaux, Google), un choix de plus dans le devis. Photos, vidéos et publications proposées en complément d'un site | conversation principale | `src/app/(site)/aide-ia`, `src/content/offres` | 3.7 | aucun prix ni financement annoncé |
+| 3.9 ✓ | `/creation-site-internet-la-rochelle` : premier contact, rencontre sur place si le projet s'y prête, projet fait tout près | conversation principale | `src/content/la-rochelle`, `src/app/(site)/creation-site-internet-la-rochelle` | 3.7 | page acceptée par Bertrand. À venir : des photos de la ville |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
@@ -99,6 +100,7 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.5 ✓ | Formulaire de devis plus détaillé ; ses réponses cochent d'avance le devis de Bertrand | conversation principale, Opus | 7.2 | tout ce qui est ajouté est facultatif ; le visiteur ne voit aucun devis ni prix |
 | 7.3 ✓ | Espace client sur invitation : messages, fichiers privés, devis signé en ligne, RIB à copier. Les alertes par e-mail viendront avec la phase 5 | conversation principale, Opus | 7.2 | un client ne voit que ce qui le concerne |
 | 7.6 ✓ | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
+| 7.7 (à installer) | Sauvegarde : un dossier par client dans le Drive (devis et factures en PDF, échanges, fichiers) | conversation principale, Opus | 7.3 ✓ | copie retrouvée dans le Drive de Bertrand après la première exécution |
 | 7.4 | Tableau de bord des visites | à choisir | site en ligne | à préciser avec Bertrand |
 
 ## Ensuite

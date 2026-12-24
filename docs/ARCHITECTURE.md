@@ -100,7 +100,7 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 - **Entrée** : un lien à usage unique, valable sept jours, affiché une fois à Bertrand. La base ne garde que des empreintes : lien, session (30 jours) et mot de passe (scrypt). Mot de passe oublié : un nouveau lien. Cinq essais par compte et vingt par connexion internet, par quart d'heure.
 - **Cloisonnement** : le numéro du client vient toujours de sa session (`exigerClient`), jamais de l'adresse ni du formulaire. Chaque requête le porte. `tests/espace.spec.ts` le vérifie : à compléter avec toute nouvelle donnée.
 - **Données** : messages, fichiers et signatures dans le schéma `cms`, donc dans la sauvegarde du Drive. Accès et sessions dans le schéma `espace`, volontairement hors sauvegarde : après une restauration, il faut réinviter.
-- **Fichiers** : compartiment Neon privé `clients`. Le navigateur envoie et reçoit sans passer par le site, avec des adresses signées de cinq minutes. Leur contenu n'est **pas** dans la sauvegarde du Drive. En local et dans la CI : `medias/clients`. `src/cms/verifier-depot.ts` essaie le tout pendant l'installation.
+- **Fichiers** : compartiment Neon privé `clients`. Le navigateur envoie et reçoit sans passer par le site, avec des adresses signées de cinq minutes. La sauvegarde du Drive en garde une copie. En local et dans la CI : `medias/clients`. `src/cms/verifier-depot.ts` essaie le tout pendant l'installation.
 - **Mesure** : PostHog ignore `/espace`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
@@ -116,7 +116,9 @@ Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace
 
 ## Sauvegarde
 
-`scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. L'adresse de la base n'est que dans sa copie privée du script, jamais dans ce dépôt.
+`scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Chaque client a son dossier dans « Clients » : `Échanges.txt`, devis et factures en PDF, fichiers reçus et envoyés. Un client ou un fichier effacé du site y reste douze semaines, puis va à la corbeille. Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. Les fichiers se lisent avec une clé de stockage en lecture seule. L'adresse de la base et cette clé ne sont que dans sa copie privée du script, jamais dans ce dépôt.
+
+Les PDF sont dessinés par le site juste après chaque finalisation ou signature, et gardés dans `cms.pdfs` (`src/lib/documents/copies.ts`) : le script ne dépend donc pas du site. Toute nouvelle table des schémas `cms` ou `public` demande un `GRANT SELECT … TO sauvegarde` dans sa migration, sinon le script s'arrête et prévient Bertrand.
 
 ## 3D
 

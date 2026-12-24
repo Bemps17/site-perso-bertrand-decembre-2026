@@ -10,13 +10,13 @@ import { textesOffres, type Offre } from "@/content/offres";
 import { presentation, type Realisation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
 
-const TYPE: Record<Offre["pour"], Realisation["type"]> = { site: "site", appli: "outil", identite: "identite" };
+const TYPE: Partial<Record<Offre["pour"], Realisation["type"]>> = { site: "site", appli: "outil", identite: "identite" };
 
 /** Une offre : la promesse et sa preuve, les situations de départ, le déroulé, les prix. */
 export async function PageOffre({ offre }: { offre: Offre }) {
   const { toutes: realisations } = await lireRealisations();
   // Une réalisation peut être retirée dans l'administration : une autre du même genre prend sa place.
-  const preuve = realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => r.type === TYPE[offre.pour]) ?? realisations[0]!;
+  const preuve = offre.preuve && (realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => r.type === TYPE[offre.pour]) ?? realisations[0]!);
   const exemple = (slug?: string) => realisations.find((r) => r.slug === slug)?.nom;
   return (
     <PageSimple>
@@ -26,6 +26,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
         <Contact emplacement="offre" />
       </div>
       <Deplacement className="mt-5" />
+      {preuve && (
       <figure className="mx-auto mt-20 max-w-5xl md:mt-28">
         <Ecrans {...preuve} priorite />
         <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -39,6 +40,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
           </Link>
         </figcaption>
       </figure>
+      )}
 
       <section className="py-24 md:py-36">
         <h2 className="titre-section">{offre.besoins.titre}</h2>
