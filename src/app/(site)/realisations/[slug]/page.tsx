@@ -58,7 +58,7 @@ export default async function FicheRealisation({ params }: Props) {
           <div className="mx-auto mt-14 max-w-6xl md:mt-20">
             <Ecrans {...fiche} priorite />
           </div>
-          <dl className="mt-20 grid gap-12 md:mt-28 md:grid-cols-3 md:gap-10">
+          <dl className="plaque mt-20 grid gap-10 p-6 md:mt-28 md:p-10 md:grid-cols-3 md:gap-10">
             {(["pourQui", "probleme", "reponse"] as const).map((cle) => (
               <div key={cle}>
                 <dt className="text-2xl font-semibold">{textes[cle]}</dt>

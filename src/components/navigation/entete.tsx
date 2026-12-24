@@ -4,16 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EtreRappele } from "@/components/contact/etre-rappele";
 import { usePorteVisible } from "@/components/contact/porte-visible";
-import { Cameleon } from "@/components/ui/cameleon";
+import { InterrupteurMode } from "@/components/ui/interrupteur";
+import { Logo } from "@/components/ui/logo";
 import { navigation } from "@/content/site";
 import { estActive } from "./active";
+import { BoutonCameleon } from "./cameleon-bouton";
 import { Menu } from "./menu";
 import { useSensDefilement } from "./sens-defilement";
 
 const MOITIES = [navigation.liens.slice(0, 2), navigation.liens.slice(2)];
 
 /**
- * Le menu du haut : un îlot de verre au centre. Il se retire quand on descend et revient dès qu'on remonte.
+ * Le menu du haut : le logo BF, seul à gauche, ramène à l'accueil ; les pages sont dans un îlot de verre au centre. Il se retire quand on descend et revient dès qu'on remonte.
  * Son bouton de contact ne devient orange que si la page est entamée et n'en montre pas déjà un.
  */
 export function Entete({ whatsapp }: { whatsapp?: string }) {
@@ -34,14 +36,22 @@ export function Entete({ whatsapp }: { whatsapp?: string }) {
 
   return (
     <header data-sens={sens} data-contact={plein} className="entete">
-      <div className="ilot">
-        <EtreRappele emplacement="entete" whatsapp={whatsapp} className="ilot-rappel" />
-        {liens[0]}
-        <Link href="/" aria-label={navigation.accueil} className="ilot-marque">
-          <Cameleon apparait className="h-9 w-auto text-aube lg:h-11" />
-        </Link>
-        {liens[1]}
-        <Menu whatsapp={whatsapp} />
+      <Link href="/" aria-label={navigation.accueil} className="ilot-verre ilot-accueil">
+        <Logo className="h-6 w-auto lg:h-7" />
+      </Link>
+      <div className="ilot-verre ilot">
+        <div className="ilot-cote">
+          <EtreRappele emplacement="entete" whatsapp={whatsapp} className="ilot-rappel" />
+          {liens[0]}
+        </div>
+        <BoutonCameleon />
+        <div className="ilot-cote">
+          {liens[1]}
+          <div className="max-lg:hidden">
+            <InterrupteurMode />
+          </div>
+          <Menu whatsapp={whatsapp} />
+        </div>
       </div>
     </header>
   );

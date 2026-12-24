@@ -36,7 +36,7 @@ export default async function APropos() {
 
       <section className="py-24 md:py-36">
         <h2 className="titre-section">{avantages.titre}</h2>
-        <ul className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+        <ul className="plaque mt-12 grid gap-12 p-6 md:p-10 md:grid-cols-3 md:gap-10">
           {avantages.liste.map((a) => (
             <li key={a.titre}>
               <Icone nom={a.icone} className="size-8 text-aube" />
@@ -58,7 +58,8 @@ export default async function APropos() {
 
       <section className="py-24 md:py-36">
         <h2 className="titre-section">{parcours.titre}</h2>
-        <ol className="mt-12 border-l-2 border-aube/70 md:mt-16">
+        <div className="plaque mt-12 p-6 md:mt-16 md:p-10">
+        <ol className="border-l-2 border-aube/70">
           {parcours.etapes.map((e) => (
             <li key={`${e.dates} ${e.titre}`} className="relative grid gap-x-12 gap-y-1 pb-10 pl-7 last:pb-0 md:grid-cols-[11rem_1fr] md:pb-14 md:pl-10">
               <span aria-hidden="true" className="absolute top-2 -left-[0.45rem] size-3 rounded-full bg-aube" />
@@ -70,9 +71,10 @@ export default async function APropos() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-[2fr_3fr] md:gap-16">
+      <section className="plaque grid gap-6 p-6 md:p-10 md:grid-cols-[2fr_3fr] md:gap-16">
         <h2 className="titre-section">{outils.titre}</h2>
         <p className="max-w-[46ch] text-xl text-pretty md:text-2xl">{outils.texte}</p>
       </section>

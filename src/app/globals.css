@@ -3,6 +3,7 @@
 @import "./navigation.css";
 @import "./arrivee.css";
 @import "./images.css";
+@import "./cosmos.css";
 
 /* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
 @utility voile {

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BandeauApercu } from "@/components/apercu/bandeau";
 import { Pied } from "@/components/page/pied";
 import { Entete } from "@/components/navigation/entete";
+import { Cosmos } from "@/scene/cosmos/cosmos";
 import { site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { SCRIPT_MODE } from "@/lib/mode-depart";
@@ -39,6 +40,7 @@ export default function MiseEnPage({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
       </head>
       <body className="font-sans antialiased">
+        <Cosmos />
         <Entete whatsapp={lienWhatsapp()} />
         <BandeauApercu />
         {children}

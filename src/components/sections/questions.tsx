@@ -21,7 +21,7 @@ export async function Questions({ liste, emplacement, pour }: Props) {
   return (
     <section id="questions" className="px-5 py-24 md:px-12 md:py-36">
       <h2 className="titre-section">{questions.titre}</h2>
-      <div className="mt-10 max-w-3xl divide-y divide-white/15 border-y border-white/15">
+      <div className="plaque mt-10 max-w-3xl divide-y divide-white/15 px-5 md:px-8">
         <Question question={questions.tarifs.question} ouverte>
           <p>{questions.tarifs.reponse}</p>
           <Tarifs tarifs={tarifs} emplacement={emplacement} pour={pour}>

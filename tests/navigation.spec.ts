@@ -16,7 +16,7 @@ test("le menu du haut se retire en descendant et revient en remontant", async ({
   await expect(entete).toBeInViewport({ ratio: 1 });
 });
 
-test.describe("le menu en néons, sur téléphone", () => {
+test.describe("le menu en plein écran, sur téléphone", () => {
   test.beforeEach(({ page }) => {
     test.skip(page.viewportSize()!.width >= 1024, "sur ordinateur, les liens sont dans la barre");
   });
@@ -45,6 +45,33 @@ test.describe("le menu en néons, sur téléphone", () => {
     await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeFocused();
   });
 
+  test("balayer sur le côté ferme le menu, sans ouvrir le lien sous le doigt", async ({ page }) => {
+    await page.goto("/realisations");
+    const menu = page.getByRole("dialog", { name: navigation.menu });
+    const lien = menu.getByRole("link", { name: "Qui je suis" });
+    const balayer = async (distance: number) => {
+      const { x, y, height } = (await lien.boundingBox())!;
+      await page.mouse.move(x + 30, y + height / 2);
+      await page.mouse.down();
+      // Lentement : c'est la distance qui compte ici, pas l'élan.
+      for (let i = 1; i <= 8; i++) {
+        await page.mouse.move(x + 30 + (distance * i) / 8, y + height / 2);
+        await page.waitForTimeout(40);
+      }
+      await page.waitForTimeout(200);
+      await page.mouse.move(x + 31 + distance, y + height / 2);
+      await page.mouse.up();
+    };
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.waitForTimeout(700);
+    await balayer(40);
+    await page.waitForTimeout(500);
+    await expect(menu).toBeVisible();
+    await balayer(220);
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/realisations$/);
+  });
+
   test("« Être rappelé » s'ouvre par-dessus le menu", async ({ page }) => {
     await page.goto("/devis");
     await page.getByRole("button", { name: navigation.ouvrir }).click();
@@ -67,28 +94,36 @@ test.describe("le menu en néons, sur téléphone", () => {
   });
 });
 
-test("le mode clair s'allume depuis le menu et se retient", async ({ page }) => {
+test("l'interrupteur du mode clair est dans la barre sur ordinateur, dans les réglages sur téléphone, et se retient", async ({ page }) => {
   await page.goto("/?niveau=fixe");
   const fond = page.locator("html");
-  await page.getByRole("button", { name: navigation.ouvrir }).click();
-  await page.getByRole("button", { name: navigation.passerAuClair }).click();
+  const interrupteur = page.getByRole("switch", { name: navigation.modeClair });
+  const montrer = async () => {
+    if (page.viewportSize()!.width < 1024) await page.getByRole("button", { name: navigation.ouvrir }).click();
+  };
+  await montrer();
+  await interrupteur.click();
+  await expect(interrupteur).toBeChecked();
   await expect(fond).toHaveCSS("background-color", "rgb(243, 247, 252)");
   await page.goto("/realisations");
   await expect(fond).toHaveAttribute("data-mode", "clair");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#dcebfa");
-  await page.getByRole("button", { name: navigation.ouvrir }).click();
-  await page.getByRole("button", { name: navigation.passerAuSombre }).click();
+  await montrer();
+  await interrupteur.click();
   await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
+});
+
+test("le logo BF ramène à l'accueil", async ({ page }) => {
+  await page.goto("/realisations");
+  await page.getByRole("banner").getByRole("link", { name: navigation.accueil }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("le mode caméléon pose la peau sur l'arrivée, puis la retire", async ({ page }) => {
   const erreurs: string[] = [];
   page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
   await page.goto("/realisations");
-  const basculer = async () => {
-    await page.getByRole("button", { name: navigation.ouvrir }).click();
-    await page.getByRole("button", { name: navigation.modeCameleon }).click();
-  };
+  const basculer = () => page.getByRole("button", { name: navigation.modeCameleon }).click();
   await basculer();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-peau]")).toBeAttached();
@@ -104,9 +139,9 @@ test("le mode caméléon pose la peau sur l'arrivée, puis la retire", async ({ 
 test("les effets allégés remplacent le décor animé et se retiennent", async ({ page }) => {
   await page.goto("/?niveau=allege");
   await page.getByRole("button", { name: navigation.ouvrir }).click();
-  const bouton = page.getByRole("button", { name: navigation.effetsLegers });
+  const bouton = page.getByRole("switch", { name: navigation.effetsLegers });
   await bouton.click();
-  await expect(bouton).toHaveAttribute("aria-pressed", "true");
+  await expect(bouton).toBeChecked();
   await expect(page.locator('[data-scene="fixe"] canvas')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('[data-scene="fixe"]')).toBeAttached();

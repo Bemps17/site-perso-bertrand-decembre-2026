@@ -25,17 +25,6 @@ export function Animal() {
   );
 }
 
-/** La tête et l'œil seulement : le bouton du mode caméléon, à ne pas confondre avec le logo. */
-export function TeteCameleon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="186 14 208 208" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-      <path strokeWidth="17" d="M222 210C230 200 242 194 258 194H348C366 192 376 178 370 160C350 106 300 58 226 38C238 72 230 104 206 122" />
-      <circle strokeWidth="13" cx="284" cy="138" r="34" />
-      <circle cx="294" cy="135" r="13" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 /** L'emblème du site. Avec `apparait`, seul l'œil s'ouvre d'abord, puis la patte, le dos et tout l'animal. */
 export function Cameleon({ className = "", apparait = false }: { className?: string; apparait?: boolean }) {
   return (

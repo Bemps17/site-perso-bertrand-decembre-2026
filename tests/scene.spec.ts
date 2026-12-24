@@ -43,7 +43,7 @@ test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ pa
   await page.goto("/?niveau=allege&arret");
   await expect(page.locator('[data-prete="true"] canvas')).toBeAttached({ timeout: 25_000 });
   await page.evaluate(() =>
-    document.querySelector("canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
+    document.querySelector<HTMLCanvasElement>("[data-scene] canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
   );
   await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
 });
@@ -62,7 +62,8 @@ test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ 
     const dessiner = WebGL2RenderingContext.prototype.drawArrays;
     const compte = Object.assign(window, { dessins: 0 });
     WebGL2RenderingContext.prototype.drawArrays = function (...a) {
-      compte.dessins++;
+      // Seulement la scène de l'accueil : le ciel du fond a sa propre toile.
+      if ((this.canvas as HTMLCanvasElement).closest("[data-scene]")) compte.dessins++;
       return dessiner.apply(this, a);
     };
   });
@@ -85,4 +86,30 @@ test("la scène s'arrête derrière la fenêtre ouverte, puis repart", async ({ 
   await expect.poll(dessins).toBe(0);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(dessins).toBeGreaterThan(0);
+});
+
+test("le ciel du fond bouge, et s'immobilise avec les effets allégés", async ({ page }) => {
+  const { erreurs } = relever(page);
+  await page.addInitScript(() => {
+    const dessiner = WebGL2RenderingContext.prototype.drawArrays;
+    const compte = Object.assign(window, { ciel: 0 });
+    WebGL2RenderingContext.prototype.drawArrays = function (...a) {
+      if ((this.canvas as HTMLCanvasElement).closest(".cosmos")) compte.ciel++;
+      return dessiner.apply(this, a);
+    };
+  });
+  const dessins = async () => {
+    const lire = () => page.evaluate(() => (window as unknown as { ciel: number }).ciel);
+    const avant = await lire();
+    await page.waitForTimeout(1200);
+    return (await lire()) - avant;
+  };
+  await page.goto("/a-propos");
+  await expect(page.locator(".cosmos canvas[data-peint]")).toBeAttached();
+  await expect.poll(dessins).toBeGreaterThan(0);
+  await page.evaluate(() => localStorage.setItem("effets", "legers"));
+  await page.reload();
+  await expect(page.locator(".cosmos canvas[data-peint]")).toBeAttached();
+  await expect.poll(dessins).toBe(0);
+  expect(erreurs).toEqual([]);
 });

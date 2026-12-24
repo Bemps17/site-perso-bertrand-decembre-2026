@@ -38,7 +38,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
 
       <section className="py-24 md:py-36">
         <h2 className="titre-section">{offre.besoins.titre}</h2>
-        <ul className="mt-10 divide-y divide-white/15 border-y border-white/15">
+        <ul className="plaque mt-10 divide-y divide-white/15 px-5 md:px-10">
           {offre.besoins.liste.map((b) => (
             <li key={b.avant} className="grid gap-x-16 gap-y-3 py-8 md:grid-cols-[2fr_3fr] md:py-10">
               <h3 className="flex gap-4 text-2xl font-semibold text-balance md:text-3xl">

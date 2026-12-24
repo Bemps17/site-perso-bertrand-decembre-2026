@@ -9,14 +9,16 @@ import { Icone } from "@/components/ui/icone";
 import { navigation } from "@/content/site";
 import { useCouleurNavigateur, useMode } from "@/lib/mode";
 import { estActive } from "./active";
+import { useBalayage } from "./balayage";
 import { Reglages } from "./reglages";
 
 /** Durée des sorties, la même que dans `navigation.css`. */
-const SORTIE = { ferme: 440, part: 560 } as const;
+const SORTIE = { ferme: 260, part: 560 } as const;
 
 /**
- * Le menu : une enseigne de néons projetée sur un mur, qui se déroule depuis l'îlot.
- * Fermer éteint l'enseigne ; choisir une page fait briller son nom pendant qu'elle se charge derrière.
+ * Le menu. Sur téléphone, un mur de lumière en plein écran : il se ferme à la croix ou en le balayant sur le côté.
+ * Choisir une page fait briller son nom pendant qu'elle se charge derrière.
+ * Sur ordinateur, où les pages sont dans la barre, il ne garde que les réglages, dans un petit panneau.
  */
 export function Menu({ whatsapp }: { whatsapp?: string }) {
   const adresse = usePathname();
@@ -38,6 +40,7 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
     clearTimeout(minuterie.current);
     minuterie.current = window.setTimeout(() => fenetre.current?.close(), calme ? 0 : SORTIE[comment]);
   }
+  const balayage = useBalayage(() => fenetre.current?.close());
   function suivre(e: MouseEvent, href: string) {
     // Un nouvel onglet laisse le menu ouvert.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -52,13 +55,14 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
       </button>
       <dialog
         ref={fenetre}
+        {...balayage}
         aria-label={navigation.menu}
         className="neon zone-nuit"
         data-sortie={sortie}
         onClick={(e) => {
           // Sur ordinateur, le menu est un petit panneau : un clic à côté le ferme.
           const { left, right, bottom } = e.currentTarget.getBoundingClientRect();
-          if (e.target === e.currentTarget && (e.clientX < left || e.clientX > right || e.clientY > bottom)) quitter("ferme");
+          if (innerWidth >= 1024 && e.target === e.currentTarget && (e.clientX < left || e.clientX > right || e.clientY > bottom)) quitter("ferme");
         }}
         onCancel={(e) => {
           // La fenêtre de contact, ouverte par-dessus, garde sa propre touche Échap.
@@ -75,25 +79,21 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
         <button type="button" aria-label={navigation.fermer} onClick={() => quitter("ferme")} className="points neon-fermer" data-ouvert>
           <i /> <i /> <i />
         </button>
+        <div className="mur" aria-hidden="true" />
         <div className="neon-corps">
-          <div className="neon-faisceau" aria-hidden="true" />
-          <div className="neon-feuille">
-            <nav aria-label={navigation.menu}>
-              <ul>
-                {[navigation.retour, ...navigation.liens].map(({ href, texte, icone }, i) => (
-                  <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi}>
-                    <Link href={href} onClick={(e) => suivre(e, href)} aria-current={estActive(adresse, href) ? "page" : undefined}>
-                      <Icone nom={icone} className="size-6" />
-                      <span>{texte}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <Reglages onCameleon={() => quitter("ferme")} />
-          </div>
-          <div className="neon-tube neon-haut" aria-hidden="true" />
-          <div className="neon-tube neon-bas" aria-hidden="true" />
+          <nav aria-label={navigation.menu}>
+            <ul>
+              {[navigation.retour, ...navigation.liens].map(({ href, texte, icone }, i) => (
+                <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi}>
+                  <Link href={href} draggable={false} onClick={(e) => suivre(e, href)} aria-current={estActive(adresse, href) ? "page" : undefined}>
+                    <Icone nom={icone} className="size-6" />
+                    <span>{texte}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Reglages />
         </div>
         <div className="neon-pied">
           <EtreRappele emplacement="menu" whatsapp={whatsapp} className="bouton-verre w-full" />

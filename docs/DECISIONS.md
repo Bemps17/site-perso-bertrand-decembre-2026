@@ -61,6 +61,10 @@
 | 24/12/2026 | Le métier choisi ne colore que le bas de l'écran : le haut garde l'identité du site | Bertrand |
 | 24/12/2026 | Mode caméléon : peau d'écailles, œil qui suit le doigt et police d'aventure (Skranji), sur le premier écran seulement. Il s'éteint au rechargement | Bertrand, durée choisie par Claude |
 | 24/12/2026 | Petit menu à trois points sur ordinateur aussi : clair ou sombre, caméléon, effets allégés, puis le blog et les outils à venir. La barre reste réservée aux pages qui vendent | Bertrand |
+| 24/12/2026 | Le logo BF, seul à gauche de la barre, ramène à l'accueil. Le caméléon de la barre allume son mode. L'interrupteur clair ou sombre est dans la barre sur ordinateur, dans les trois points sur téléphone. « Les trois points » = le menu des réglages | Bertrand |
+| 24/12/2026 | Le thème du site reste le cosmos ; le mode caméléon reste une surprise de l'arrivée | Bertrand |
+| 24/12/2026 | Menu du téléphone en plein écran, fermé par la croix ou en balayant. Deux versions à l'essai : mur de néons, mur d'hologramme. Le choix ne se montre que sur les aperçus ; la version écartée est à supprimer | Bertrand, choix attendu |
+| 24/12/2026 | Ciel d'espace flou et animé derrière toutes les pages, textes sur des plaques de verre | Bertrand |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |

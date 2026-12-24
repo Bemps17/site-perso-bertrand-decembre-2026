@@ -33,6 +33,8 @@ L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cet
 
 **En mode clair**, le même lieu en plein jour : une mer de nuages et la lune pâle qui se lève.
 
+**Le ciel du fond**, derrière toutes les pages : système solaire, planètes, galaxies, étoiles, et une fusée qui décolle de temps en temps. Il est dessiné à 40 % de la taille de l'écran puis agrandi : c'est ce qui le rend flou, sans calcul en plus. Trente images par seconde au plus, rien quand une fenêtre ou la scène de l'arrivée le couvre, une image immobile en effets allégés. Sa clarté est plafonnée dans le shader pour que tout texte posé dessus reste lisible (4,5 pour 1).
+
 **Le mode caméléon**, une surprise : la peau de l'animal vue de tout près se pose écaille par écaille, avec son œil à la place du soleil. Le titre prend une police d'aventure. Seul le premier écran change.
 
 L'astre ne passe jamais derrière un texte : il se lève entre les textes et le petit site sur téléphone, sous les textes sur ordinateur. La couleur du métier ne touche que le bas de l'écran.

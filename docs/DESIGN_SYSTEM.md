@@ -141,11 +141,11 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 
 **Le menu d'un site** (`entete`, `ilot`, `neon`, dans `src/app/navigation.css`) :
 
-- Un îlot de verre au centre : contact à gauche, logo au milieu, trois points à droite. Les liens s'y ajoutent quand ils tiennent (1 024 px).
+- Le logo, seul à gauche, ramène à l'accueil. Un îlot de verre au centre : contact à gauche, caméléon au milieu, trois points à droite. Les liens et l'interrupteur clair ou sombre s'y ajoutent quand ils tiennent (1 024 px).
 - Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
 - Le contact est en verre en haut de page. Il devient orange une fois la page entamée, si aucun autre bouton de contact n'est à l'écran.
-- Les trois points portent l'affichage (clair ou sombre, caméléon, effets allégés) et les pages secondaires, comme le blog à venir. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
-- Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Une enseigne de néons se déroule sous un tube ; la croix l'éteint ; un lien choisi brille pendant que les autres s'éteignent. Chaque sortie dure moins de 0,6 seconde et ne retarde pas la page suivante.
+- Les trois points portent les réglages (effets allégés, et clair ou sombre sur téléphone) et les pages secondaires, comme le blog à venir. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
+- Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Il se ferme à la croix ou en le balayant sur le côté : la fenêtre suit le doigt. Un lien choisi brille pendant que les autres s'éteignent.
 - Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
 
 **La barre d'onglets d'une application** (`barre-onglets`, `onglet`) :
@@ -243,7 +243,8 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Barre `Entete`, menu en néons `Menu` | `src/components/navigation`, styles dans `src/app/navigation.css` |
 | Premier écran `Vitrine` | `src/components/sections/vitrine.tsx`, styles dans `src/app/arrivee.css` |
 | Logo `Cameleon`, monogramme `Logo`, les deux ensemble `Signature` | `src/components/ui` |
-| Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts`, boutons `Reglages` dans `src/components/navigation` |
+| Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts` ; `InterrupteurMode` dans `src/components/ui`, `BoutonCameleon` et `Reglages` dans `src/components/navigation` |
+| Ciel d'espace `Cosmos`, plaque de verre `plaque` | `src/scene/cosmos`, `src/app/cosmos.css` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Libellés et liens de la navigation | `src/content/site.ts` |

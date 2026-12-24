@@ -1,7 +1,7 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock,
-  FileText, Feather, Globe, House, Images, Leaf, Mail, Maximize2, MessageCircle, Moon, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
-  Smartphone, Sparkles, Sun, Tag, User, Users, Wallet, X, Zap,
+  FileText, Globe, House, Images, Leaf, Mail, Maximize2, MessageCircle, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
+  Smartphone, Sparkles, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
 
 /** Les icônes du site, toutes de Lucide. Une icône = un sens, le même partout (docs/DESIGN_SYSTEM.md). */
@@ -40,9 +40,6 @@ const ICONES = {
   lancement: Rocket,
   lire: Play,
   pause: Pause,
-  jour: Sun,
-  nuit: Moon,
-  effets: Feather,
   agrandir: Maximize2,
 } as const;
 

@@ -12,7 +12,9 @@ export default function PageDevis() {
       <div className="mx-auto max-w-2xl pb-28">
         <h1 className="titre-section">{devis.titre}</h1>
         <p className="mt-5 text-xl text-pretty">{devis.texte}</p>
-        <FormulaireDevis whatsapp={lienWhatsapp()} />
+        <div className="plaque mt-10 px-5 pb-6 md:px-8 md:pb-8">
+          <FormulaireDevis whatsapp={lienWhatsapp()} />
+        </div>
       </div>
     </PageSimple>
   );

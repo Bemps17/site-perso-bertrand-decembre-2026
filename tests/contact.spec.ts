@@ -28,6 +28,8 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
   const bouton = porte(page);
+  // Le logo, qui ramène à l'accueil, puis le contact.
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();
   await page.keyboard.press("Enter");

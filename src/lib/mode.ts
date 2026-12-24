@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { CLE, CLE_EFFETS } from "./mode-depart";
+import { CLE, CLE_EFFETS, CLE_MENU } from "./mode-depart";
 
 export type Mode = "sombre" | "clair";
 
@@ -61,4 +61,17 @@ export function basculerEffets() {
 export function choisirMode(mode: Mode) {
   document.documentElement.dataset.mode = mode;
   retenir(CLE, mode);
+}
+
+const lireMenu = () => document.documentElement.dataset.menu === "hologramme";
+
+/** Le menu du téléphone à l'essai : mur de néons, ou mur d'hologramme. À retirer quand Bertrand aura choisi. */
+export function useMenuHologramme(): boolean {
+  return useSyncExternalStore(suivre, lireMenu, () => false);
+}
+
+export function choisirMenu(hologramme: boolean) {
+  const menu = hologramme ? "hologramme" : "neons";
+  document.documentElement.dataset.menu = menu;
+  retenir(CLE_MENU, menu);
 }

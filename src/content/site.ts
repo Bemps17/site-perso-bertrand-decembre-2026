@@ -11,11 +11,10 @@ export const navigation = {
   menu: "Menu",
   ouvrir: "Ouvrir le menu",
   fermer: "Fermer le menu",
-  passerAuClair: "Mode clair",
-  passerAuSombre: "Mode sombre",
+  modeClair: "Mode clair",
   modeCameleon: "Mode caméléon",
   effetsLegers: "Effets allégés",
-  reglages: "Affichage",
+  reglages: "Réglages",
   retour: { href: "/", texte: "Accueil", icone: "accueil" },
   /** « Mes » lève le doute : le projet du visiteur, lui, passe par le devis. */
   liens: [
