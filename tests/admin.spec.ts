@@ -359,6 +359,10 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   if (process.env.CAPTURE_PREUVE) await page.screenshot({ path: process.env.CAPTURE_PREUVE, fullPage: true });
   const original = await page.request.get(`${devisSigne.replace("/admin/documents/", "/document-pdf/")}?original`);
   expect((await original.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  // La sauvegarde du Drive trouve en base le PDF de chaque document finalisé, signature comprise.
+  await expect
+    .poll(async () => (await base.query("select count(*)::int as n, bool_or(p.signe) as signe, bool_and(encode(substring(p.pdf from 1 for 5), 'escape') = '%PDF-') as pdf from cms.documents d left join cms.pdfs p on p.document_id = d.id where d.numero is not null and d.client_id = $1", [client.split("/").pop()])).rows[0])
+    .toMatchObject({ signe: true, pdf: true });
   // Avis et logo : Bertrand demande, le client répond, le site ne montre que ce qui est accepté et publié.
   await expect(async () => expect((await sien.request.get("/avis")).status()).toBe(404)).toPass();
   await page.goto(`${client}/espace`);
