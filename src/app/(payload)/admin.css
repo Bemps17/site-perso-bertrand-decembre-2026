@@ -39,7 +39,8 @@ html[data-theme="dark"] {
   --theme-elevation-1000: var(--color-lune);
   --theme-bg: var(--color-nuit);
   --theme-text: var(--color-lune);
-  --theme-input-bg: rgb(255 255 255 / 0.05);
+  /* Opaque : Payload s'en sert aussi de fond pour ses menus, posés par-dessus la fiche. */
+  --theme-input-bg: color-mix(in oklab, var(--color-lune) 5%, var(--color-nuit));
   --theme-overlay: rgb(0 0 0 / 0.75);
   --theme-border-color: rgb(255 255 255 / 0.14);
   --accessibility-outline: 2px solid var(--color-halo);
@@ -514,11 +515,18 @@ html[data-theme="dark"] {
   --popup-text: var(--color-lune);
 }
 
-.popup__content {
+/* Tout ce qui s'ouvre par-dessus la fiche : listes à choix, menus de l'éditeur de texte, calendrier. */
+html[data-theme="dark"]
+  :is(.popup__content, .rs__menu, .toolbar-popup__dropdown-items, .slash-menu-popup, .inline-toolbar-popup, .link-editor, .react-datepicker) {
   background: var(--color-ombre);
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 0.8125rem;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.7);
+}
+
+html[data-theme="dark"] .rs__menu {
+  margin-top: 0.375rem;
+  overflow: hidden;
 }
 
 .popup-button-list__button {
