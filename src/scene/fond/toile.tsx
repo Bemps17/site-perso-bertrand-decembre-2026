@@ -26,7 +26,7 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
     const { gl, place, tracer } = dessin;
     let image = 0, avant = 0, temps = 7, descente = scrollY / innerHeight, eveil = immobile ? 1 : 0;
     let lent = 0, pas = INTERVALLE, finesse = Math.min(devicePixelRatio, 1.5);
-    let pret = false, parti = false;
+    let pret = false, parti = false, fige = immobile;
     const debout = matchMedia("(orientation: portrait)").matches;
 
     async function charger() {
@@ -68,13 +68,20 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
         eveil = 1;
         return;
       }
-      // Un appareil qui peine reçoit moins de détails, puis moins d'images : le fond n'est jamais prioritaire.
-      if (avant && ecoule > 60 && ecoule < 1000 && ++lent > 20) {
+      // Un appareil qui peine reçoit moins de détails, puis moins d'images, puis un fond immobile : la page passe d'abord.
+      if (avant && ecoule > pas + 30) lent += Math.min(5, ecoule / 60);
+      else lent = Math.max(0, lent - 0.25);
+      if (lent > 20) {
         lent = 0;
         if (finesse > 0.6) {
           finesse *= 0.6;
           tailler();
-        } else pas = 100;
+        } else if (pas === INTERVALLE) pas = 100;
+        else {
+          fige = true;
+          eveil = 1;
+          cancelAnimationFrame(image);
+        }
       }
       const delta = Math.min(ecoule / 1000, 0.1);
       avant = maintenant;
@@ -87,7 +94,7 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
       cancelAnimationFrame(image);
       avant = 0;
       if (!pret) return;
-      if (immobile) return peindre();
+      if (fige) return peindre();
       if (!document.hidden && !document.querySelector("dialog[open]")) image = requestAnimationFrame(tour);
     }
     function tailler() {
@@ -103,7 +110,7 @@ export default function ToileFond({ mode, cameleon, immobile }: Props) {
     mesureur.observe(t);
     // Sans animation, le fond suit quand même la page, d'un coup, quand le défilement s'arrête.
     const arrete = () => {
-      if (!immobile) return;
+      if (!fige) return;
       descente = scrollY / innerHeight;
       peindre();
     };
