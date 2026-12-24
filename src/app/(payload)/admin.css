@@ -623,7 +623,7 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
       display: none;
     }
   }
-  & input {
+  & :is(input, select, textarea) {
     @apply coins-bouton;
     width: 100%;
     height: 3.5rem;
@@ -809,6 +809,281 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
   padding: 1rem;
   border: 1px solid var(--color-aube);
   border-radius: 0.8125rem;
+}
+
+/* ---------- Espace « Clients » ---------- */
+
+/* Dans le calque des utilitaires, sans poids : un `mt-6` posé sur l'élément garde le dernier mot. */
+@layer utilities {
+  :where(.espace-clients) :where(h1, h2, p, ol, dl, dd, fieldset) {
+    margin: 0;
+  }
+}
+
+.espace-clients {
+  & .champ textarea {
+    height: auto;
+    padding-block: 0.8rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  & .champ select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background: var(--color-ombre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23c9c4d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center;
+    text-overflow: ellipsis;
+  }
+  & .champ input[type="date"] {
+    color-scheme: dark;
+  }
+  & .champ input[type="file"] {
+    height: auto;
+    padding-block: 0.9rem;
+    font-size: 1rem;
+  }
+  & button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  & .filtre {
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  & button.filtre {
+    background: none;
+    &[aria-pressed="true"] {
+      color: var(--color-nuit);
+      background: var(--color-aube);
+    }
+  }
+}
+
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  @media (width < 48rem) {
+    gap: 0.25rem;
+    & .filtre {
+      padding-inline: 0.8rem;
+    }
+  }
+}
+
+.nombre {
+  color: var(--color-brume);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtre-etape {
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+}
+
+.recherche {
+  display: grid;
+  gap: 0.75rem;
+  align-items: end;
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 16rem auto;
+  }
+  & button {
+    justify-self: end;
+    min-height: 3.5rem;
+  }
+}
+.recherche-annuaire {
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 10rem 1fr auto;
+  }
+}
+
+.ligne-client {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  padding-block: 1.1rem;
+  overflow-wrap: anywhere;
+  & > svg {
+    grid-area: 1 / 2 / span 2;
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: 3fr 2fr auto;
+    & > svg {
+      grid-area: auto;
+    }
+  }
+  &:hover .text-lg {
+    color: var(--color-halo);
+  }
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  &:is([data-etape="interesse"], [data-etape="rdv"], [data-etape="devis"], [data-etape="gagne"]) {
+    color: var(--color-aube);
+    background: color-mix(in oklab, var(--color-aube) 16%, transparent);
+  }
+}
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  & a {
+    padding-inline: 1rem;
+  }
+}
+
+.fiche-colonnes {
+  @media (width >= 72rem) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.bloc {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  & h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+}
+
+.bouton-court {
+  min-height: 3rem;
+  padding-inline: 1rem;
+}
+
+.date-precise {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+  max-width: 30rem;
+  & > button {
+    min-height: 3.5rem;
+    padding-inline: 1.1rem;
+  }
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  & label {
+    @apply coins-bouton;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    font-weight: 600;
+    cursor: pointer;
+    &:has(:checked) {
+      border-color: var(--color-aube);
+      background: color-mix(in oklab, var(--color-aube) 16%, transparent);
+      & svg {
+        color: var(--color-aube);
+      }
+    }
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-halo);
+      outline-offset: 3px;
+    }
+  }
+  & input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.historique {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+  & > li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    & > svg {
+      margin-top: 0.15rem;
+    }
+  }
+}
+
+.coordonnees {
+  display: grid;
+  gap: 0.75rem;
+  & dt {
+    color: var(--color-brume);
+    font-size: 0.9375rem;
+  }
+  & dd {
+    overflow-wrap: anywhere;
+  }
+  & .lien-fort {
+    min-height: 2rem;
+  }
+}
+
+.formulaire-fiche {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+  margin-top: 1.75rem;
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.pleine-largeur {
+  grid-column: 1 / -1;
+}
+
+.ligne-annuaire {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  & input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--color-aube);
+  }
+  &:has(:disabled) {
+    cursor: default;
+    opacity: 0.65;
+  }
+}
+
+.ajouter-annuaire {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
 }
 
 /* Le mot de passe se change dans « Sécurité », où l'on voit ce que l'on tape. */

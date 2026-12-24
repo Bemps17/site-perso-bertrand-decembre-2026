@@ -1,19 +1,14 @@
 "use server";
 
-import config from "@payload-config";
-import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { getPayload } from "payload";
 import * as z from "zod/mini";
+import { exigerConnexion } from "@/cms/session";
 import { noterTraitee, supprimerDemande } from "@/lib/contact/demandes";
 
 const cible = z.object({ sorte: z.enum(["rappel", "devis"]), id: z.string().check(z.regex(/^\d{1,18}$/)) });
 
-/** Une action serveur est une adresse publique : chacune revérifie qui l'appelle. */
 async function ouvrir(formulaire: FormData) {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: await headers() });
-  if (!user) throw new Error("Connexion requise");
+  const payload = await exigerConnexion();
   return { payload, ...cible.parse(Object.fromEntries(formulaire)) };
 }
 

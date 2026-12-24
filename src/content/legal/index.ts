@@ -77,6 +77,8 @@ export const confidentialite: Page = {
       textes: [
         "Pour vous rappeler : votre numéro et, si vous l’indiquez, le moment qui vous convient.",
         "Pour un devis : votre nom, votre besoin, l’échéance, et le téléphone ou l’e-mail que vous donnez.",
+        "Si nous échangeons : vos coordonnées et quelques notes sur votre projet.",
+        "Si je contacte votre entreprise en premier : son nom, son adresse et son activité, tirés de l’annuaire public des entreprises. Dites-le-moi, et je ne vous contacte plus.",
         "Pour bloquer les envois en série : une empreinte de votre adresse IP, qui change chaque jour et ne permet pas de la retrouver.",
       ],
     },
@@ -84,7 +86,7 @@ export const confidentialite: Page = {
       titre: "Pourquoi",
       textes: [
         "Seulement pour vous répondre et préparer votre devis, à votre demande. Vos coordonnées ne sont ni vendues, ni prêtées, ni utilisées pour de la publicité.",
-        "La loi m’y autorise parce que vous me demandez une réponse ou un devis. Pour l’empreinte et la mesure d’audience, je m’appuie sur mon intérêt légitime : protéger le site et l’améliorer.",
+        "La loi m’y autorise parce que vous me demandez une réponse ou un devis. Pour l’empreinte et la mesure d’audience, je m’appuie sur mon intérêt légitime : protéger le site et l’améliorer. Pour un premier contact entre professionnels, aussi : faire connaître mon activité.",
       ],
     },
     {
@@ -100,7 +102,7 @@ export const confidentialite: Page = {
       titre: "Combien de temps",
       textes: [
         "J’efface votre demande au plus tard un an après notre dernier échange. Elle peut rester quatre mois de plus dans mes sauvegardes, puis elle disparaît.",
-        "Si nous travaillons ensemble, la loi m’impose de garder les factures dix ans.",
+        "Si nous travaillons ensemble, je garde vos coordonnées le temps de notre relation. La loi m’impose de garder les factures dix ans.",
       ],
     },
     {

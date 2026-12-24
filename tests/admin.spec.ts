@@ -12,14 +12,15 @@ const base = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, allo
 const compte = { nom: "Essai", email: "essai@exemple.fr", password: "cabane-rouge-sur-la-digue" };
 
 test("un visiteur n'accède à rien", async ({ page, request }) => {
-  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles"])
+  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
+  expect((await request.get("/exporter-clients")).status()).toBe(401);
   expect((await request.get("/apercu?page=//exemple.fr")).status()).toBe(400);
 });
 
@@ -177,10 +178,79 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   const reste = await base.query("select id from rappels where id = any($1) order by id", [[aEffacer, jamaisTraitee, recente]]);
   expect(reste.rows.map((r) => r.id)).toEqual([aEffacer, recente]);
 
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
+  // Une demande devient une fiche client, qui se suit jusqu'au contrat.
+  const { rows: [devis] } = await base.query(
+    "insert into devis (type_projet, besoin, nom, telephone, email, empreinte) values ('site', 'Un site pour mon gîte', 'Camille Essai', '+33612345678', 'camille@exemple.fr', 'essai') returning id",
+  );
+  await page.goto("/admin/demandes");
+  await fiche(devis.id).filter({ hasText: "Camille Essai" }).getByRole("button", { name: "Créer sa fiche" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Camille Essai");
+  await expect(page.getByRole("region", { name: "Historique" })).toContainText("Un site pour mon gîte");
+  await expect(page.getByText("Répondre à sa demande de devis")).toBeVisible();
+  const client = page.url();
+  await expect.poll(async () => (await base.query("select traite_le from devis where id = $1", [devis.id])).rows[0].traite_le).not.toBeNull();
+  const etape = (nom: string) => page.getByRole("region", { name: "Étape", exact: true }).getByRole("button", { name: nom });
+  await expect(etape("À contacter")).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Ce qui s’est dit").fill("Rappeler après les fêtes");
+  await page.getByLabel("Me le rappeler").selectOption("Dans une semaine");
+  await page.getByRole("button", { name: "Noter", exact: true }).tap();
+  await expect(page.getByRole("region", { name: "Historique" })).toContainText("Rappeler après les fêtes");
+  await expect(page.getByLabel("Ce qui s’est dit")).toHaveValue("");
+  await expect(etape("Contacté")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Le relancer", { exact: true })).toBeVisible();
+  if (process.env.CAPTURE_FICHE) await page.screenshot({ path: process.env.CAPTURE_FICHE, fullPage: true });
+
+  // La même personne ne peut pas avoir deux fiches, et une faute se dit sous le champ.
+  await page.goto("/admin/clients/nouveau");
+  await page.getByLabel("Entreprise ou nom").fill("Doublon");
+  await page.getByLabel("Téléphone").fill("06 12");
+  await page.getByRole("button", { name: "Créer la fiche" }).tap();
+  await expect(page.getByText("Ce numéro n’est pas complet.")).toBeVisible();
+  await expect(page.getByLabel("Entreprise ou nom")).toHaveValue("Doublon");
+  await page.getByLabel("Téléphone").fill("06 12 34 56 78");
+  await page.getByRole("button", { name: "Créer la fiche" }).tap();
+  await expect(page.getByRole("link", { name: "Camille Essai" })).toBeVisible();
+
+  // Import : une ligne bonne, une déjà connue, une à corriger.
+  await page.goto("/admin/clients/importer");
+  const fichier = { name: "essai.csv", mimeType: "text/csv", buffer: Buffer.from("Entreprise;Téléphone;Ville\nCafé Essai;0698765432;La Rochelle\nEncore Camille;0612345678;\nFaux;12;") };
+  await page.getByLabel("Votre fichier").setInputFiles(fichier);
+  await page.getByRole("button", { name: "Importer", exact: true }).tap();
+  await expect(page.getByText("1 fiche ajoutée, 1 déjà connue.")).toBeVisible();
+  await expect(page.getByText("Ligne 4 : Téléphone")).toBeVisible();
+  await page.goto("/admin/clients?onglet=prospects&q=cafe");
+  await expect(page.getByRole("link", { name: /Café Essai/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Camille Essai/ })).toHaveCount(0);
+  const export_ = await (await page.request.get("/exporter-clients")).text();
+  expect(export_).toContain("Camille Essai;;+33612345678;camille@exemple.fr");
+
+  // Gagné : la fiche passe chez les clients et sa relance s'efface. Presque un an sans échange : un prospect se rappelle, pas un client.
+  await page.goto(client);
+  await etape("Gagné").tap();
+  await expect(etape("Gagné")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Rien de prévu.")).toBeVisible();
+  await base.query("update cms.clients set dernier_echange = now() - interval '340 days' where nom in ('Camille Essai', 'Café Essai')");
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "Une fiche client à effacer" }).tap();
+  await page.getByRole("link", { name: /Café Essai/ }).tap();
+  await page.getByText("Supprimer", { exact: true }).tap();
+  await page.getByRole("button", { name: "Oui, supprimer" }).tap();
+  await expect(page).toHaveURL(/\/admin\/clients$/);
+  await page.goto("/admin/clients?onglet=clients");
+  await expect(page.getByRole("link", { name: /Camille Essai/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Café Essai/ })).toHaveCount(0);
+  await page.goto(client);
+  await page.locator("summary", { hasText: "Ne plus contacter" }).tap();
+  await page.getByRole("button", { name: "Oui, ne plus contacter" }).tap();
+  await expect(page.getByRole("link", { name: "Appeler" })).toHaveCount(0);
+
+  for (const adresse of [client, `${client}/modifier`, "/admin/clients", "/admin/clients/importer", "/admin/clients/annuaire", "/admin", "/admin/demandes", "/admin/collections/realisations", "/admin/collections/images", "/admin/collections/articles", "/admin/globals/textes"]) {
     await page.goto(adresse);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), adresse).toBeLessThanOrEqual(0);
   }
+  await base.query("delete from cms.echanges where client_id in (select id from cms.clients where email = 'camille@exemple.fr')");
+  await base.query("delete from cms.clients where email = 'camille@exemple.fr'");
+  await base.query("delete from devis where empreinte = 'essai'");
   await base.query("delete from cms.realisations where nom = 'Brouillon d’essai'");
   await base.query("delete from rappels where empreinte = 'essai'");
 });

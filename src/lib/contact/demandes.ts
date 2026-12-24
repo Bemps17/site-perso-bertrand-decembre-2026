@@ -24,6 +24,10 @@ export type Sorte = keyof typeof TABLES;
  */
 const ECHANGE = "greatest(cree_le, traite_le)";
 const LIMITE = `${ECHANGE} + interval '1 year' as effacer_avant`;
+const COLONNES: Record<Sorte, string> = {
+  rappel: `'rappel' as sorte, id, cree_le, traite_le, telephone, creneau, ${LIMITE}`,
+  devis: `'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance, ${LIMITE}`,
+};
 const BIENTOT = `${ECHANGE} < now() - interval '11 months'`;
 
 /** Les demandes vivent hors de Payload : le formulaire marche même si l'administration est en panne. */
@@ -50,12 +54,8 @@ const FILTRES: Record<Etat, string> = {
 export async function listerDemandes(payload: Payload, etat: Etat, limite = 100): Promise<Demande[]> {
   const filtre = FILTRES[etat];
   const [rappels, devis] = await Promise.all([
-    base(payload).query(`select 'rappel' as sorte, id, cree_le, traite_le, telephone, creneau, ${LIMITE} from ${TABLES.rappel} where ${filtre} limit $1`, [limite]),
-    base(payload).query(
-      `select 'devis' as sorte, id, cree_le, traite_le, telephone, nom, email, besoin, type_projet, echeance, ${LIMITE}
-       from ${TABLES.devis} where ${filtre} limit $1`,
-      [limite],
-    ),
+    base(payload).query(`select ${COLONNES.rappel} from ${TABLES.rappel} where ${filtre} limit $1`, [limite]),
+    base(payload).query(`select ${COLONNES.devis} from ${TABLES.devis} where ${filtre} limit $1`, [limite]),
   ]);
   const toutes = [...rappels.rows, ...devis.rows] as Demande[];
   return toutes
@@ -65,6 +65,10 @@ export async function listerDemandes(payload: Payload, etat: Etat, limite = 100)
       return a.cree_le.getTime() - b.cree_le.getTime();
     })
     .slice(0, limite);
+}
+
+export async function lireDemande(payload: Payload, sorte: Sorte, id: string): Promise<Demande | undefined> {
+  return (await base(payload).query(`select ${COLONNES[sorte]} from ${TABLES[sorte]} where id = $1`, [id])).rows[0] as Demande | undefined;
 }
 
 export async function noterTraitee(payload: Payload, sorte: Sorte, id: string, traitee: boolean): Promise<void> {

@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/ui/logo";
 import { ENTREES, PLUS, SITE, SORTIE, estIci } from "./entrees";
-import { Icone } from "./icone";
+import { Icone, type NomIcone } from "./icone";
 
-function Pastille({ nombre }: { nombre: number }) {
-  if (nombre === 0) return null;
+type ATraiter = Partial<Record<NomIcone, number>>;
+
+function Pastille({ nombre }: { nombre: number | undefined }) {
+  if (!nombre) return null;
   return (
     <span className="pastille">
       {nombre}
@@ -17,7 +19,7 @@ function Pastille({ nombre }: { nombre: number }) {
   );
 }
 
-export function Menu({ aTraiter }: { aTraiter: number }) {
+export function Menu({ aTraiter }: { aTraiter: ATraiter }) {
   const chemin = usePathname();
   const plus = useRef<HTMLDivElement>(null);
   useEffect(() => plus.current?.hidePopover?.(), [chemin]);
@@ -34,7 +36,7 @@ export function Menu({ aTraiter }: { aTraiter: number }) {
           <Link key={e.href} href={e.href} aria-current={actif(e.href)} className="colonne-lien" prefetch={false}>
             <Icone nom={e.icone} />
             {e.texte}
-            {e.icone === "demandes" && <Pastille nombre={aTraiter} />}
+            <Pastille nombre={aTraiter[e.icone]} />
           </Link>
         ))}
         <a href={SITE.href} target="_blank" rel="noreferrer" className="colonne-lien mt-auto">
@@ -52,7 +54,7 @@ export function Menu({ aTraiter }: { aTraiter: number }) {
           <Link key={e.href} href={e.href} aria-current={actif(e.href)} className="onglet" prefetch={false}>
             <Icone nom={e.icone} className="size-6" />
             {e.texte}
-            {e.icone === "demandes" && <Pastille nombre={aTraiter} />}
+            <Pastille nombre={aTraiter[e.icone]} />
           </Link>
         ))}
         <button type="button" popoverTarget="menu-plus" className="onglet" data-actif={PLUS.some((e) => estIci(chemin, e.href))}>

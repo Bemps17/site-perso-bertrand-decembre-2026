@@ -73,6 +73,15 @@ Changer la structure :
 - Téléphone et codes de secours perdus : dans la base, `update cms.comptes set double_active = false, double_secret = null, double_codes = null where email = '…';`
 - Pas de code par e-mail tant que Resend n'est pas branché. Clés d'accès (empreinte, visage) : à revoir avec le nom de domaine définitif, car elles y sont liées.
 
+## Espace « Clients »
+Écrans maison dans `/admin/clients`, même connexion que le reste. Payload garde les données (`clients`, `echanges`, écrans d'origine cachés) ; règles dans `src/lib/clients`, écrans dans `src/components/admin/clients`, textes dans `src/content/admin/clients.ts`.
+
+- **Une personne, une fiche** : reconnue par son SIRET, son téléphone ou son e-mail. Une demande du site rejoint sa fiche et ne peut pas en créer deux (`echanges.demande` est unique).
+- **Prospect ou client** : pas de case à part, l'étape « Gagné » fait le client.
+- **Effacement** : un prospect sans échange depuis onze mois apparaît dans « À effacer ». Ni un client, ni une fiche « Ne plus contacter », qui sert à ne pas rappeler la personne par erreur.
+- **Annuaire** : API Recherche d'entreprises, gratuite et sans clé, appelée par le serveur. Les codes d'activité changent dans la nuit du 5 au 6 janvier 2027 : `src/lib/clients/annuaire.ts` porte les anciens et les nouveaux. Retirer les anciens une fois la bascule constatée. Une entreprise qui a déclaré refuser la prospection (`opposition_diffusion_commerciale`) s'affiche, mais ne peut pas être ajoutée.
+- **Export** : `/exporter-clients`, un CSV que l'import sait relire.
+
 ## Sauvegarde
 
 `scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. L'adresse de la base n'est que dans sa copie privée du script, jamais dans ce dépôt.

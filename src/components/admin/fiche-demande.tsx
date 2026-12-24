@@ -1,16 +1,20 @@
+import { Link } from "@payloadcms/ui";
 import { creneaux } from "@/content/contact";
 import { echeances, typesProjet } from "@/content/devis";
+import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
 import { delaiDeRappel, jour, numeroLisible, quand } from "@/lib/contact/affichage";
 import type { Demande } from "@/lib/contact/demandes";
 import { marquerTraitee, remettreATraiter, supprimer } from "./actions";
+import { creerDepuisDemande } from "./clients/actions";
 import { Icone } from "./icone";
 
 /**
  * `principale` : la demande qui attend depuis le plus longtemps porte le seul bouton orange.
+ * `fiche` : le numéro de la fiche client déjà créée depuis cette demande.
  * `effacer` : la demande arrive au bout de l'année promise, il reste à l'effacer ou à la garder.
  */
-export function FicheDemande({ demande: d, principale = false, effacer = false }: { demande: Demande; principale?: boolean; effacer?: boolean }) {
+export function FicheDemande({ demande: d, principale = false, effacer = false, fiche }: { demande: Demande; principale?: boolean; effacer?: boolean; fiche?: number }) {
   const traitee = d.traite_le !== null;
   const delai = delaiDeRappel(d.cree_le);
   const joindre = principale ? "bouton-plein" : "bouton-verre";
@@ -19,6 +23,21 @@ export function FicheDemande({ demande: d, principale = false, effacer = false }
       <input type="hidden" name="sorte" value={d.sorte} />
       <input type="hidden" name="id" value={d.id} />
     </>
+  );
+
+  const versFiche = fiche ? (
+    <Link href={`/admin/clients/${fiche}`} className="bouton-verre" prefetch={false}>
+      <Icone nom="clients" />
+      {CLIENTS.demandeVoir}
+    </Link>
+  ) : (
+    <form action={creerDepuisDemande}>
+      {cible}
+      <button className="bouton-verre">
+        <Icone nom="nouveau-client" />
+        {CLIENTS.demandeCreer}
+      </button>
+    </form>
   );
 
   return (
@@ -75,6 +94,7 @@ export function FicheDemande({ demande: d, principale = false, effacer = false }
                 {effacer ? DEMANDES.garder : DEMANDES.remettre}
               </button>
             </form>
+            {!effacer && versFiche}
           </>
         ) : (
           <>
@@ -85,6 +105,7 @@ export function FicheDemande({ demande: d, principale = false, effacer = false }
                 C’est fait
               </button>
             </form>
+            {versFiche}
             {d.telephone && (
               <a className="bouton-verre" href={`https://wa.me/${d.telephone.slice(1)}`} target="_blank" rel="noreferrer">
                 <Icone nom="whatsapp" />

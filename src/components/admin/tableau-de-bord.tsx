@@ -2,12 +2,17 @@ import { Link } from "@payloadcms/ui";
 import type { ServerProps } from "payload";
 import { etatDouble } from "@/cms/double-authentification";
 import { SECURITE } from "@/content/admin/acces";
+import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
+import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { FicheDemande } from "./fiche-demande";
 import { Icone, type NomIcone } from "./icone";
 
-const RACCOURCIS: readonly { href: string; icone: NomIcone; titre: string; texte: string }[] = [
+type Lien = { href: string; icone: NomIcone; titre: string; texte: string };
+
+const RACCOURCIS: readonly Lien[] = [
+  { href: "/admin/clients/nouveau", icone: "nouveau-client", titre: "Ajouter un client", texte: "Un nom suffit pour commencer." },
   { href: "/admin/collections/realisations/create", icone: "ajouter", titre: "Ajouter une réalisation", texte: "Un nom, quelques phrases, deux captures." },
   { href: "/admin/globals/textes", icone: "modifier", titre: "Modifier un texte", texte: "La page d’accueil et les questions." },
   { href: "/admin/globals/tarifs", icone: "tarifs", titre: "Changer un prix", texte: "Prix de départ et options." },
@@ -16,35 +21,33 @@ const RACCOURCIS: readonly { href: string; icone: NomIcone; titre: string; texte
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const [demandes, aEffacer, double] = await Promise.all([
+  const [demandes, aEffacer, clients, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
+    compterClients(payload),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
   const [premiere] = demandes;
+  const fiche = premiere && (await fichesDesDemandes(payload, [`${premiere.sorte}-${premiere.id}`])).get(`${premiere.sorte}-${premiere.id}`);
+  const rappels: Lien[] = [];
+  if (double && !double.active) rappels.push({ href: "/admin/securite", icone: "securite", titre: SECURITE.rappelTitre, texte: SECURITE.rappelTexte });
+  if (clients.aFaire > 0) rappels.push({ href: "/admin/clients?onglet=a-faire", icone: "clients", titre: CLIENTS.rappel(clients.aFaire), texte: CLIENTS.rappelTexte });
+  if (aEffacer.length > 0) rappels.push({ href: "/admin/demandes?etat=a-effacer", icone: "supprimer", titre: DEMANDES.rappelTitre(aEffacer.length), texte: DEMANDES.rappelTexte });
+  if (clients.aEffacer > 0) rappels.push({ href: "/admin/clients?onglet=a-effacer", icone: "supprimer", titre: CLIENTS.rappelEffacer(clients.aEffacer), texte: CLIENTS.rappelEffacerTexte });
 
   return (
     <div className="ecran-maison">
       <h1 className="titre-ecran">Bonjour{prenom ? ` ${prenom}` : ""}</h1>
-      {double && !double.active && (
-        <Link href="/admin/securite" className="rappel-securite" prefetch={false}>
-          <Icone nom="securite" className="size-6 text-aube" />
+      {rappels.map((r) => (
+        <Link key={r.href} href={r.href} className="rappel-securite" prefetch={false}>
+          <Icone nom={r.icone} className="size-6 text-aube" />
           <span>
-            <span className="block text-lg font-semibold">{SECURITE.rappelTitre}</span>
-            <span className="block text-brume">{SECURITE.rappelTexte}</span>
+            <span className="block text-lg font-semibold">{r.titre}</span>
+            <span className="block text-brume">{r.texte}</span>
           </span>
         </Link>
-      )}
-      {aEffacer.length > 0 && (
-        <Link href="/admin/demandes?etat=a-effacer" className="rappel-securite" prefetch={false}>
-          <Icone nom="supprimer" className="size-6 text-aube" />
-          <span>
-            <span className="block text-lg font-semibold">{DEMANDES.rappelTitre(aEffacer.length)}</span>
-            <span className="block text-brume">{DEMANDES.rappelTexte}</span>
-          </span>
-        </Link>
-      )}
+      ))}
       <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="a-traiter">
           <h2 id="a-traiter" className="text-xl font-semibold">
@@ -53,7 +56,7 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
           {premiere ? (
             <>
               <ul>
-                <FicheDemande demande={premiere} principale />
+                <FicheDemande demande={premiere} principale fiche={fiche} />
               </ul>
               {demandes.length > 1 && (
                 <Link href="/admin/demandes" className="lien-fort" prefetch={false}>

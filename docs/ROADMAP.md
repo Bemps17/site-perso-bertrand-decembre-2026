@@ -85,9 +85,20 @@ Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BL
 
 6.2 et 6.3 avancent ensemble. 6.4 et 6.5 sont un confort : le blog vit sans eux.
 
+## Phase 7 : gestion des clients
+
+Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de départ : le CRM, les devis et l'espace client du site de novembre (dépôt `portfolio-novembre-2026`, branche `main`), repris et améliorés. Ordre validé par lui.
+
+| Lot | Contenu | Agent | Dépend de | Terminé quand |
+|---|---|---|---|---|
+| 7.1 (à relire) | Espace « Clients » : fiches, étapes, historique, relances, fiche créée depuis une demande, annuaire des entreprises, import et export | conversation principale, Opus | 4.6 ✓ | une demande se suit du premier appel au contrat, au pouce ; un visiteur n'accède à rien |
+| 7.2 | Devis préparés en cochant des cases, puis transformés en facture | conversation principale, Opus | 7.1 | règles françaises de facturation vérifiées à la source ; un document émis ne change plus ; SIRET fourni |
+| 7.3 | Espace client sur invitation : messages, fichiers privés, devis accepté en ligne | à choisir | 7.2, e-mails | un client ne voit que ce qui le concerne |
+| 7.4 | Tableau de bord des visites, campagnes d'e-mails, assistant IA | à choisir | site en ligne, e-mails, clé d'IA | à préciser avec Bertrand |
+
 ## Ensuite
 
-Démonstrations des outils à essayer sans compte, assistant IA, suivi des prospects, portail client. À classer selon les demandes réelles.
+Démonstrations des outils à essayer sans compte. À classer selon les demandes réelles.
 
 ### Le caméléon caché ✓
 

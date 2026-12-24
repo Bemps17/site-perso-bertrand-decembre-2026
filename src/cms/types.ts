@@ -70,6 +70,8 @@ export interface Config {
     realisations: Realisation;
     articles: Article;
     images: Image;
+    clients: Client;
+    echanges: Echange;
     comptes: Compte;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -81,6 +83,8 @@ export interface Config {
     realisations: RealisationsSelect<false> | RealisationsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
+    echanges: EchangesSelect<false> | EchangesSelect<true>;
     comptes: ComptesSelect<false> | ComptesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -301,6 +305,49 @@ export interface Article {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients".
+ */
+export interface Client {
+  id: number;
+  nom: string;
+  interlocuteur?: string | null;
+  telephone?: string | null;
+  email?: string | null;
+  site?: string | null;
+  adresse?: string | null;
+  codePostal?: string | null;
+  ville?: string | null;
+  siret?: string | null;
+  naf?: string | null;
+  metier?:
+    ('batiment' | 'commerce' | 'hebergement' | 'loisirs' | 'bien-etre' | 'association' | 'services' | 'autre') | null;
+  notes?: string | null;
+  etape: 'a-contacter' | 'contacte' | 'interesse' | 'rdv' | 'devis' | 'gagne' | 'perdu';
+  action?: string | null;
+  actionLe?: string | null;
+  origine: 'site' | 'saisie' | 'fichier' | 'annuaire';
+  origineDetail?: string | null;
+  dernierEchange: string;
+  nePlusContacter?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "echanges".
+ */
+export interface Echange {
+  id: number;
+  client: number | Client;
+  sorte: 'appel' | 'message' | 'email' | 'rdv' | 'note' | 'demande' | 'etape' | 'opposition';
+  texte?: string | null;
+  le: string;
+  demande?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "comptes".
  */
 export interface Compte {
@@ -374,6 +421,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'images';
         value: number | Image;
+      } | null)
+    | ({
+        relationTo: 'clients';
+        value: number | Client;
+      } | null)
+    | ({
+        relationTo: 'echanges';
+        value: number | Echange;
       } | null)
     | ({
         relationTo: 'comptes';
@@ -531,6 +586,46 @@ export interface ImagesSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients_select".
+ */
+export interface ClientsSelect<T extends boolean = true> {
+  nom?: T;
+  interlocuteur?: T;
+  telephone?: T;
+  email?: T;
+  site?: T;
+  adresse?: T;
+  codePostal?: T;
+  ville?: T;
+  siret?: T;
+  naf?: T;
+  metier?: T;
+  notes?: T;
+  etape?: T;
+  action?: T;
+  actionLe?: T;
+  origine?: T;
+  origineDetail?: T;
+  dernierEchange?: T;
+  nePlusContacter?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "echanges_select".
+ */
+export interface EchangesSelect<T extends boolean = true> {
+  client?: T;
+  sorte?: T;
+  texte?: T;
+  le?: T;
+  demande?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
