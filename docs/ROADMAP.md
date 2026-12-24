@@ -79,7 +79,7 @@ Demandée par Bertrand. Cadre, structure d'un article et modèle de prompt : [BL
 |---|---|---|---|---|---|
 | 6.1 ✓ | Collection `articles` dans Payload : champs, brouillons, droits, stockage durable des images | integrateur, Sonnet | collections Payload | 4.3 ✓ | un brouillon s'écrit et se publie depuis un téléphone ; un visiteur ne voit aucun brouillon ; sans « relu », pas de publication |
 | 6.2 ✓ | Pages `/blog` et `/blog/[slug]`, catégories, flux RSS, plan du site, données structurées, images de partage, contact en fin d'article | integrateur, Sonnet | `src/app/blog`, `src/lib/seo` | 6.1, 3.6 | un article publié apparaît sans redéploiement ; données structurées validées ; captures à 390 et 1440 px |
-| 6.3 (à relire) | Tri des 18 anciens articles, puis trois premiers articles sourcés | redacteur, Sonnet, relu par Bertrand | contenu dans Payload | 6.1 | chaque fait a sa source, Bertrand a relu les trois |
+| 6.3 (à relire) | Reprise des 13 articles du site de novembre, en brouillon, et trois premiers articles sourcés | redacteur, Sonnet, relu par Bertrand | contenu dans Payload | 6.1 | chaque fait a sa source, Bertrand a relu les trois |
 | 6.4 | Bouton « Préparer un brouillon » avec une IA | integrateur, Sonnet, revue sécurité sur Opus | administration, `src/lib/redaction` | 6.2 | accès réservé, usage limité, clé hors de la base, toujours un brouillon, faits sans source signalés |
 | 6.5 | Veille : flux choisis, liste « À trier », publication en lien commenté | integrateur, Sonnet | administration, `src/lib/veille` | 6.2 | un lien se publie en moins d'une minute ; rien ne sort sans Bertrand |
 

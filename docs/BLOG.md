@@ -76,9 +76,23 @@ Ce qu'on ne refait pas :
 
 Aucune source sur l'espace dans ces listes : à ajouter au lot 6.5.
 
-## Reprendre les 18 anciens articles
+## Les anciens articles
 
-Aucun des 12 articles du carnet ne cite de source, et certains avancent des chiffres. Aucun n'est repris tel quel. Le lot 6.3 trie : reprendre et sourcer, ou laisser.
+**Repris le 24 décembre 2026, à la demande de Bertrand** : les 13 articles du site de novembre (les 12 du carnet et « Claude Fable 5.2 ») sont dans l'administration, en brouillon, avec leur texte et leur date. Texte de départ : `src/content/articles/anciens.json`. Changements : sept titres raccourcis à 70 caractères, la mise en page de l'article sur Fable 5.2, et une erreur corrigée dans celui-ci (Mythos 5.2 n'est pas la version « sécurisée », c'est l'inverse).
+
+Les 12 du carnet ne citent aucune source. À régler avant de les publier :
+
+| Article | À vérifier |
+|---|---|
+| Biotech et IA | parle de premiers résultats encourageants en phase 3, sans dire lesquels. Exemple contraire : Rentosertib n'a [commencé sa phase 3 qu'en septembre 2026](https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx). Sujet de santé : ne pas publier sans source |
+| IA et empreinte carbone | « jusqu'à 40 % » pour le refroidissement ; l'[Agence internationale de l'énergie](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) donne de 7 % à un peu plus de 30 %. Comparaison avec « des pays entiers » sans source |
+| Cloud public vs IA en local | « 80 % des requêtes », obligation d'hébergement pour les données de santé |
+| NPUs et puces IA | « dix à vingt fois moins d'énergie » |
+| Robotique incarnée | essais attribués à Amazon, BMW, Hyundai, Figure et Agility |
+| Spatial computing | précision et délais des casques qui lisent l'activité du cerveau |
+| Informatique quantique, DePIN, cybersécurité, agents, Graph RAG, vibe coding | affirmations générales, vocabulaire de spécialiste |
+
+L'ancien tri, fait avant cette demande :
 
 | Priorité | Article | Pourquoi |
 |---|---|---|

@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { minutes, texteBrut, texteRiche, typo } from ".";
+import { anciens } from "./anciens";
 import { articles } from "./textes";
 
 test("chaque article tient dans les longueurs de l'administration et cite ses sources", () => {
@@ -12,6 +13,16 @@ test("chaque article tient dans les longueurs de l'administration et cite ses so
     expect(texteBrut(a.corps), a.slug).not.toMatch(/\[À |\]\(|—/);
   }
   expect(new Set(articles.map((a) => a.slug)).size).toBe(articles.length);
+});
+
+test("les articles de l'ancien site tiennent dans les longueurs, sans prendre une adresse déjà utilisée", () => {
+  for (const a of anciens) {
+    expect(a.titre.length, a.slug).toBeLessThanOrEqual(70);
+    expect(a.chapo.length, a.slug).toBeLessThanOrEqual(220);
+    expect(texteBrut(texteRiche(a.corps)).length, a.slug).toBeGreaterThan(1000);
+  }
+  const adresses = [...articles, ...anciens].map((a) => a.slug);
+  expect(new Set(adresses).size).toBe(adresses.length);
 });
 
 test("un texte simple devient un texte riche, liens compris", () => {

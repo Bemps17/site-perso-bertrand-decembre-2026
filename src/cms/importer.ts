@@ -5,6 +5,8 @@
  */
 import path from "node:path";
 import { getPayload } from "payload";
+import { texteRiche } from "@/content/articles";
+import { anciens } from "@/content/articles/anciens";
 import { articles } from "@/content/articles/textes";
 import { realisations, vedettes } from "@/content/realisations";
 import config from "./payload.config";
@@ -40,6 +42,32 @@ if ((await payload.count({ collection: "articles" })).totalDocs === 0) {
       data: { ...article, relu, couverture: couverture && (await image(couverture)), corps: { root: corps } as never, sources: [...article.sources], _status: "draft" },
     });
     payload.logger.info(`Article à relire : ${article.titre}`);
+  }
+}
+
+/** L'image d'un ancien article vient du site de novembre 2026. Sans réponse, l'article s'importe sans image. */
+async function ancienneImage({ adresse, nom, alt }: (typeof anciens)[number]["image"]): Promise<number | undefined> {
+  try {
+    const reponse = await fetch(adresse, { signal: AbortSignal.timeout(20_000) });
+    if (!reponse.ok) throw new Error(`réponse ${reponse.status}`);
+    const data = Buffer.from(await reponse.arrayBuffer());
+    const mimetype = reponse.headers.get("content-type") ?? "image/webp";
+    return (await payload.create({ collection: "images", data: { alt }, file: { data, name: nom, mimetype, size: data.length } })).id;
+  } catch (erreur) {
+    payload.logger.warn(`Image non reprise : ${nom} (${erreur instanceof Error ? erreur.message : erreur})`);
+    return undefined;
+  }
+}
+
+// Les articles de l'ancien site, une seule fois eux aussi : en supprimer un ne le fait pas revenir.
+if ((await payload.count({ collection: "articles", where: { slug: { in: anciens.map((a) => a.slug) } } })).totalDocs === 0) {
+  for (const { image: couverture, corps, description, ...article } of anciens) {
+    await payload.create({
+      collection: "articles",
+      draft: true,
+      data: { ...article, format: "article", origine: "assiste", relu: false, seo: { description }, couverture: await ancienneImage(couverture), corps: { root: texteRiche(corps) } as never, _status: "draft" },
+    });
+    payload.logger.info(`Ancien article à relire : ${article.titre}`);
   }
 }
 process.exit(0);
