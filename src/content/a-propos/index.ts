@@ -7,7 +7,7 @@ export const aPropos = {
   intro: "Je dessine et je développe des sites et des applis, à La Rochelle ou à distance.",
   suite:
     "Je suis venu au web après plus de dix ans sur le terrain : la vente, les marchés, la logistique. J’y ai appris à écouter avant de proposer.",
-  portrait: "Portrait de Bertrand Fouquet, crâne rasé, barbe grisonnante et lunettes, en costume sombre",
+  portrait: "Portrait de Bertrand Fouquet, crâne rasé, barbe grisonnante et lunettes, en costume sombre et cravate rouge",
   photo: "Le pont de l’île de Ré, au coucher du soleil",
   avantages: {
     titre: "Ce que ça change pour vous",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
 import { Icone } from "@/components/ui/icone";
+import { Portrait } from "@/components/ui/portrait";
 import { aPropos } from "@/content/a-propos";
 import { lireAPropos } from "@/content/a-propos/lire";
 import { metadonnees } from "@/lib/seo";
@@ -22,16 +23,7 @@ export default async function APropos() {
             <Contact emplacement="a_propos" />
           </div>
         </div>
-        {/* Le fond du portrait est noir : il se fond dans la page, sans cadre. */}
-        <Image
-          src="/media/bertrand/portrait-detoure.webp"
-          alt={aPropos.portrait}
-          width={1024}
-          height={1536}
-          priority
-          sizes="(min-width: 768px) 36vw, 90vw"
-          className="fondu-portrait mx-auto h-auto w-full max-w-md"
-        />
+        <Portrait priority sizes="(min-width: 768px) 36vw, 90vw" className="w-full max-w-md" />
       </div>
 
       <section className="py-24 md:py-36">
