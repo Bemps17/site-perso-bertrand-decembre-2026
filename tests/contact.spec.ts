@@ -52,6 +52,16 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await expect(bouton).toBeFocused();
 });
 
+test("la confidentialité s'ouvre à côté, sans perdre la saisie", async ({ page, context }) => {
+  const { saisie, ip } = visiteur();
+  await ouvrir(page, ip);
+  await numero(page).fill(saisie);
+  const onglet = context.waitForEvent("page");
+  await page.locator("dialog[open]").getByRole("link", { name: contact.confidentialite }).click();
+  await expect(await onglet).toHaveURL(/\/confidentialite$/);
+  await expect(numero(page)).toHaveValue(saisie);
+});
+
 test("un numéro incomplet est expliqué, puis corrigé", async ({ page }) => {
   await ouvrir(page, visiteur().ip);
   await numero(page).fill("06 12");

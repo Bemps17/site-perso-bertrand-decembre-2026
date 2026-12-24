@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { Icone, type NomIcone } from "@/components/ui/icone";
+import { LienConfidentialite } from "@/components/contact/lien-confidentialite";
 import { LienWhatsapp } from "@/components/contact/lien-whatsapp";
 import { erreursRappel } from "@/content/contact";
 import { devis, echeances, erreursDevis, iconesEcheance, iconesProjet, typesProjet } from "@/content/devis";
@@ -221,6 +222,9 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
             <p id="reponse-aide" className="-mt-2 text-brume">
               {devis.unSeul}
             </p>
+            <div className="-mt-5">
+              <LienConfidentialite />
+            </div>
           </div>
         )}
       </div>

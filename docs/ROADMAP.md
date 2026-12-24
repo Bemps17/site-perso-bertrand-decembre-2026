@@ -42,7 +42,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.1 ✓ | `/sites-web` et `/outils-sur-mesure`, avec le panneau des tarifs | redacteur puis integrateur, Sonnet | `src/app/sites-web`, `src/app/outils-sur-mesure`, `src/content/tarifs` | 2.6 | chaque page répond à un seul besoin et mène au contact |
 | 3.2 ✓ | Réalisations, liste et fiches : douze projets, galeries et trois vidéos. Le lien Coupe du Monde reste retiré tant que ses scores ne sont pas contrôlés | integrateur, Sonnet | `src/app/realisations` | 1.3, 2.6 | captures réelles, liens vérifiés, dont les scores du site Coupe du Monde |
 | 3.3 ✓ | Devis en trois étapes | integrateur, Sonnet | `src/app/devis` | 2.1 | reprise après erreur sans perte, événements reçus |
-| 3.4 | `/a-propos` ✓. Mentions légales et confidentialité écrites ; il manque les informations de Bertrand | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
+| 3.4 | `/a-propos` ✓. Mentions légales et confidentialité complètes ; il manque les quatre variables `EDITEUR_…` dans Vercel | contenu, Haiku, relu par Sonnet | `src/app/a-propos`, pages légales | infos de Bertrand | aucun `[À FOURNIR]` |
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 
@@ -103,7 +103,7 @@ La peau de caméléon a trouvé sa place : le mode caméléon. Reste l'ouverture
 | Numéro WhatsApp, à saisir lui-même dans les réglages Vercel | 2.1 |
 | Clé Resend et adresse qui reçoit les demandes | phase 5 |
 | Deux ou trois avis de clients | 2.4 |
-| Statut, SIRET, adresse, téléphone et e-mail publics, durée de conservation des demandes (proposition : un an) | 3.4 |
+| Statut, SIRET, adresse complète, téléphone et e-mail publics (variables `EDITEUR_…` dans Vercel) | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
 | Choix de la maquette d'administration | 4.4 ✓ |
 | Relecture des trois premiers articles, avec son avis ou son vécu | 6.3 |
