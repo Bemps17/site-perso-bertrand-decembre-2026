@@ -26,12 +26,11 @@ type Props = {
   adapter: boolean;
   onPrete: () => void;
   onAbandon: () => void;
-  onMesure: (mesure: { images: number; resolution: number }) => void;
 };
 
 const DUREE_MESURE = 2000;
 
-export default function Toile({ niveau, mode, ouvert, onPose, gestes, arret, visible, adapter, onPrete, onAbandon, onMesure }: Props) {
+export default function Toile({ niveau, mode, ouvert, onPose, gestes, arret, visible, adapter, onPrete, onAbandon }: Props) {
   const toile = useRef<HTMLCanvasElement>(null);
   const pause = useRef<(cachee: boolean) => void>(() => {});
 
@@ -69,7 +68,6 @@ export default function Toile({ niveau, mode, ouvert, onPose, gestes, arret, vis
       debut = 0;
       // La première période compte la compilation des shaders : on l'ignore.
       if (chauffe) return void (chauffe = false);
-      onMesure({ images: Math.round(parSeconde), resolution });
       if (!adapter || parSeconde >= 45) return;
       if (resolution > 0.8) {
         resolution = Math.max(0.75, resolution * 0.75);
@@ -119,7 +117,7 @@ export default function Toile({ niveau, mode, ouvert, onPose, gestes, arret, vis
       document.removeEventListener("visibilitychange", accorder);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [niveau, mode, ouvert, onPose, gestes, arret, adapter, onPrete, onAbandon, onMesure]);
+  }, [niveau, mode, ouvert, onPose, gestes, arret, adapter, onPrete, onAbandon]);
 
   useEffect(() => pause.current(!visible), [visible]);
 
