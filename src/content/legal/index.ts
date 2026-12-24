@@ -91,15 +91,15 @@ export const confidentialite: Page = {
       titre: "Qui y a accès",
       textes: [
         "Bertrand Fouquet, responsable de ces données, est le seul à lire vos demandes.",
-        "Trois prestataires les font circuler pour moi : Vercel héberge le site, Neon enregistre les demandes en Allemagne, Resend m’envoie une alerte par e-mail.",
-        "Vercel et Resend sont américains et adhèrent au cadre de protection des données entre l’Union européenne et les États-Unis. Pour Neon, un éventuel accès depuis un autre pays suit les clauses types de la Commission européenne.",
+        "Quatre prestataires les traitent pour moi : Vercel héberge le site, Neon enregistre les demandes en Allemagne, Resend m’envoie une alerte par e-mail, Google Drive garde mes sauvegardes.",
+        "Vercel, Resend et Google sont américains et adhèrent au cadre de protection des données entre l’Union européenne et les États-Unis. Pour Neon, un éventuel accès depuis un autre pays suit les clauses types de la Commission européenne.",
         "Si vous choisissez WhatsApp, vos messages passent aussi par ce service, avec ses propres règles.",
       ],
     },
     {
       titre: "Combien de temps",
       textes: [
-        "J’efface votre demande au plus tard un an après notre dernier échange.",
+        "J’efface votre demande au plus tard un an après notre dernier échange. Elle peut rester quatre mois de plus dans mes sauvegardes, puis elle disparaît.",
         "Si nous travaillons ensemble, la loi m’impose de garder les factures dix ans.",
       ],
     },
