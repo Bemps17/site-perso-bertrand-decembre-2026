@@ -4,6 +4,8 @@ export const contact = {
   bouton: "Être rappelé",
   whatsapp: "WhatsApp",
   messageWhatsapp: "Bonjour Bertrand, j’ai un projet et j’aimerais vous en parler.",
+  confidentialite: "Ce que je fais de vos données",
+  nouvelOnglet: " (nouvel onglet)",
 } as const;
 
 export const rappel = {

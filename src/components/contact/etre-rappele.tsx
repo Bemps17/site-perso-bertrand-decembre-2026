@@ -8,6 +8,7 @@ import { CRENEAUX, type Creneau, type Emplacement } from "@/lib/contact/valeurs"
 import { mesurer } from "@/lib/mesure";
 import { Icone } from "@/components/ui/icone";
 import { Refraction } from "@/components/ui/refraction";
+import { LienConfidentialite } from "./lien-confidentialite";
 import { LienWhatsapp } from "./lien-whatsapp";
 
 /** Chargé à l'ouverture de la fenêtre, pour ne pas alourdir l'arrivée sur la page. */
@@ -169,6 +170,9 @@ export function EtreRappele({ emplacement, whatsapp, className = "bouton-plein" 
                   <LienWhatsapp href={whatsapp} emplacement={emplacement} texte={erreursRappel.secours} />
                 </div>
               )}
+              <div className="mt-2 text-center">
+                <LienConfidentialite />
+              </div>
             </form>
           )}
         </div>
