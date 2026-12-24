@@ -44,7 +44,7 @@ export default async function Accueil() {
         <Deroule />
         <Bertrand />
         <Questions liste={questions.liste} emplacement="faq" />
-        <section className="flex min-h-svh flex-col px-5 pt-[18svh] md:px-12">
+        <section className="flex min-h-svh flex-col px-5 pt-[22svh] md:px-12 md:pt-[18svh]">
           <h2 className="titre max-w-[11ch]">{fin.titre}</h2>
           <p className="mt-6 text-xl md:text-2xl">{fin.texte}</p>
           <div className="mt-8">

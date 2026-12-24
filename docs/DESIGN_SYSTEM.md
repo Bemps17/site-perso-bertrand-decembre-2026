@@ -252,7 +252,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Caméléon caché dans un vide de la page | `Cachette`, dans `src/components/ui` |
 | Habillage du mode caméléon | `src/app/cameleon.css` |
 | Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
-| Pied de page `Pied` (cadenas discret vers `/admin` à gauche, `Remonter` à droite), gabarit `PageSimple`, pages légales | `src/components/page` |
+| Pied de page `Pied` (`Remonter` en haut à droite, cadenas discret vers `/admin` après le dernier lien ; rester court, pour que le bouton de contact reste à l'écran tout en bas), gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Choix d'un sujet `sujet`, texte d'un article `corps-article`, carte `Carte` | `src/app/blog.css`, `src/components/blog` |
 | Libellés et liens de la navigation | `src/content/site.ts` |
