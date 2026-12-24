@@ -63,6 +63,11 @@ Changer la structure :
 1. Modifier la collection, puis `pnpm payload generate:types` et `pnpm payload migrate:create <nom>`.
 2. En local, `pnpm cms:installer` applique les migrations et importe les fiches manquantes.
 3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis retirer la variable. Laissée en place, elle ferait revenir les fiches supprimées dans l'administration.
+4. Pour chaque nouvelle table à sauvegarder : `GRANT SELECT ON cms.<table> TO sauvegarde;`. Sans cela, la sauvegarde s'arrête et prévient Bertrand par e-mail.
+
+## Sauvegarde
+
+`scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. L'adresse de la base n'est que dans sa copie privée du script, jamais dans ce dépôt.
 
 ## 3D
 
