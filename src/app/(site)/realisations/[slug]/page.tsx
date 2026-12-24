@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FicheRealisation({ params }: Props) {
   const { fiche, suivante } = await trouver(params);
+  const identite = fiche.type === "identite";
   return (
     <PageSimple>
       <DonneesStructurees
@@ -61,12 +62,12 @@ export default async function FicheRealisation({ params }: Props) {
           <dl className="plaque mt-20 grid gap-10 p-6 md:mt-28 md:p-10 md:grid-cols-3 md:gap-10">
             {(["pourQui", "probleme", "reponse"] as const).map((cle) => (
               <div key={cle}>
-                <dt className="text-2xl font-semibold">{textes[cle]}</dt>
+                <dt className="text-2xl font-semibold">{cle === "reponse" && identite ? textes.reponseIdentite : textes[cle]}</dt>
                 <dd className="mt-3 max-w-[36ch] text-lg text-pretty">{fiche[cle]}</dd>
               </div>
             ))}
           </dl>
-          <Galerie galerie={fiche.galerie} depart={fiche.captures.length} video={fiche.video} />
+          <Galerie titre={identite ? textes.galerieIdentite : textes.galerie} galerie={fiche.galerie} depart={fiche.captures.length} video={fiche.video} />
         </article>
       </Visionneuse>
       <nav aria-label={textes.toutes} className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">

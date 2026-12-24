@@ -6,14 +6,16 @@ import { Ecrans } from "@/components/realisations/ecrans";
 import { Deroule } from "@/components/sections/deroule";
 import { Questions } from "@/components/sections/questions";
 import { textesOffres, type Offre } from "@/content/offres";
-import { presentation } from "@/content/realisations";
+import { presentation, type Realisation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
+
+const TYPE: Record<Offre["pour"], Realisation["type"]> = { site: "site", appli: "outil", identite: "identite" };
 
 /** Une offre : la promesse et sa preuve, les situations de départ, le déroulé, les prix. */
 export async function PageOffre({ offre }: { offre: Offre }) {
   const { toutes: realisations } = await lireRealisations();
   // Une réalisation peut être retirée dans l'administration : une autre du même genre prend sa place.
-  const preuve = realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => (r.type === "site") === (offre.pour === "site")) ?? realisations[0]!;
+  const preuve = realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => r.type === TYPE[offre.pour]) ?? realisations[0]!;
   const exemple = (slug?: string) => realisations.find((r) => r.slug === slug)?.nom;
   return (
     <PageSimple>
@@ -65,7 +67,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
 
       {/* Ces sections portent déjà leurs marges de bord d'écran. */}
       <div className="-mx-5 md:-mx-12">
-        <Deroule />
+        <Deroule etapes={offre.etapes} />
         <Questions liste={offre.questions} emplacement="offre" pour={offre.pour} />
       </div>
     </PageSimple>

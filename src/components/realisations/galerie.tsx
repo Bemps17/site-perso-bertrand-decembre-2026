@@ -8,15 +8,16 @@ const CADRE = "h-[30rem] w-auto max-w-none border border-white/20 md:h-[36rem]";
 
 /** Les autres écrans d'un projet, à faire glisser. La vidéo, s'il y en a une, passe en premier. */
 export function Galerie({
+  titre,
   galerie,
   video,
   depart,
-}: Pick<Realisation, "galerie" | "video"> & { /** Rang de la première capture dans la visionneuse. */ depart: number }) {
+}: Pick<Realisation, "galerie" | "video"> & { titre: string; /** Rang de la première capture dans la visionneuse. */ depart: number }) {
   if (galerie.length === 0 && !video) return null;
   return (
     <section className="mt-24 md:mt-36" aria-labelledby="galerie">
       <h2 id="galerie" className="titre-section">
-        {textes.galerie}
+        {titre}
       </h2>
       <ul
         tabIndex={0}
@@ -36,7 +37,7 @@ export function Galerie({
                 alt={c.alt}
                 width={c.largeur}
                 height={c.hauteur}
-                sizes={c.largeur > c.hauteur ? "(min-width: 768px) 920px, 770px" : "(min-width: 768px) 270px, 225px"}
+                sizes={`(min-width: 768px) ${Math.round((576 * c.largeur) / c.hauteur)}px, ${Math.round((480 * c.largeur) / c.hauteur)}px`}
                 className={`${CADRE} ${c.largeur > c.hauteur ? "rounded-2xl" : "rounded-[1.5rem]"} max-md:data-[large=true]:h-auto max-md:data-[large=true]:w-[84vw]`}
                 data-large={c.largeur > c.hauteur}
               />

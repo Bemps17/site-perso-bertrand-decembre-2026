@@ -179,11 +179,11 @@ export const PDF = {
   page: (n: number, total: number) => `Page ${n} sur ${total}`,
 } as const;
 
-export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", suite: "Après la livraison" } as const;
+export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", suite: "Après la livraison" } as const;
 export type Groupe = keyof typeof GROUPES;
 export type Prestation = { nom: string; detail?: string | null; prix: number; groupe: Groupe };
 
-/** Prix de départ : la grille validée par Bertrand le 23 décembre 2026. Il les change ensuite dans l'administration. */
+/** Prix de départ : la grille validée par Bertrand les 23 et 24 décembre 2026. Il les change ensuite dans l'administration. */
 export const PRESTATIONS: readonly Prestation[] = [
   { nom: "Site d’une page", prix: 750, groupe: "site" },
   { nom: "Site de 4 pages", prix: 1200, groupe: "site" },
@@ -199,6 +199,10 @@ export const PRESTATIONS: readonly Prestation[] = [
   { nom: "Espace client", prix: 1500, groupe: "option" },
   { nom: "Appli sur mesure", prix: 1500, groupe: "appli" },
   { nom: "Suivi des clients (mini-CRM)", prix: 1900, groupe: "appli" },
+  { nom: "Logo", prix: 300, groupe: "identite" },
+  { nom: "Logo et charte graphique", prix: 550, groupe: "identite" },
+  { nom: "Projet d’enseigne", detail: "Hors fabrication et pose.", prix: 200, groupe: "identite" },
+  { nom: "Carte, flyer ou affiche", detail: "Hors impression.", prix: 90, groupe: "identite" },
   { nom: "Maintenance, l’heure", prix: 45, groupe: "suite" },
 ];
 
@@ -212,6 +216,8 @@ const POUR_FONCTION: Partial<Record<Fonction, string>> = {
   clients: "Suivi des clients (mini-CRM)",
   chantiers: "Gestion des chantiers",
   "temps-reel": "Suivi en temps réel",
+  enseigne: "Projet d’enseigne",
+  imprimes: "Carte, flyer ou affiche",
 };
 
 /** Les prestations à cocher d'avance pour une demande du site. Une prestation renommée ou retirée des prix est ignorée. */
@@ -222,6 +228,8 @@ export function prestationsPour(type: TypeProjet, p: Precisions, prix: readonly 
     refonte: "Refonte de votre site",
     // Le suivi des clients est déjà une appli complète, avec son propre prix.
     appli: fonctions.includes("clients") ? undefined : "Appli sur mesure",
+    // Une charte sans logo n'a pas de prix : Bertrand ajoute la ligne lui-même.
+    identite: !fonctions.includes("logo") ? undefined : fonctions.includes("charte") ? "Logo et charte graphique" : "Logo",
     autre: undefined,
   };
   // Une appli sur mesure s'installe déjà sur le téléphone.

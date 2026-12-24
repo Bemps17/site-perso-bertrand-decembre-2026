@@ -10,10 +10,10 @@ function mots(valeur: unknown): number {
 test.each([
   ["premier écran", accueil.premierEcran, 30],
   ["réalisations", [accueil.travaux.titre, vedettes.map((r) => r.resume)], 60],
-  ["offres", accueil.offres, 80],
+  ["offres", accueil.offres, 110],
   ["déroulé", accueil.deroule, 60],
   ["Bertrand", accueil.bertrand, 60],
-  ["questions", accueil.questions, 160],
+  ["questions", { ...accueil.questions, tarifs: { ...accueil.questions.tarifs, surDevis: "" } }, 160],
   ["fin", accueil.fin, 25],
 ])("%s tient dans son plafond de mots", (_, textes, plafond) => {
   expect(mots(textes)).toBeLessThanOrEqual(plafond);

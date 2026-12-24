@@ -21,6 +21,7 @@ Les outils internes sont l'argument le plus rare de Bertrand : il en a déjà co
 - Refonte de site
 - Application installable (PWA)
 - Outils internes : pointeuse, budget, mini-CRM, portail client
+- Identité visuelle : logo, charte graphique, enseigne, imprimés, échanges avec l'imprimeur
 - Automatisations et IA, formation, maintenance à la demande
 
 ### Tarifs
@@ -33,7 +34,7 @@ Les tarifs ne s'affichent pas d'emblée. Un bouton **« Voir mes tarifs »** les
 - Les montants vivent dans `src/content/tarifs`, à un seul endroit.
 - Un outil interne s'achète seul, sans site. Le calcul de novembre ajoutait toujours le site : ne pas le reprendre tel quel.
 
-Grille choisie par Bertrand le 23 décembre 2026 :
+Grille choisie par Bertrand le 23 décembre 2026, complétée le 24 pour l'identité visuelle :
 
 | Prestation | Prix |
 |---|---|
@@ -51,6 +52,10 @@ Grille choisie par Bertrand le 23 décembre 2026 :
 | Référencement local | 300 € |
 | Prise de rendez-vous | 250 € |
 | 2 pages en plus | 240 € |
+| Logo | dès 300 € |
+| Logo et charte graphique | dès 550 € |
+| Projet d'enseigne, hors fabrication | dès 200 € |
+| Carte, flyer ou affiche, hors impression | dès 90 € |
 | Maintenance à la demande | 45 €/h |
 
 Remise de 10 % sur les packs.
@@ -80,6 +85,7 @@ Règles :
 | `/` | convaincre et faire prendre contact |
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
+| `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
 | `/devis` | formulaire en quatre étapes au plus |
@@ -93,7 +99,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 |---|---|---|---|
 | 1 | Premier écran : nom, « Caméléon du numérique », une phrase, un site qui change selon le métier | Qu'est-ce que c'est ? | 30 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
-| 3 | Deux offres : site, outil interne | Est-ce pour moi ? | 80 |
+| 3 | Trois offres : site, outil interne, identité visuelle | Est-ce pour moi ? | 110 |
 | 4 | Déroulé en trois étapes | Comment ça se passe ? | 60 |
 | 5 | Bertrand, avec photo si accord | À qui je parle ? | 60 |
 | 6 | Quatre questions, dont « Combien ça coûte ? » avec le bouton « Voir mes tarifs » | Et si… ? | 160 |

@@ -1,7 +1,7 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Building2, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
-  FileText, Globe, House, Images, Leaf, Lightbulb, LockKeyhole, LogOut, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Rss, Search, Send, Signature,
-  Smartphone, Sparkles, Tag, User, Users, Wallet, X, Zap,
+  FileText, Globe, House, Images, Leaf, Lightbulb, LockKeyhole, LogOut, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Signature,
+  Smartphone, Sparkles, Store, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
 
 /** Les icônes du site, toutes de Lucide. Une icône = un sens, le même partout (docs/DESIGN_SYSTEM.md). */
@@ -15,6 +15,10 @@ const ICONES = {
   whatsapp: MessageCircle,
   recherche: Search,
   refonte: RefreshCw,
+  identite: Shapes,
+  charte: Palette,
+  enseigne: Store,
+  imprimes: Printer,
   autre: Sparkles,
   avancer: ArrowRight,
   revenir: ArrowLeft,

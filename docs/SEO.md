@@ -11,6 +11,7 @@ Hypothèses de départ. **Les volumes n'ont pas été mesurés** : le compte Sem
 | `/` | Bertrand Fouquet, designer et développeur web à La Rochelle | freelance web La Rochelle |
 | `/sites-web` | création de site internet à La Rochelle | refonte de site, site pour artisan |
 | `/outils-sur-mesure` | application métier sur mesure | logiciel de pointage pour petite entreprise, mini-CRM |
+| `/identite-visuelle` | création de logo et charte graphique à La Rochelle | enseigne, carte de visite, identité visuelle |
 | `/realisations` | exemples de sites et d'applis | |
 | `/blog/[slug]` | la question de l'article | |
 

@@ -14,14 +14,14 @@ export type Capture = {
 /** Courte démonstration filmée dans l'appli, sans son. */
 export type Video = { fichier: `/media/realisations/${string}.mp4`; affiche: Capture["fichier"]; alt: string };
 
-export type Format = "Site web" | "Appli à installer" | "Appli Android";
+export type Format = "Site web" | "Appli à installer" | "Appli Android" | "Identité visuelle";
 
 export type Realisation = {
   slug: string;
   /** La phrase de l'accueil, neuf mots au plus. */
   resume: string;
   nom: string;
-  type: "site" | "outil";
+  type: "site" | "outil" | "identite";
   /** Ce que le visiteur peut commander : « appli à installer » veut dire PWA, sans passer par un magasin. */
   formats: readonly Format[];
   /** Projet client, personnel ou modèle : toujours dit clairement au visiteur. */
@@ -57,6 +57,8 @@ const video = (nom: string, alt: string): Video => ({
   alt,
 });
 
+const image = (nom: string, alt: string, largeur: number, hauteur: number): Capture => ({ fichier: `/media/realisations/${nom}.webp`, alt, largeur, hauteur });
+
 /** « Projet personnel. Appli à installer et appli Android. » */
 export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "formats">): string {
   return `${cadre}. ${formats.join(" et ").replace(" et Appli", " et appli")}.`;
@@ -64,16 +66,19 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 
 export const pageRealisations = {
   titre: "Mes réalisations",
-  texte: "Des projets conçus et développés par moi. Plusieurs s’essaient en un clic.",
-  description: "Sites et applis conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, tournoi de billard.",
+  texte: "Des projets conçus et réalisés par moi. Plusieurs s’essaient en un clic.",
+  description: "Sites, applis et identité visuelle conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, enseigne.",
   detail: "Voir le projet",
   pourQui: "Pour qui",
   probleme: "Le besoin",
   reponse: "Ce que ça fait",
+  /** Pour une identité visuelle, qui ne « fait » rien à l'écran. */
+  reponseIdentite: "Ce que j’ai créé",
   suivante: "Réalisation suivante",
   toutes: "Toutes les réalisations",
   aussi: "Et aussi",
   galerie: "D’autres écrans",
+  galerieIdentite: "Le même logo, partout",
   lire: "Lire la vidéo",
   pause: "Mettre la vidéo en pause",
   agrandir: "Agrandir",
@@ -221,6 +226,44 @@ export const realisations: readonly Realisation[] = [
       telephone("coupe-du-monde-palmares", "Palmarès de la Coupe du Monde par nation"),
     ],
     galerie: [telephone("coupe-du-monde-groupes", "Classements des groupes")],
+  },
+  {
+    slug: "hangar-8",
+    resume: "Un logo, de l’enseigne à la carte de visite.",
+    nom: "Hangar 8",
+    type: "identite",
+    formats: ["Identité visuelle"],
+    cadre: "Réalisé pour un bar-billard de Puilboreau, en 2016",
+    pourQui: "Un bar-billard qui ouvrait ses portes près de La Rochelle.",
+    probleme: "Prendre la place d’un ancien bar, dont le décor couvrait encore toute la façade.",
+    reponse: "Le logo et sa version courte, les couleurs, l’enseigne, la vitrine, la carte de visite, l’affiche et les broderies.",
+    captures: [
+      image("hangar-8-enseigne", "L’enseigne Hangar 8 posée sur la façade, avec la version courte H8 sur le côté", 1440, 900),
+      image("hangar-8-billard", "Une table de billard dont les bandes et la face avant portent le logo", 975, 1300),
+    ],
+    galerie: [
+      image("hangar-8-logo", "La version courte du logo, H8, en clair sur gris", 1440, 864),
+      image("hangar-8-banniere", "Le logo complet en blanc sur gris, avec la mention Bar, Bières & Billards", 1440, 900),
+      image("hangar-8-enseigne-face", "L’enseigne vue de face, au-dessus de l’entrée", 1200, 901),
+      image("hangar-8-enseigne-cote", "Le côté de l’enseigne, avec la version courte H8", 1200, 901),
+      image("hangar-8-carte", "Recto de la carte de visite : le logo blanc sur fond noir et rose", 1039, 685),
+      image("hangar-8-carte-verso", "Verso de la carte de visite, coordonnées floutées", 1039, 685),
+      image("hangar-8-affiche", "Affiche de l’inauguration, avec le logo blanc sur fond métal et rose", 919, 1300),
+      image("hangar-8-gilet-face", "Gilet noir avec H8 brodé en rose sur la poitrine", 975, 1300),
+      image("hangar-8-gilet-dos", "Dos du gilet noir avec le logo complet brodé en rose", 975, 1300),
+      image("hangar-8-gilet", "La broderie du gilet vue de près", 1200, 900),
+      image("hangar-8-polo", "Polo gris avec H8 brodé sur la poitrine", 975, 1300),
+      image("hangar-8-polo-bicolore", "H8 brodé en rose et jaune sur un polo gris", 975, 1300),
+      image("hangar-8-polo-rose", "H8 brodé en rose sur un polo noir", 975, 1300),
+      image("hangar-8-polo-dos", "Dos du polo noir avec le logo complet brodé en rose", 1200, 900),
+      image("hangar-8-polo-manche", "La page Facebook du bar brodée sur un polo", 1200, 900),
+      image("hangar-8-polo-goos-pool", "Polo de l’équipe Goos Pool, brodé dans le même style", 1200, 900),
+      image("hangar-8-billard-cote", "Le logo complet sur le côté d’une table de billard", 1200, 900),
+      image("hangar-8-etui-logo", "Le logo complet brodé sur un étui de queue de billard", 1200, 900),
+      image("hangar-8-etui", "H8 brodé en blanc et rose sur un étui noir", 1200, 900),
+      image("hangar-8-etui-comptoir", "Un étui au logo du bar, posé contre le comptoir", 975, 1300),
+      image("hangar-8-porte-cles", "Porte-clés en métal gravé au logo", 1200, 900),
+    ],
   },
   {
     slug: "suivi-de-devis",

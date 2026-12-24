@@ -155,15 +155,15 @@ export interface Realisation {
   probleme: string;
   reponse: string;
   /**
-   * Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi. Les suivantes vont dans la galerie.
+   * Les deux premières passent en grand : d’abord l’ordinateur, puis le téléphone. Deux téléphones marchent aussi, ou une photo puis une affiche. Les suivantes vont dans la galerie.
    */
   captures: (number | Image)[];
   /**
    * Sept au plus, pour que l’accueil reste court. Les autres sont sur la page des réalisations.
    */
   vedette?: boolean | null;
-  type: 'site' | 'outil';
-  formats: ('Site web' | 'Appli à installer' | 'Appli Android')[];
+  type: 'site' | 'outil' | 'identite';
+  formats: ('Site web' | 'Appli à installer' | 'Appli Android' | 'Identité visuelle')[];
   /**
    * Toujours dit au visiteur : projet personnel, projet client ou modèle de démonstration.
    */
@@ -839,7 +839,7 @@ export interface Tarif {
     | {
         nom: string;
         prix: string;
-        pour: 'site' | 'appli';
+        pour: 'site' | 'appli' | 'identite';
         id?: string | null;
       }[]
     | null;
@@ -850,7 +850,7 @@ export interface Tarif {
     | {
         nom: string;
         prix: string;
-        pour: 'site' | 'appli';
+        pour: 'site' | 'appli' | 'identite';
         id?: string | null;
       }[]
     | null;
@@ -886,7 +886,7 @@ export interface Facturation {
         nom: string;
         detail?: string | null;
         prix: number;
-        groupe: 'site' | 'option' | 'appli' | 'suite';
+        groupe: 'site' | 'option' | 'appli' | 'identite' | 'suite';
         id?: string | null;
       }[]
     | null;

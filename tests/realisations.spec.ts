@@ -24,7 +24,7 @@ test("un projet inconnu mène à la page introuvable", async ({ page }) => {
 
 test("rien ne déborde avec un grand texte sur un petit téléphone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const adresse of ["/?niveau=fixe", "/realisations", "/realisations/budget", "/a-propos", "/mentions-legales", "/confidentialite", "/sites-web", "/outils-sur-mesure"]) {
+  for (const adresse of ["/?niveau=fixe", "/realisations", "/realisations/budget", "/a-propos", "/mentions-legales", "/confidentialite", "/sites-web", "/outils-sur-mesure", "/identite-visuelle", "/realisations/hangar-8"]) {
     await page.goto(adresse);
     await page.addStyleTag({ content: "html { font-size: 135% }" });
     const dehors = await page.evaluate(() =>

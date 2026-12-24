@@ -1,5 +1,6 @@
-/** Textes des deux pages d'offres. Les prix restent dans `src/content/tarifs`. */
+/** Textes des pages d'offres. Les prix restent dans `src/content/tarifs`. */
 import type { NomIcone } from "@/components/ui/icone";
+import { deroule, type Etape } from "@/content/accueil";
 import type { TypeOffre } from "@/content/tarifs";
 
 export type Offre = {
@@ -15,6 +16,8 @@ export type Offre = {
     titre: string;
     liste: readonly { icone: NomIcone; avant: string; apres: string; preuve?: string }[];
   };
+  /** Les trois étapes, quand celles de l'accueil, écrites pour un site, ne conviennent pas. */
+  etapes?: readonly Etape[];
   questions: readonly { question: string; reponse: string }[];
 };
 
@@ -112,6 +115,61 @@ export const outils: Offre = {
     {
       question: "Comment l’installe-t-on ?",
       reponse: "Vous ouvrez une adresse et vous l’ajoutez à votre écran d’accueil, sur iPhone, Android ou ordinateur. Pas de magasin d’applis.",
+    },
+  ],
+};
+
+export const identite: Offre = {
+  pour: "identite",
+  recherche: "Création de logo et charte graphique à La Rochelle",
+  description:
+    "Logo, charte graphique, enseigne, cartes et affiches : une image cohérente, préparée pour l’imprimeur. Bertrand Fouquet, La Rochelle.",
+  titre: "De l’enseigne à la carte de visite.",
+  texte: "Je crée des logos et des identités visuelles à La Rochelle et à distance. On vous reconnaît sur la façade, sur le papier et à l’écran.",
+  preuve: "hangar-8",
+  besoins: {
+    titre: "Ce que je crée",
+    liste: [
+      {
+        icone: "identite",
+        avant: "Votre logo",
+        apres: "Lisible en grand sur un mur comme en tout petit sur un téléphone, en couleur et en noir et blanc.",
+      },
+      {
+        icone: "charte",
+        avant: "Votre charte graphique",
+        apres: "Vos couleurs, vos polices et la façon de s’en servir, réunies dans un document simple à transmettre.",
+      },
+      {
+        icone: "enseigne",
+        avant: "Votre enseigne et votre vitrine",
+        apres: "Vous voyez le projet sur une photo de votre façade avant de lancer la fabrication.",
+        preuve: "hangar-8",
+      },
+      {
+        icone: "imprimes",
+        avant: "Vos cartes, flyers et affiches",
+        apres: "Je prépare les fichiers et j’échange directement avec l’imprimeur : formats, couleurs, épreuves.",
+      },
+    ],
+  },
+  etapes: [
+    deroule.etapes[0],
+    { icone: "maquette", titre: "Vous voyez avant", texte: "Je place le logo sur vos vrais supports. Rien ne part à l’impression avant votre accord." },
+    { icone: "envoyer", titre: "Vous recevez vos fichiers", texte: "Pour l’écran et pour l’imprimeur, avec les règles pour bien s’en servir." },
+  ],
+  questions: [
+    {
+      question: "J’ai déjà un logo, on peut le garder ?",
+      reponse: "Oui. Je peux le redessiner proprement si le fichier est abîmé, puis créer les couleurs et les supports autour.",
+    },
+    {
+      question: "L’impression est-elle comprise ?",
+      reponse: "Le devis sépare ma création du prix de l’imprimeur ou du fabricant d’enseignes. Vous savez ce que vous payez, et à qui.",
+    },
+    {
+      question: "Me faut-il aussi un site ?",
+      reponse: "Non, un logo se commande seul. Si vous voulez un site ensuite, il reprendra les mêmes couleurs.",
     },
   ],
 };
