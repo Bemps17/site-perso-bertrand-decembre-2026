@@ -144,7 +144,8 @@ Quel contenant pour quel besoin ? Prendre le premier qui convient.
 - Un îlot de verre au centre : contact à gauche, logo au milieu, trois points à droite. Les liens s'y ajoutent quand ils tiennent (1 024 px).
 - Il se retire quand on descend et revient dès qu'on remonte. En haut de page, il est toujours là.
 - Le contact est en verre en haut de page. Il devient orange une fois la page entamée, si aucun autre bouton de contact n'est à l'écran.
-- Ouvert, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Une enseigne de néons se déroule sous un tube ; la croix l'éteint ; un lien choisi brille pendant que les autres s'éteignent. Chaque sortie dure moins de 0,6 seconde et ne retarde pas la page suivante.
+- Les trois points portent l'affichage (clair ou sombre, caméléon, effets allégés) et les pages secondaires, comme le blog à venir. Sur ordinateur, ils ouvrent un petit panneau, sans les pages déjà dans la barre.
+- Ouvert sur téléphone, il prend tout l'écran et montre toutes les destinations d'un coup, en haut. Une enseigne de néons se déroule sous un tube ; la croix l'éteint ; un lien choisi brille pendant que les autres s'éteignent. Chaque sortie dure moins de 0,6 seconde et ne retarde pas la page suivante.
 - Cinq liens au plus, sans deux chemins vers la même chose. Les mots disent à qui c'est : « Mes réalisations », pas « Projets ».
 
 **La barre d'onglets d'une application** (`barre-onglets`, `onglet`) :
@@ -201,6 +202,7 @@ Pour une application Android ou une PWA, en plus du reste :
 - Plus d'espace au-dessus d'un titre qu'en dessous.
 - Chaque section a sa forme : pas deux grilles de cartes à la suite, jamais de carte dans une carte.
 - De vraies images du produit, jamais de remplissage.
+- **Une image se touche.** Dans une liste, elle ouvre la fiche ; dans la fiche, elle s'agrandit en plein écran, avec glissement d'une image à l'autre et grossissement au toucher.
 
 ## Mouvement
 
@@ -241,7 +243,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Barre `Entete`, menu en néons `Menu` | `src/components/navigation`, styles dans `src/app/navigation.css` |
 | Premier écran `Vitrine` | `src/components/sections/vitrine.tsx`, styles dans `src/app/arrivee.css` |
 | Logo `Cameleon`, monogramme `Logo`, les deux ensemble `Signature` | `src/components/ui` |
-| Choix du mode clair ou sombre | `src/lib/mode.ts` |
+| Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts`, boutons `Reglages` dans `src/components/navigation` |
 | Pied de page `Pied`, gabarit `PageSimple`, pages légales | `src/components/page` |
 | Galerie à faire glisser `Galerie`, vidéo muette `VideoDemo` | `src/components/realisations` |
 | Libellés et liens de la navigation | `src/content/site.ts` |

@@ -3,13 +3,15 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mesurer } from "@/lib/mesure";
-import { useMode } from "@/lib/mode";
+import { useCameleon, useEffetsLegers, useMode } from "@/lib/mode";
 import { suivreGestes, type Gestes } from "./gestes";
 import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
 
 const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", fixe: "image fixe" };
+
+const rien = () => {};
 
 /**
  * Décor de l'accueil, derrière la page. Réglages dans l'adresse :
@@ -19,10 +21,16 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
  */
 export function Scene() {
   const mode = useMode();
+  const cameleon = useCameleon();
+  const legers = useEffetsLegers();
+  const ouvert = useRef(cameleon);
+  // "posee" : la peau couvre tout, le décor dessous se repose. "non" : elle est partie.
+  const [peau, setPeau] = useState<"non" | "bouge" | "posee">("non");
+  const [enHaut, setEnHaut] = useState(true);
   const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0 });
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [reglage, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
+  const [choisi, setReglage] = useState<{ niveau: Niveau; arret: boolean; force: boolean; mesures: boolean }>();
   const [prete, setPrete] = useState(false);
   const [mesure, setMesure] = useState<{ images: number; resolution: number }>();
 
@@ -40,7 +48,8 @@ export function Scene() {
         mesures: process.env.COMPTEUR === "oui" || parametres.has("mesures"),
       });
     });
-    const arreter = suivreGestes(gestes.current, (presence) => {
+    const arreter = suivreGestes(gestes.current, (presence, haut) => {
+      setEnHaut(haut);
       cadre.current?.style.setProperty("opacity", presence.toFixed(3));
       setVisible(presence > 0);
     });
@@ -49,6 +58,19 @@ export function Scene() {
       arreter();
     };
   }, []);
+
+  // Le visiteur peut demander des effets allégés dans le menu.
+  const reglage = choisi && legers ? { ...choisi, niveau: "fixe" as const } : choisi;
+  useEffect(() => {
+    ouvert.current = cameleon;
+  }, [cameleon]);
+  const onPose = useCallback((posee: boolean) => setPeau(posee ? "posee" : "non"), []);
+  const [sansPeau, setSansPeau] = useState(false);
+  const onSansPeau = useCallback(() => setSansPeau(true), []);
+  // Elle reste le temps de se retirer.
+  if (cameleon && peau === "non") setPeau("bouge");
+  const immobile = sansPeau || reglage?.niveau === "fixe";
+  if (!cameleon && peau !== "non" && (immobile || peau === "posee")) setPeau(immobile ? "non" : "bouge");
 
   const onPrete = useCallback(() => setPrete(true), []);
   const onAbandon = useCallback(() => {
@@ -73,12 +95,33 @@ export function Scene() {
               niveau={niveau}
               gestes={gestes}
               arret={reglage.arret}
-              visible={visible}
+              visible={visible && !(peau === "posee" && enHaut)}
               adapter={!reglage.force}
               onPrete={onPrete}
               onAbandon={onAbandon}
               onMesure={setMesure}
             />
+          </div>
+        )}
+        {niveau && peau !== "non" && (
+          <div className="absolute inset-0" hidden={!enHaut} data-peau={peau}>
+            {sansPeau ? (
+              <div className="peau-simple absolute inset-0" />
+            ) : (
+              <Toile
+                mode="cameleon"
+                niveau={niveau === "fixe" ? "allege" : niveau}
+                ouvert={ouvert}
+                onPose={onPose}
+                gestes={gestes}
+                arret={niveau === "fixe" || reglage.arret}
+                visible={enHaut}
+                adapter={!reglage.force}
+                onPrete={rien}
+                onAbandon={onSansPeau}
+                onMesure={setMesure}
+              />
+            )}
           </div>
         )}
       </div>

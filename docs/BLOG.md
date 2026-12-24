@@ -2,6 +2,8 @@
 
 Demandé par Bertrand le 23 décembre 2026. Les lots sont en phase 6 de la [roadmap](ROADMAP.md). Les règles de référencement communes à toutes les pages sont dans [SEO.md](SEO.md).
 
+**Où on le trouve** : dans le petit menu à trois points, pas dans la barre, réservée aux pages qui vendent (Bertrand, 24 décembre 2026). Le lien s'ajoute avec le premier article, à côté des réglages d'affichage (`src/components/navigation/reglages.tsx`).
+
 ## À quoi il sert
 
 1. Répondre aux questions que se posent les clients avant d'appeler, pour être trouvé sur Google.

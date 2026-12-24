@@ -39,7 +39,7 @@ void main() {
   vec2 q = mat2(cr, sr, -sr, cr) * uv;
   float haut = q.y - uHorizon;
 
-  vec3 bas = mix(vec3(1.0, 0.90, 0.78), uTeinte, 0.35);
+  vec3 bas = vec3(1.0, 0.90, 0.78);
   vec3 c = mix(bas, vec3(0.80, 0.90, 0.985), smoothstep(-0.02, 0.34, haut));
   c = mix(c, vec3(0.56, 0.76, 0.95), smoothstep(0.2, 1.0, haut));
 
@@ -71,6 +71,8 @@ void main() {
     nuage = mix(nuage, vec3(0.955, 0.965, 0.985), smoothstep(0.02, 0.5, bord) * 0.75);
     c = mix(c, nuage, a);
   }
+  // Le métier choisi colore les nuages d'en bas, jamais le ciel.
+  c *= mix(vec3(1.0), mix(vec3(1.0), uTeinte / max(uTeinte.r, max(uTeinte.g, uTeinte.b)), 0.42), smoothstep(0.08, 0.5, uHorizon - q.y));
   c += (hash(gl_FragCoord.xy) - 0.5) / 200.0;
   gl_FragColor = vec4(c, 1.0);
 }

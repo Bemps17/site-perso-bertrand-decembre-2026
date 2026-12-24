@@ -7,8 +7,9 @@ import { EtreRappele } from "@/components/contact/etre-rappele";
 import { LienWhatsapp } from "@/components/contact/lien-whatsapp";
 import { Icone } from "@/components/ui/icone";
 import { navigation } from "@/content/site";
-import { choisirMode, useCouleurNavigateur, useMode } from "@/lib/mode";
+import { useCouleurNavigateur, useMode } from "@/lib/mode";
 import { estActive } from "./active";
+import { Reglages } from "./reglages";
 
 /** Durée des sorties, la même que dans `navigation.css`. */
 const SORTIE = { ferme: 440, part: 560 } as const;
@@ -54,6 +55,11 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
         aria-label={navigation.menu}
         className="neon zone-nuit"
         data-sortie={sortie}
+        onClick={(e) => {
+          // Sur ordinateur, le menu est un petit panneau : un clic à côté le ferme.
+          const { left, right, bottom } = e.currentTarget.getBoundingClientRect();
+          if (e.target === e.currentTarget && (e.clientX < left || e.clientX > right || e.clientY > bottom)) quitter("ferme");
+        }}
         onCancel={(e) => {
           // La fenêtre de contact, ouverte par-dessus, garde sa propre touche Échap.
           if (e.target !== e.currentTarget) return;
@@ -71,28 +77,27 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
         </button>
         <div className="neon-corps">
           <div className="neon-faisceau" aria-hidden="true" />
-          <nav aria-label={navigation.menu} className="neon-feuille">
-            <ul>
-              {[navigation.retour, ...navigation.liens].map(({ href, texte, icone }, i) => (
-                <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi}>
-                  <Link href={href} onClick={(e) => suivre(e, href)} aria-current={estActive(adresse, href) ? "page" : undefined}>
-                    <Icone nom={icone} className="size-6" />
-                    <span>{texte}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="neon-feuille">
+            <nav aria-label={navigation.menu}>
+              <ul>
+                {[navigation.retour, ...navigation.liens].map(({ href, texte, icone }, i) => (
+                  <li key={href} style={{ "--i": i } as CSSProperties} data-choisi={href === choisi}>
+                    <Link href={href} onClick={(e) => suivre(e, href)} aria-current={estActive(adresse, href) ? "page" : undefined}>
+                      <Icone nom={icone} className="size-6" />
+                      <span>{texte}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Reglages onCameleon={() => quitter("ferme")} />
+          </div>
           <div className="neon-tube neon-haut" aria-hidden="true" />
           <div className="neon-tube neon-bas" aria-hidden="true" />
         </div>
         <div className="neon-pied">
           <EtreRappele emplacement="menu" whatsapp={whatsapp} className="bouton-verre w-full" />
           {whatsapp && <LienWhatsapp href={whatsapp} emplacement="menu" />}
-          <button type="button" className="bouton-verre" onClick={() => choisirMode(mode === "clair" ? "sombre" : "clair")}>
-            <Icone nom={mode === "clair" ? "nuit" : "jour"} />
-            {mode === "clair" ? navigation.passerAuSombre : navigation.passerAuClair}
-          </button>
         </div>
       </dialog>
     </>

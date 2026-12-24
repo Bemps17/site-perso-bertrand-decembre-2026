@@ -19,6 +19,9 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
+// Skranji, réduite aux lettres du français. Téléchargée seulement quand le mode caméléon s'allume.
+const aventure = localFont({ src: "../fonts/aventure.woff2", variable: "--police-aventure", weight: "400", display: "swap", preload: false });
+
 export const metadata: Metadata = {
   metadataBase: new URL(ADRESSE),
   title: { default: site.titre, template: `%s | ${site.nom}` },
@@ -31,7 +34,7 @@ export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "r
 
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={archivo.variable} suppressHydrationWarning>
+    <html lang="fr" className={`${archivo.variable} ${aventure.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
       </head>

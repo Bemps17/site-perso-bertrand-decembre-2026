@@ -1,0 +1,91 @@
+/* Les images des réalisations se touchent : elles ouvrent la fiche, ou s'agrandissent. */
+.image-lien,
+.image-agrandir {
+  display: block;
+  cursor: pointer;
+  & img {
+    transition: filter 200ms;
+  }
+  @media (hover: hover) {
+    &:hover img {
+      filter: brightness(1.12);
+    }
+  }
+  &:active img {
+    filter: brightness(0.85);
+  }
+}
+.image-agrandir {
+  cursor: zoom-in;
+  &:not(.absolute) {
+    position: relative;
+  }
+}
+
+/* La capture en plein écran. */
+.visionneuse {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #000;
+  overscroll-behavior: contain;
+  &[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  &::backdrop {
+    background: none;
+  }
+}
+html:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+.visionneuse-piste {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  & > li {
+    display: grid;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    padding: 0.75rem;
+    container-type: size;
+    & > button {
+      place-self: center;
+      cursor: zoom-in;
+    }
+    & img {
+      /* La plus grande taille qui montre toute la capture. */
+      --entiere: min(100cqw, 100cqh * var(--l) / var(--h));
+      width: var(--entiere);
+      max-width: none;
+      height: auto;
+      border-radius: 0.75rem;
+    }
+    &[data-zoom="true"] {
+      overflow: auto;
+      overscroll-behavior: contain;
+      & > button {
+        place-self: safe center;
+        cursor: zoom-out;
+      }
+      & img {
+        width: max(100cqw, var(--entiere) * 2.5);
+      }
+    }
+  }
+}
+.visionneuse-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem max(1rem, env(safe-area-inset-bottom));
+}

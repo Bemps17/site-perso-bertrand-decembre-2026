@@ -1,6 +1,6 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock,
-  FileText, Globe, House, Images, Leaf, Mail, MessageCircle, Moon, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
+  FileText, Feather, Globe, House, Images, Leaf, Mail, Maximize2, MessageCircle, Moon, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
   Smartphone, Sparkles, Sun, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
 
@@ -42,6 +42,8 @@ const ICONES = {
   pause: Pause,
   jour: Sun,
   nuit: Moon,
+  effets: Feather,
+  agrandir: Maximize2,
 } as const;
 
 export type NomIcone = keyof typeof ICONES;

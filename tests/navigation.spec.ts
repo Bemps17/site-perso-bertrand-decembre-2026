@@ -16,7 +16,11 @@ test("le menu du haut se retire en descendant et revient en remontant", async ({
   await expect(entete).toBeInViewport({ ratio: 1 });
 });
 
-test.describe("le menu en néons", () => {
+test.describe("le menu en néons, sur téléphone", () => {
+  test.beforeEach(({ page }) => {
+    test.skip(page.viewportSize()!.width >= 1024, "sur ordinateur, les liens sont dans la barre");
+  });
+
   test("le menu mène partout et montre où l'on est", async ({ page }) => {
     await page.goto("/?niveau=fixe");
     const menu = page.getByRole("dialog", { name: navigation.menu });
@@ -41,20 +45,6 @@ test.describe("le menu en néons", () => {
     await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeFocused();
   });
 
-  test("le mode clair s'allume depuis le menu et se retient", async ({ page }) => {
-    await page.goto("/?niveau=fixe");
-    const fond = page.locator("html");
-    await page.getByRole("button", { name: navigation.ouvrir }).click();
-    await page.getByRole("button", { name: navigation.passerAuClair }).click();
-    await expect(fond).toHaveCSS("background-color", "rgb(243, 247, 252)");
-    await page.goto("/realisations");
-    await expect(fond).toHaveAttribute("data-mode", "clair");
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#dcebfa");
-    await page.getByRole("button", { name: navigation.ouvrir }).click();
-    await page.getByRole("button", { name: navigation.passerAuSombre }).click();
-    await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
-  });
-
   test("« Être rappelé » s'ouvre par-dessus le menu", async ({ page }) => {
     await page.goto("/devis");
     await page.getByRole("button", { name: navigation.ouvrir }).click();
@@ -75,4 +65,49 @@ test.describe("le menu en néons", () => {
     const menu = page.getByRole("dialog", { name: navigation.menu });
     expect(await menu.evaluate((m) => m.scrollWidth - m.clientWidth)).toBe(0);
   });
+});
+
+test("le mode clair s'allume depuis le menu et se retient", async ({ page }) => {
+  await page.goto("/?niveau=fixe");
+  const fond = page.locator("html");
+  await page.getByRole("button", { name: navigation.ouvrir }).click();
+  await page.getByRole("button", { name: navigation.passerAuClair }).click();
+  await expect(fond).toHaveCSS("background-color", "rgb(243, 247, 252)");
+  await page.goto("/realisations");
+  await expect(fond).toHaveAttribute("data-mode", "clair");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#dcebfa");
+  await page.getByRole("button", { name: navigation.ouvrir }).click();
+  await page.getByRole("button", { name: navigation.passerAuSombre }).click();
+  await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
+});
+
+test("le mode caméléon pose la peau sur l'arrivée, puis la retire", async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  await page.goto("/realisations");
+  const basculer = async () => {
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.getByRole("button", { name: navigation.modeCameleon }).click();
+  };
+  await basculer();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("[data-peau]")).toBeAttached();
+
+  await page.goto("/?niveau=allege");
+  await basculer();
+  await expect(page.locator('[data-peau="posee"] canvas')).toBeVisible({ timeout: 25_000 });
+  await basculer();
+  await expect(page.locator("[data-peau]")).toHaveCount(0, { timeout: 25_000 });
+  expect(erreurs).toEqual([]);
+});
+
+test("les effets allégés remplacent le décor animé et se retiennent", async ({ page }) => {
+  await page.goto("/?niveau=allege");
+  await page.getByRole("button", { name: navigation.ouvrir }).click();
+  const bouton = page.getByRole("button", { name: navigation.effetsLegers });
+  await bouton.click();
+  await expect(bouton).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-scene="fixe"] canvas')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-scene="fixe"]')).toBeAttached();
 });

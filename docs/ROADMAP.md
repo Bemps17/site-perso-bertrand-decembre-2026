@@ -93,7 +93,7 @@ Demande de Bertrand du 24 décembre 2026. À quelques endroits du site, un camé
 
 ### Gardés pour un autre endroit
 
-Deux idées essayées sur maquettes et aimées de Bertrand, mais pas pour l'arrivée : l'ouverture en rouleau d'imprimerie et la peau de caméléon qui réagit au doigt. Leur code est dans l'historique, au commit `c18ccfa`, dossier `src/prototypes`.
+La peau de caméléon a trouvé sa place : le mode caméléon de l'arrivée. Reste l'ouverture en rouleau d'imprimerie, essayée sur maquette et aimée de Bertrand, mais pas pour l'arrivée. Son code est dans l'historique, au commit `c18ccfa`, dossier `src/prototypes`.
 
 ## Ce que Bertrand doit fournir
 

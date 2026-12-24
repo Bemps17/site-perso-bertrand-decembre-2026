@@ -6,6 +6,7 @@
 export const aube = (complet: boolean) => /* glsl */ `
 #define PAS ${complet ? 20 : 12}
 #define OCTAVES ${complet ? 5 : 4}
+#define BOUCLES ${complet ? 5 : 3}
 precision highp float;
 
 uniform vec2 uTaille;
@@ -17,7 +18,8 @@ uniform float uFocale;
 uniform float uRoulis;
 uniform float uAltitude;
 uniform float uGrand;      // taille du soleil, 1 = taille réelle
-uniform vec3 uTeinte;     // couleur que prend la lumière
+uniform vec4 uTexte;      // cadre des textes, en pixels : la couronne s'efface autour
+uniform vec3 uTeinte;     // couleur du métier montré : elle ne touche que le bas de l'écran
 
 const float PI = 3.14159265;
 const float H = 0.0048;               // épaisseur caractéristique de l'air
@@ -83,6 +85,63 @@ vec3 etoiles(vec3 d) {
   float r = length(p - c - o);
   vec3 teinte = mix(vec3(1.0, 0.82, 0.66), vec3(0.76, 0.82, 1.0), hash3(c + 1.7));
   return teinte * eclat * smoothstep(0.16, 0.0, r);
+}
+
+// Des filaments de feu : le bruit se tord lui-même, comme un gaz qui bout.
+float veine(vec3 p) { return 1.0 - abs(2.0 * bruit(p) - 1.0); }
+
+/** L'étoile et ce qui en sort. l : position autour de son centre, 1 = son bord. disque : 1 sur l'astre, 0 autour. */
+vec3 etoile(vec2 l, out float disque) {
+  float r = length(l), t = uTemps;
+  disque = smoothstep(1.0, 0.975, r);
+  vec3 c = vec3(0.0);
+
+  if (r < 1.0) {
+    float z = sqrt(1.0 - r * r), a = t * 0.03;
+    vec3 n = vec3(l.x * cos(a) + z * sin(a), l.y, z * cos(a) - l.x * sin(a));
+    float bouillon = fbm(n * 2.6 + 2.4 * fbm(n * 2.1 + vec3(0.0, t * 0.05, t * 0.03)));
+    float reseau = pow(veine(n * 5.5 + bouillon * 3.0 + t * 0.06), 3.0);
+    float grain = veine(n * 15.0 + bouillon * 5.0 - t * 0.16);
+    float chaleur = smoothstep(0.30, 0.72, bouillon) * 0.62 + reseau * 0.34 + grain * 0.16;
+    c = mix(vec3(0.16, 0.008, 0.0), vec3(1.25, 0.17, 0.008), smoothstep(0.08, 0.42, chaleur));
+    c = mix(c, vec3(3.2, 1.05, 0.10), smoothstep(0.40, 0.72, chaleur));
+    c = mix(c, vec3(7.0, 4.6, 1.9), smoothstep(0.72, 1.05, chaleur));
+    // Le bord s'embrase : on y voit la couronne par la tranche.
+    c += vec3(2.0, 0.55, 0.06) * pow(r, 7.0);
+  }
+
+  float dehors = max(0.0, r - 1.0);
+  vec2 sens = l / max(r, 0.001);
+  float rayons = fbm(vec3(sens * 3.4, dehors * 1.1 - t * 0.10));
+  float fins = veine(vec3(sens * 11.0, dehors * 2.0 - t * 0.22));
+  vec3 couronne = vec3(1.5, 0.36, 0.05) * exp(-dehors * 3.4) * (0.10 + 2.6 * rayons * rayons * (0.45 + 0.75 * fins));
+  couronne += vec3(3.0, 1.0, 0.18) * exp(-dehors * 22.0) * 0.9;
+
+  // Les protubérances : des boucles de gaz qui montent, puis retombent.
+  for (int i = 0; i < BOUCLES; i++) {
+    float k = float(i), phase = t / (13.0 + k * 3.1) + k * 0.37 + 0.18;
+    float tour = floor(phase), vie = sin(PI * fract(phase));
+    float ou = k * 6.2832 / float(BOUCLES) + 1.0 + hash(vec2(k, tour)) * 1.3;
+    vec2 pied = vec2(cos(ou), sin(ou));
+    vec2 q = l - pied * 0.97;
+    q = vec2(dot(q, vec2(-pied.y, pied.x)), dot(q, pied) / 1.35);
+    float remous = bruit(vec3(l * 7.0, t * 0.35 + k)) - 0.5;
+    float taille = (0.15 + 0.17 * hash(vec2(tour, k + 3.0))) * vie;
+    float fil = abs(length(q) - taille * (1.0 + remous * 0.55));
+    float brin = exp(-fil * fil / 0.0011) + 0.45 * exp(-fil * fil / 0.009);
+    couronne += vec3(4.2, 0.95, 0.12) * brin * vie * (0.45 + 1.1 * veine(vec3(l * 13.0, t * 0.5)));
+  }
+
+  // De temps en temps, une éruption : une gerbe part du bord et se perd dans l'espace.
+  float compte = t / 9.0 + 0.62, coup = floor(compte), vol = fract(compte);
+  float cap = 0.5 + 2.2 * hash(vec2(coup, 5.0));
+  float ecart = acos(clamp(dot(sens, vec2(cos(cap), sin(cap))), -1.0, 1.0));
+  ecart += (bruit(vec3(l * 3.5, t * 0.4)) - 0.5) * 0.30;
+  float large = 0.09 + 0.20 * vol, front = 1.0 + 1.5 * sqrt(vol);
+  float gerbe = exp(-ecart * ecart / (large * large)) * smoothstep(front, front - 0.5, r) * smoothstep(0.0, 0.06, vol) * pow(1.0 - vol, 1.4);
+  couronne += vec3(4.5, 1.35, 0.22) * gerbe * (0.25 + 1.5 * pow(fbm(vec3(l * 5.0 - sens * t * 1.1, t * 0.2)), 1.5));
+
+  return c * disque + couronne * (1.0 - disque) * smoothstep(3.4, 1.6, r);
 }
 
 vec3 sol(vec3 p, vec3 vue, float distance) {
@@ -165,28 +224,34 @@ void main() {
 
   vec3 c;
   float disque = 0.0;
+  // 0 sur les textes, 1 plus loin : la lumière leur laisse la place.
+  vec2 px = vec2(gl_FragCoord.x, uTaille.y - gl_FragCoord.y);
+  float loinTexte = length(max(max(uTexte.xy - px, px - uTexte.zw), 0.0)) / uTaille.y;
   if (touche) {
     vec3 p = o + d * planete.x;
     c = sol(normalize(p), d, planete.x) * passe;
   } else {
-    // Un vrai corps : le cœur est presque blanc, le bord est de braise, et la surface bouillonne lentement.
-    float bord = angle / (0.0100 * uGrand);
-    disque = smoothstep(1.0, 0.985, bord);
-    float coeur = sqrt(max(0.0, 1.0 - bord * bord));
-    vec3 lieu = (d - uSoleil) * 900.0 / uGrand + uTemps * 0.05;
-    float grain = bruit(lieu + 1.6 * bruit(lieu * 0.6 - uTemps * 0.08));
-    grain = grain * 0.6 + 0.4 * bruit(lieu * 2.7 + uTemps * 0.1);
-    vec3 feu = mix(vec3(2.1, 0.42, 0.03), vec3(4.2, 2.1, 0.75), smoothstep(0.05, 0.95, coeur + (grain - 0.5) * 0.75));
-    c = feu * uTeinte * disque * passe;
+    c = vec3(0.0);
+    float rayon = 0.0100 * uGrand;
+    if (angle < rayon * 3.4) {
+      vec3 droite = normalize(cross(uSoleil, vec3(0.0, 1.0, 0.0)));
+      vec3 ecart = d - uSoleil;
+      c = etoile(vec2(dot(ecart, droite), dot(ecart, cross(droite, uSoleil))) / rayon, disque) * passe * uLever;
+      c *= mix(0.12, 1.0, max(disque, smoothstep(0.0, 0.045, loinTexte)));
+    }
     float eteint = smoothstep(0.05, 0.75, angle + (1.0 - uLever) * 0.7);
     c += etoiles(d) * passe * eteint * 0.8;
   }
-  c += diffusee * mix(vec3(1.0), uTeinte, 0.75) * mix(0.24, 0.1, disque);
+  c += diffusee * mix(0.24, 0.02, disque);
   angle = max(0.0, angle - 0.0095 * uGrand) / (1.0 + uGrand * 0.09);
 
   // Éblouissement : ce que l'objectif ajoute autour du soleil dégagé.
-  c += uTeinte * uLever * mix(0.48, 0.05, disque) * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
+  c += uLever * mix(0.30, 0.0, disque) * mix(0.35, 1.0, smoothstep(-0.02, 0.2, loinTexte)) * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
      + vec3(0.95, 0.36, 0.10) * 0.022 * exp(-angle * 7.0) + vec3(0.95, 0.30, 0.08) * 0.05 * exp(-angle * 20.0));
+
+  // Le métier choisi colore la nuit d'en bas, jamais le ciel.
+  float dessous = smoothstep(0.04, 0.42, uHorizon - uv.y);
+  c = mix(c, c * uTeinte * 1.4 + uTeinte * uTeinte * vec3(0.018, 0.016, 0.019) * dessous, dessous);
 
   // Pied de courbe : les noirs restent noirs malgré le voile.
   c = c * c / (c + 0.012);

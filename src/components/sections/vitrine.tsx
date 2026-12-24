@@ -36,18 +36,32 @@ export function Vitrine() {
     };
   }, []);
 
-  // L'astre se lève derrière la vitrine sur téléphone, sous les textes sur ordinateur : jamais derrière un mot.
+  // L'astre se lève entre les textes et la vitrine sur téléphone, sous les textes sur ordinateur : jamais derrière un mot.
   useEffect(() => {
     const section = cadre.current!.closest("section")!;
     const textes = section.querySelector("[data-textes]")!;
     const placer = () => {
-      const portrait = innerWidth < innerHeight;
       const bas = textes.getBoundingClientRect().bottom + scrollY;
-      // Écran trop bas pour montrer l'astre sous le texte : il reste sous le bord, on ne voit que sa lueur.
-      const couche = bas + 75 < innerHeight * 0.92 ? Math.min(bas + 150, innerHeight * 0.92) : innerHeight * 1.12;
-      const y = portrait ? cadre.current!.parentElement!.offsetTop : couche;
-      decor.y = y;
-      document.documentElement.style.setProperty("--astre", `${Math.round(y)}px`);
+      // Le cadre serré des lignes, pas celui du bloc.
+      const lignes = document.createRange();
+      lignes.selectNodeContents(textes);
+      const { left, top, right } = lignes.getBoundingClientRect();
+      decor.texte = [left, top + scrollY, right, bas];
+      if (innerWidth < innerHeight) {
+        const vitrine = cadre.current!.parentElement!.offsetTop;
+        decor.vitrine = vitrine;
+        decor.rayon = Math.min(74, Math.max(36, (vitrine - bas) * 0.38));
+        // Au milieu de l'espace. S'il est trop petit, l'astre descend derrière la vitrine.
+        decor.y = Math.max(bas + decor.rayon * 1.15, (bas + vitrine) / 2);
+      } else {
+        decor.vitrine = undefined;
+        decor.rayon = Math.min(92, innerHeight * 0.095);
+        const y = bas + decor.rayon * 1.6;
+        // Écran trop bas pour montrer l'astre sous le texte : on ne voit que sa lueur.
+        decor.y = y + decor.rayon * 0.6 < innerHeight ? y : innerHeight * 1.2;
+      }
+      // L'image fixe a son propre astre, de taille constante : il se cale un peu plus bas si besoin.
+      document.documentElement.style.setProperty("--astre", `${Math.round(Math.max(decor.y, bas + innerHeight * 0.075))}px`);
     };
     const mesureur = new ResizeObserver(placer);
     mesureur.observe(section);

@@ -6,8 +6,8 @@ export type Gestes = { x: number; y: number; defilement: number; fin: number };
 
 const borner = (t: number) => Math.min(1, Math.max(0, t));
 
-/** `onPresence` reçoit l'opacité du décor : il s'efface derrière les textes à lire. */
-export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => void): () => void {
+/** `onPresence` reçoit l'opacité du décor, et si l'on est sur le premier écran : il s'efface derrière les textes à lire. */
+export function suivreGestes(gestes: Gestes, onPresence: (presence: number, enHaut: boolean) => void): () => void {
   const pointer = (x: number, y: number) => {
     gestes.x = (x / innerWidth) * 2 - 1;
     gestes.y = 1 - (y / innerHeight) * 2;
@@ -23,7 +23,8 @@ export function suivreGestes(gestes: Gestes, onPresence: (presence: number) => v
     const reste = document.documentElement.scrollHeight - innerHeight - scrollY;
     gestes.defilement = borner(scrollY / innerHeight);
     gestes.fin = borner(1 - reste / (innerHeight * 0.7));
-    onPresence(Math.max(borner((0.85 - gestes.defilement) / 0.45), gestes.fin));
+    const arrivee = borner((0.85 - gestes.defilement) / 0.45);
+    onPresence(Math.max(arrivee, gestes.fin), arrivee > 0);
   };
 
   defiler();

@@ -7,7 +7,7 @@ description: Règles de la scène 3D de ce site (WebGL 2 et shaders, sans biblio
 
 ## Montage
 
-- Un seul `<canvas>` (`toile.tsx`), chargé par import dynamique sans rendu serveur, après l'affichage du titre. Tout est dessiné par un shader sur un triangle : `aube` pour le mode sombre, `jour` pour le mode clair.
+- Un seul `<canvas>` (`toile.tsx`), chargé par import dynamique sans rendu serveur, après l'affichage du titre. Tout est dessiné par un shader sur un triangle : `aube` pour le mode sombre, `jour` pour le mode clair, `cameleon` pour la peau, sur une seconde toile posée par-dessus.
 - `peindre.ts` place l'astre et l'horizon. `decor.ts` reçoit du premier écran la couleur de la lumière et la hauteur de l'astre : **jamais derrière un texte**.
 - L'image fixe existe par mode et par orientation. Après un changement de cadrage, les refaire avec `scripts/image-fixe.mjs`.
 - Le canvas est `aria-hidden` et sans `pointer-events`. Écoute le pointeur sur la fenêtre, pour ne jamais voler un clic ou un défilement.
@@ -18,7 +18,7 @@ Décide avant de télécharger la 3D :
 
 | Condition | Niveau |
 |---|---|
-| `prefers-reduced-motion`, `saveData`, pas de WebGL 2 | fixe, sans charger la 3D |
+| `prefers-reduced-motion`, `saveData`, pas de WebGL 2, « Effets allégés » choisi dans le menu | fixe, sans charger la 3D |
 | écran tactile ou peu de mémoire | allégé |
 | sinon | complet |
 

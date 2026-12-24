@@ -2,6 +2,7 @@
 @import "./design-system.css";
 @import "./navigation.css";
 @import "./arrivee.css";
+@import "./images.css";
 
 /* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
 @utility voile {
@@ -92,14 +93,14 @@
 }
 
 /*
- * L'image fixe du décor. L'astre y est à 39 % de la hauteur en portrait, 75 % en paysage :
+ * L'image fixe du décor. L'astre y est à 39,3 % de la hauteur en portrait, 75 % en paysage :
  * on l'agrandit vers le bas pour qu'il tombe à `--astre`, sous les textes.
  */
 [data-image] img {
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: max(100%, calc(var(--astre, 0px) / 0.39));
+  height: max(100%, calc(var(--astre, 0px) / 0.393));
   object-fit: cover;
   @media (orientation: landscape) {
     height: max(100%, calc(var(--astre, 0px) / 0.75));

@@ -445,17 +445,13 @@
 .neon-pied {
   display: grid;
   grid-auto-flow: row;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: 0.75rem;
   width: min(100%, 26rem);
   margin: auto auto 0;
-  padding-top: 1.75rem;
+  padding-top: 1.125rem;
   white-space: nowrap;
   > .bouton-verre {
     padding-inline: 0.75rem;
-  }
-  > :first-child {
-    grid-column: 1 / -1;
   }
   animation: neon-pied 420ms 420ms both;
 }
@@ -466,28 +462,95 @@
   }
 }
 
-/* Sur ordinateur, l'enseigne pend sous les trois points. */
+/* L'affichage : trois interrupteurs au bas de l'enseigne. */
+.reglages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid rgb(255 190 110 / 0.45);
+  animation: neon-allume 460ms 700ms both;
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    border-radius: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    color: #fff3e0;
+    &:hover {
+      background: rgb(255 190 110 / 0.16);
+    }
+    &[aria-pressed="true"] {
+      color: #14080a;
+      background: #ffc988;
+      box-shadow: 0 0 1rem rgb(255 140 20 / 0.7);
+    }
+  }
+}
+
+/* Sur ordinateur, les pages sont déjà dans la barre : l'enseigne devient un petit panneau sous les trois points. */
 @media (width >= 64rem) {
   .neon {
-    --lampe: calc(100% - var(--droite) - 12rem);
+    inset: 1rem calc(var(--droite) - 1rem) auto auto;
+    width: 19rem;
+    height: auto;
+    padding: 1rem 1.25rem 1.75rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 190 110 / 0.22);
+    background:
+      radial-gradient(18rem 14rem at 50% 8rem, rgb(255 120 20 / 0.28), transparent 72%),
+      linear-gradient(rgb(255 170 100 / 0.07) 2px, transparent 2px) 0 3.25rem / 100% 5.5rem,
+      linear-gradient(#0b080a, #050408);
   }
   .neon-fermer {
-    top: 1.75rem;
-  }
-  .neon-corps,
-  .neon-pied {
-    margin-right: calc(var(--droite) - 1.5rem);
+    top: 0.75rem;
+    right: 1rem;
   }
   .neon-corps {
-    margin-top: 5.75rem;
-  }
-  .neon-pied {
-    margin-top: 0;
+    margin-top: 3.5rem;
   }
   .neon-faisceau {
-    inset: -5.25rem -0.5rem 0;
-    clip-path: polygon(calc(100% - 3rem) 0.75rem, calc(100% - 1.75rem) 0.75rem, 100% 5.25rem, 100% 100%, 0 100%, 0 5.25rem);
+    inset: -3.5rem 0 0;
+    clip-path: polygon(calc(100% - 2.125rem) 1.25rem, calc(100% - 0.875rem) 1.25rem, 100% 3.5rem, 100% 100%, 0 100%, 0 3.5rem);
   }
+  .neon-feuille {
+    padding-block: 0.75rem;
+  }
+  .neon-feuille nav,
+  .neon-pied {
+    display: none;
+  }
+  .reglages {
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    animation-delay: 260ms;
+    button {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding-inline: 0.75rem;
+      font-size: 1.0625rem;
+      &:not([aria-pressed="true"]) {
+        text-shadow: 0 0 9px rgb(255 154 10 / 0.8);
+      }
+    }
+  }
+}
+
+/* Effets allégés : pas de flou, il coûte cher aux téléphones modestes. */
+html[data-effets="legers"] :is(.ilot, .verre) {
+  backdrop-filter: none;
+  background: var(--color-ombre);
 }
 
 /* Fermer : l'enseigne se rembobine, puis le tube du haut se réduit à un point et s'éteint. */

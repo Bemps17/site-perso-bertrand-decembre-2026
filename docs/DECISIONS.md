@@ -57,6 +57,10 @@
 | 24/12/2026 | Caméléon version 2 : apparition « L'œil d'abord », signature « Perché » sur le BF | Bertrand |
 | 24/12/2026 | Mode clair en plus du sombre | Bertrand |
 | 24/12/2026 | Sombre au départ, bouton dans le menu, choix gardé sur l'appareil. Le menu en néons reste sombre dans les deux modes | Claude, retour de Bertrand attendu |
+| 24/12/2026 | Soleil en feu avec couronne et éruptions. Soleil et lune plus hauts, dégagés du petit site | Bertrand |
+| 24/12/2026 | Le métier choisi ne colore que le bas de l'écran : le haut garde l'identité du site | Bertrand |
+| 24/12/2026 | Mode caméléon : peau d'écailles, œil qui suit le doigt et police d'aventure (Skranji), sur le premier écran seulement. Il s'éteint au rechargement | Bertrand, durée choisie par Claude |
+| 24/12/2026 | Petit menu à trois points sur ordinateur aussi : clair ou sombre, caméléon, effets allégés, puis le blog et les outils à venir. La barre reste réservée aux pages qui vendent | Bertrand |
 | 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |

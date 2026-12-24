@@ -55,12 +55,62 @@
   }
 }
 
+/* Mode caméléon : la peau de l'animal derrière, et des lettres d'aventure. */
+html[data-cameleon] .arrivee {
+  h1 {
+    font-family: var(--police-aventure), var(--font-sans);
+    color: #fff3d0;
+    text-shadow: 0 2px 0 #062314, 0 0 1.25rem rgb(0 20 10 / 0.8);
+  }
+  p {
+    animation-name: arrivee-mue;
+    animation-delay: 480ms;
+    color: #fff3d0;
+    text-shadow: 0 1px 0.5rem rgb(0 20 10 / 0.9);
+  }
+  .arrivee-nom {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    animation-name: arrivee-mue;
+    animation-delay: 420ms; /* le titre revient quand les écailles sont derrière lui */
+  }
+  .arrivee-metier {
+    font-size: clamp(2.5rem, 13.5vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    max-width: 12ch;
+    animation-name: arrivee-mue;
+    animation-delay: 420ms; /* le titre revient quand les écailles sont derrière lui */
+    @media (width >= 64rem), (width >= 40rem) and (orientation: landscape) {
+      font-size: clamp(3rem, 6.2vw, 7.5rem);
+    }
+  }
+  .arrivee-fleche {
+    color: #fff3d0;
+  }
+}
+@keyframes arrivee-mue {
+  from {
+    opacity: 0;
+    transform: skewX(-14deg) scaleY(0.7);
+  }
+}
+/* La peau couvre tout l'écran : sous elle, le fond est sombre, même en mode clair. */
+[data-peau="posee"] {
+  background: #062314;
+}
+/* Sans WebGL : la forêt en dégradé. */
+.peau-simple {
+  background: radial-gradient(60% 40% at 75% 45%, #1f7a3a, transparent), linear-gradient(#062314, #0c4a2a);
+}
+
 /* La place laissée au-dessus de la vitrine est celle de l'astre qui se lève. */
 .vitrine-bloc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: 2.75rem;
+  margin-top: clamp(3.25rem, calc((100svh - 38rem) * 0.8), 9.5rem);
   perspective: 60rem;
 }
 .vitrine {

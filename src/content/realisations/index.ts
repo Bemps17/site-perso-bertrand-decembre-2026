@@ -76,6 +76,12 @@ export const pageRealisations = {
   galerie: "D’autres écrans",
   lire: "Lire la vidéo",
   pause: "Mettre la vidéo en pause",
+  agrandir: "Agrandir",
+  visionneuse: "Captures en grand",
+  grossir: "Grossir",
+  fermer: "Fermer",
+  precedente: "Image précédente",
+  prochaine: "Image suivante",
 } as const;
 
 export const realisations: readonly Realisation[] = [

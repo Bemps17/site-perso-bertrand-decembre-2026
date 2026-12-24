@@ -3,6 +3,8 @@
 import { useEffect, useRef, type RefObject } from "react";
 import type { Mode } from "@/lib/mode";
 import { aube } from "./aube/shaders";
+import { creerPeau } from "./cameleon/peindre";
+import { peau } from "./cameleon/shaders";
 import type { Gestes } from "./gestes";
 import { jour } from "./jour/shaders";
 import type { Niveau } from "./niveau";
@@ -11,7 +13,10 @@ import { creerDessin } from "./webgl";
 
 type Props = {
   niveau: Exclude<Niveau, "fixe">;
-  mode: Mode;
+  mode: Mode | "cameleon";
+  /** Pour la peau du caméléon : se pose-t-elle ? Elle prévient quand elle est posée ou partie. */
+  ouvert?: RefObject<boolean>;
+  onPose?: (posee: boolean) => void;
   gestes: RefObject<Gestes>;
   /** Montre directement l'état final, sans mouvement : sert à fabriquer l'image fixe. */
   arret: boolean;
@@ -26,20 +31,23 @@ type Props = {
 
 const DUREE_MESURE = 2000;
 
-export default function Toile({ niveau, mode, gestes, arret, visible, adapter, onPrete, onAbandon, onMesure }: Props) {
+export default function Toile({ niveau, mode, ouvert, onPose, gestes, arret, visible, adapter, onPrete, onAbandon, onMesure }: Props) {
   const toile = useRef<HTMLCanvasElement>(null);
   const pause = useRef<(cachee: boolean) => void>(() => {});
 
   useEffect(() => {
     const t = toile.current!;
     const complet = niveau === "complet";
-    const dessin = creerDessin(t, mode === "clair" ? jour : aube(complet));
+    const dessin = mode === "cameleon" ? creerDessin(t, peau, true) : creerDessin(t, mode === "clair" ? jour : aube(complet));
     if (!dessin) {
       const attente = requestAnimationFrame(onAbandon);
       return () => cancelAnimationFrame(attente);
     }
     const { gl } = dessin;
-    const peindre = creerPeintre(dessin, mode, gestes.current, arret);
+    const peindre =
+      mode === "cameleon"
+        ? creerPeau(dessin, gestes.current, arret, () => ouvert?.current ?? true, (posee) => onPose?.(posee))
+        : creerPeintre(dessin, mode, gestes.current, arret);
     let resolution = Math.min(devicePixelRatio, complet ? 2 : 1.5);
     let image = 0, avant = 0, cachee = false, prete = false, chauffe = true;
     let debut = 0, images = 0;
@@ -111,7 +119,7 @@ export default function Toile({ niveau, mode, gestes, arret, visible, adapter, o
       document.removeEventListener("visibilitychange", accorder);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [niveau, mode, gestes, arret, adapter, onPrete, onAbandon, onMesure]);
+  }, [niveau, mode, ouvert, onPose, gestes, arret, adapter, onPrete, onAbandon, onMesure]);
 
   useEffect(() => pause.current(!visible), [visible]);
 

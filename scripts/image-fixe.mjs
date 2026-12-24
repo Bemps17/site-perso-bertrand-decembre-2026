@@ -6,8 +6,8 @@ import { chromium } from "@playwright/test";
 const dossier = "public/media/aube";
 const formats = [
   // L'astre se place à une hauteur connue, celle que suppose `[data-image]` dans globals.css.
-  { suffixe: "portrait", width: 480, height: 1040, echelle: 2, place: ".vitrine-bloc { position: absolute; top: 39% }" },
-  { suffixe: "paysage", width: 1920, height: 1200, echelle: 1, place: "[data-textes] { position: fixed; bottom: calc(25% + 150px) }" },
+  { suffixe: "portrait", width: 480, height: 1040, echelle: 2, place: "[data-textes] { position: fixed; bottom: 709px } .vitrine-bloc { position: absolute; top: 468px; margin: 0 }" },
+  { suffixe: "paysage", width: 1920, height: 1200, echelle: 1, place: "[data-textes] { position: fixed; bottom: 447px }" },
 ];
 const navigateur = await chromium.launch({
   executablePath: process.env.PW_CHROMIUM || undefined,

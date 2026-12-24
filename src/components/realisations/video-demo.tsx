@@ -45,9 +45,10 @@ export function VideoDemo({ fichier, affiche, alt, lire, pause, className }: Pro
         loop
         playsInline
         preload="none"
+        onClick={basculer}
         onPlay={() => setJoue(true)}
         onPause={() => setJoue(false)}
-        className={className}
+        className={`${className} cursor-pointer`}
       />
       <button type="button" onClick={basculer} aria-label={joue ? pause : lire} className="bouton-verre absolute right-3 bottom-3 size-12 bg-ombre/80 p-0">
         <Icone nom={joue ? "pause" : "lire"} />

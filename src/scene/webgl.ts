@@ -3,8 +3,8 @@ export type Dessin = { gl: WebGL2RenderingContext; place: (nom: string) => WebGL
 
 const SOMMET = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
 
-export function creerDessin(toile: HTMLCanvasElement, fragment: string): Dessin | null {
-  const gl = toile.getContext("webgl2", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance" });
+export function creerDessin(toile: HTMLCanvasElement, fragment: string, alpha = false): Dessin | null {
+  const gl = toile.getContext("webgl2", { antialias: false, alpha, depth: false, powerPreference: "high-performance" });
   if (!gl) return null;
   const programme = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, SOMMET], [gl.FRAGMENT_SHADER, fragment]] as const) {

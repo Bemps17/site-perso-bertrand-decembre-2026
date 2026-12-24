@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { CLE } from "./mode-depart";
+import { CLE, CLE_EFFETS } from "./mode-depart";
 
 export type Mode = "sombre" | "clair";
 
@@ -17,6 +17,18 @@ export function useMode(): Mode {
   return useSyncExternalStore(suivre, lire, () => "sombre");
 }
 
+const lireCameleon = () => document.documentElement.dataset.cameleon !== undefined;
+
+/** Le mode caméléon : une surprise du premier écran, le temps de la visite. */
+export function useCameleon(): boolean {
+  return useSyncExternalStore(suivre, lireCameleon, () => false);
+}
+
+export function basculerCameleon() {
+  document.documentElement.toggleAttribute("data-cameleon", !lireCameleon());
+  dispatchEvent(new Event("mode"));
+}
+
 /** Accorde la barre du navigateur au mode choisi. */
 export function useCouleurNavigateur(mode: Mode) {
   useEffect(() => {
@@ -24,12 +36,29 @@ export function useCouleurNavigateur(mode: Mode) {
   }, [mode]);
 }
 
-export function choisirMode(mode: Mode) {
-  document.documentElement.dataset.mode = mode;
+function retenir(cle: string, valeur: string) {
   try {
-    localStorage.setItem(CLE, mode);
+    localStorage.setItem(cle, valeur);
   } catch {
     // Navigation privée : le choix vaut pour cette visite.
   }
   dispatchEvent(new Event("mode"));
+}
+
+const lireLegers = () => document.documentElement.dataset.effets === "legers";
+
+/** Effets allégés : une image à la place du décor animé, et plus de flou. Pour les téléphones modestes. */
+export function useEffetsLegers(): boolean {
+  return useSyncExternalStore(suivre, lireLegers, () => false);
+}
+
+export function basculerEffets() {
+  const effets = lireLegers() ? "complets" : "legers";
+  document.documentElement.dataset.effets = effets;
+  retenir(CLE_EFFETS, effets);
+}
+
+export function choisirMode(mode: Mode) {
+  document.documentElement.dataset.mode = mode;
+  retenir(CLE, mode);
 }
