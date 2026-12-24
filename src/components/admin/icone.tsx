@@ -1,12 +1,23 @@
 import {
-  Check, Copy, Ellipsis, Eye, EyeOff, FileText, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone, Newspaper, Pencil, Phone, Plus, RotateCcw,
-  ShieldCheck, Tag, Trash2, TriangleAlert, Type, User,
+  Building2, CalendarDays, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone,
+  Newspaper, Pencil, Phone, Plus, RotateCcw, Search, ShieldCheck, StickyNote, Tag, Trash2, TriangleAlert, Type, Upload, User, UserPlus, Users, UserX,
 } from "lucide-react";
 
 /** Les icônes de l'administration, avec les mêmes sens que sur le site (docs/DESIGN_SYSTEM.md). */
 const ICONES = {
   accueil: House,
   demandes: Inbox,
+  clients: Users,
+  "nouveau-client": UserPlus,
+  annuaire: Building2,
+  importer: Upload,
+  exporter: Download,
+  chercher: Search,
+  ouvrir: ChevronRight,
+  calendrier: CalendarDays,
+  note: StickyNote,
+  etape: Flag,
+  opposition: UserX,
   realisations: Images,
   textes: Type,
   blog: Newspaper,

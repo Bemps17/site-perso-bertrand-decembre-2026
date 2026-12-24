@@ -1,0 +1,173 @@
+import type { Contact, Delai, Etape, Metier, Origine, SorteEchange } from "@/lib/clients/valeurs";
+
+export const ETAPE: Record<Etape, string> = {
+  "a-contacter": "À contacter",
+  contacte: "Contacté",
+  interesse: "Intéressé",
+  rdv: "Rendez-vous",
+  devis: "Devis",
+  gagne: "Gagné",
+  perdu: "Perdu",
+};
+
+export const METIER: Record<Metier, string> = {
+  batiment: "Bâtiment, jardin",
+  commerce: "Commerce, restaurant",
+  hebergement: "Hébergement",
+  loisirs: "Nautisme, loisirs",
+  "bien-etre": "Santé, beauté, droit",
+  association: "Association",
+  services: "Services",
+  autre: "Autre",
+};
+
+export const ORIGINE: Record<Origine, string> = {
+  site: "Demande reçue sur le site",
+  saisie: "Ajouté par vous",
+  fichier: "Fichier importé",
+  annuaire: "Annuaire des entreprises",
+};
+
+export const ECHANGE: Record<SorteEchange, string> = {
+  appel: "Appel",
+  message: "Message",
+  email: "E-mail",
+  rdv: "Rendez-vous",
+  note: "Note",
+  demande: "Demande reçue",
+  etape: "Étape",
+  opposition: "Ne plus contacter",
+};
+export const CONTACT_CHOIX: Record<Contact, string> = { appel: "Appel", message: "Message", email: "E-mail", rdv: "Rendez-vous", note: "Simple note" };
+
+export const DELAI: Record<Delai, string> = {
+  "aujourd-hui": "Aujourd’hui",
+  demain: "Demain",
+  "trois-jours": "Dans 3 jours",
+  semaine: "Dans une semaine",
+  mois: "Dans un mois",
+};
+
+export const CLIENTS = {
+  titre: "Clients",
+  onglets: { "a-faire": "À faire", prospects: "Prospects", clients: "Clients", "a-effacer": "À effacer" },
+  vide: {
+    "a-faire": "Rien à faire aujourd’hui. Une fiche arrive ici le jour prévu pour la relancer.",
+    prospects: "Aucun prospect pour l’instant. Ajoutez une fiche, ou cherchez des entreprises dans l’annuaire.",
+    clients: "Aucun client pour l’instant. Une fiche arrive ici quand vous la passez à l’étape « Gagné ».",
+    "a-effacer": "Rien à effacer.",
+  },
+  aucunResultat: "Aucune fiche ne correspond.",
+  toutes: "Toutes",
+  tousMetiers: "Tous les métiers",
+  rechercher: "Rechercher",
+  rechercheAide: "Nom, ville, téléphone…",
+  ajouter: "Ajouter",
+  annuaire: "Annuaire",
+  importer: "Importer",
+  exporter: "Exporter",
+  rienDePrevu: "Rien de prévu",
+  nePlusContacter: "Ne plus contacter",
+  effacerAide: "Vous n’avez pas échangé avec ces personnes depuis presque un an. Effacez leur fiche, ou gardez-la un an de plus si vous vous êtes parlé depuis.",
+  garder: "Garder un an de plus",
+  rappel: (n: number) => (n === 1 ? "Un client à relancer aujourd’hui" : `${n} clients à relancer aujourd’hui`),
+  rappelTexte: "La liste est prête, avec les boutons pour appeler.",
+  rappelEffacer: (n: number) => (n === 1 ? "Une fiche client à effacer" : `${n} fiches clients à effacer`),
+  rappelEffacerTexte: "Pas d’échange depuis presque un an.",
+  demandeCreer: "Créer sa fiche",
+  demandeVoir: "Voir sa fiche",
+} as const;
+
+export const FICHE = {
+  nouvelle: "Nouvelle fiche",
+  modifier: "Modifier la fiche",
+  creer: "Créer la fiche",
+  enregistrer: "Enregistrer",
+  annuler: "Annuler",
+  suite: "À faire ensuite",
+  suiteVide: "Rien de prévu. Notez ce qu’il faut faire, puis choisissez quand.",
+  suiteQuoi: "Que faut-il faire ?",
+  suiteDefaut: "Le relancer",
+  suiteDate: "Ou un jour précis",
+  suiteFixer: "Fixer ce jour",
+  suiteChanger: "Changer",
+  suiteFaite: "C’est fait",
+  etape: "Étape",
+  noter: "Noter un échange",
+  noterQuoi: "Ce qui s’est dit",
+  noterSuite: "Me le rappeler",
+  noterPasDeSuite: "Pas besoin",
+  noterBouton: "Noter",
+  historique: "Historique",
+  coordonnees: "Coordonnées",
+  creee: "Fiche créée",
+  opposee: "Cette personne ne veut plus être contactée.",
+  opposition: "Ne plus contacter",
+  oppositionAide: "La fiche sort des listes et des relances. Gardez-la : elle évite de rappeler cette personne par erreur.",
+  oppositionOui: "Oui, ne plus contacter",
+  oppositionLever: "Contacter à nouveau",
+  supprimer: "Supprimer",
+  supprimerAide: "La fiche et son historique disparaîtront pour toujours.",
+  supprimerOui: "Oui, supprimer",
+  effacer: "Pas d’échange depuis presque un an. Supprimez cette fiche, ou gardez-la si vous vous êtes parlé depuis.",
+  double: "Cette personne a déjà une fiche :",
+  erreurs: {
+    nom: "Écrivez un nom.",
+    telephone: "Ce numéro n’est pas complet.",
+    email: "Écrivez une adresse complète, comme prenom@exemple.fr.",
+    site: "Cette adresse de site n’est pas bonne.",
+    codePostal: "Le code postal a 5 chiffres.",
+    siret: "Le SIRET a 14 chiffres.",
+    autre: "Ce texte est trop long.",
+  },
+  champs: {
+    nom: "Entreprise ou nom",
+    interlocuteur: "Personne à qui parler",
+    telephone: "Téléphone",
+    email: "E-mail",
+    site: "Site actuel",
+    adresse: "Adresse",
+    codePostal: "Code postal",
+    ville: "Ville",
+    siret: "SIRET",
+    metier: "Métier",
+    metierVide: "Non précisé",
+    notes: "À savoir",
+  },
+} as const;
+
+export const ANNUAIRE = {
+  titre: "Chercher des entreprises",
+  intro: "L’annuaire officiel de l’État, gratuit. Il donne le nom, l’adresse et l’activité, jamais le téléphone ni l’e-mail : vous les ajoutez ensuite.",
+  metier: "Métier",
+  metierLibre: "Tous les métiers",
+  codePostal: "Code postal",
+  nom: "Nom de l’entreprise",
+  nomAide: "Facultatif",
+  chercher: "Chercher",
+  ajouter: "Ajouter les fiches cochées",
+  deja: "Déjà dans vos fiches",
+  recente: "Créée il y a moins de six mois",
+  aucun: "Aucune entreprise trouvée. Essayez un autre métier ou un code postal voisin.",
+  incomplet: "Choisissez au moins un métier, un code postal ou un nom.",
+  codePostalFaux: "Le code postal a 5 chiffres.",
+  panne: "L’annuaire ne répond pas. Réessayez dans un instant.",
+  suivante: "Page suivante",
+  precedente: "Page précédente",
+  total: (n: number) => (n >= 10_000 ? "Plus de 10 000 entreprises" : n === 1 ? "1 entreprise" : `${n.toLocaleString("fr-FR")} entreprises`),
+} as const;
+
+export const IMPORT = {
+  titre: "Importer un fichier",
+  intro: "Un tableau Excel enregistré au format CSV, avec une ligne par entreprise. Une seule colonne est obligatoire : « Nom » ou « Entreprise ».",
+  colonnes: "Colonnes reconnues : Contact, Téléphone, E-mail, Site, Adresse, Code postal, Ville, SIRET, Notes.",
+  fichier: "Votre fichier",
+  bouton: "Importer",
+  regle: "N’importez que des contacts professionnels, dont vous savez d’où ils viennent.",
+  tropGros: "Ce fichier est trop lourd. Un mégaoctet au plus.",
+  vide: "Je n’ai trouvé aucune ligne à importer. Vérifiez qu’une colonne s’appelle « Nom » ou « Entreprise ».",
+  bilan: (ajoutees: number, doubles: number) =>
+    `${ajoutees === 0 ? "Aucune fiche ajoutée" : ajoutees === 1 ? "1 fiche ajoutée" : `${ajoutees} fiches ajoutées`}${doubles ? `, ${doubles} déjà ${doubles > 1 ? "connues" : "connue"}` : ""}.`,
+  lignesFausses: "Lignes à corriger dans le fichier :",
+  voir: "Voir mes prospects",
+} as const;

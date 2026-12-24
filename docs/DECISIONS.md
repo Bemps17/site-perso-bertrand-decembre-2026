@@ -90,6 +90,8 @@
 | 23/12/2026 | Skill `impeccable` installé, sans statistiques ni contrôle automatique ; trois skills Apple pour la navigation et les applis | Bertrand |
 | 23/12/2026 | Design system réutilisable hors de ce site, copié dans son Drive. Le dépôt fait foi | Bertrand |
 | 23/12/2026 | Un design system écrit, `DESIGN_SYSTEM.md`, suivi par tous les agents | Bertrand |
+| 24/12/2026 | Le site devient aussi l'outil de gestion : CRM d'abord, puis devis et factures, puis espace client. C'est Bertrand qui fait le devis, pas le visiteur | Bertrand |
+| 24/12/2026 | Un espace « Clients » à part, dans la même administration et avec la même connexion, plutôt qu'un second outil | Claude, accepté par Bertrand |
 
 ## Ouvertes
 

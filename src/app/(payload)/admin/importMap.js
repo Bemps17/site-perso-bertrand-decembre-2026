@@ -25,6 +25,7 @@ import { PremierCompte as PremierCompte_e05ffee210d4c86da2218c5cdd915a38 } from 
 import { Securite as Securite_e05ffee210d4c86da2218c5cdd915a38 } from '../../../components/admin/acces'
 import { TableauDeBord as TableauDeBord_14f27d1a26786590d0c90398270d4f9a } from '../../../components/admin/tableau-de-bord'
 import { Demandes as Demandes_60274418f32ce316fef4a6767a848e53 } from '../../../components/admin/demandes'
+import { Clients as Clients_aa2003e010536473d5cc5551da05e241 } from '../../../components/admin/clients/ecran'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -57,6 +58,7 @@ export const importMap = {
   "/acces#Securite": Securite_e05ffee210d4c86da2218c5cdd915a38,
   "/tableau-de-bord#TableauDeBord": TableauDeBord_14f27d1a26786590d0c90398270d4f9a,
   "/demandes#Demandes": Demandes_60274418f32ce316fef4a6767a848e53,
+  "/clients/ecran#Clients": Clients_aa2003e010536473d5cc5551da05e241,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

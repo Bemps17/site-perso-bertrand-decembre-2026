@@ -7,7 +7,7 @@ export function normaliserTelephone(saisie: string): string {
   return compact.replace(/^0(?=[1-9]\d{8}$)/, "+33").replace(/^\+330(?=[1-9]\d{8}$)/, "+33");
 }
 
-const telephone = z.pipe(
+export const telephone = z.pipe(
   z.pipe(z.string().check(z.maxLength(40)), z.transform(normaliserTelephone)),
   // Un numéro français a neuf chiffres après +33 ; ailleurs, de 8 à 15 chiffres.
   z.string().check(z.regex(/^\+(?:33[1-9]\d{8}|(?!33)[1-9]\d{7,14})$/)),
@@ -25,7 +25,7 @@ export type Rappel = z.infer<typeof schemaRappel>;
 const texte = (maximum: number) => z.string().check(z.trim(), z.minLength(1), z.maxLength(maximum));
 
 /** Un champ laissé vide compte comme absent. */
-const facultatif = <T extends z.ZodMiniType>(schema: T) =>
+export const facultatif = <T extends z.ZodMiniType>(schema: T) =>
   z.pipe(
     z.transform((v) => (typeof v === "string" && v.trim() === "" ? undefined : v)),
     z.optional(schema),

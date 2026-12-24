@@ -6,12 +6,13 @@ type Entree = { href: string; texte: string; icone: NomIcone };
 export const ENTREES: readonly Entree[] = [
   { href: "/admin", texte: "Accueil", icone: "accueil" },
   { href: "/admin/demandes", texte: "Demandes", icone: "demandes" },
+  { href: "/admin/clients", texte: "Clients", icone: "clients" },
   { href: "/admin/collections/realisations", texte: "Réalisations", icone: "realisations" },
-  { href: "/admin/globals/textes", texte: "Textes", icone: "textes" },
 ];
 
 /** Derrière les trois points sur téléphone, à la suite sur ordinateur. */
 export const PLUS: readonly Entree[] = [
+  { href: "/admin/globals/textes", texte: "Textes", icone: "textes" },
   { href: "/admin/collections/articles", texte: "Blog", icone: "blog" },
   { href: "/admin/globals/a-propos", texte: "À propos", icone: "parcours" },
   { href: "/admin/globals/tarifs", texte: "Tarifs", icone: "tarifs" },

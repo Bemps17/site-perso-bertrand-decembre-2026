@@ -3,6 +3,7 @@ import { Link, SetStepNav } from "@payloadcms/ui";
 import { redirect } from "next/navigation";
 import type { AdminViewServerProps } from "payload";
 import { DEMANDES } from "@/content/admin/demandes";
+import { fichesDesDemandes } from "@/lib/clients/fiches";
 import { ETATS, listerDemandes } from "@/lib/contact/demandes";
 import { FicheDemande } from "./fiche-demande";
 
@@ -13,6 +14,7 @@ export async function Demandes({ initPageResult, params, searchParams }: AdminVi
   const etat = ETATS.find((e) => e === searchParams?.etat) ?? "a-traiter";
   const aEffacer = await listerDemandes(req.payload, "a-effacer");
   const demandes = etat === "a-effacer" ? aEffacer : await listerDemandes(req.payload, etat);
+  const fiches = await fichesDesDemandes(req.payload, demandes.map((d) => `${d.sorte}-${d.id}`));
   // « À effacer » n'apparaît que lorsqu'il y a quelque chose à y faire.
   const onglets = ETATS.filter((e) => e !== "a-effacer" || aEffacer.length > 0 || e === etat);
 
@@ -46,7 +48,7 @@ export async function Demandes({ initPageResult, params, searchParams }: AdminVi
         ) : (
           <ul className="mt-4 divide-y divide-white/15">
             {demandes.map((d, i) => (
-              <FicheDemande key={`${d.sorte}-${d.id}`} demande={d} principale={i === 0 && etat !== "a-effacer"} effacer={etat === "a-effacer"} />
+              <FicheDemande key={`${d.sorte}-${d.id}`} demande={d} principale={i === 0 && etat !== "a-effacer"} effacer={etat === "a-effacer"} fiche={fiches.get(`${d.sorte}-${d.id}`)} />
             ))}
           </ul>
         )}
