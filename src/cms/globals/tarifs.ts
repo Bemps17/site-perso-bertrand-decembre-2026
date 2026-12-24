@@ -3,7 +3,7 @@ import { tarifs as depart, type TypeOffre } from "@/content/tarifs";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresGlobal } from "../actualiser";
 
-const POUR: Record<TypeOffre, string> = { site: "Sites web", appli: "Applis", identite: "Identité visuelle" };
+const POUR: Record<TypeOffre, string> = { site: "Sites web", appli: "Applis", identite: "Identité visuelle", contenu: "Photos, vidéos et réseaux", formation: "Formations" };
 
 const prix = (name: "liste" | "options", label: string, description: string): Field => ({
   name,

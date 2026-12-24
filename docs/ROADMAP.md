@@ -46,6 +46,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.5 | Recherche de mots-clés. Règles et hypothèses déjà dans `SEO.md` ; reste à mesurer les volumes | redacteur, Sonnet | `docs/SEO.md` | | une requête principale par page |
 | 3.6 ✓ | Titres, descriptions, plan du site, données structurées, images de partage | contenu, Haiku | `src/lib/seo.ts` | 3.1 à 3.5 | validés par un outil de test, uniques par page |
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
+| 3.8 ✓ | `/contenu` (photos, vidéos, réseaux) et `/formations` (IA, automatisation, Google), deux choix de plus dans le devis | conversation principale | `src/app/(site)/contenu`, `src/app/(site)/formations`, `src/content/offres` | 3.7 | aucun prix, financement ni exemple sans source |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
@@ -118,6 +119,7 @@ La peau de caméléon a trouvé sa place : le mode caméléon. Reste l'ouverture
 | Numéro WhatsApp, à saisir lui-même dans les réglages Vercel | 2.1 |
 | Clé Resend et adresse qui reçoit les demandes | phase 5 |
 | Deux ou trois avis de clients | 2.4 |
+| Quelques photos ou vidéos déjà faites pour une entreprise, avec son accord | 3.8 |
 | Statut, SIRET, adresse complète, téléphone et e-mail publics (variables `EDITEUR_…` dans Vercel) | 3.4 |
 | Accord pour lancer, puis nom de domaine et offre d'hébergement | 5.2 |
 | Choix de la maquette d'administration | 4.4 ✓ |

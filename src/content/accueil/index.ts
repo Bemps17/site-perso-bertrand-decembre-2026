@@ -23,7 +23,7 @@ export const travaux = {
 } as const;
 
 export const offres = {
-  titre: "Trois façons de vous aider",
+  titre: "Comment je peux vous aider",
   liste: [
     {
       icone: "site",
@@ -45,6 +45,21 @@ export const offres = {
       reponse: "Une image qu’on reconnaît partout, de l’enseigne à la carte de visite.",
       page: { href: "/identite-visuelle", texte: "L’identité visuelle" },
       exemples: ["Logo et charte graphique", "Enseigne et vitrine", "Fichiers prêts pour l’imprimeur"],
+    },
+  ],
+  /** Plus discrètes : elles accompagnent les trois premières. */
+  suite: [
+    {
+      icone: "photo",
+      besoin: "« Mon site ne bouge plus. »",
+      reponse: "Photos, vidéos et publications pour montrer votre travail.",
+      page: { href: "/contenu", texte: "Photos et réseaux" },
+    },
+    {
+      icone: "formation",
+      besoin: "« L’IA, je n’y comprends rien. »",
+      reponse: "Je vous montre comment vous en servir, sur vos propres tâches.",
+      page: { href: "/formations", texte: "Les formations" },
     },
   ],
 } as const;

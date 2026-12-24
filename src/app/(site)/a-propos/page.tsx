@@ -29,7 +29,7 @@ export default async function APropos() {
 
       <section className="py-24 md:py-36">
         <h2 className="titre-section">{avantages.titre}</h2>
-        <ul className="plaque mt-12 grid gap-12 p-6 md:p-10 md:grid-cols-3 md:gap-10">
+        <ul className="plaque mt-12 grid gap-12 p-6 md:p-10 md:grid-cols-2 md:gap-x-16">
           {avantages.liste.map((a) => (
             <li key={a.titre}>
               <Icone nom={a.icone} className="size-8 text-aube" />

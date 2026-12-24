@@ -1,7 +1,7 @@
 export const CRENEAUX = ["matin", "midi", "soir"] as const;
 export type Creneau = (typeof CRENEAUX)[number];
 
-export const TYPES_PROJET = ["site", "refonte", "appli", "identite", "autre"] as const;
+export const TYPES_PROJET = ["site", "refonte", "appli", "identite", "contenu", "formation", "autre"] as const;
 export type TypeProjet = (typeof TYPES_PROJET)[number];
 
 export const ECHEANCES = ["vite", "trimestre", "libre"] as const;
@@ -12,7 +12,7 @@ export type Taille = (typeof TAILLES)[number];
 
 export const FONCTIONS = [
   "rendez-vous", "devis", "google", "blog", "espace-client", "installable", "clients", "chantiers", "heures", "temps-reel",
-  "logo", "charte", "enseigne", "imprimes",
+  "logo", "charte", "enseigne", "imprimes", "photos", "videos", "reseaux", "ia", "automatiser", "publier", "referencement",
 ] as const;
 export type Fonction = (typeof FONCTIONS)[number];
 
@@ -23,6 +23,8 @@ export const FONCTIONS_PAR_TYPE: Record<TypeProjet, readonly Fonction[]> = {
   refonte: POUR_UN_SITE,
   appli: ["clients", "chantiers", "heures", "temps-reel", "espace-client", "installable"],
   identite: ["logo", "charte", "enseigne", "imprimes"],
+  contenu: ["photos", "videos", "reseaux"],
+  formation: ["ia", "automatiser", "publier", "referencement"],
   autre: [],
 };
 

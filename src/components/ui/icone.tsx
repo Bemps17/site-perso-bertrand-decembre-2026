@@ -1,7 +1,7 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Building2, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
-  FileText, Globe, House, Images, Leaf, Lightbulb, LockKeyhole, LogOut, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Signature,
-  Smartphone, Sparkles, Store, Tag, User, Users, Wallet, X, Zap,
+  ArrowLeft, ArrowRight, ArrowUpRight, BrainCircuit, Building2, CalendarCheck, CalendarDays, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
+  FileText, Globe, GraduationCap, House, Images, Leaf, Lightbulb, LockKeyhole, LogOut, Mail, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Share2, Signature,
+  Smartphone, Sparkles, Store, Tag, User, Users, Video, Wallet, Workflow, X, Zap,
 } from "lucide-react";
 
 /** Les icônes du site, toutes de Lucide. Une icône = un sens, le même partout (docs/DESIGN_SYSTEM.md). */
@@ -19,6 +19,12 @@ const ICONES = {
   charte: Palette,
   enseigne: Store,
   imprimes: Printer,
+  photo: Camera,
+  video: Video,
+  reseaux: Share2,
+  formation: GraduationCap,
+  ia: BrainCircuit,
+  automatiser: Workflow,
   autre: Sparkles,
   avancer: ArrowRight,
   revenir: ArrowLeft,

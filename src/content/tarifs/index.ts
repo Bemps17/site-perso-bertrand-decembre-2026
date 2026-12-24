@@ -1,4 +1,4 @@
-export type TypeOffre = "site" | "appli" | "identite";
+export type TypeOffre = "site" | "appli" | "identite" | "contenu" | "formation";
 export type Tarif = { nom: string; prix: string; pour: TypeOffre };
 
 /** Grille choisie par Bertrand le 23 décembre 2026, identité visuelle ajoutée le 24. Le seul endroit où les prix sont écrits. */
