@@ -10,8 +10,8 @@ export type Offre = {
   description: string;
   titre: string;
   texte: string;
-  /** Réalisation montrée en haut de page. */
-  preuve: string;
+  /** Réalisation montrée en haut de page. Absente tant qu’il n’y a rien de vrai à montrer. */
+  preuve?: string;
   besoins: {
     titre: string;
     liste: readonly { icone: NomIcone; avant: string; apres: string; preuve?: string }[];
@@ -57,6 +57,11 @@ export const sitesWeb: Offre = {
         avant: "Vous répétez les mêmes choses au téléphone",
         apres: "Le site prend les rendez-vous et les demandes de devis à votre place.",
       },
+      {
+        icone: "photo",
+        avant: "Vous n’avez pas le temps de le faire vivre",
+        apres: "En complément du site, je peux m’occuper de photos, de petites vidéos et de vos publications. On en discute, et c’est chiffré dans le devis.",
+      },
     ],
   },
   questions: [
@@ -66,7 +71,7 @@ export const sitesWeb: Offre = {
     },
     {
       question: "Je n’ai ni textes ni photos, c’est grave ?",
-      reponse: "Non. On part de ce que vous me racontez au téléphone, et on voit ensemble quelles photos il vous faut.",
+      reponse: "Non. On part de ce que vous me racontez au téléphone. Si vous n’avez pas de photos, je peux venir en faire pour le site, quand le projet le demande. Vos employés n’y figurent qu’avec leur accord écrit.",
     },
   ],
 };
@@ -170,6 +175,44 @@ export const identite: Offre = {
     {
       question: "Me faut-il aussi un site ?",
       reponse: "Non, un logo se commande seul. Si vous voulez un site ensuite, il reprendra les mêmes couleurs.",
+    },
+  ],
+};
+
+/** Un accompagnement, pas une formation : ni programme, ni évaluation, ni attestation (docs/PRODUIT.md, « Coup de main »). */
+export const aide: Offre = {
+  pour: "aide",
+  recherche: "Accompagnement à l’IA pour entreprises à La Rochelle",
+  description:
+    "Un coup de main pour vous servir de l’IA et des outils d’aujourd’hui, sur vos propres tâches. Bertrand Fouquet, La Rochelle et à distance.",
+  titre: "L’IA, expliquée simplement.",
+  texte: "J’aide les entreprises à se servir de l’IA et des outils d’aujourd’hui, à La Rochelle et à distance. Je les règle avec vous, et je vous montre ce qui peut vous servir.",
+  besoins: {
+    titre: "Où je peux vous aider",
+    liste: [
+      { icone: "ia", avant: "Vous servir de l’IA", apres: "Écrire un courrier, résumer un document, chercher une idée. Et savoir ce qu’il ne faut pas lui confier." },
+      { icone: "automatiser", avant: "Automatiser ce qui se répète", apres: "On repère une tâche qui revient chaque semaine, et je règle l’outil qui la fait pour vous." },
+      { icone: "reseaux", avant: "Faire vivre vos réseaux", apres: "Quoi publier, à quel rythme, et comment préparer vos publications à l’avance." },
+      { icone: "recherche", avant: "Être trouvé sur Google", apres: "On met à jour votre fiche Google et vos pages ensemble. Vous savez ensuite quoi y changer." },
+    ],
+  },
+  etapes: [
+    deroule.etapes[0],
+    { icone: "maquette", titre: "Je règle les outils", texte: "On choisit ceux qui vous servent vraiment, et je les prépare pour votre activité." },
+    { icone: "valide", titre: "Je vous montre", texte: "Directement sur votre travail du jour. À distance, ou sur place quand le projet le demande." },
+  ],
+  questions: [
+    {
+      question: "Faut-il être à l’aise avec l’informatique ?",
+      reponse: "Non. Si vous savez envoyer un message, on peut commencer.",
+    },
+    {
+      question: "Est-ce une formation ?",
+      reponse: "Non, c’est un coup de main sur vos propres outils : pas de programme ni d’attestation. Le CPF ne peut donc pas le payer.",
+    },
+    {
+      question: "Pouvez-vous le faire à ma place ?",
+      reponse: "Souvent, oui. Je peux créer l’outil qui automatise la tâche. Et si je fais votre site, je peux aussi m’occuper de vos publications.",
     },
   ],
 };

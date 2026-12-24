@@ -179,7 +179,7 @@ export const PDF = {
   page: (n: number, total: number) => `Page ${n} sur ${total}`,
 } as const;
 
-export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", suite: "Après la livraison" } as const;
+export const GROUPES = { site: "Sites web", option: "Options", appli: "Applis", identite: "Identité visuelle", aide: "Aide à l’IA et aux outils", suite: "Après la livraison" } as const;
 export type Groupe = keyof typeof GROUPES;
 export type Prestation = { nom: string; detail?: string | null; prix: number; groupe: Groupe };
 
@@ -230,6 +230,8 @@ export function prestationsPour(type: TypeProjet, p: Precisions, prix: readonly 
     appli: fonctions.includes("clients") ? undefined : "Appli sur mesure",
     // Une charte sans logo n'a pas de prix : Bertrand ajoute la ligne lui-même.
     identite: !fonctions.includes("logo") ? undefined : fonctions.includes("charte") ? "Logo et charte graphique" : "Logo",
+    // Sans prix choisi par Bertrand, rien n’est coché d’avance.
+    aide: undefined,
     autre: undefined,
   };
   // Une appli sur mesure s'installe déjà sur le téléphone.

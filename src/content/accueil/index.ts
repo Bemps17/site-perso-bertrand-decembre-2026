@@ -23,14 +23,14 @@ export const travaux = {
 } as const;
 
 export const offres = {
-  titre: "Trois façons de vous aider",
+  titre: "Comment je peux vous aider",
   liste: [
     {
       icone: "site",
       besoin: "« Il me faut un site. »",
       reponse: "Un site clair, rapide sur téléphone, que vos clients comprennent tout de suite.",
       page: { href: "/sites-web", texte: "Les sites web" },
-      exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local"],
+      exemples: ["Site vitrine", "Refonte d’un site existant", "Référencement local", "Photos et vidéos en complément"],
     },
     {
       icone: "appli",
@@ -47,6 +47,13 @@ export const offres = {
       exemples: ["Logo et charte graphique", "Enseigne et vitrine", "Fichiers prêts pour l’imprimeur"],
     },
   ],
+  /** Plus discrète, sous les trois autres. */
+  suite: {
+    icone: "aide",
+    besoin: "« L’IA, je n’y comprends rien. »",
+    reponse: "Je vous montre comment vous en servir, sur vos propres tâches.",
+    page: { href: "/aide-ia", texte: "Se faire aider avec l’IA" },
+  },
 } as const;
 
 export type Etape = { icone: NomIcone; titre: string; texte: string };

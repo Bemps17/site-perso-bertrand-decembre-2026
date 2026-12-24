@@ -15,6 +15,7 @@ export const aPropos = {
       { icone: "clients", titre: "Je connais votre côté du comptoir", texte: "J’ai vendu, tenu des marchés et organisé des tournées. Je pars de votre journée, pas de la technique." },
       { icone: "rappel", titre: "Vous parlez toujours à moi", texte: "Le dessin, le développement et la mise en ligne passent par la même personne, du premier appel à la fin." },
       { icone: "autre", titre: "L’IA écrit, je réponds du résultat", texte: "Des agents IA écrivent une grande partie du code sous ma direction. Je conçois, je relis et je teste." },
+      { icone: "aide", titre: "Je m’adapte, et j’explique", texte: "Les outils changent vite, l’IA surtout. Je les essaie sur mes propres projets, puis je vous montre ceux qui vous servent." },
     ],
   },
   parcours: {
