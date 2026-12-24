@@ -34,7 +34,7 @@ Les tarifs ne s'affichent pas d'emblée. Un bouton **« Voir mes tarifs »** les
 - Les montants vivent dans `src/content/tarifs`, à un seul endroit.
 - Un outil interne s'achète seul, sans site. Le calcul de novembre ajoutait toujours le site : ne pas le reprendre tel quel.
 
-Grille choisie par Bertrand le 23 décembre 2026 :
+Grille choisie par Bertrand le 23 décembre 2026, complétée le 24 pour l'identité visuelle :
 
 | Prestation | Prix |
 |---|---|
@@ -52,6 +52,10 @@ Grille choisie par Bertrand le 23 décembre 2026 :
 | Référencement local | 300 € |
 | Prise de rendez-vous | 250 € |
 | 2 pages en plus | 240 € |
+| Logo | dès 300 € |
+| Logo et charte graphique | dès 550 € |
+| Projet d'enseigne, hors fabrication | dès 200 € |
+| Carte, flyer ou affiche, hors impression | dès 90 € |
 | Maintenance à la demande | 45 €/h |
 
 Remise de 10 % sur les packs.
@@ -81,7 +85,7 @@ Règles :
 | `/` | convaincre et faire prendre contact |
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
-| `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Aucun prix tant que Bertrand n'en a pas choisi |
+| `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
 | `/devis` | formulaire en quatre étapes au plus |

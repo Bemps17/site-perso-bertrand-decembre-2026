@@ -18,12 +18,15 @@ for (const [i, offre] of [sitesWeb, outils].entries())
     await expect(page).toHaveURL(/\/devis$/);
   });
 
-test("l'offre d'identité visuelle montre Hangar 8 et n'annonce aucun prix", async ({ page }) => {
+test("l'offre d'identité visuelle montre Hangar 8, puis ses prix après un clic", async ({ page }) => {
   await page.goto("/?niveau=fixe");
   await page.getByRole("link", { name: offres.liste[2].page.texte }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(identite.titre);
-  await expect(page.getByRole("button", { name: tarifs.bouton })).toHaveCount(0);
-  await expect(page.locator("main").getByText("€")).toHaveCount(0);
+  await expect(page.getByText("Logo et charte graphique", { exact: true })).toBeHidden();
+  await page.getByRole("button", { name: tarifs.bouton }).click();
+  for (const { nom, pour } of tarifs.liste) await expect(page.getByText(nom, { exact: true })).toBeVisible({ visible: pour === "identite" });
+  await expect(page.getByText(tarifs.aPartIdentite)).toBeVisible();
+  await expect(page.getByText("nom de domaine")).toHaveCount(0);
   await page.locator('main figure a[href="/realisations/hangar-8"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangar 8");
 });
