@@ -5,6 +5,7 @@ import { BandeauApercu } from "@/components/apercu/bandeau";
 import { Pied } from "@/components/page/pied";
 import { Entete } from "@/components/navigation/entete";
 import { Fond } from "@/scene/fond/fond";
+import { lireBillets } from "@/content/articles/lire";
 import { site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { SCRIPT_MODE } from "@/lib/mode-depart";
@@ -33,7 +34,9 @@ export const metadata: Metadata = {
 // Le clavier du téléphone réduit la page : la fenêtre de contact reste au-dessus de lui.
 export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "resizes-content" };
 
-export default function MiseEnPage({ children }: { children: ReactNode }) {
+export default async function MiseEnPage({ children }: { children: ReactNode }) {
+  // Pas de lien tant que le blog est vide.
+  const blog = (await lireBillets()).length > 0;
   return (
     <html lang="fr" className={`${archivo.variable} ${aventure.variable}`} suppressHydrationWarning>
       <head>
@@ -41,7 +44,7 @@ export default function MiseEnPage({ children }: { children: ReactNode }) {
       </head>
       <body className="font-sans antialiased">
         <Fond />
-        <Entete whatsapp={lienWhatsapp()} />
+        <Entete whatsapp={lienWhatsapp()} blog={blog} />
         <BandeauApercu />
         {children}
         <Pied />

@@ -33,6 +33,7 @@ export const mentionsLegales: Page = {
     {
       titre: "Crédits des images",
       textes: [
+        "Dans le blog, l’auteur d’une photo est écrit sous l’image.",
         "Le fond spatial utilise de vraies photos. Je les ai recadrées, assombries, détourées et animées. Leurs auteurs ne soutiennent ni ce site ni mes services.",
         "Les photos de Hubble et de James Webb sont sous licence Creative Commons Attribution 4.0 International. La carte de la Lune est publiée par la NASA.",
         "Les animaux de la forêt sont aussi de vraies photos, prises sur iNaturalist, puis détourées, assombries et animées. Elles sont sous la même licence, sauf le morpho, qui est dans le domaine public.",

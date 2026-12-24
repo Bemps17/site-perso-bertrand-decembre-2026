@@ -20,7 +20,7 @@ const SORTIE = { ferme: 260, part: 560 } as const;
  * Choisir une page fait briller son nom pendant qu'elle se charge derrière.
  * Sur ordinateur, où les pages sont dans la barre, il ne garde que les réglages, dans un petit panneau.
  */
-export function Menu({ whatsapp }: { whatsapp?: string }) {
+export function Menu({ whatsapp, blog }: { whatsapp?: string; blog: boolean }) {
   const adresse = usePathname();
   const mode = useMode();
   useCouleurNavigateur(mode);
@@ -93,7 +93,14 @@ export function Menu({ whatsapp }: { whatsapp?: string }) {
               ))}
             </ul>
           </nav>
-          <Reglages />
+          <Reglages>
+            {blog && (
+              <Link href={navigation.blog.href} draggable={false} onClick={(e) => suivre(e, navigation.blog.href)} aria-current={estActive(adresse, navigation.blog.href) ? "page" : undefined} className="lien-blog">
+                <Icone nom={navigation.blog.icone} />
+                {navigation.blog.texte}
+              </Link>
+            )}
+          </Reglages>
         </div>
         <div className="neon-pied">
           <EtreRappele emplacement="menu" whatsapp={whatsapp} className="bouton-verre w-full" />

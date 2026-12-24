@@ -617,6 +617,22 @@
   }
 }
 
+/* Le blog : une page secondaire, moins éclairée que les enseignes. */
+.neon .reglages .lien-blog {
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding-inline: 0.375rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 1.0625rem;
+  font-stretch: normal;
+  &[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
 /* Sur ordinateur, les pages sont déjà dans la barre : les trois points ouvrent un petit panneau de réglages. */
 @media (width >= 64rem) {
   .neon {
@@ -657,6 +673,9 @@
       justify-content: flex-start;
       gap: 0.875rem;
       min-height: 3rem;
+    }
+    .lien-blog {
+      justify-content: flex-start;
     }
   }
 }

@@ -5,6 +5,7 @@ import { s3Storage } from "@payloadcms/storage-s3";
 import { fr } from "@payloadcms/translations/languages/fr";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { articles } from "./collections/articles";
 import { comptes } from "./collections/comptes";
 import { images } from "./collections/images";
 import { realisations } from "./collections/realisations";
@@ -44,7 +45,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [realisations, images, comptes],
+  collections: [realisations, articles, images, comptes],
   globals: [textes, aPropos, tarifs],
   sharp,
   typescript: { outputFile: path.join(dossier, "types.ts") },

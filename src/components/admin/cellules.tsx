@@ -1,7 +1,7 @@
 import { Link } from "@payloadcms/ui";
 import type { DefaultServerCellComponentProps } from "payload";
 import type { ReactNode } from "react";
-import type { Image, Realisation } from "@/cms/types";
+import type { Article, Image, Realisation } from "@/cms/types";
 
 function Ligne({ href, image, titre, children }: { href: string; image?: Image | null; titre: string; children: ReactNode }) {
   const vignette = image?.sizes?.vignette?.url ?? image?.url;
@@ -31,6 +31,17 @@ export async function CelluleRealisation({ rowData, payload }: DefaultServerCell
     <Ligne href={`/admin/collections/realisations/${id}`} image={image} titre={nom || "Sans nom"}>
       {_status === "draft" && <strong className="text-halo">Brouillon. </strong>}
       {resume}
+    </Ligne>
+  );
+}
+
+export async function CelluleArticle({ rowData, payload }: DefaultServerCellComponentProps) {
+  const { id, titre, chapo, couverture, relu, _status } = rowData as Article;
+  const image = typeof couverture === "number" ? await payload.findByID({ collection: "images", id: couverture, depth: 0, disableErrors: true }) : couverture;
+  return (
+    <Ligne href={`/admin/collections/articles/${id}`} image={image} titre={titre || "Sans titre"}>
+      {_status === "draft" && <strong className="text-halo">{relu ? "Brouillon. " : "À relire. "}</strong>}
+      {chapo}
     </Ligne>
   );
 }

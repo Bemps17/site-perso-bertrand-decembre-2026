@@ -18,7 +18,7 @@ const MOITIES = [navigation.liens.slice(0, 2), navigation.liens.slice(2)];
  * Le menu du haut : le logo BF, seul à gauche, ramène à l'accueil ; les pages sont dans un îlot de verre au centre. Il se retire quand on descend et revient dès qu'on remonte.
  * Son bouton de contact ne devient orange que si la page est entamée et n'en montre pas déjà un.
  */
-export function Entete({ whatsapp }: { whatsapp?: string }) {
+export function Entete({ whatsapp, blog }: { whatsapp?: string; blog: boolean }) {
   const adresse = usePathname();
   const sens = useSensDefilement();
   const contactVisible = usePorteVisible();
@@ -50,7 +50,7 @@ export function Entete({ whatsapp }: { whatsapp?: string }) {
           <div className="max-lg:hidden">
             <InterrupteurMode />
           </div>
-          <Menu whatsapp={whatsapp} />
+          <Menu whatsapp={whatsapp} blog={blog} />
         </div>
       </div>
     </header>

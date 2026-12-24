@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { connecte } from "../acces";
+import { adresseWeb } from "../adresse";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
 
 export const images: CollectionConfig = {
@@ -9,8 +10,8 @@ export const images: CollectionConfig = {
   access: { create: connecte, read: () => true, update: connecte, delete: connecte },
   admin: { useAsTitle: "alt", defaultColumns: ["alt"], hideAPIURL: true },
   hooks: {
-    afterChange: [apresCollection(ETIQUETTES.realisations)],
-    afterDelete: [apresSuppression(ETIQUETTES.realisations)],
+    afterChange: [apresCollection(ETIQUETTES.realisations, ETIQUETTES.articles)],
+    afterDelete: [apresSuppression(ETIQUETTES.realisations, ETIQUETTES.articles)],
   },
   upload: {
     staticDir: "medias",
@@ -18,7 +19,11 @@ export const images: CollectionConfig = {
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
     resizeOptions: { width: 2400, height: 2400, fit: "inside", withoutEnlargement: true },
     formatOptions: { format: "webp", options: { quality: 86 } },
-    imageSizes: [{ name: "vignette", width: 480, withoutEnlargement: true, formatOptions: { format: "webp", options: { quality: 78 } } }],
+    imageSizes: [
+      { name: "vignette", width: 480, withoutEnlargement: true, formatOptions: { format: "webp", options: { quality: 78 } } },
+      // Aperçu d’un article partagé sur WhatsApp, Facebook ou LinkedIn.
+      { name: "partage", width: 1200, height: 630, formatOptions: { format: "jpeg", options: { quality: 80 } } },
+    ],
     adminThumbnail: "vignette",
     focalPoint: false,
     crop: true,
@@ -35,5 +40,13 @@ export const images: CollectionConfig = {
         components: { Cell: "/cellules#CelluleImage" },
       },
     },
+    {
+      name: "credit",
+      label: "Auteur de la photo",
+      type: "text",
+      maxLength: 160,
+      admin: { description: "Si la photo n’est pas de vous : l’auteur, puis la licence. Affiché sous l’image dans un article." },
+    },
+    { name: "creditLien", label: "Page d’origine de la photo", type: "text", admin: { placeholder: "https://…" }, validate: adresseWeb },
   ],
 };

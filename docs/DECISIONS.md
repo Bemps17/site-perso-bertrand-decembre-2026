@@ -75,7 +75,9 @@
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
 | 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |
-| 24/12/2026 | Blog : pas de lien tant que la page est vide | fil « blog et SEO » |
+| 24/12/2026 | Blog : pas de lien tant que rien n'est publié. Il apparaît tout seul au premier article | fil « blog et SEO » |
+| 24/12/2026 | Éditeur de texte des articles : `@payloadcms/richtext-lexical`, l'éditeur officiel de Payload, chargé dans l'administration seulement. L'affichage sur le site est fait maison, sans code en plus pour le visiteur | fil « blog et SEO » |
+| 24/12/2026 | Un aperçu montre les articles à relire, avec une mention. La production ne montre que les articles relus et publiés par Bertrand | fil « blog et SEO » |
 | 24/12/2026 | Les écailles restent sur l'arrivée et s'effacent en douceur vers la forêt. Elles quittent le fond des pages, où elles ralentissaient sans rien apporter | Bertrand |
 | 24/12/2026 | De vrais animaux dans la forêt : aras, toucan, boa, araignée, papillon. Photos d'iNaturalist (CC BY 4.0 ou domaine public), créditées dans les mentions légales. La forêt elle-même reste faite maison | Bertrand, choix des photos par Claude |
 | 24/12/2026 | Animation du pied de page refaite : le logo ne se voit plus à travers le corps, le ventre grossit, le caméléon retombe pattes ouvertes | Bertrand |

@@ -1,5 +1,5 @@
 import {
-  Check, Ellipsis, FileText, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone, Pencil, Phone, Plus, RotateCcw,
+  Check, Ellipsis, FileText, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone, Newspaper, Pencil, Phone, Plus, RotateCcw,
   Tag, Trash2, TriangleAlert, Type, User,
 } from "lucide-react";
 
@@ -9,6 +9,7 @@ const ICONES = {
   demandes: Inbox,
   realisations: Images,
   textes: Type,
+  blog: Newspaper,
   parcours: Milestone,
   tarifs: Tag,
   images: Photo,

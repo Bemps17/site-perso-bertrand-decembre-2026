@@ -15,6 +15,8 @@ export const navigation = {
   modeCameleon: "Mode caméléon",
   effetsLegers: "Effets allégés",
   reglages: "Réglages",
+  /** Dans les trois points, pas dans la barre : celle-ci mène aux pages qui vendent. */
+  blog: { href: "/blog", texte: "Blog", icone: "blog" },
   retour: { href: "/", texte: "Accueil", icone: "accueil" },
   /** « Mes » lève le doute : le projet du visiteur, lui, passe par le devis. */
   liens: [
