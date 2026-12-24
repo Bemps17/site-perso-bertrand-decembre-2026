@@ -4,8 +4,10 @@ import { etatDouble } from "@/cms/double-authentification";
 import { SECURITE } from "@/content/admin/acces";
 import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
+import { DOCUMENTS } from "@/content/admin/documents";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
+import { bilan } from "@/lib/documents/documents";
 import { FicheDemande } from "./fiche-demande";
 import { Icone, type NomIcone } from "./icone";
 
@@ -13,6 +15,7 @@ type Lien = { href: string; icone: NomIcone; titre: string; texte: string };
 
 const RACCOURCIS: readonly Lien[] = [
   { href: "/admin/clients/nouveau", icone: "nouveau-client", titre: "Ajouter un client", texte: "Un nom suffit pour commencer." },
+  { href: "/admin/documents/nouveau", icone: "devis", titre: DOCUMENTS.raccourci, texte: DOCUMENTS.raccourciTexte },
   { href: "/admin/collections/realisations/create", icone: "ajouter", titre: "Ajouter une réalisation", texte: "Un nom, quelques phrases, deux captures." },
   { href: "/admin/globals/textes", icone: "modifier", titre: "Modifier un texte", texte: "La page d’accueil et les questions." },
   { href: "/admin/globals/tarifs", icone: "tarifs", titre: "Changer un prix", texte: "Prix de départ et options." },
@@ -21,10 +24,11 @@ const RACCOURCIS: readonly Lien[] = [
 ];
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
-  const [demandes, aEffacer, clients, double] = await Promise.all([
+  const [demandes, aEffacer, clients, { enRetard }, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
     compterClients(payload),
+    bilan(payload),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
@@ -33,6 +37,7 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
   const rappels: Lien[] = [];
   if (double && !double.active) rappels.push({ href: "/admin/securite", icone: "securite", titre: SECURITE.rappelTitre, texte: SECURITE.rappelTexte });
   if (clients.aFaire > 0) rappels.push({ href: "/admin/clients?onglet=a-faire", icone: "clients", titre: CLIENTS.rappel(clients.aFaire), texte: CLIENTS.rappelTexte });
+  if (enRetard > 0) rappels.push({ href: "/admin/documents", icone: "retard", titre: DOCUMENTS.rappel(enRetard), texte: DOCUMENTS.rappelTexte });
   if (aEffacer.length > 0) rappels.push({ href: "/admin/demandes?etat=a-effacer", icone: "supprimer", titre: DEMANDES.rappelTitre(aEffacer.length), texte: DEMANDES.rappelTexte });
   if (clients.aEffacer > 0) rappels.push({ href: "/admin/clients?onglet=a-effacer", icone: "supprimer", titre: CLIENTS.rappelEffacer(clients.aEffacer), texte: CLIENTS.rappelEffacerTexte });
 

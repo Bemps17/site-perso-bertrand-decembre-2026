@@ -1,6 +1,6 @@
 import {
   Building2, CalendarDays, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, House, Image as Photo, Images, Inbox, LogOut, MessageCircle, Mail, Milestone,
-  Newspaper, Pencil, Phone, Plus, RotateCcw, Search, ShieldCheck, StickyNote, Tag, Trash2, TriangleAlert, Type, Upload, User, UserPlus, Users, UserX,
+  Newspaper, Pencil, Phone, Plus, RotateCcw, Search, Send, ShieldCheck, SlidersHorizontal, StickyNote, Tag, Trash2, TriangleAlert, Type, Upload, User, UserPlus, Users, UserX,
 } from "lucide-react";
 
 /** Les icônes de l'administration, avec les mêmes sens que sur le site (docs/DESIGN_SYSTEM.md). */
@@ -32,6 +32,8 @@ const ICONES = {
   modifier: Pencil,
   rappel: Phone,
   devis: FileText,
+  envoyer: Send,
+  reglages: SlidersHorizontal,
   whatsapp: MessageCircle,
   email: Mail,
   valide: Check,

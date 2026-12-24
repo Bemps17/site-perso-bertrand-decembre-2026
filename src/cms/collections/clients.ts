@@ -18,6 +18,8 @@ export const clients: CollectionConfig = {
   hooks: {
     beforeDelete: [
       async ({ id, req }) => {
+        // Les devis partent avec la fiche. Une facture, elle, bloque tout : la base refuse de la supprimer.
+        await req.payload.delete({ collection: "documents", where: { client: { equals: id } }, req });
         await req.payload.delete({ collection: "echanges", where: { client: { equals: id } }, req });
       },
     ],

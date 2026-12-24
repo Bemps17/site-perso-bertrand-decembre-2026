@@ -1,17 +1,18 @@
 import type { NomIcone } from "./icone";
 
-type Entree = { href: string; texte: string; icone: NomIcone };
+type Entree = { href: string; texte: string; icone: NomIcone; court?: string };
 
 /** Les endroits où l'on revient souvent : barre du bas sur téléphone, colonne sur ordinateur. */
 export const ENTREES: readonly Entree[] = [
   { href: "/admin", texte: "Accueil", icone: "accueil" },
   { href: "/admin/demandes", texte: "Demandes", icone: "demandes" },
   { href: "/admin/clients", texte: "Clients", icone: "clients" },
-  { href: "/admin/collections/realisations", texte: "Réalisations", icone: "realisations" },
+  { href: "/admin/documents", texte: "Devis et factures", court: "Devis", icone: "devis" },
 ];
 
 /** Derrière les trois points sur téléphone, à la suite sur ordinateur. */
 export const PLUS: readonly Entree[] = [
+  { href: "/admin/collections/realisations", texte: "Réalisations", icone: "realisations" },
   { href: "/admin/globals/textes", texte: "Textes", icone: "textes" },
   { href: "/admin/collections/articles", texte: "Blog", icone: "blog" },
   { href: "/admin/globals/a-propos", texte: "À propos", icone: "parcours" },

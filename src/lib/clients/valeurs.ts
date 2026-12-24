@@ -13,7 +13,7 @@ export const CONTACTS = ["appel", "message", "email", "rdv", "note"] as const;
 export type Contact = (typeof CONTACTS)[number];
 
 /** Les suivants, l'outil les inscrit tout seul. */
-export const ECHANGES = [...CONTACTS, "demande", "etape", "opposition"] as const;
+export const ECHANGES = [...CONTACTS, "demande", "etape", "opposition", "document"] as const;
 export type SorteEchange = (typeof ECHANGES)[number];
 
 /** Nombre de jours avant la prochaine action. */

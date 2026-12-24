@@ -31,8 +31,9 @@ export type Echange = { id: number; sorte: SorteEchange; texte: string | null; l
 
 const base = (payload: Payload) => (payload.db as unknown as PostgresAdapter).pool;
 
-/** Même promesse que pour les demandes : un an après le dernier échange. Un client gagné, ou une personne à ne plus contacter, se garde. */
-const A_EFFACER = "(c.etape <> 'gagne' and c.ne_plus_contacter is null and c.dernier_echange < now() - interval '11 months')";
+/** Même promesse que pour les demandes : un an après le dernier échange. Un client gagné ou facturé, ou une personne à ne plus contacter, se garde. */
+const SANS_FACTURE = "not exists (select 1 from cms.documents d where d.client_id = c.id and d.sorte <> 'devis' and d.numero is not null)";
+const A_EFFACER = `(c.etape <> 'gagne' and ${SANS_FACTURE} and c.ne_plus_contacter is null and c.dernier_echange < now() - interval '11 months')`;
 const A_FAIRE = "(c.ne_plus_contacter is null and c.action_le < ((now() at time zone 'Europe/Paris')::date + 1) at time zone 'Europe/Paris')";
 const COLONNES = `c.id, c.nom, c.interlocuteur, c.telephone, c.email, c.site, c.adresse, c.code_postal as "codePostal", c.ville, c.siret, c.metier, c.notes,
   c.etape, c.action, c.action_le as "actionLe", c.origine, c.origine_detail as "origineDetail", c.ne_plus_contacter as "nePlusContacter",
@@ -127,6 +128,12 @@ export async function modifierClient(payload: Payload, id: number, fiche: Fiche)
 const inscrire = (payload: Payload, client: number, sorte: SorteEchange, texte?: string | null) =>
   payload.create({ collection: "echanges", data: { client, sorte, texte: texte || null, le: new Date().toISOString() } });
 
+/** Garde la trace d'un devis ou d'une facture. C'est aussi un échange : le délai d'un an repart. */
+export async function tracer(payload: Payload, id: number, texte: string): Promise<void> {
+  await inscrire(payload, id, "document", texte);
+  await payload.update({ collection: "clients", id, data: { dernierEchange: new Date().toISOString() } });
+}
+
 export async function noterEchange(payload: Payload, id: number, contact: Contact, texte: string | undefined, suite?: Suite): Promise<void> {
   const avant = await payload.findByID({ collection: "clients", id, depth: 0 });
   await inscrire(payload, id, contact, texte);
@@ -168,8 +175,10 @@ export async function opposer(payload: Payload, id: number, oui: boolean): Promi
   await inscrire(payload, id, "opposition", oui ? null : "Levé");
 }
 
+/** Une facture se garde dix ans, avec le nom de son client : sa fiche aussi. */
 export async function supprimerClient(payload: Payload, id: number): Promise<void> {
-  await payload.delete({ collection: "clients", id });
+  const { rows } = await base(payload).query(`select 1 from cms.clients c where c.id = $1 and ${SANS_FACTURE}`, [id]);
+  if (rows.length > 0) await payload.delete({ collection: "clients", id });
 }
 
 /** Les fiches déjà créées, pour les demandes affichées : « devis-12 » → numéro de fiche. */

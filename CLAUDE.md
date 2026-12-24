@@ -15,6 +15,7 @@ Lis seulement ce que ta tâche demande :
 | Code, dépendance, donnée | `docs/ARCHITECTURE.md` |
 | Référencement, métadonnées | `docs/SEO.md` |
 | Article, blog, veille | `docs/BLOG.md` |
+| Devis, facture, avoir | `docs/FACTURATION.md` |
 | Événement de mesure | `docs/SUIVI.md` |
 | Lancer d'autres agents | `docs/AGENTS.md` |
 

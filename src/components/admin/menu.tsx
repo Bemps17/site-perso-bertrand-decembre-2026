@@ -53,7 +53,7 @@ export function Menu({ aTraiter }: { aTraiter: ATraiter }) {
         {ENTREES.map((e) => (
           <Link key={e.href} href={e.href} aria-current={actif(e.href)} className="onglet" prefetch={false}>
             <Icone nom={e.icone} className="size-6" />
-            {e.texte}
+            {e.court ?? e.texte}
             <Pastille nombre={aTraiter[e.icone]} />
           </Link>
         ))}
