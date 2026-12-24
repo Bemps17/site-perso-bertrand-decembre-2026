@@ -15,7 +15,7 @@ export const lireTextes = lire<Textes>(ETIQUETTES.textes, { premierEcran, bertra
   const t = await payload.findGlobal({ slug: "textes", depth: 0 });
   return {
     // Le nom ne se change pas ici : il sert aussi au logo, à Google et aux mentions légales.
-    premierEcran: { ...t.premierEcran, nom: premierEcran.nom },
+    premierEcran: { nom: premierEcran.nom, metier: t.premierEcran.metier, suite: t.premierEcran.suite },
     bertrand: t.bertrand,
     questions: { titre: t.questions.titre, liste: (t.questions.liste ?? []).map(({ question, reponse }) => ({ question, reponse })) },
     fin: t.fin,

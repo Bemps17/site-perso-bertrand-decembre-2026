@@ -1,4 +1,4 @@
-import type { GlobalConfig } from "payload";
+import type { Field, GlobalConfig } from "payload";
 import { bertrand, fin, premierEcran, questions } from "@/content/accueil";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresGlobal } from "../actualiser";
@@ -21,10 +21,10 @@ export const textes: GlobalConfig = {
           label: "Arrivée",
           description: "Ce que le visiteur lit en premier.",
           fields: [
-            ligne("accueil", "Au-dessus de votre nom", premierEcran.accueil, 40),
-            paragraphe("metier", "Votre métier", premierEcran.metier, 90),
-            ligne("accroche", "Phrase d’accroche", premierEcran.accroche, 80),
+            paragraphe("metier", "Sous votre nom", premierEcran.metier, 60),
             ligne("suite", "Phrase suivante", premierEcran.suite, 100),
+            // Plus montrés sur le site. Gardés cachés pour ne pas changer la structure de la base.
+            ...["accueil", "accroche"].map((nom): Field => ({ name: nom, type: "text", required: true, defaultValue: "Non utilisé", admin: { hidden: true } })),
           ],
         },
         {

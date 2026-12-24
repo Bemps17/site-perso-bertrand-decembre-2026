@@ -41,6 +41,6 @@ test.describe("sans JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("le contenu reste lisible", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText(premierEcran.accroche)).toBeVisible();
+    await expect(page.getByText(premierEcran.suite)).toBeVisible();
   });
 });

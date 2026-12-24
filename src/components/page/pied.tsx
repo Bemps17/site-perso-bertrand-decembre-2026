@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Signature } from "@/components/ui/logo";
 import { pied, site } from "@/content/site";
 
 /** Les pages que l'on cherche en bas : le menu du haut n'en montre que l'essentiel. */
@@ -6,7 +7,10 @@ export function Pied() {
   return (
     <footer className="relative border-t border-white/15 bg-nuit px-5 py-10 md:px-12">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-        <p className="text-brume">{site.nom}, La&nbsp;Rochelle</p>
+        <div className="flex items-end gap-4">
+          <Signature className="h-24 w-auto" />
+          <p className="text-brume">{site.nom}, La&nbsp;Rochelle</p>
+        </div>
         <nav aria-label={pied.nom}>
           <ul className="flex flex-wrap gap-x-6">
             {pied.liens.map(({ href, texte }) => (

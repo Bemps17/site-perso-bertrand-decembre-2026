@@ -1,6 +1,6 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Clock,
-  FileText, Globe, House, Images, Leaf, Mail, Menu, MessageCircle, Moon, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
+  ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock,
+  FileText, Globe, House, Images, Leaf, Mail, MessageCircle, Moon, Pause, PencilRuler, Phone, Play, Plus, RefreshCw, Rocket, Search, Send,
   Smartphone, Sparkles, Sun, Tag, User, Users, Wallet, X, Zap,
 } from "lucide-react";
 
@@ -10,7 +10,6 @@ const ICONES = {
   realisations: Images,
   rappel: Phone,
   devis: FileText,
-  menu: Menu,
   site: Globe,
   appli: Smartphone,
   whatsapp: MessageCircle,
@@ -19,6 +18,7 @@ const ICONES = {
   autre: Sparkles,
   avancer: ArrowRight,
   revenir: ArrowLeft,
+  descendre: ChevronDown,
   dehors: ArrowUpRight,
   precedent: ChevronLeft,
   suivant: ChevronRight,

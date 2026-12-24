@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { navigation } from "../src/content/site";
 import { Pool } from "pg";
 import { contact, creneaux, erreursRappel, rappel } from "../src/content/contact";
 
@@ -13,8 +12,8 @@ function visiteur() {
   return { saisie: `06${chiffres}`, telephone: `+336${chiffres}`, ip: `2001:db8::${chiffres.slice(0, 4)}:${chiffres.slice(4)}` };
 }
 
-/** La porte du premier écran : l'accueil en compte plusieurs. */
-const porte = (page: Page) => page.locator('[data-porte="hero"]').getByRole("button", { name: contact.bouton });
+/** La porte de l'en-tête : l'accueil en compte plusieurs. */
+const porte = (page: Page) => page.getByRole("banner").getByRole("button", { name: contact.bouton });
 const numero = (page: Page) => page.locator("dialog[open]").getByLabel(rappel.telephone);
 
 async function ouvrir(page: Page, ip: string) {
@@ -29,9 +28,7 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
   const bouton = porte(page);
-  // Logo, puis le bouton du menu ou les liens de l'en-tête, puis le bouton.
-  const liens = (page.viewportSize()?.width ?? 0) < 768 ? 1 : navigation.liens.length;
-  for (let i = 0; i < liens + 2; i++) await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(numero(page)).toBeFocused();
@@ -46,7 +43,7 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
 
   const { rows } = await base.query("select creneau, emplacement, courriel, empreinte from rappels where telephone = $1", [telephone]);
   // Sans clé Resend, l'e-mail échoue ici : la demande est gardée quand même.
-  expect(rows).toEqual([{ creneau: "matin", emplacement: "hero", courriel: "echec", empreinte: expect.not.stringContaining(ip) }]);
+  expect(rows).toEqual([{ creneau: "matin", emplacement: "entete", courriel: "echec", empreinte: expect.not.stringContaining(ip) }]);
 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();

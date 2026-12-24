@@ -91,6 +91,10 @@ Démonstrations des outils à essayer sans compte, assistant IA, suivi des prosp
 
 Demande de Bertrand du 24 décembre 2026. À quelques endroits du site, un caméléon se fond dans le décor (sur une branche, par exemple) et se révèle : d'abord l'œil, puis une patte, puis l'animal entier. À l'ordinateur, il apparaît au passage de la souris ; au téléphone, quand on touche l'endroit. Il reste décoratif : ignoré par les lecteurs d'écran, immobile si les animations sont réduites, jamais devant un bouton. Le code commenté vient du travail sur le logo.
 
+### Gardés pour un autre endroit
+
+Deux idées essayées sur maquettes et aimées de Bertrand, mais pas pour l'arrivée : l'ouverture en rouleau d'imprimerie et la peau de caméléon qui réagit au doigt. Leur code est dans l'historique, au commit `c18ccfa`, dossier `src/prototypes`.
+
 ## Ce que Bertrand doit fournir
 
 | Élément | Pour |

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./design-system.css";
+@import "./navigation.css";
+@import "./arrivee.css";
 
 /* Assombrit le décor derrière un texte, pour qu'il reste lisible si le soleil passe dessous. */
 @utility voile {
@@ -9,7 +11,7 @@
     position: absolute;
     z-index: -1;
     inset: -6rem -3rem -2.5rem;
-    background: linear-gradient(transparent, rgb(7 6 13 / 0.78) 12rem calc(100% - 5rem), transparent);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--color-nuit) 78%, transparent) 12rem calc(100% - 5rem), transparent);
     mask-image: linear-gradient(to right, black 60%, transparent);
   }
 }
@@ -50,13 +52,22 @@
     radial-gradient(60vmax 24vmax at 72% 100%, rgb(255 154 10 / 0.22), transparent) no-repeat;
 }
 
-/* Photos qui se fondent dans le noir de la page, sans cadre. */
+/* Photos qui se fondent dans le noir de la page, sans cadre. En mode clair, elles gardent leur fond et leurs bords. */
 @utility fondu-portrait {
   mix-blend-mode: lighten; /* le noir de la photo disparaît dans celui de la page */
   mask-image: linear-gradient(black 72%, transparent);
+  html[data-mode="clair"] & {
+    mix-blend-mode: normal;
+    mask-image: none;
+    border-radius: 1.5rem;
+  }
 }
 @utility fondu-photo {
   mask-image: linear-gradient(transparent, black 22% 78%, transparent);
+  /* Sur fond clair, un bord net est plus propre qu'un fondu gris. */
+  html[data-mode="clair"] & {
+    mask-image: none;
+  }
 }
 
 /* La ligne qui relie les étapes : verticale sur téléphone, horizontale ensuite. */
@@ -68,7 +79,7 @@
     inset: 0 auto 0 0;
     width: 3px;
     border-radius: 3px;
-    background: linear-gradient(var(--sens, to bottom), rgb(255 255 255 / 0.12), var(--color-aube) 80%, var(--color-halo));
+    background: linear-gradient(var(--sens, to bottom), rgb(128 128 140 / 0.3), var(--color-aube) 80%, var(--color-halo));
   }
   @media (min-width: 48rem) {
     --sens: to right;
@@ -78,4 +89,24 @@
       height: 3px;
     }
   }
+}
+
+/*
+ * L'image fixe du décor. L'astre y est à 39 % de la hauteur en portrait, 75 % en paysage :
+ * on l'agrandit vers le bas pour qu'il tombe à `--astre`, sous les textes.
+ */
+[data-image] img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: max(100%, calc(var(--astre, 0px) / 0.39));
+  object-fit: cover;
+  @media (orientation: landscape) {
+    height: max(100%, calc(var(--astre, 0px) / 0.75));
+  }
+}
+/* Elle suit le mode choisi. */
+html[data-mode="clair"] [data-image="sombre"],
+html:not([data-mode="clair"]) [data-image="clair"] {
+  display: none;
 }

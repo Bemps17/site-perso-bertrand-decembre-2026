@@ -14,12 +14,59 @@
   --color-halo: #ffcb80;
   --color-lune: #f2eff7;
   --color-brume: #a6a1b5;
+  --color-encre: #07060d;
 
   --font-sans: var(--police-archivo), system-ui, sans-serif;
 
   --text-titre: clamp(min(2.75rem, 12vw), min(11.5vw, 13svh), 6.5rem);
   --text-titre--line-height: 0.98;
   --text-titre--letter-spacing: -0.02em;
+}
+
+/*
+ * Deux modes, les mêmes noms. Le sombre est celui de départ. Le clair redéfinit les couleurs,
+ * et `zone-nuit` garde un morceau de page sombre quel que soit le mode (photo sur fond noir, menu en néons).
+ * `encre` est le texte posé sur l'orange : il ne change jamais.
+ */
+:root,
+.zone-nuit {
+  --bouton-ombre: 0 1px 2px rgb(0 0 0 / 0.6), 0 8px 20px -6px rgb(0 0 0 / 0.7);
+  --bouton-verre-fond: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05)), rgb(0 0 0 / 0.45);
+  --bouton-verre-ombre: inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 20px -6px rgb(0 0 0 / 0.7);
+  --verre-fond: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 40%), rgb(0 0 0 / 0.66);
+  --verre-ombre: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 1px rgb(255 255 255 / 0.4), inset 0 -12px 24px -16px rgb(255 255 255 / 0.18), 0 6px 20px rgb(0 0 0 / 0.5);
+  --ilot-fond: linear-gradient(170deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04) 45%, rgb(255 255 255 / 0.1)), rgb(8 7 14 / 0.55);
+  --ilot-ombre: inset 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.75), inset 0 -1.5px 1px -0.5px rgb(255 255 255 / 0.35), inset 0 -10px 16px -12px rgb(255 200 130 / 0.5), 0 10px 28px -10px rgb(0 0 0 / 0.65);
+}
+.zone-nuit {
+  color-scheme: dark;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-nuit: #07060d;
+  --color-ombre: #0f0e13;
+  --color-aube: #ff9a0a;
+  --color-halo: #ffcb80;
+  --color-lune: #f2eff7;
+  --color-brume: #a6a1b5;
+  color: var(--color-lune);
+}
+html[data-mode="clair"] {
+  color-scheme: light;
+  --color-white: #14121c;
+  --color-black: #fff;
+  --color-nuit: #f3f7fc;
+  --color-ombre: #ffffff;
+  --color-aube: #a84a00;
+  --color-halo: #8f3f00;
+  --color-lune: #14121c;
+  --color-brume: #4c4a5a;
+  --bouton-ombre: 0 1px 2px rgb(60 40 10 / 0.3), 0 8px 18px -8px rgb(120 60 0 / 0.5);
+  --bouton-verre-fond: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.7));
+  --bouton-verre-ombre: inset 0 0 0 1px rgb(20 18 40 / 0.16), inset 0 1px 0 #fff, 0 8px 18px -10px rgb(20 30 60 / 0.4);
+  --verre-fond: linear-gradient(160deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.86));
+  --verre-ombre: inset 0 0 0 1px rgb(20 18 40 / 0.1), inset 0 1px 1px #fff, 0 12px 40px rgb(20 40 80 / 0.28);
+  --ilot-fond: linear-gradient(170deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.4) 45%, rgb(255 255 255 / 0.6)), rgb(255 255 255 / 0.4);
+  --ilot-ombre: inset 0 0 0 0.5px rgb(255 255 255 / 0.9), inset 0 1.5px 1px -0.5px #fff, inset 0 -10px 16px -12px rgb(120 150 200 / 0.5), 0 0 0 0.5px rgb(30 40 80 / 0.14), 0 10px 26px -12px rgb(30 50 90 / 0.45);
 }
 
 @layer base {
@@ -40,8 +87,8 @@
   }
 
   ::selection {
-    background: var(--color-aube);
-    color: var(--color-nuit);
+    background: #ff9a0a;
+    color: var(--color-encre);
   }
 }
 
@@ -91,39 +138,31 @@
 /* L'action principale : orange plein, éclairé par le haut, avec une tranche sombre en bas. */
 @utility bouton-plein {
   @apply bouton;
-  color: var(--color-nuit);
-  background: linear-gradient(#ffb43c, var(--color-aube) 48%, #f58300);
+  color: var(--color-encre);
+  background: linear-gradient(#ffb43c, #ff9a0a 48%, #f58300);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.6),
     inset 0 -2px 0 rgb(120 50 0 / 0.45),
-    0 1px 2px rgb(0 0 0 / 0.6),
-    0 8px 20px -6px rgb(0 0 0 / 0.7);
+    var(--bouton-ombre);
 }
 
-/* L'action secondaire : la même forme, en verre sombre. */
+/* L'action secondaire : la même forme, en verre. */
 @utility bouton-verre {
   @apply bouton;
   color: var(--color-lune);
-  background: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05)), rgb(0 0 0 / 0.45);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.22),
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 8px 20px -6px rgb(0 0 0 / 0.7);
+  background: var(--bouton-verre-fond);
+  box-shadow: var(--bouton-verre-ombre);
 }
 
 /*
- * Panneau en verre noir. La teinte est assez dense pour que le texte reste lisible
+ * Panneau en verre. La teinte est assez dense pour que le texte reste lisible
  * même au-dessus du soleil. Un seul verre par empilement : pas de flou dans un flou.
  * `--refraction` est posée par le composant `Refraction` là où le navigateur sait courber le décor.
  */
 @utility verre {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 40%), rgb(0 0 0 / 0.66);
+  background: var(--verre-fond);
   backdrop-filter: var(--refraction, blur(20px)) saturate(1.5);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.12),
-    inset 0 1px 1px rgb(255 255 255 / 0.4),
-    inset 0 -12px 24px -16px rgb(255 255 255 / 0.18),
-    0 6px 20px rgb(0 0 0 / 0.5);
+  box-shadow: var(--verre-ombre);
   @supports not (backdrop-filter: blur(1px)) {
     background: var(--color-ombre);
   }
@@ -181,64 +220,6 @@
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.6),
       inset 0 -2px 0 rgb(120 50 0 / 0.45);
-  }
-}
-
-/*
- * Menu du haut : posé sur la page à l'arrivée, en verre dès qu'on défile.
- * Il se retire pendant la descente, sauf si le clavier est dedans.
- */
-@utility entete {
-  position: fixed;
-  z-index: 20;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.5rem;
-  padding: 0.5rem 1.25rem;
-  transition: translate 250ms, background-color 200ms;
-  @media (width < 23.5rem) {
-    padding-inline: 0.75rem;
-  }
-  @media (width >= 48rem) {
-    padding-inline: 3rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-  &:not([data-sens="haut"]) {
-    background: rgb(4 3 8 / 0.82);
-    backdrop-filter: blur(20px) saturate(1.5);
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.12);
-    @media (prefers-reduced-transparency: reduce) {
-      background: var(--color-ombre);
-      backdrop-filter: none;
-    }
-  }
-  &[data-sens="descend"]:not(:has(:focus-visible)) {
-    translate: 0 -100%;
-  }
-}
-
-/* Menu du téléphone, sur tout l'écran. Les liens sont en bas, sous le pouce. */
-@utility menu-ecran {
-  &[open] {
-    display: flex;
-  }
-  flex-direction: column;
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  overflow-y: auto;
-  padding: 0.75rem 0.75rem max(1.5rem, env(safe-area-inset-bottom)) 1.25rem;
-  color: var(--color-lune);
-  background: rgb(4 3 8 / 0.9);
-  backdrop-filter: blur(24px) saturate(1.4);
-  @media (prefers-reduced-transparency: reduce) {
-    background: var(--color-nuit);
-    backdrop-filter: none;
   }
 }
 

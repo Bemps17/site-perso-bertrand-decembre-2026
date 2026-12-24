@@ -24,12 +24,16 @@ Un plan continu en orbite. Au chargement, le bord d'une planète dans le noir. L
 
 | Défilement | Scène |
 |---|---|
-| Premier écran | l'aube sur l'horizon, la lumière suit le geste |
+| Premier écran | l'aube sur l'horizon, la lumière suit le geste et prend la couleur du métier montré |
 | Réalisations | des écrans flottent en orbite, éclairés par le même soleil, avec de vraies captures |
 | Offres et déroulé | la scène s'efface, fond calme, lecture d'abord |
 | Être rappelé | retour au-dessus de la côte atlantique de nuit, une lumière à La Rochelle |
 
 L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cette scène se fabrique surtout avec des shaders, donc peu de fichiers à télécharger, ce qui la rend jouable sur téléphone.
+
+**En mode clair**, le même lieu en plein jour : une mer de nuages et la lune pâle qui se lève.
+
+L'astre ne passe jamais derrière un texte : il se lève derrière le petit site sur téléphone, sous les textes sur ordinateur.
 
 Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur prototype à « Atelier en orbite » (un site en verre qui s'assemble dans l'espace). Il a aussi aimé du socle son côté « simple et efficace et pas trop chargé » : garder cet esprit.
 
@@ -41,6 +45,10 @@ Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur
 - Le défilement reste naturel : au plus une séquence épinglée par page.
 - Mouvement réduit : image fixe de l'aube déjà levée, aussi soignée que l'animation.
 - Vidéos : muettes, moins de 8 secondes, avec image d'attente, chargées à l'approche. Une boucle de plus de 5 secondes a un bouton pause.
+
+## Le caméléon
+
+Animal totem du site (`Cameleon`, `src/components/ui/cameleon.tsx`). Dans la barre, l'œil s'ouvre d'abord, puis la patte, le dos et tout l'animal. En pied de page, il est perché sur le BF (`Signature`).
 
 ## Administration
 

@@ -51,6 +51,13 @@
 | 24/12/2026 | Images de l'administration dans Neon Object Storage, au lieu de Vercel Blob dont la création a été refusée | Claude, lot 4.1 |
 | 24/12/2026 | Administration en thème sombre seulement, comme le site. Menu à gauche sur ordinateur, onglets en bas sur téléphone | Claude, lot 4.2, retour de Bertrand attendu |
 | 24/12/2026 | Pas d'e-mail de mot de passe oublié tant que les e-mails ne sont pas branchés | Claude, lot 4.3 |
+| 24/12/2026 | Premier écran : nom, « Caméléon du numérique », une phrase, un petit site qui change selon le métier. Une flèche discrète, pas de bouton de contact : celui de la barre suffit. Remplace l'accroche du 23 | Bertrand, sur maquettes |
+| 24/12/2026 | Barre en îlot de verre, trois points verticaux. Menu déroulé en néons orange, comme une projection sur un mur. L'escalier est écarté | Bertrand, sur maquettes |
+| 24/12/2026 | Le rouleau d'imprimerie et la peau de caméléon sont gardés pour un autre endroit du site | Bertrand |
+| 24/12/2026 | Caméléon version 2 : apparition « L'œil d'abord », signature « Perché » sur le BF | Bertrand |
+| 24/12/2026 | Mode clair en plus du sombre | Bertrand |
+| 24/12/2026 | Sombre au départ, bouton dans le menu, choix gardé sur l'appareil. Le menu en néons reste sombre dans les deux modes | Claude, retour de Bertrand attendu |
+| 24/12/2026 | three et React Three Fiber retirés : le décor tient dans un shader, plus léger à charger | Claude |
 | 24/12/2026 | Photos et textes de son Drive utilisables librement. Portrait en costume, pont de l'île de Ré | Bertrand |
 | 24/12/2026 | Le parcours ne nomme aucun employeur, ni l'adresse, ni les détails personnels du CV | Claude, lot 3.4 |
 | 24/12/2026 | Cinq projets de plus : Suivi de devis, Divvy, H8 Timer, JobTrack, CV Target | Bertrand (demande), choix de Claude |

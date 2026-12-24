@@ -22,10 +22,10 @@ test("le mouvement réduit donne l'image fixe, sans télécharger la 3D", async 
   const { erreurs, scripts } = relever(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
   await page.waitForLoadState("networkidle");
   const contenus = await Promise.all(scripts.map(async (s) => (await page.request.get(s)).text()));
-  expect(contenus.some((c) => c.includes("WebGLRenderer"))).toBe(false);
+  expect(contenus.some((c) => c.includes("uSoleil"))).toBe(false);
   expect(erreurs).toEqual([]);
 });
 
@@ -35,7 +35,7 @@ test("sans WebGL, l'image fixe prend le relais", async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto("/");
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
   expect(erreurs).toEqual([]);
 });
 
@@ -45,7 +45,7 @@ test("si le contexte WebGL est perdu, l'image fixe prend le relais", async ({ pa
   await page.evaluate(() =>
     document.querySelector("canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
   );
-  await expect(page.locator('[data-scene="fixe"] img').last()).toBeVisible();
+  await expect(page.locator('[data-scene="fixe"] [data-image="sombre"] img').last()).toBeVisible();
 });
 
 test("le compteur s'affiche en haut à droite, seulement sur demande", async ({ page }) => {

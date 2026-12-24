@@ -58,7 +58,7 @@ export const confidentialite: Page = {
     },
     {
       titre: "Mesure d’audience",
-      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail."],
+      textes: ["Ce site ne dépose aucun cookie. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Votre choix entre mode clair et mode sombre reste sur votre appareil."],
     },
     {
       titre: "Vos droits",

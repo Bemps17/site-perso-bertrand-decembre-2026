@@ -1,19 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { mesurer } from "@/lib/mesure";
+import { useMode } from "@/lib/mode";
 import { suivreGestes, type Gestes } from "./gestes";
 import { choisirNiveau, estNiveau, lireIndices, type Niveau } from "./niveau";
 
 const Toile = dynamic(() => import("./toile"), { ssr: false });
-
-export type ProprietesScene = {
-  niveau: Exclude<Niveau, "fixe">;
-  gestes: RefObject<Gestes>;
-  /** Montre directement l'état final, sans mouvement : sert à fabriquer l'image fixe. */
-  arret: boolean;
-};
 
 const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", fixe: "image fixe" };
 
@@ -24,6 +18,7 @@ const noms: Record<Niveau, string> = { complet: "complet", allege: "allégé", f
  * les aperçus Vercel (`COMPTEUR` dans `next.config.ts`), jamais en production sans ce réglage.
  */
 export function Scene() {
+  const mode = useMode();
   const gestes = useRef<Gestes>({ x: 0, y: 0, defilement: 0, fin: 0 });
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
@@ -71,7 +66,10 @@ export function Scene() {
         </noscript>
         {niveau && niveau !== "fixe" && (
           <div className={`absolute inset-0 transition-opacity duration-700 ${prete ? "opacity-100" : "opacity-0"}`}>
+            {/* Une toile neuve par mode : un contexte rendu ne se reprend pas. */}
             <Toile
+              key={mode}
+              mode={mode}
               niveau={niveau}
               gestes={gestes}
               arret={reglage.arret}
@@ -104,13 +102,13 @@ export function Scene() {
   );
 }
 
-/** La même scène, soleil levé. Fabriquée par `scripts/image-fixe.mjs`. */
+/** La même scène, astre levé, une image par mode. Fabriquées par `scripts/image-fixe.mjs`. La feuille de style montre celle du mode choisi. */
 function ImageFixe() {
-  return (
-    <picture>
-      <source media="(orientation: landscape)" srcSet="/media/aube/paysage.webp" />
+  return (["sombre", "clair"] as const).map((mode) => (
+    <picture key={mode} data-image={mode}>
+      <source media="(orientation: landscape)" srcSet={`/media/aube/paysage-${mode}.webp`} />
       {/* L'image change de cadrage selon l'écran, ce que next/image ne fait pas. */}
-      <img src="/media/aube/portrait.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={`/media/aube/portrait-${mode}.webp`} alt="" loading="lazy" />
     </picture>
-  );
+  ));
 }

@@ -16,11 +16,7 @@ test("le menu du haut se retire en descendant et revient en remontant", async ({
   await expect(entete).toBeInViewport({ ratio: 1 });
 });
 
-test.describe("sur téléphone", () => {
-  test.beforeEach(({ page }) => {
-    test.skip(page.viewportSize()!.width >= 768, "l'ordinateur montre les liens sans menu à ouvrir");
-  });
-
+test.describe("le menu en néons", () => {
   test("le menu mène partout et montre où l'on est", async ({ page }) => {
     await page.goto("/?niveau=fixe");
     const menu = page.getByRole("dialog", { name: navigation.menu });
@@ -39,7 +35,24 @@ test.describe("sur téléphone", () => {
     await expect(menu.getByRole("link", { name: "Demander un devis" })).toHaveAttribute("aria-current", "page");
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await menu.getByRole("button", { name: navigation.fermer }).click();
+    await expect(menu).toBeHidden();
     await expect(page.getByRole("button", { name: navigation.ouvrir })).toBeFocused();
+  });
+
+  test("le mode clair s'allume depuis le menu et se retient", async ({ page }) => {
+    await page.goto("/?niveau=fixe");
+    const fond = page.locator("html");
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.getByRole("button", { name: navigation.passerAuClair }).click();
+    await expect(fond).toHaveCSS("background-color", "rgb(243, 247, 252)");
+    await page.goto("/realisations");
+    await expect(fond).toHaveAttribute("data-mode", "clair");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#dcebfa");
+    await page.getByRole("button", { name: navigation.ouvrir }).click();
+    await page.getByRole("button", { name: navigation.passerAuSombre }).click();
+    await expect(fond).toHaveCSS("background-color", "rgb(7, 6, 13)");
   });
 
   test("« Être rappelé » s'ouvre par-dessus le menu", async ({ page }) => {

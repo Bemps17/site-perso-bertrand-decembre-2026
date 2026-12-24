@@ -1,15 +1,11 @@
-export const sommet = /* glsl */ `
-void main() {
-  gl_Position = vec4(position.xy, 0.0, 1.0);
-}
-`;
-
 /**
  * Une planète de rayon 1 vue depuis l'orbite, dessinée sur un seul triangle.
  * L'atmosphère est une diffusion simple : la profondeur traversée vers le soleil
  * vient de l'approximation de Chapman, ce qui évite une seconde boucle.
  */
-export const fragment = /* glsl */ `
+export const aube = (complet: boolean) => /* glsl */ `
+#define PAS ${complet ? 20 : 12}
+#define OCTAVES ${complet ? 5 : 4}
 precision highp float;
 
 uniform vec2 uTaille;
@@ -20,6 +16,8 @@ uniform float uHorizon;   // hauteur de l'horizon à l'écran, 0 = centre
 uniform float uFocale;
 uniform float uRoulis;
 uniform float uAltitude;
+uniform float uGrand;      // taille du soleil, 1 = taille réelle
+uniform vec3 uTeinte;     // couleur que prend la lumière
 
 const float PI = 3.14159265;
 const float H = 0.0048;               // épaisseur caractéristique de l'air
@@ -166,19 +164,28 @@ void main() {
   }
 
   vec3 c;
+  float disque = 0.0;
   if (touche) {
     vec3 p = o + d * planete.x;
     c = sol(normalize(p), d, planete.x) * passe;
   } else {
-    float disque = smoothstep(0.0100, 0.0060, angle);
-    c = vec3(1.0, 0.86, 0.70) * disque * 60.0 * passe;
+    // Un vrai corps : le cœur est presque blanc, le bord est de braise, et la surface bouillonne lentement.
+    float bord = angle / (0.0100 * uGrand);
+    disque = smoothstep(1.0, 0.985, bord);
+    float coeur = sqrt(max(0.0, 1.0 - bord * bord));
+    vec3 lieu = (d - uSoleil) * 900.0 / uGrand + uTemps * 0.05;
+    float grain = bruit(lieu + 1.6 * bruit(lieu * 0.6 - uTemps * 0.08));
+    grain = grain * 0.6 + 0.4 * bruit(lieu * 2.7 + uTemps * 0.1);
+    vec3 feu = mix(vec3(2.1, 0.42, 0.03), vec3(4.2, 2.1, 0.75), smoothstep(0.05, 0.95, coeur + (grain - 0.5) * 0.75));
+    c = feu * uTeinte * disque * passe;
     float eteint = smoothstep(0.05, 0.75, angle + (1.0 - uLever) * 0.7);
     c += etoiles(d) * passe * eteint * 0.8;
   }
-  c += diffusee;
+  c += diffusee * mix(vec3(1.0), uTeinte, 0.75) * mix(0.24, 0.1, disque);
+  angle = max(0.0, angle - 0.0095 * uGrand) / (1.0 + uGrand * 0.09);
 
   // Éblouissement : ce que l'objectif ajoute autour du soleil dégagé.
-  c += uLever * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
+  c += uTeinte * uLever * mix(0.48, 0.05, disque) * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
      + vec3(0.95, 0.36, 0.10) * 0.022 * exp(-angle * 7.0) + vec3(0.95, 0.30, 0.08) * 0.05 * exp(-angle * 20.0));
 
   // Pied de courbe : les noirs restent noirs malgré le voile.

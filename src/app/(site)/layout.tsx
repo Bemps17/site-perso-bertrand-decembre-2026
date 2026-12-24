@@ -6,6 +6,7 @@ import { Pied } from "@/components/page/pied";
 import { Entete } from "@/components/navigation/entete";
 import { site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
+import { SCRIPT_MODE } from "@/lib/mode-depart";
 import { INDEXABLE } from "@/lib/en-tetes";
 import { ADRESSE } from "@/lib/seo";
 import "../globals.css";
@@ -30,7 +31,10 @@ export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "r
 
 export default function MiseEnPage({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={archivo.variable}>
+    <html lang="fr" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
+      </head>
       <body className="font-sans antialiased">
         <Entete whatsapp={lienWhatsapp()} />
         <BandeauApercu />

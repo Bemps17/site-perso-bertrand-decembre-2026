@@ -4,6 +4,9 @@ import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
+import { Vitrine } from "@/components/sections/vitrine";
+import { Icone } from "@/components/ui/icone";
+import { arrivee } from "@/content/accueil";
 import { lireTextes } from "@/content/accueil/lire";
 import { DonneesStructurees } from "@/components/page/donnees-structurees";
 import { site } from "@/content/site";
@@ -19,25 +22,18 @@ export default async function Accueil() {
       <DonneesStructurees donnees={donneesSite} />
       <Scene />
       <main className="overflow-x-clip">
-        <section className="flex min-h-svh flex-col px-5 pt-24 pb-6 md:px-12 md:pt-32">
-          <div>
-            <div className="voile max-w-fit">
-              <h1>
-                <span className="block text-xl font-semibold md:text-2xl">{premierEcran.accueil} </span>
-                <span className="titre mt-1 block max-w-[9ch]">{premierEcran.nom}</span>
-                <span className="mt-4 block max-w-[26ch] text-2xl font-semibold text-balance text-aube md:text-4xl">
-                  {" "}
-                  {premierEcran.metier}
-                </span>
-              </h1>
-              <p className="mt-6 max-w-[44ch] md:mt-8 text-xl text-pretty md:text-2xl">
-                <strong className="block">{premierEcran.accroche}</strong> {premierEcran.suite}
-              </p>
-            </div>
-            <div className="mt-8">
-              <Contact emplacement="hero" />
-            </div>
+        <section className="arrivee">
+          <div className="max-w-fit" data-textes>
+            <h1>
+              <span className="arrivee-nom">{premierEcran.nom} </span>
+              <span className="arrivee-metier">{premierEcran.metier}</span>
+            </h1>
+            <p>{premierEcran.suite}</p>
           </div>
+          <Vitrine />
+          <a href="#travaux" aria-label={arrivee.descendre} className="arrivee-fleche">
+            <Icone nom="descendre" className="size-7" />
+          </a>
         </section>
         <Travaux />
         <Offres />
