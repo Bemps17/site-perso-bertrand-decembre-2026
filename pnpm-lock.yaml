@@ -7,6 +7,7 @@ settings:
 overrides:
   monaco-editor>dompurify: ^3.5.2
   '@esbuild-kit/core-utils>esbuild': ^0.25.0
+  '@lexical/headless>happy-dom': ^21.0.4
 
 importers:
 
@@ -96,7 +97,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@22.20.8)(happy-dom@20.14.6)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
+        version: 5.1.2(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
 
 packages:
 
@@ -2697,8 +2698,8 @@ packages:
     resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
 
-  happy-dom@20.14.6:
-    resolution: {integrity: sha512-5DDsf4QmEIlRL6NkCv/fxSjYHHkZceL/IaYQdJc2h3G7DRTEai++VTjbfL0LB9geW2VrA3+vrjF3Efx+OTtX0Q==}
+  happy-dom@21.0.4:
+    resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
     engines: {node: '>=20.0.0'}
 
   has-bigints@1.1.0:
@@ -5134,7 +5135,7 @@ snapshots:
   '@lexical/headless@0.50.0(typescript@6.0.3)':
     dependencies:
       '@lexical/internal': 0.50.0(typescript@6.0.3)
-      happy-dom: 20.14.6
+      happy-dom: 21.0.4
       lexical: 0.50.0(typescript@6.0.3)
     optionalDependencies:
       typescript: 6.0.3
@@ -7091,7 +7092,7 @@ snapshots:
 
   graphql@16.15.0: {}
 
-  happy-dom@20.14.6:
+  happy-dom@21.0.4:
     dependencies:
       '@types/node': 22.20.8
       '@types/whatwg-mimetype': 3.0.2
@@ -8756,7 +8757,7 @@ snapshots:
       sass: 1.77.4
       tsx: 4.23.15
 
-  vitest@5.1.2(@types/node@22.20.8)(happy-dom@20.14.6)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15)):
+  vitest@5.1.2(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.4.5(@types/node@22.20.8)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
@@ -8774,7 +8775,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.20.8
-      happy-dom: 20.14.6
+      happy-dom: 21.0.4
     transitivePeerDependencies:
       - msw
 

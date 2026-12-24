@@ -5,3 +5,4 @@ onlyBuiltDependencies:
 overrides:
   "monaco-editor>dompurify": ^3.5.2
   "@esbuild-kit/core-utils>esbuild": ^0.25.0
+  "@lexical/headless>happy-dom": ^21.0.4
