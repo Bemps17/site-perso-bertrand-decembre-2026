@@ -3,11 +3,13 @@ import { AnalyticsExtensions } from "posthog-js/dist/extension-bundles";
 // Mesure de vitesse incluse ici : rien n'est téléchargé depuis un autre site.
 import "posthog-js/dist/web-vitals";
 import { nettoyer } from "./confidentialite";
+import type { Lieu } from "./envoi";
+import { estRefusee } from "./refus";
 
 const { historyAutocapture, webVitalsAutocapture } = AnalyticsExtensions;
 
 /** Chargé à la demande par `envoi.ts`, jamais avec la page. Réglages expliqués dans docs/SUIVI.md. */
-export function ouvrirPosthog(cle: string): (nom: string, proprietes: Record<string, unknown>) => void {
+export function ouvrirPosthog(cle: string, lieu: Lieu): (nom: string, proprietes: Record<string, unknown>) => void {
   posthog.init(cle, {
     api_host: "/ingest",
     ui_host: "https://eu.posthog.com",
@@ -22,10 +24,10 @@ export function ouvrirPosthog(cle: string): (nom: string, proprietes: Record<str
     advanced_disable_flags: true,
     // L'événement entier : PostHog recopie l'adresse de la page hors de `properties`.
     before_send: (evenement) => {
-      // L'espace client ne se mesure pas : ni ses pages, ni ses liens d'invitation.
-      if (!evenement || window.location.pathname.startsWith("/espace")) return null;
+      // Ni l'espace client ni l'administration ne se mesurent : ni leurs pages, ni leurs liens.
+      if (!evenement || estRefusee() || /^\/(espace|admin)(\/|$)/.test(window.location.pathname)) return null;
       const propre = nettoyer(evenement);
-      return { ...propre, properties: { ...propre.properties, site: "decembre-2026" } };
+      return { ...propre, properties: { ...propre.properties, site: "decembre-2026", ...lieu } };
     },
   });
   return (nom, proprietes) => void posthog.capture(nom, proprietes);
