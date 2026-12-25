@@ -1,4 +1,5 @@
 import type { confidentialite } from "@/content/legal";
+import { RefuserMesure } from "./refuser-mesure";
 import { PageSimple } from "./page-simple";
 
 export function PageLegale({ titre, sections }: Pick<typeof confidentialite, "titre" | "sections">) {
@@ -14,6 +15,7 @@ export function PageLegale({ titre, sections }: Pick<typeof confidentialite, "ti
                 {t}
               </p>
             ))}
+            {s.refus && <RefuserMesure />}
             {s.liens && (
               <ul className="mt-4 grid gap-3 text-lg">
                 {s.liens.map((l) => (

@@ -75,13 +75,44 @@ async function ecrireAvecIA(page: Page) {
   ia.close();
 }
 
+const CLE_POSTHOG = `phx_${"essai".repeat(8)}`;
+
+/** Le tableau des visites, avec un faux PostHog. */
+async function lireLesVisites(page: Page) {
+  const ici = new Date(Date.now() - 60_000).toISOString();
+  const visite = ["s1", "v1", ici, 130, "La Rochelle", "FR", "Mobile", "www.google.com", null, [[ici, "$pageview", "/"], [ici, "$pageview", "/devis"], [ici, "devis_envoye", "/devis"]]];
+  const posthog = createServer((demande, reponse) => {
+    demande.resume().on("end", () => {
+      const connue = demande.headers.authorization === `Bearer ${CLE_POSTHOG}`;
+      reponse.writeHead(connue ? 200 : 403, { "Content-Type": "application/json" }).end(JSON.stringify(connue ? { results: [visite] } : {}));
+    });
+  }).listen(3198, "127.0.0.1");
+  await page.goto("/admin/visites");
+  const cle = page.getByLabel("Clé PostHog", { exact: true });
+  await cle.fill(`phx_${"fausse".repeat(6)}`);
+  await page.getByRole("button", { name: "Essayer et enregistrer" }).tap();
+  await expect(page.getByText("PostHog refuse cette clé")).toBeVisible();
+  await cle.fill(CLE_POSTHOG);
+  await page.getByRole("button", { name: "Essayer et enregistrer" }).tap();
+  await expect(page.getByRole("heading", { name: "Dernières visites" })).toBeVisible();
+  await expect(page.getByText("Accueil › Devis")).toBeVisible();
+  await expect(page.locator(".etiquette", { hasText: "Demande de devis envoyée" })).toBeVisible();
+  // Chiffrée dans la base, absente de la page.
+  expect(JSON.stringify((await base.query("select data from cms.payload_kv")).rows)).not.toContain(CLE_POSTHOG);
+  expect(await (await page.request.get("/admin/visites")).text()).not.toContain(CLE_POSTHOG);
+  // Les visites de Bertrand, connecté, ne comptent pas.
+  expect((await page.request.get("/ici")).status()).toBe(204);
+  await base.query("delete from cms.payload_kv");
+  posthog.close();
+}
+
 test("un visiteur n'accède à rien", async ({ page, request }) => {
   for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
@@ -251,6 +282,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   for (const liste of ["/sitemap.xml", "/blog/flux.xml"]) expect(await (await request.get(liste)).text(), liste).toContain(adresse);
 
   await ecrireAvecIA(page);
+  await lireLesVisites(page);
 
   await page.goto("/admin/demandes");
   const demande = page.getByRole("listitem").filter({ has: page.locator(`input[name="id"][value="${rows[0].id}"]`), hasText: "Rappel demandé" });

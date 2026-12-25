@@ -15,6 +15,6 @@ export default defineConfig({
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
     { name: "ordinateur", use: { viewport: { width: 1440, height: 900 } } },
   ],
-  // Une fausse IA, ouverte par tests/admin.spec.ts : aucun essai ne part chez Groq.
-  webServer: { command: `pnpm start -p ${port}`, port, reuseExistingServer: !process.env.CI, env: { GROQ_ADRESSE: "http://127.0.0.1:3199" } },
+  // Faux Groq et faux PostHog, ouverts par tests/admin.spec.ts : aucun essai ne part chez eux.
+  webServer: { command: `pnpm start -p ${port}`, port, reuseExistingServer: !process.env.CI, env: { GROQ_ADRESSE: "http://127.0.0.1:3199", POSTHOG_ADRESSE: "http://127.0.0.1:3198" } },
 });

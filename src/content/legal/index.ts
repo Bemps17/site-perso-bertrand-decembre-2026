@@ -12,7 +12,7 @@ const JOINDRE = "touchez «\u00a0Être rappelé\u00a0» et laissez votre numéro
 type Page = {
   titre: string;
   description: string;
-  sections: readonly { titre: string; textes: readonly string[]; liens?: readonly { href: string; texte: string; credit: string }[] }[];
+  sections: readonly { titre: string; textes: readonly string[]; liens?: readonly { href: string; texte: string; credit: string }[]; /** Bouton pour ne plus être compté. */ refus?: true }[];
 };
 
 export const mentionsLegales: Page = {
@@ -108,7 +108,8 @@ export const confidentialite: Page = {
     },
     {
       titre: "Mesure d’audience",
-      textes: ["Ce site ne dépose aucun cookie de mesure ni de publicité. Un seul cookie existe : il garde votre espace client ouvert pendant trente jours, seulement si vous vous y connectez. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Pour ne pas compter deux fois la même personne, il calcule une empreinte à partir de l’adresse IP et du navigateur, avec une clé effacée chaque jour. L’espace client n’est pas mesuré. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil."],
+      textes: ["Ce site ne dépose aucun cookie de mesure ni de publicité. Un seul cookie existe : il garde votre espace client ouvert pendant trente jours, seulement si vous vous y connectez. PostHog compte les visites et les clics en Europe, sans nom, sans numéro et sans e-mail. Pour ne pas compter deux fois la même personne, il calcule une empreinte à partir de l’adresse IP et du navigateur, avec une clé effacée chaque jour. Vercel y ajoute votre ville, estimée d’après l’adresse IP. L’espace client n’est pas mesuré. Vos choix d’affichage (clair, sombre, caméléon, effets allégés) restent sur votre appareil.", "PostHog efface ces mesures au bout d’un an. Vous pouvez aussi refuser d’être compté : votre choix reste sur cet appareil."],
+      refus: true,
     },
     {
       titre: "Vos droits",
