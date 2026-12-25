@@ -8,7 +8,6 @@ export type Demande = { sujet: string; question: string; avis: string; liens: st
 /** Les seules pages du site vers lesquelles l'IA peut faire un lien. */
 export const PAGES = {
   "/sites-web": "création et refonte de sites",
-  "/creation-site-internet-la-rochelle": "sites pour les clients de La Rochelle",
   "/outils-sur-mesure": "applis internes sur mesure",
   "/identite-visuelle": "logo et identité visuelle",
   "/realisations": "projets déjà réalisés",

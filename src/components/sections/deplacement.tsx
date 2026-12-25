@@ -1,16 +1,12 @@
-import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
-import { deplacement, laRochelle } from "@/content/la-rochelle";
+import { site } from "@/content/site";
 
-/** Une phrase et un lien vers la page de La Rochelle. */
+/** D'où est Bertrand, et quand il se déplace. */
 export function Deplacement({ className = "" }: { className?: string }) {
   return (
-    <p className={`flex flex-wrap items-center gap-x-2 text-lg ${className}`}>
-      <Icone nom="lieu" className="size-5 text-aube" />
-      {deplacement.texte}
-      <Link href={laRochelle.chemin} className="inline-flex min-h-11 items-center font-semibold underline decoration-aube underline-offset-4">
-        {deplacement.lien}
-      </Link>
+    <p className={`flex max-w-[44ch] items-start gap-2 text-lg text-pretty ${className}`}>
+      <Icone nom="lieu" className="mt-1 size-5 shrink-0 text-aube" />
+      {site.deplacement}
     </p>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
+import { Deplacement } from "@/components/sections/deplacement";
 import { Cachette } from "@/components/ui/cachette";
 import { Icone } from "@/components/ui/icone";
 import { Portrait } from "@/components/ui/portrait";
@@ -20,6 +21,7 @@ export default async function APropos() {
           <h1 className="titre">{aPropos.titre}</h1>
           <p className="mt-6 max-w-[34ch] text-2xl font-semibold text-pretty md:text-3xl">{intro}</p>
           <p className="mt-5 max-w-[44ch] text-xl text-pretty">{suite}</p>
+          <Deplacement className="mt-5" />
           <div className="mt-8">
             <Contact emplacement="a_propos" />
           </div>

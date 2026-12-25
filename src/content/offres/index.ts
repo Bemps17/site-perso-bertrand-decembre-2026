@@ -30,7 +30,7 @@ export const sitesWeb: Offre = {
   pour: "site",
   recherche: "Site vitrine et refonte de site internet",
   description:
-    "Un site clair, rapide sur téléphone et à votre nom. Site vitrine ou refonte, par Bertrand Fouquet, designer et développeur.",
+    "Un site clair, rapide sur téléphone et à votre nom. Site vitrine ou refonte, à La Rochelle ou à distance, par Bertrand Fouquet.",
   titre: "Un site clair, qui vous ressemble.",
   texte: "Je crée votre site vitrine, ou je refais celui que vous avez. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
   preuve: "modele-paysagiste",
