@@ -49,3 +49,29 @@ test("toucher la photo l'agrandit, sans la changer", async ({ page }) => {
   await expect(fenetre).toBeHidden({ timeout: 15_000 });
   await expect(fenetre).toHaveAttribute("data-portrait", "1");
 });
+
+test("la mue se joue aussi avec les effets allégés", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("effets", "legers"));
+  await page.goto("/a-propos?niveau=fixe");
+  await expect(page.locator("html")).toHaveAttribute("data-effets", "legers");
+  await page.getByRole("button", { name: reveil.inviter }).click();
+  await expect(page.locator(".reveil[data-reel]")).toHaveAttribute("data-rendu", "scene", { timeout: 15_000 });
+});
+
+test("si le téléphone coupe le dessin, la mue reprend, puis laisse place aux images", async ({ page }) => {
+  await page.goto("/a-propos?niveau=fixe");
+  await page.getByRole("button", { name: reveil.inviter }).click();
+  const fenetre = page.locator(".reveil");
+  const couper = () =>
+    page.locator(".reveil-toile").evaluate((toile: HTMLCanvasElement) => {
+      toile.dataset.coupee = "";
+      toile.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
+    });
+  await expect(fenetre).toHaveAttribute("data-rendu", "scene", { timeout: 15_000 });
+  await couper();
+  await expect(page.locator(".reveil-toile:not([data-coupee])")).toBeAttached();
+  await expect(page.locator(".reveil[data-reel]")).toHaveAttribute("data-rendu", "scene", { timeout: 15_000 });
+  await couper();
+  await expect(fenetre).toHaveAttribute("data-rendu", "images");
+  await expect(page.locator(".reveil-reel")).toHaveCSS("opacity", "1");
+});

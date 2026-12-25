@@ -48,7 +48,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
 | 3.8 ✓ | `/aide-ia` (IA, automatisation, réseaux, Google), un choix de plus dans le devis. Photos, vidéos et publications proposées en complément d'un site | conversation principale | `src/app/(site)/aide-ia`, `src/content/offres` | 3.7 | aucun prix ni financement annoncé |
 | 3.9 (retiré) | Page de La Rochelle, retirée le 25 décembre 2026 à la demande de Bertrand. L'information est dans « Qui je suis », sur l'accueil et sur les offres | conversation principale | `src/content/site.ts` | 3.7 | publié avec l'accord de Bertrand |
-| 3.10 ✓ | Le portrait, touché, s'agrandit ; les lunettes, où passe un reflet, le font muer en vraie photo : « Après le rêve, la réalité. » | conversation principale | `src/components/ui/portrait*`, `src/app/reveil.css` | 3.4 | sans carte graphique, un fondu ; en mouvement réduit, un simple échange ; clavier |
+| 3.10 ✓ | Le portrait, touché, s'agrandit ; les lunettes, où passe un reflet, le font muer en vraie photo : « Après le rêve, la réalité. » | conversation principale | `src/components/ui/portrait*`, `src/app/reveil.css` | 3.4 | la mue se joue aussi en effets allégés ; sans carte graphique, un fondu ; en mouvement réduit, un simple échange ; clavier |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 

@@ -8,13 +8,14 @@ import { REEL, REVE } from "./portrait-reperes";
 import type { Scene } from "./portrait-scene";
 
 const charger = () => import("./portrait-scene");
+const precharger = () => void charger().catch(() => {});
 
 /** Le temps de reconnaître le portrait en grand, avant qu'il mue. */
 const PAUSE = 1500;
 
 /**
  * La photo, touchée, s'agrandit en plein écran. Les lunettes, où passe un reflet, la changent en photo réelle : une surprise, sans bouton visible.
- * Sans carte graphique, ou en effets allégés, une image remplace l'autre en fondu ; en mouvement réduit, d'un coup.
+ * Sans carte graphique, une image remplace l'autre en fondu ; en mouvement réduit, d'un coup.
  */
 export function PortraitReveil({ alt, children }: { alt: string; children: ReactNode }) {
   const bouton = useRef<HTMLButtonElement>(null);
@@ -27,11 +28,13 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
   const [rendu, setRendu] = useState<"attente" | "scene" | "images">("attente");
   const [reel, setReel] = useState(false);
   const [rentre, setRentre] = useState(false);
+  const [essai, setEssai] = useState(0);
 
   useEffect(() => {
     if (!vue) return;
     let fini = false;
     let mue: ReturnType<typeof setTimeout>;
+    let finDeMue = Infinity;
     function montrer(facon: "scene" | "images") {
       if (fini) return;
       setRendu(facon);
@@ -40,10 +43,19 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
       mue = setTimeout(() => {
         scene.current?.viser(true);
         setReel(true);
+        finDeMue = performance.now() + 3000;
       }, PAUSE);
     }
-    const simple = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.effets === "legers";
-    if (simple) mue = setTimeout(() => montrer("images"));
+    // Un téléphone chargé peut couper le dessin en route : la mue reprend une fois, plus légère, avant de se contenter des images.
+    function perdre() {
+      if (fini) return;
+      if (vue === "photo" || essai > 0 || performance.now() > finDeMue) return setRendu("images");
+      setReel(false);
+      setRendu("attente");
+      setEssai(1);
+    }
+    // Les effets allégés ne la retirent pas : elle est courte, et la personne vient de la demander.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) mue = setTimeout(() => montrer("images"));
     else
       charger()
         .then(({ creerScene }) =>
@@ -52,14 +64,16 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
             () => bouton.current!.querySelector("[data-portrait]")!.getBoundingClientRect(),
             () => cadre.current!.getBoundingClientRect(),
             cadre.current!.querySelector<HTMLElement>(".reveil-neon")!,
+            essai > 0 ? 1 : vue === "mue" ? 2 : 2.5,
             () => montrer("scene"),
-            () => !fini && setRendu("images"),
+            perdre,
           ),
         )
         .then((s) => {
           if (fini) s?.arreter();
           else if (s) scene.current = s;
-          else montrer("images");
+          else if (essai > 0) montrer("images");
+          else setEssai(1);
         })
         .catch(() => montrer("images"));
     return () => {
@@ -68,13 +82,14 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
       scene.current?.arreter();
       scene.current = null;
     };
-  }, [vue]);
+  }, [vue, essai]);
 
   function ouvrir(choix: "photo" | "mue") {
     setVue(choix);
     setRendu("attente");
     setReel(false);
     setRentre(false);
+    setEssai(0);
     fenetre.current?.showModal();
   }
   function basculer() {
@@ -98,12 +113,12 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
         className="reveil-bouton"
         data-parti={(ouvert && rendu === "scene") || undefined}
         aria-label={`${textes.agrandir} : ${alt}`}
-        onPointerEnter={() => void charger().catch(() => {})}
+        onPointerEnter={precharger}
         onClick={() => ouvrir("photo")}
       >
         {children}
       </button>
-      <button type="button" className="reveil-lunettes" aria-label={textes.inviter} onClick={() => ouvrir("mue")}>
+      <button type="button" className="reveil-lunettes" aria-label={textes.inviter} onPointerEnter={precharger} onClick={() => ouvrir("mue")}>
         <span className="reveil-verre" />
         <span className="reveil-verre" />
         <span className="reveil-eclat" />
@@ -143,7 +158,7 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
                 }
               />
             </div>
-            <canvas ref={toile} aria-hidden="true" className="reveil-toile" />
+            <canvas key={essai} ref={toile} aria-hidden="true" className="reveil-toile" />
             {vue === "mue" && (
               <div className="reveil-texte" aria-live="polite">
                 <div key={reel ? "reel" : "reve"} className="reveil-mots">
