@@ -1,4 +1,4 @@
-/** Le portrait qui se change en vraie photo quand on touche l'œil. */
+/** Le portrait qui se change en vraie photo quand on touche les lunettes. */
 export const reveil = {
   agrandir: "Agrandir la photo",
   inviter: "Et en vrai ?",

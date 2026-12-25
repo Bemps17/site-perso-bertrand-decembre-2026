@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Icone } from "@/components/ui/icone";
 import { reveil as textes } from "@/content/a-propos/reveil";
-import { PortraitCachette } from "./portrait-cachette";
 import { REEL, REVE } from "./portrait-reperes";
 import type { Scene } from "./portrait-scene";
 
@@ -14,7 +13,7 @@ const charger = () => import("./portrait-scene");
 const PAUSE = 1500;
 
 /**
- * La photo, touchée, s'agrandit en plein écran. La surprise cachée dessus, elle, la change en photo réelle.
+ * La photo, touchée, s'agrandit en plein écran. Les lunettes, où passe un reflet, la changent en photo réelle : une surprise, sans bouton visible.
  * Sans carte graphique, ou en effets allégés, une image remplace l'autre en fondu ; en mouvement réduit, d'un coup.
  */
 export function PortraitReveil({ alt, children }: { alt: string; children: ReactNode }) {
@@ -104,7 +103,11 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
       >
         {children}
       </button>
-      <PortraitCachette nom={textes.inviter} onClick={() => ouvrir("mue")} />
+      <button type="button" className="reveil-lunettes" aria-label={textes.inviter} onClick={() => ouvrir("mue")}>
+        <span className="reveil-verre" />
+        <span className="reveil-verre" />
+        <span className="reveil-eclat" />
+      </button>
       <dialog
         ref={fenetre}
         aria-label={vue === "photo" ? alt : textes.fenetre}
