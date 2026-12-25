@@ -103,7 +103,7 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 - **Cloisonnement** : le numéro du client vient toujours de sa session (`exigerClient`), jamais de l'adresse ni du formulaire. Chaque requête le porte. `tests/espace.spec.ts` le vérifie : à compléter avec toute nouvelle donnée.
 - **Données** : messages, fichiers et signatures dans le schéma `cms`, donc dans la sauvegarde du Drive. Accès et sessions dans le schéma `espace`, volontairement hors sauvegarde : après une restauration, il faut réinviter.
 - **Fichiers** : compartiment Neon privé `clients`. Le navigateur envoie et reçoit sans passer par le site, avec des adresses signées de cinq minutes. La sauvegarde du Drive en garde une copie. En local et dans la CI : `medias/clients`. `src/cms/verifier-depot.ts` essaie le tout pendant l'installation.
-- **Mesure** : PostHog ignore `/espace`.
+- **Mesure** : PostHog ignore `/espace` et `/admin`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
 ## Avis et logos

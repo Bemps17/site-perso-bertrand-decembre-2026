@@ -1354,3 +1354,110 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
 #change-password {
   display: none;
 }
+
+/* ---------- Visites ---------- */
+
+/* Les quatre périodes tiennent sur une ligne de téléphone. */
+.periodes .filtre {
+  @media (width < 48rem) {
+    padding-inline: 0.6rem;
+  }
+}
+
+/* Une seule couleur : chaque graphique ne montre qu'une mesure. */
+.graphique-haut {
+  color: var(--color-brume);
+  font-variant-numeric: tabular-nums;
+}
+
+.graphique {
+  display: flex;
+  height: 10rem;
+  margin-block: 0.25rem 0.5rem;
+  border-block: 1px solid rgb(255 255 255 / 0.15);
+  & > span {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: end;
+    justify-content: center;
+    padding-inline: 1px;
+    &:hover {
+      background: rgb(255 255 255 / 0.08);
+    }
+    /* Sur les bords, l'infobulle reste dans l'écran. */
+    &:hover::after {
+      content: attr(data-info);
+      position: absolute;
+      z-index: 1;
+      bottom: calc(100% + 0.5rem);
+      left: 0;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid rgb(255 255 255 / 0.2);
+      border-radius: 0.5rem;
+      background: var(--color-ombre);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    &:nth-child(n + 4):hover::after {
+      left: 50%;
+      translate: -50%;
+    }
+    &:nth-last-child(-n + 4):hover::after {
+      right: 0;
+      left: auto;
+      translate: none;
+    }
+  }
+  & i {
+    width: 100%;
+    max-width: 2.5rem;
+    min-height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-aube);
+  }
+}
+
+.table-jours {
+  width: min(100%, 30rem);
+  border-collapse: collapse;
+  text-align: left;
+  & :is(th, td) {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+    font-weight: 400;
+  }
+  & thead th {
+    color: var(--color-brume);
+  }
+  & :is(td, th:last-child:not([scope="row"])) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.listes-visites {
+  @media (width >= 64rem) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+    align-items: start;
+  }
+}
+
+.barres {
+  display: grid;
+  gap: 0.9rem;
+  & li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  & i {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-aube);
+  }
+}

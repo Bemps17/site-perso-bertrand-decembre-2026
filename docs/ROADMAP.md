@@ -25,7 +25,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 |---|---|---|---|---|---|
 | 2.1 ✓ | Base Neon neuve à Francfort. Être rappelé et WhatsApp : fenêtre, action serveur, enregistrement, e-mail, protection contre les robots. **Construit.** L'e-mail est branché en phase 5, à la demande de Bertrand | integrateur, Sonnet | `src/components/contact`, `src/lib/contact` | 1.1 | une demande de test arrive par e-mail et en base ; elle est gardée si l'e-mail échoue ; parcours testé au clavier |
 | 2.2 | Scène finale : trois niveaux, défilement, image fixe. **Fait** : premier écran, effacement derrière les textes, arrêt hors écran, coucher de soleil en bas de page. Reste, si Bertrand le souhaite : la côte de La Rochelle de nuit à la fin | scene-3d, Opus | `src/scene` | choix | budgets tenus en mobile, bascule vers l'image fixe testée |
-| 2.3 | PostHog : événements et test contre les données personnelles. **Fait.** Reste au lancement : poser la clé, puis les tableaux avec de vraies visites | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
+| 2.3 | PostHog : événements et test contre les données personnelles. **Fait.** Activé en ligne le 25 décembre 2026 | integrateur, Sonnet | `src/lib/mesure` | 2.1 | chaque événement déjà posé est vu une fois dans PostHog |
 | 2.4 ✓ | Textes de l'accueil, trois propositions de titre | redacteur, Sonnet | `src/content/accueil` | 1.3 | plafonds de mots tenus, rien d'inventé |
 | 2.5 ✓ | Sections de l'accueil, bouton « Voir mes tarifs », barre mobile | integrateur, Sonnet | `src/components/sections`, `src/app/page.tsx` | 2.1, 2.4 | captures 390 et 1440 px, un seul bouton plein par écran, `tarifs_ouverts` envoyé |
 | 2.6 ✓ | Relecture complète de l'accueil | relecteur, Sonnet, puis Opus pour l'œil | aucun | 2.2, 2.3, 2.5 | défauts bloquants corrigés |
@@ -103,7 +103,7 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.6 ✓ | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
 | 7.7 (à installer) | Sauvegarde : un dossier par client dans le Drive (devis et factures en PDF, échanges, fichiers) | conversation principale, Opus | 7.3 ✓ | copie retrouvée dans le Drive de Bertrand après la première exécution |
 | 7.8 ✓ | Rester connecté à l'administration : appareils de confiance, liste et retrait | conversation principale, Opus | 7.1 ✓ | case cochée : 90 jours, renouvelés à chaque visite ; sinon 12 heures ; un appareil retiré est déconnecté tout de suite |
-| 7.4 | Tableau de bord des visites | à choisir | site en ligne | à préciser avec Bertrand |
+| 7.4 ✓ | Tableau des visites dans l'administration : combien, quand, quelles pages, d'où, quelles actions. Sans cookie ni bannière, avec la ville | conversation principale, Opus | 2.3 | les vraies visites s'affichent une fois la clé PostHog de Bertrand collée |
 
 ## Ensuite
 

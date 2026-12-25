@@ -12,6 +12,7 @@ export const ENTREES: readonly Entree[] = [
 
 /** Derrière les trois points sur téléphone, à la suite sur ordinateur. */
 export const PLUS: readonly Entree[] = [
+  { href: "/admin/visites", texte: "Visites", icone: "visites" },
   { href: "/admin/collections/realisations", texte: "Réalisations", icone: "realisations" },
   { href: "/admin/globals/textes", texte: "Textes", icone: "textes" },
   { href: "/admin/collections/articles", texte: "Blog", icone: "blog" },

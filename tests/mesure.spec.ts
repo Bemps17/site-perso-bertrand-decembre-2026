@@ -1,6 +1,7 @@
 import { gunzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { contact, rappel } from "../src/content/contact";
+import { refusMesure } from "../src/content/legal/refus";
 import { tarifs } from "../src/content/tarifs";
 
 type Evenement = { event: string; properties: Record<string, unknown> };
@@ -32,6 +33,23 @@ async function intercepter(page: Page) {
   });
   return { recus, brut, ailleurs, noms: () => recus.map((e) => e.event) };
 }
+
+test("la ville accompagne chaque mesure, et le refus arrête tout", async ({ page }) => {
+  const { recus, noms } = await intercepter(page);
+  await page.route("**/ici", (route) => route.fulfill({ json: { ville: "La Rochelle", pays: "FR" } }));
+  await page.goto("/confidentialite");
+  await expect.poll(noms, { timeout: 15_000 }).toContain("$pageview");
+  expect(recus[0]?.properties).toMatchObject({ ville: "La Rochelle", pays: "FR" });
+
+  await page.getByRole("button", { name: refusMesure.refuser }).click();
+  await expect(page.getByText(refusMesure.fait)).toBeVisible();
+  await page.waitForTimeout(4000); // le temps que partent les mesures d'avant le refus
+  const avant = recus.length;
+  await page.goto("/?niveau=fixe");
+  await page.getByRole("button", { name: tarifs.bouton }).click();
+  await page.waitForTimeout(5000);
+  expect(recus.slice(avant).map((e) => e.event)).toEqual([]);
+});
 
 test("les clics utiles sont comptés une fois, sans cookie ni donnée personnelle", async ({ page, context }) => {
   const { recus, brut, ailleurs, noms } = await intercepter(page);

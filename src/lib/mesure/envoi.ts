@@ -1,4 +1,5 @@
 import type { Mesure } from "./index";
+import { estRefusee } from "./refus";
 
 /**
  * Transmet les événements à PostHog, sans cookie. L'outil se charge une fois la page prête ;
@@ -12,8 +13,14 @@ export function demarrerEnvoi(cle: string): void {
   window.addEventListener("mesure", (e) => transmettre((e as CustomEvent<Mesure>).detail));
 
   async function charger() {
+    const lieu = estRefusee() ? null : await lireLieu();
+    if (!lieu) {
+      transmettre = () => {};
+      attente.length = 0;
+      return;
+    }
     const { ouvrirPosthog } = await import("./posthog");
-    const capturer = ouvrirPosthog(cle);
+    const capturer = ouvrirPosthog(cle, lieu);
     transmettre = ({ nom, proprietes }) => capturer(nom, proprietes);
     attente.splice(0).forEach(transmettre);
   }
@@ -26,4 +33,18 @@ export function demarrerEnvoi(cle: string): void {
   };
   if (document.readyState === "complete") programmer();
   else window.addEventListener("load", programmer, { once: true });
+}
+
+export type Lieu = { ville?: string; pays?: string };
+
+/** Ville et pays, ou `null` quand la visite ne se compte pas. Une panne ne fait pas perdre la visite, seulement le lieu. */
+async function lireLieu(): Promise<Lieu | null> {
+  try {
+    const reponse = await fetch("/ici", { signal: AbortSignal.timeout(2000) });
+    if (reponse.status === 204) return null;
+    const { ville, pays } = (await reponse.json()) as { ville: string | null; pays: string | null };
+    return { ...(ville && { ville }), ...(pays && { pays }) };
+  } catch {
+    return {};
+  }
 }
