@@ -48,6 +48,7 @@ Ordre voulu : d'abord un socle et le choix visuel, puis un accueil qui récolte 
 | 3.7 ✓ | `/identite-visuelle` : logo, charte, enseigne, imprimés. Réalisation Hangar 8, et choix « Un logo, une identité visuelle » dans le devis. Prix validés par Bertrand | conversation principale | `src/app/(site)/identite-visuelle`, `src/content/offres`, `src/content/realisations` | 3.1, 3.2 | aucun prix affiché sans accord, images validées par Bertrand |
 | 3.8 ✓ | `/aide-ia` (IA, automatisation, réseaux, Google), un choix de plus dans le devis. Photos, vidéos et publications proposées en complément d'un site | conversation principale | `src/app/(site)/aide-ia`, `src/content/offres` | 3.7 | aucun prix ni financement annoncé |
 | 3.9 ✓ | `/creation-site-internet-la-rochelle` : premier contact, rencontre sur place si le projet s'y prête, projet fait tout près | conversation principale | `src/content/la-rochelle`, `src/app/(site)/creation-site-internet-la-rochelle` | 3.7 | page acceptée par Bertrand. À venir : des photos de la ville |
+| 3.10 ✓ | Le portrait, touché, s'agrandit et mue en vraie photo : « Après le rêve, la réalité. » | conversation principale | `src/components/ui/portrait*`, `src/app/reveil.css` | 3.4 | sans carte graphique, un fondu ; en mouvement réduit, un simple échange ; clavier |
 
 3.1, 3.2 et 3.3 avancent ensemble.
 
