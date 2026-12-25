@@ -4,29 +4,169 @@
   display: block;
   width: 100%;
   cursor: zoom-in;
-  /* Transparents, pas masqués : l'image reste prête pour le retour, et le clavier peut revenir sur l'œil. */
+  /* Transparents, pas masqués : l'image reste prête pour le retour, et le clavier peut revenir sur la cachette. */
   &[data-parti] [data-portrait],
-  &[data-parti] + .reveil-oeil,
+  &[data-parti] + .reveil-cachette,
   [data-halo]:has(+ &[data-parti]) {
     opacity: 0;
     transition: none;
   }
 }
-/* Un œil seul, sans forme de bouton : une surprise pour qui le remarque. Posé en bas du costume, qui s'efface dans la page : il suit la couleur du texte. */
-.reveil-oeil {
+/* La surprise se devine : presque rien, puis un signe bref de temps en temps. La zone à toucher reste large. */
+.reveil-cachette {
   position: absolute;
-  right: 15%;
-  bottom: 9%;
+  translate: -50% -50%;
   display: grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
-  opacity: 0.3;
+  border-radius: 1rem;
+  color: #f2eff7;
   cursor: pointer;
-  transition: opacity 200ms;
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Une étoile à quatre branches. */
+.reveil-eclat {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: radial-gradient(closest-side, #fff, rgb(215 232 255 / 0.8) 45%, transparent);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+/* Un reflet qui passe sur les lunettes, puis un éclat au coin de la monture. */
+.reveil-cachette[data-cachette="lunettes"] {
+  left: 48.2%;
+  top: 33.6%;
+  width: 50%;
+  height: 11%;
+  & .reveil-verre {
+    position: absolute;
+    overflow: hidden;
+    left: 4.5%;
+    top: 24%;
+    width: 33%;
+    height: 66%;
+    border-radius: 18% 18% 34% 40%;
+    rotate: 3deg;
+    &:nth-child(2) {
+      left: 55%;
+      top: 9%;
+      width: 37%;
+      height: 68%;
+      rotate: -5deg;
+      &::before {
+        animation-delay: 160ms;
+      }
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto -20% 0;
+      width: 45%;
+      background: linear-gradient(to right, transparent, rgb(225 238 255 / 0.6) 45%, rgb(225 238 255 / 0.15) 60%, rgb(225 238 255 / 0.4) 72%, transparent);
+      transform: translateX(-140%) skewX(-22deg);
+      animation: reveil-reflet 6s ease-in-out infinite;
+    }
+  }
+  & .reveil-eclat {
+    position: absolute;
+    right: 3%;
+    top: 2%;
+    opacity: 0;
+    animation: reveil-eclat 6s ease-out infinite;
+  }
+}
+@keyframes reveil-reflet {
+  0%, 62% { transform: translateX(-140%) skewX(-22deg); }
+  78%, 100% { transform: translateX(330%) skewX(-22deg); }
+}
+@keyframes reveil-eclat {
+  0%, 75% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  79% { opacity: 1; scale: 1; rotate: 20deg; }
+  88%, 100% { opacity: 0; scale: 0.4; rotate: 45deg; }
+}
+
+/* Une étoile parmi les autres, sur l'épaule. De temps en temps, un œil s'ouvre à sa place. */
+.reveil-cachette[data-cachette="etoile"] {
+  left: 85%;
+  top: 77%;
+  & > * {
+    grid-area: 1 / 1;
+  }
+  & .reveil-eclat {
+    width: 1rem;
+    height: 1rem;
+    animation: reveil-etoile 9s ease-in-out infinite;
+  }
+  & svg {
+    opacity: 0;
+    transform: scaleY(0);
+    animation: reveil-paupiere 9s ease-in-out infinite;
+  }
+}
+@keyframes reveil-etoile {
+  0%, 24%, 48% { opacity: 0.75; scale: 1; }
+  12%, 36% { opacity: 0.3; scale: 0.75; }
+  60%, 82% { opacity: 0; scale: 0.2; }
+  92%, 100% { opacity: 0.75; scale: 1; }
+}
+@keyframes reveil-paupiere {
+  0%, 60% { opacity: 0; transform: scaleY(0); }
+  66%, 70% { opacity: 0.38; transform: scaleY(1); }
+  72% { opacity: 0.38; transform: scaleY(0.1); }
+  74%, 80% { opacity: 0.38; transform: scaleY(1); }
+  85%, 100% { opacity: 0; transform: scaleY(0); }
+}
+
+/* Le caméléon en épingle, à la boutonnière. Un reflet y passe. */
+.reveil-cachette[data-cachette="epingle"] {
+  left: 73.4%;
+  top: 71%;
+  & svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    rotate: 8deg;
+    color: #c9a873;
+    opacity: 0.55;
+    animation: reveil-epingle 7s ease-in-out infinite;
+  }
+}
+@keyframes reveil-epingle {
+  0%, 80%, 100% { opacity: 0.5; filter: none; }
+  90% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 4px rgb(255 214 150 / 0.8)); }
+}
+
+/* L'œil presque effacé, au coin de la photo. Il cligne. */
+.reveil-cachette[data-cachette="oeil"] {
+  left: 90%;
+  top: 95%;
+  color: var(--color-lune);
+  & svg {
+    opacity: 0.1;
+    animation: reveil-clin 8s ease-in-out infinite;
+  }
+}
+@keyframes reveil-clin {
+  0%, 84%, 100% { opacity: 0.1; transform: none; }
+  88% { opacity: 0.28; transform: none; }
+  90% { opacity: 0.28; transform: scaleY(0.1); }
+  92% { opacity: 0.28; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveil-cachette * ,
+  .reveil-cachette *::before {
+    animation: none !important;
+  }
+  .reveil-cachette[data-cachette="lunettes"] .reveil-eclat {
+    opacity: 0.5;
+  }
+}
+@media (hover: hover) {
+  .reveil-cachette:hover svg {
+    opacity: 0.7;
+    animation: none;
+    transform: none;
   }
 }
 
