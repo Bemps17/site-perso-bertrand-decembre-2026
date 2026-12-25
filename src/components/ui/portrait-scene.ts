@@ -99,9 +99,9 @@ export type Scene = { viser: (reel: boolean) => void; rentrer: () => Promise<voi
 
 /**
  * Agrandit le portrait depuis sa place dans la page (`depart`) jusqu'à son cadre (`arrivee`), puis le fait muer. L'anneau (`neon`) voyage avec lui.
- * `surPremiere` prévient quand la première image est dessinée. Rend `null` si l'appareil ne sait pas faire.
+ * `finesse` plafonne les pixels dessinés par point d'écran. `surPremiere` prévient quand la première image est dessinée. Rend `null` si l'appareil ne sait pas faire.
  */
-export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, arrivee: () => Cadre, neon: HTMLElement, surPremiere: () => void, surPerte: () => void): Promise<Scene | null> {
+export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, arrivee: () => Cadre, neon: HTMLElement, finesse: number, surPremiere: () => void, surPerte: () => void): Promise<Scene | null> {
   const gl = toile.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   if (!gl) return null;
   const programme = gl.createProgram();
@@ -125,6 +125,7 @@ export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, 
     gl.vertexAttribPointer(i, 2, gl.FLOAT, false, 16, i * 8);
   }
   await Promise.all([charger(gl, programme, "uReve", REVE.fichier, 0), charger(gl, programme, "uReel", REEL.fichier, 1)]);
+  if (gl.isContextLost()) return null;
 
   const place = (nom: string) => gl.getUniformLocation(programme, nom);
   const lieux = { ecran: place("uEcran"), cadre: place("uCadre"), mue: place("uMue"), temps: place("uTemps"), remous: place("uRemous") };
@@ -145,7 +146,7 @@ export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, 
     e.mue = avancer(e.mue, e.versMue, rentre ? VOL * 0.9 : MUE);
 
     const l = toile.clientWidth, h = toile.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2.5);
+    const dpr = Math.min(devicePixelRatio, finesse);
     if (toile.width !== Math.round(l * dpr) || toile.height !== Math.round(h * dpr)) {
       toile.width = Math.round(l * dpr);
       toile.height = Math.round(h * dpr);
