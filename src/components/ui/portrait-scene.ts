@@ -44,7 +44,9 @@ float hasard(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453
 float dedans(vec2 uv) { vec2 d = step(0.0, uv) * step(uv, vec2(1.0)); return d.x * d.y; }
 void main() {
   vec4 reve = texture(uReve, vReve) * dedans(vReve);
-  reve *= smoothstep(1.0, 0.74, vReve.y) * smoothstep(0.0, 0.05, vReve.x) * smoothstep(1.0, 0.91, vReve.x);
+  // Le même fondu que la classe fondu-portrait, au point près : à l'arrivée, l'image de la page prend la suite sans saut.
+  vec3 bord3 = clamp(vec3((1.0 - vReve.y) / 0.26, vReve.x / 0.05, (1.0 - vReve.x) / 0.09), 0.0, 1.0);
+  reve *= bord3.x * bord3.y * bord3.z;
   vec4 reel = texture(uReel, vReel) * dedans(vReel);
   reel *= smoothstep(1.0, 0.8, vReel.y) * smoothstep(0.0, 0.13, vReel.x) * smoothstep(1.0, 0.87, vReel.x);
 
@@ -96,10 +98,10 @@ type Cadre = { left: number; top: number; width: number };
 export type Scene = { viser: (reel: boolean) => void; rentrer: () => Promise<void>; arreter: () => void };
 
 /**
- * Agrandit le portrait depuis sa place dans la page (`depart`) jusqu'à son cadre (`arrivee`), puis le fait muer.
+ * Agrandit le portrait depuis sa place dans la page (`depart`) jusqu'à son cadre (`arrivee`), puis le fait muer. L'anneau (`neon`) voyage avec lui.
  * `surPremiere` prévient quand la première image est dessinée. Rend `null` si l'appareil ne sait pas faire.
  */
-export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, arrivee: () => Cadre, surPremiere: () => void, surPerte: () => void): Promise<Scene | null> {
+export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, arrivee: () => Cadre, neon: HTMLElement, surPremiere: () => void, surPerte: () => void): Promise<Scene | null> {
   const gl = toile.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   if (!gl) return null;
   const programme = gl.createProgram();
@@ -143,18 +145,20 @@ export async function creerScene(toile: HTMLCanvasElement, depart: () => Cadre, 
     e.mue = avancer(e.mue, e.versMue, rentre ? VOL * 0.9 : MUE);
 
     const l = toile.clientWidth, h = toile.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = Math.min(devicePixelRatio, 2.5);
     if (toile.width !== Math.round(l * dpr) || toile.height !== Math.round(h * dpr)) {
       toile.width = Math.round(l * dpr);
       toile.height = Math.round(h * dpr);
     }
     const a = depart(), b = arrivee(), k = 1 - (1 - e.vol) ** 3;
     const mele = (x: number, y: number) => x + (y - x) * k;
+    const x = mele(a.left, b.left), y = mele(a.top, b.top), largeur = mele(a.width, b.width);
+    neon.style.transform = `translate(${x - b.left}px, ${y - b.top}px) scale(${largeur / b.width})`;
     gl!.viewport(0, 0, toile.width, toile.height);
     gl!.clearColor(0, 0, 0, 0);
     gl!.clear(gl!.COLOR_BUFFER_BIT);
     gl!.uniform2f(lieux.ecran, l, h);
-    gl!.uniform4f(lieux.cadre, mele(a.left, b.left), mele(a.top, b.top), mele(a.width, b.width) / REVE.largeur, 0);
+    gl!.uniform4f(lieux.cadre, x, y, largeur / REVE.largeur, 0);
     gl!.uniform1f(lieux.mue, e.mue);
     gl!.uniform1f(lieux.temps, e.temps);
     gl!.uniform1f(lieux.remous, rentre ? 0 : 1);

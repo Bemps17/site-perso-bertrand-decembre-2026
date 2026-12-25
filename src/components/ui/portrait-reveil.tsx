@@ -51,6 +51,7 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
             toile.current!,
             () => bouton.current!.querySelector("[data-portrait]")!.getBoundingClientRect(),
             () => cadre.current!.getBoundingClientRect(),
+            cadre.current!.querySelector<HTMLElement>(".reveil-neon")!,
             () => montrer("scene"),
             () => !fini && setRendu("images"),
           ),
@@ -84,6 +85,8 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
     if (rentre) return;
     setRentre(true);
     if (rendu === "scene") await scene.current?.rentrer();
+    // Dans la même image : le portrait de la page reparaît et la fenêtre s'en va. Sinon, il manque un instant.
+    bouton.current?.removeAttribute("data-parti");
     fenetre.current?.close();
   }
 
@@ -100,7 +103,7 @@ export function PortraitReveil({ alt, children }: { alt: string; children: React
       >
         {children}
       </button>
-      <button type="button" className="reveil-oeil zone-nuit" aria-label={textes.inviter} onClick={() => ouvrir("mue")}>
+      <button type="button" className="reveil-oeil" aria-label={textes.inviter} onClick={() => ouvrir("mue")}>
         <Icone nom="voir" className="size-6" />
       </button>
       <dialog

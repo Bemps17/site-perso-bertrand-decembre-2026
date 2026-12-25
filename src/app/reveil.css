@@ -4,30 +4,30 @@
   display: block;
   width: 100%;
   cursor: zoom-in;
-  &[data-parti] [data-portrait] {
-    visibility: hidden;
+  /* Transparents, pas masqués : l'image reste prête pour le retour, et le clavier peut revenir sur l'œil. */
+  &[data-parti] [data-portrait],
+  &[data-parti] + .reveil-oeil,
+  [data-halo]:has(+ &[data-parti]) {
+    opacity: 0;
+    transition: none;
   }
 }
-/* Un œil seul, sans forme de bouton : une surprise pour qui le remarque. Posé sur le costume, sombre dans les deux modes. */
+/* Un œil seul, sans forme de bouton : une surprise pour qui le remarque. Posé en bas du costume, qui s'efface dans la page : il suit la couleur du texte. */
 .reveil-oeil {
   position: absolute;
   right: 15%;
-  bottom: 27%;
+  bottom: 9%;
   display: grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
-  opacity: 0.6;
+  opacity: 0.3;
   cursor: pointer;
   transition: opacity 200ms;
   &:hover,
   &:focus-visible {
     opacity: 1;
   }
-}
-/* Transparent, pas masqué : à la fermeture, le clavier doit pouvoir y revenir. */
-.reveil-bouton[data-parti] + .reveil-oeil {
-  opacity: 0;
 }
 
 .reveil {
@@ -58,6 +58,18 @@
       opacity: 0;
     }
   }
+  /* Tant que la scène se prépare, la page reste telle quelle. Si cela dure, elle s'assombrit pour dire que le toucher a compté. */
+  &[data-rendu="attente"] {
+    &::before {
+      opacity: 0.6;
+      transition-delay: 400ms;
+    }
+    .reveil-neon,
+    .reveil-texte,
+    .reveil-barre {
+      opacity: 0;
+    }
+  }
   &::after {
     /* Le bas reste de nuit : le costume s'y fond, et le texte s'y lit. */
     background:
@@ -78,7 +90,6 @@
   &[data-rentre] {
     &::before,
     &::after,
-    .reveil-neon,
     .reveil-texte,
     .reveil-barre {
       opacity: 0;
@@ -96,6 +107,8 @@
 }
 html:has(.reveil[open]) {
   overflow: hidden;
+  /* Sur ordinateur, la barre de défilement garde sa place : la page ne se décale pas. */
+  scrollbar-gutter: stable;
 }
 
 /* La place du portrait en grand. Sur téléphone, le visage occupe le haut et le texte se pose sur le costume. */
@@ -152,10 +165,10 @@ html:has(.reveil[open]) {
   width: 100%;
   height: auto;
   max-width: none;
-  @starting-style {
-    opacity: 0;
+  transform-origin: 0 0;
+  [data-rentre] & {
+    transition: opacity 600ms;
   }
-  transition: opacity 700ms;
   [data-reel] & {
     opacity: 0;
     @media (prefers-reduced-motion: no-preference) {

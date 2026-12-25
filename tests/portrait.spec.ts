@@ -37,6 +37,15 @@ test("toucher la photo l'agrandit, sans la changer", async ({ page }) => {
   await page.waitForTimeout(2500);
   await expect(fenetre).not.toHaveAttribute("data-reel");
   await expect(fenetre.getByText(reveil.reel.titre)).toHaveCount(0);
+  // À l'instant où la fenêtre se ferme, le portrait de la page est déjà là : pas de trou d'une image.
+  await page.evaluate(() => {
+    const fermer = HTMLDialogElement.prototype.close;
+    HTMLDialogElement.prototype.close = function () {
+      fermer.call(this);
+      this.dataset.portrait = getComputedStyle(document.querySelector("img[data-portrait]")!).opacity;
+    };
+  });
   await fenetre.getByRole("button", { name: reveil.fermer }).click();
   await expect(fenetre).toBeHidden({ timeout: 15_000 });
+  await expect(fenetre).toHaveAttribute("data-portrait", "1");
 });

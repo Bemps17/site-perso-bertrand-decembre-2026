@@ -42,6 +42,7 @@
 }
 html:has(.visionneuse[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 .visionneuse-piste {
   display: flex;
