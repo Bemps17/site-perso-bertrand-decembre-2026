@@ -1,8 +1,10 @@
 /** Textes communs à tout le site. Les pages les lisent ici, jamais en dur. */
 export const site = {
   nom: "Bertrand Fouquet",
-  titre: "Bertrand Fouquet, sites internet et applis à La Rochelle",
+  titre: "Création de sites internet à La Rochelle, Bertrand Fouquet",
   description: "Création de sites internet et d’applis sur mesure à La Rochelle, par un seul interlocuteur. Laissez votre numéro, je vous rappelle sous 24 heures.",
+  /** Jamais promis à tous : Bertrand se déplace selon le projet. */
+  deplacement: "Je suis de La Rochelle. Selon le projet, je peux venir vous voir.",
 } as const;
 
 export const navigation = {
@@ -29,6 +31,7 @@ export const navigation = {
 
 export const pied = {
   nom: "Pied de page",
+  lieu: "Création de sites à La\u00a0Rochelle",
   nourrir: "Donner le logo à manger au caméléon",
   remonter: "Remonter",
   /** Pour Bertrand : un cadenas discret. La page demande toujours son mot de passe et son code. */
@@ -38,7 +41,6 @@ export const pied = {
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },
     { href: "/identite-visuelle", texte: "Identité visuelle" },
     { href: "/aide-ia", texte: "Aide à l’IA" },
-    { href: "/creation-site-internet-la-rochelle", texte: "Votre site à La Rochelle" },
     { href: "/realisations", texte: "Mes réalisations" },
     { href: "/a-propos", texte: "Qui je suis" },
     { href: "/espace", texte: "Espace client" },
