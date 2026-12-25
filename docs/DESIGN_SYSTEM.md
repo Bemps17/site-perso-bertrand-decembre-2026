@@ -249,6 +249,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | Clair ou sombre, caméléon, effets allégés | `src/lib/mode.ts` ; `InterrupteurMode` dans `src/components/ui`, `BoutonCameleon` et `Reglages` dans `src/components/navigation` |
 | Fond de toutes les pages `Fond` (cosmos ou forêt), plaque de verre `plaque` | `src/scene/fond`, `src/app/fond.css` |
 | Signature du pied de page `Signature`, animée par `Repas` | `src/components/ui/logo.tsx`, `src/components/ui/repas.tsx`, `src/components/ui/repas-scene.ts` (mouvement), `src/app/repas.css` |
+| Portrait `Portrait`, qui se change en vraie photo au toucher `PortraitReveil`. Nouvelle photo : relever les repères du visage | `src/components/ui/portrait.tsx`, `portrait-reveil.tsx`, `portrait-scene.ts` (mouvement), `portrait-reperes.ts`, `src/app/reveil.css`, textes dans `src/content/a-propos/reveil.ts` |
 | Caméléon caché dans un vide de la page | `Cachette`, dans `src/components/ui` |
 | Habillage du mode caméléon | `src/app/cameleon.css` |
 | Place réservée au soleil couchant, vide de tout texte : `data-coucher` | `src/app/(site)/page.tsx`, lue par `src/scene/gestes.ts` |
