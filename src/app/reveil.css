@@ -8,10 +8,26 @@
     visibility: hidden;
   }
 }
-.reveil-invite {
+/* Un œil seul, sans forme de bouton : une surprise pour qui le remarque. Posé sur le costume, sombre dans les deux modes. */
+.reveil-oeil {
   position: absolute;
-  right: 4%;
-  bottom: 7%;
+  right: 15%;
+  bottom: 27%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 200ms;
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+/* Transparent, pas masqué : à la fermeture, le clavier doit pouvoir y revenir. */
+.reveil-bouton[data-parti] + .reveil-oeil {
+  opacity: 0;
 }
 
 .reveil {
@@ -73,6 +89,9 @@
   --reveil-x: 50%;
   @media (min-width: 768px) {
     --reveil-x: 32%;
+    &[data-vue="photo"] {
+      --reveil-x: 50%;
+    }
   }
 }
 html:has(.reveil[open]) {
@@ -88,6 +107,9 @@ html:has(.reveil[open]) {
   aspect-ratio: 2 / 3;
   translate: -52% 0;
   cursor: pointer;
+  [data-vue="photo"] & {
+    cursor: zoom-out;
+  }
   @media (min-width: 768px) {
     top: 5dvh;
     width: min(58vw, 68dvh);

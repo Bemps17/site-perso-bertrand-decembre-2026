@@ -9,7 +9,7 @@ export function Portrait({ sizes, className, priority }: Props) {
   return (
     <div className={`relative mx-auto ${className}`}>
       <Image src="/media/bertrand/halo.webp" alt="" width={480} height={480} unoptimized className="halo absolute inset-x-0 top-0 h-auto w-full" />
-      <PortraitReveil>
+      <PortraitReveil alt={aPropos.portrait}>
         <Image
           data-portrait
           src="/media/bertrand/portrait.webp"

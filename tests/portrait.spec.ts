@@ -28,3 +28,15 @@ test("sans WebGL, une photo remplace l'autre", async ({ page }) => {
   await page.getByRole("button", { name: reveil.inviter }).click();
   await expect(page.locator(".reveil-reel")).toHaveCSS("opacity", "1", { timeout: 15_000 });
 });
+
+test("toucher la photo l'agrandit, sans la changer", async ({ page }) => {
+  await page.goto("/a-propos?niveau=fixe");
+  await page.getByRole("button", { name: reveil.agrandir }).click({ position: { x: 100, y: 120 } });
+  const fenetre = page.locator(".reveil");
+  await expect(fenetre).toHaveAttribute("data-rendu", /scene|images/, { timeout: 15_000 });
+  await page.waitForTimeout(2500);
+  await expect(fenetre).not.toHaveAttribute("data-reel");
+  await expect(fenetre.getByText(reveil.reel.titre)).toHaveCount(0);
+  await fenetre.getByRole("button", { name: reveil.fermer }).click();
+  await expect(fenetre).toBeHidden({ timeout: 15_000 });
+});

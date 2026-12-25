@@ -13,28 +13,30 @@ const charger = () => import("./portrait-scene");
 const PAUSE = 1500;
 
 /**
- * Touché, le portrait s'agrandit en plein écran et se change en photo réelle.
+ * La photo, touchée, s'agrandit en plein écran. L'œil posé dessus, lui, la change en photo réelle.
  * Sans carte graphique, ou en effets allégés, une image remplace l'autre en fondu ; en mouvement réduit, d'un coup.
  */
-export function PortraitReveil({ children }: { children: ReactNode }) {
+export function PortraitReveil({ alt, children }: { alt: string; children: ReactNode }) {
   const bouton = useRef<HTMLButtonElement>(null);
   const fenetre = useRef<HTMLDialogElement>(null);
   const cadre = useRef<HTMLDivElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene>(null);
-  const [ouvert, setOuvert] = useState(false);
+  const [vue, setVue] = useState<"photo" | "mue" | null>(null);
+  const ouvert = vue !== null;
   const [rendu, setRendu] = useState<"attente" | "scene" | "images">("attente");
   const [reel, setReel] = useState(false);
   const [rentre, setRentre] = useState(false);
 
   useEffect(() => {
-    if (!ouvert) return;
+    if (!vue) return;
     let fini = false;
     let mue: ReturnType<typeof setTimeout>;
     function montrer(facon: "scene" | "images") {
       if (fini) return;
       setRendu(facon);
       clearTimeout(mue);
+      if (vue === "photo") return;
       mue = setTimeout(() => {
         scene.current?.viser(true);
         setReel(true);
@@ -65,10 +67,10 @@ export function PortraitReveil({ children }: { children: ReactNode }) {
       scene.current?.arreter();
       scene.current = null;
     };
-  }, [ouvert]);
+  }, [vue]);
 
-  function ouvrir() {
-    setOuvert(true);
+  function ouvrir(choix: "photo" | "mue") {
+    setVue(choix);
     setRendu("attente");
     setReel(false);
     setRentre(false);
@@ -92,19 +94,20 @@ export function PortraitReveil({ children }: { children: ReactNode }) {
         type="button"
         className="reveil-bouton"
         data-parti={(ouvert && rendu === "scene") || undefined}
+        aria-label={`${textes.agrandir} : ${alt}`}
         onPointerEnter={() => void charger().catch(() => {})}
-        onClick={ouvrir}
+        onClick={() => ouvrir("photo")}
       >
         {children}
-        <span className="bouton-verre reveil-invite">
-          <Icone nom="voir" />
-          {textes.inviter}
-        </span>
+      </button>
+      <button type="button" className="reveil-oeil zone-nuit" aria-label={textes.inviter} onClick={() => ouvrir("mue")}>
+        <Icone nom="voir" className="size-6" />
       </button>
       <dialog
         ref={fenetre}
-        aria-label={textes.fenetre}
+        aria-label={vue === "photo" ? alt : textes.fenetre}
         className="reveil zone-nuit"
+        data-vue={vue ?? undefined}
         data-rendu={rendu}
         data-reel={(reel && !rentre) || undefined}
         data-rentre={rentre || undefined}
@@ -112,11 +115,11 @@ export function PortraitReveil({ children }: { children: ReactNode }) {
           e.preventDefault();
           void fermer();
         }}
-        onClose={() => setOuvert(false)}
+        onClose={() => setVue(null)}
       >
         {ouvert && (
           <>
-            <div ref={cadre} className="reveil-cadre" onClick={basculer}>
+            <div ref={cadre} className="reveil-cadre" onClick={vue === "mue" ? basculer : fermer}>
               <Image src="/media/bertrand/halo.webp" alt="" width={480} height={480} unoptimized className="halo reveil-neon" />
               <Image src={REVE.fichier} alt="" width={REVE.largeur} height={REVE.hauteur} unoptimized className="reveil-image reveil-reve fondu-portrait" />
               <Image
@@ -136,20 +139,24 @@ export function PortraitReveil({ children }: { children: ReactNode }) {
               />
             </div>
             <canvas ref={toile} aria-hidden="true" className="reveil-toile" />
-            <div className="reveil-texte" aria-live="polite">
-              <div key={reel ? "reel" : "reve"} className="reveil-mots">
-                <p className="titre-section">{reel ? textes.reel.titre : textes.reve.titre}</p>
-                <p className="mt-3 text-xl text-pretty">{reel ? textes.reel.texte : textes.reve.texte}</p>
+            {vue === "mue" && (
+              <div className="reveil-texte" aria-live="polite">
+                <div key={reel ? "reel" : "reve"} className="reveil-mots">
+                  <p className="titre-section">{reel ? textes.reel.titre : textes.reve.titre}</p>
+                  <p className="mt-3 text-xl text-pretty">{reel ? textes.reel.texte : textes.reve.texte}</p>
+                </div>
               </div>
-            </div>
+            )}
             <div className="reveil-barre">
               <button type="button" onClick={fermer} aria-label={textes.fermer} className="bouton-verre size-12 p-0">
                 <Icone nom="fermer" />
               </button>
-              <button type="button" onClick={basculer} className="bouton-verre">
-                <Icone nom="voir" />
-                {reel ? textes.versReve : textes.versReel}
-              </button>
+              {vue === "mue" && (
+                <button type="button" onClick={basculer} className="bouton-verre">
+                  <Icone nom="voir" />
+                  {reel ? textes.versReve : textes.versReel}
+                </button>
+              )}
             </div>
           </>
         )}
