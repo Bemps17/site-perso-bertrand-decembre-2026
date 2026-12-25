@@ -4,14 +4,88 @@
   display: block;
   width: 100%;
   cursor: zoom-in;
-  &[data-parti] [data-portrait] {
-    visibility: hidden;
+  /* Transparents, pas masqués : l'image reste prête pour le retour, et le clavier peut revenir sur les lunettes. */
+  &[data-parti] [data-portrait],
+  &[data-parti] + .reveil-lunettes,
+  [data-halo]:has(+ &[data-parti]) {
+    opacity: 0;
+    transition: none;
   }
 }
-.reveil-invite {
+/* Une étoile à quatre branches. */
+.reveil-eclat {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: radial-gradient(closest-side, #fff, rgb(215 232 255 / 0.8) 45%, transparent);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+/* La surprise se devine : un reflet passe sur les lunettes, puis un éclat au coin de la monture. Les toucher fait muer le portrait. */
+.reveil-lunettes {
   position: absolute;
-  right: 4%;
-  bottom: 7%;
+  translate: -50% -50%;
+  border-radius: 1rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  left: 48.2%;
+  top: 33.6%;
+  width: 50%;
+  height: 11%;
+  & .reveil-verre {
+    position: absolute;
+    overflow: hidden;
+    left: 4.5%;
+    top: 24%;
+    width: 33%;
+    height: 66%;
+    border-radius: 18% 18% 34% 40%;
+    rotate: 3deg;
+    &:nth-child(2) {
+      left: 55%;
+      top: 9%;
+      width: 37%;
+      height: 68%;
+      rotate: -5deg;
+      &::before {
+        animation-delay: 160ms;
+      }
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto -20% 0;
+      width: 45%;
+      background: linear-gradient(to right, transparent, rgb(225 238 255 / 0.6) 45%, rgb(225 238 255 / 0.15) 60%, rgb(225 238 255 / 0.4) 72%, transparent);
+      transform: translateX(-140%) skewX(-22deg);
+      animation: reveil-reflet 6s ease-in-out infinite;
+    }
+  }
+  & .reveil-eclat {
+    position: absolute;
+    right: 3%;
+    top: 2%;
+    opacity: 0;
+    animation: reveil-eclat 6s ease-out infinite;
+  }
+}
+@keyframes reveil-reflet {
+  0%, 62% { transform: translateX(-140%) skewX(-22deg); }
+  78%, 100% { transform: translateX(330%) skewX(-22deg); }
+}
+@keyframes reveil-eclat {
+  0%, 75% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  79% { opacity: 1; scale: 1; rotate: 20deg; }
+  88%, 100% { opacity: 0; scale: 0.4; rotate: 45deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveil-lunettes .reveil-verre::before {
+    animation: none;
+  }
+  .reveil-lunettes .reveil-eclat {
+    animation: none;
+    opacity: 0.5;
+  }
 }
 
 .reveil {
@@ -42,6 +116,18 @@
       opacity: 0;
     }
   }
+  /* Tant que la scène se prépare, la page reste telle quelle. Si cela dure, elle s'assombrit pour dire que le toucher a compté. */
+  &[data-rendu="attente"] {
+    &::before {
+      opacity: 0.6;
+      transition-delay: 400ms;
+    }
+    .reveil-neon,
+    .reveil-texte,
+    .reveil-barre {
+      opacity: 0;
+    }
+  }
   &::after {
     /* Le bas reste de nuit : le costume s'y fond, et le texte s'y lit. */
     background:
@@ -62,7 +148,6 @@
   &[data-rentre] {
     &::before,
     &::after,
-    .reveil-neon,
     .reveil-texte,
     .reveil-barre {
       opacity: 0;
@@ -73,10 +158,15 @@
   --reveil-x: 50%;
   @media (min-width: 768px) {
     --reveil-x: 32%;
+    &[data-vue="photo"] {
+      --reveil-x: 50%;
+    }
   }
 }
 html:has(.reveil[open]) {
   overflow: hidden;
+  /* Sur ordinateur, la barre de défilement garde sa place : la page ne se décale pas. */
+  scrollbar-gutter: stable;
 }
 
 /* La place du portrait en grand. Sur téléphone, le visage occupe le haut et le texte se pose sur le costume. */
@@ -88,6 +178,9 @@ html:has(.reveil[open]) {
   aspect-ratio: 2 / 3;
   translate: -52% 0;
   cursor: pointer;
+  [data-vue="photo"] & {
+    cursor: zoom-out;
+  }
   @media (min-width: 768px) {
     top: 5dvh;
     width: min(58vw, 68dvh);
@@ -130,10 +223,10 @@ html:has(.reveil[open]) {
   width: 100%;
   height: auto;
   max-width: none;
-  @starting-style {
-    opacity: 0;
+  transform-origin: 0 0;
+  [data-rentre] & {
+    transition: opacity 600ms;
   }
-  transition: opacity 700ms;
   [data-reel] & {
     opacity: 0;
     @media (prefers-reduced-motion: no-preference) {

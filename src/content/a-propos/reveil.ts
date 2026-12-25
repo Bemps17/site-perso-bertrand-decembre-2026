@@ -1,5 +1,6 @@
-/** Le portrait qui se change en vraie photo quand on le touche. */
+/** Le portrait qui se change en vraie photo quand on touche les lunettes. */
 export const reveil = {
+  agrandir: "Agrandir la photo",
   inviter: "Et en vrai ?",
   fenetre: "Le portrait de Bertrand, puis sa photo",
   reve: { titre: "Ça, c’est le rêve.", texte: "Un portrait passé entre les mains de l’IA." },

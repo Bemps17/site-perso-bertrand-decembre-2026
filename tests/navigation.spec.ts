@@ -125,9 +125,11 @@ test("en bas de page, la flèche remonte et le cadenas mène à l'administration
   await bas.getByRole("link", { name: pied.remonter }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.getByRole("banner").getByRole("link", { name: navigation.accueil })).toBeFocused();
-  await bas.getByRole("link", { name: pied.administration.texte }).click();
+  // Elle s'ouvre à côté : le site reste où il était.
+  const [admin] = await Promise.all([page.waitForEvent("popup"), bas.getByRole("link", { name: pied.administration.texte }).click()]);
+  await expect(page).toHaveURL(/\/a-propos/);
   // Sans connexion, elle demande de s'identifier.
-  await expect(page).toHaveURL(/\/admin\/(login|create-first-user)/, { timeout: 25_000 });
+  await expect(admin).toHaveURL(/\/admin\/(login|create-first-user)/, { timeout: 25_000 });
 });
 
 test("le mode caméléon change tout le site, d'une page à l'autre, puis se retire", async ({ page }) => {

@@ -32,7 +32,7 @@ export const pied = {
   nourrir: "Donner le logo à manger au caméléon",
   remonter: "Remonter",
   /** Pour Bertrand : un cadenas discret. La page demande toujours son mot de passe et son code. */
-  administration: { href: "/admin", texte: "Administration, accès réservé" },
+  administration: { href: "/admin", texte: "Administration, accès réservé (nouvel onglet)" },
   liens: [
     { href: "/sites-web", texte: "Sites web" },
     { href: "/outils-sur-mesure", texte: "Applis sur mesure" },

@@ -33,7 +33,8 @@ export function Pied() {
             {/* Un lien simple : l'administration est une autre application, avec sa propre mise en page. */}
             <a
               href={pied.administration.href}
-              rel="nofollow"
+              target="_blank"
+              rel="nofollow noopener"
               aria-label={pied.administration.texte}
               title={pied.administration.texte}
               className="inline-flex size-11 items-center justify-center rounded-xl text-brume hover:text-lune"
