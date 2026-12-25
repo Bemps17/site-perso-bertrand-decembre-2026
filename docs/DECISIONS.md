@@ -110,6 +110,7 @@
 | 24/12/2026 | Deux modèles : l'un cherche sur Internet, l'autre écrit. Un article avec un point « À VÉRIFIER » ne se publie pas | Claude |
 | 25/12/2026 | Un ou plusieurs appareils de confiance pour l'administration, à la demande de Bertrand. 90 jours renouvelés, 12 heures sans la case : l'administration ouvre les données des clients, donc la case n'est pas cochée d'avance. Écrit avec les sessions de Payload, sans dépendance | Bertrand pour le besoin, Claude pour les durées |
 | 25/12/2026 | Visites mesurées sans bannière de cookies, avec la ville, et un tableau dans l'administration. La ville vient de Vercel. Une bannière pourra venir plus tard, pour suivre les retours | Bertrand, sur proposition de Claude |
+| 25/12/2026 | Page La Rochelle retirée : Bertrand la trouve vide. La Rochelle et le déplacement selon le projet sont dits dans « Qui je suis », sur l'accueil et sur les offres. L'accueil vise « création de site internet à La Rochelle » | Bertrand pour l'idée, Claude pour les emplacements |
 
 ## Ouvertes
 

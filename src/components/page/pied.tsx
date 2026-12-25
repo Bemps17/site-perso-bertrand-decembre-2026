@@ -17,7 +17,11 @@ export function Pied() {
           <div className="self-end">
             <Remonter />
           </div>
-          <p className="text-brume">{site.nom}, La&nbsp;Rochelle</p>
+          <p className="text-brume">
+            {site.nom}
+            <br />
+            {pied.lieu}
+          </p>
         </div>
       </div>
       <nav aria-label={pied.nom} className="mt-3">

@@ -43,7 +43,7 @@ export const donneesSite = {
       description: site.description,
       image: `${ADRESSE}/partage.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "La Rochelle", addressCountry: "FR" },
-      areaServed: "La Rochelle",
+      areaServed: [{ "@type": "City", name: "La Rochelle" }, { "@type": "Country", name: "France" }],
       founder: { "@type": "Person", name: site.nom, url: `${ADRESSE}/a-propos` },
     },
     { "@type": "WebSite", "@id": `${ADRESSE}/#site`, url: ADRESSE, name: site.nom, inLanguage: "fr-FR", publisher: { "@id": `${ADRESSE}/#entreprise` } },

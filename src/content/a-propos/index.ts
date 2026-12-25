@@ -1,7 +1,7 @@
 /** Parcours repris des textes et du CV de Bertrand. Ses employeurs ne sont pas nommés. */
 export const aPropos = {
   titre: "Qui je suis",
-  recherche: "Bertrand Fouquet, designer et développeur web freelance",
+  recherche: "Bertrand Fouquet, designer et développeur web à La Rochelle",
   description:
     "Bertrand Fouquet, UI/UX designer et développeur web freelance à La Rochelle, après plus de dix ans de vente, de marchés et de logistique.",
   intro: "Je dessine et je développe des sites et des applis, à La Rochelle ou à distance.",

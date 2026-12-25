@@ -18,6 +18,8 @@ const config: NextConfig = {
   // La mesure passe par l'adresse du site : même règle de sécurité, et moins de blocages.
   skipTrailingSlashRedirect: true,
   rewrites: async () => [{ source: "/ingest/:chemin*", destination: "https://eu.i.posthog.com/:chemin*" }],
+  // Page retirée le 25 décembre 2026. Provisoire : elle peut revenir un jour avec de vraies photos.
+  redirects: async () => [{ source: "/creation-site-internet-la-rochelle", destination: "/a-propos", permanent: false }],
   headers: async () => [
     { source: "/:chemin*", headers: enTetes(developpement) },
     { source: "/admin/:chemin*", headers: enTetesPrives(developpement, stockage) },

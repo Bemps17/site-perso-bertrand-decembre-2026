@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { offres } from "../src/content/accueil";
 import { contact } from "../src/content/contact";
-import { deplacement, laRochelle } from "../src/content/la-rochelle";
 import { aide, identite, outils, sitesWeb } from "../src/content/offres";
+import { site } from "../src/content/site";
 import { tarifs } from "../src/content/tarifs";
 
 for (const [i, offre] of [sitesWeb, outils].entries())
@@ -32,13 +32,11 @@ test("l'offre d'identité visuelle montre Hangar 8, puis ses prix après un clic
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hangar 8");
 });
 
-test("l'accueil mène à la page de La Rochelle, qui montre un projet du coin et reste hors du menu", async ({ page }) => {
-  await page.goto("/?niveau=fixe");
-  await page.locator("main").getByRole("link", { name: deplacement.lien }).click();
-  await expect(page).toHaveURL(new RegExp(`${laRochelle.chemin}$`));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(laRochelle.titre);
-  await expect(page.locator(`header a[href="${laRochelle.chemin}"]`)).toHaveCount(0);
-  await expect(page.locator(`main figure a[href="/realisations/${laRochelle.preuve.slug}"]`)).toBeVisible();
+test("La Rochelle est dite dans « Qui je suis », et l'ancienne page y mène", async ({ page }) => {
+  await page.goto("/creation-site-internet-la-rochelle");
+  await expect(page).toHaveURL(/\/a-propos$/);
+  await expect(page.getByText(site.deplacement)).toBeVisible();
+  await expect(page).toHaveTitle(/La Rochelle/);
 });
 
 test("le coup de main mène de l'accueil au contact, sans prix tant qu'il n'y en a pas", async ({ page }) => {
