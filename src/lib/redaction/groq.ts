@@ -77,7 +77,7 @@ export async function redigerJson(payload: Payload, systeme: string, demande: st
   const cle = await lireCle(payload);
   const envoyer = () =>
     appeler(cle, "/chat/completions", {
-      model: REDIGE, reasoning_effort: "low", temperature: 0.5, max_completion_tokens: 4500,
+      model: REDIGE, reasoning_effort: "low", temperature: 0.3, max_completion_tokens: 4500,
       messages: [{ role: "system", content: systeme }, { role: "user", content: demande }],
       response_format: { type: "json_schema", json_schema: { name: nom, strict: true, schema } },
     });

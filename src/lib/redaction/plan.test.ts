@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { texteBrut } from "@/content/articles";
 import { modeleACopier } from "./consignes";
-import { garderLiens, lirePlan, lireTexte, versArticle } from "./plan";
+import { garderLiens, lirePlan, lireTexte, signalerChiffres, versArticle } from "./plan";
 
 test("un plan en JSON devient un brouillon dans les longueurs, sans repère de recherche ni adresse douteuse", () => {
   const plan = lirePlan("```json\n" + JSON.stringify({
@@ -54,4 +54,12 @@ test("un lien inventé par l'IA redevient du texte", () => {
 test("le modèle à copier ne montre rien de privé et demande du JSON", () => {
   expect(modeleACopier).toContain('"blocs"');
   expect(modeleACopier).not.toMatch(/gsk_|@/);
+});
+
+test("un chiffre absent de la recherche est signalé, les autres passent", () => {
+  const plan = lireTexte("# T\n\nEn 2026, 40 000 mutations sont lues en 3 étapes.\n\nIl a détecté 92 % des régions.")!;
+  const strict = signalerChiffres(plan, "- 40\u202f000 mutations, 2026 | Titre | https://exemple.fr/92x");
+  expect(strict.blocs[0]).toEqual({ p: "En 2026, 40 000 mutations sont lues en 3 étapes." });
+  expect(strict.blocs[1]).toEqual({ p: "Il a détecté 92 % des régions. [À VÉRIFIER : 92 %]" });
+  expect(strict.aVerifier).toHaveLength(1);
 });

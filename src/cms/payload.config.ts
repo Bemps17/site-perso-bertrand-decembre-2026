@@ -67,7 +67,7 @@ export default buildConfig({
       alwaysInsertFields: true,
       bucket: SEAU,
       collections: {
-        images: { disablePayloadAccessControl: true, generateFileURL: ({ filename }) => adresseImage(filename) },
+        images: { disablePayloadAccessControl: true, generateFileURL: ({ filename, prefix }) => adresseImage(filename, prefix) },
       },
       // La photo va droit au stockage : Vercel refuse les envois de plus de 4,5 Mo.
       clientUploads: true,

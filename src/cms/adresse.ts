@@ -1,12 +1,15 @@
 /** « Coupe du Monde 2026 » devient « coupe-du-monde-2026 ». */
 export function adresseDepuis(texte: string): string {
-  return texte
+  const entiere = texte
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
+    .replace(/^-+|-+$/g, "");
+  if (entiere.length <= 60) return entiere;
+  // Coupée entre deux mots.
+  const debut = entiere.slice(0, 61);
+  return debut.slice(0, debut.includes("-") ? debut.lastIndexOf("-") : 60);
 }
 
 /** Accepte un champ vide : c'est `required` qui le refuse, là où il faut. */

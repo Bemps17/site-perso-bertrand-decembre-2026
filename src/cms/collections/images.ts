@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { connecte } from "../acces";
 import { adresseWeb } from "../adresse";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
+import { vignetteAdmin } from "../stockage";
 
 export const images: CollectionConfig = {
   slug: "images",
@@ -24,7 +25,7 @@ export const images: CollectionConfig = {
       // Aperçu d’un article partagé sur WhatsApp, Facebook ou LinkedIn.
       { name: "partage", width: 1200, height: 630, formatOptions: { format: "jpeg", options: { quality: 80 } } },
     ],
-    adminThumbnail: "vignette",
+    adminThumbnail: vignetteAdmin,
     focalPoint: false,
     crop: true,
   },
