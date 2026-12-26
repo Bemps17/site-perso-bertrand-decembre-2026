@@ -16,9 +16,9 @@ export default async function Realisations() {
     <PageSimple>
       <h1 className="titre">{textes.titre}</h1>
       <p className="mt-6 max-w-[44ch] text-xl text-pretty md:text-2xl">{textes.texte}</p>
-      <nav aria-label={textes.groupes} className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2 sm:flex sm:flex-wrap">
+      <nav aria-label={textes.groupes} className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(10.25rem,1fr))] gap-2 sm:flex sm:flex-wrap">
         {groupes.map((g) => (
-          <a key={g.cle} href={`#${g.cle}`} className="bouton-verre">
+          <a key={g.cle} href={`#${g.cle}`} className="bouton-verre max-sm:justify-start! max-sm:gap-2! max-sm:px-3! max-sm:text-sm!">
             <Icone nom={g.icone} />
             {g.titre}
           </a>
