@@ -9,6 +9,7 @@ import * as migration_20261224_210000_avis from './20261224_210000_avis';
 import * as migration_20261224_220000_pdfs from './20261224_220000_pdfs';
 import * as migration_20261224_230000_aide from './20261224_230000_aide';
 import * as migration_20261225_000000_appareils from './20261225_000000_appareils';
+import * as migration_20261226_142012_journal from './20261226_142012_journal';
 
 export const migrations = [
   {
@@ -54,7 +55,7 @@ export const migrations = [
   {
     up: migration_20261224_220000_pdfs.up,
     down: migration_20261224_220000_pdfs.down,
-    name: '20261224_220000_pdfs'
+    name: '20261224_220000_pdfs',
   },
   {
     up: migration_20261224_230000_aide.up,
@@ -65,5 +66,10 @@ export const migrations = [
     up: migration_20261225_000000_appareils.up,
     down: migration_20261225_000000_appareils.down,
     name: '20261225_000000_appareils',
+  },
+  {
+    up: migration_20261226_142012_journal.up,
+    down: migration_20261226_142012_journal.down,
+    name: '20261226_142012_journal'
   },
 ];

@@ -14,7 +14,7 @@ const sansPrixAppli = (liste: readonly Tarif[]): Tarif[] => {
   return liste.flatMap((t, i) => (t.pour !== "appli" ? [t] : i === rang ? [APPLI] : []));
 };
 
-export const lireTarifs = lire<Tarifs>(ETIQUETTES.tarifs, tarifs, async (payload) => {
-  const { liste, options, resumeOptions, aPart, tva } = await payload.findGlobal({ slug: "tarifs", depth: 0 });
+export const lireTarifs = lire<Tarifs>(ETIQUETTES.tarifs, tarifs, async (payload, brouillon) => {
+  const { liste, options, resumeOptions, aPart, tva } = await payload.findGlobal({ slug: "tarifs", depth: 0, draft: brouillon });
   return { ...tarifs, liste: sansPrixAppli(ranger(liste)), options: ranger(options), resumeOptions: insecable(resumeOptions), aPart: insecable(aPart), tva };
 });

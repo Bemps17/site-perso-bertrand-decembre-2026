@@ -25,28 +25,46 @@ async function reduire(fichier: File): Promise<Blob> {
 export function EnvoyerPhoto({ jeton }: { jeton: string }) {
   const [etat, setEtat] = useState<"pret" | "envoi" | "recue" | "perime">("pret");
   const [erreur, setErreur] = useState("");
+  const [rang, setRang] = useState("");
+  const [recues, setRecues] = useState(0);
   const titre = useRef<HTMLHeadingElement>(null);
   const fini = etat === "recue" || etat === "perime";
   useEffect(() => {
     if (fini) titre.current?.focus();
   }, [fini]);
 
-  async function envoyer(fichier: File) {
+  /** L'une après l'autre : une photo refusée n'arrête pas les suivantes. */
+  async function envoyer(fichiers: File[]) {
+    const choisies = fichiers.slice(0, PHOTO.max);
     setEtat("envoi");
     setErreur("");
+    let envoyees = 0;
+    let probleme = "";
+    for (const [i, fichier] of choisies.entries()) {
+      if (choisies.length > 1) setRang(` ${i + 1} / ${choisies.length}`);
+      const statut = await envoyerUne(fichier);
+      if (statut === 201) envoyees++;
+      else if (statut === 410) break;
+      else probleme = statut === 415 ? PHOTO.illisible : PHOTO.echec;
+    }
+    setRang("");
+    setRecues(envoyees);
+    setErreur(probleme);
+    setEtat(envoyees ? "recue" : probleme ? "pret" : "perime");
+  }
+
+  async function envoyerUne(fichier: File): Promise<number> {
     const photo = await reduire(fichier).catch(() => null);
-    const statut = photo && (await fetch(`/espace/photo/${jeton}/envoyer`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: photo }).then((r) => r.status, () => 0));
-    if (statut === 201) return setEtat("recue");
-    if (statut === 410) return setEtat("perime");
-    setErreur(photo && statut !== 415 ? PHOTO.echec : PHOTO.illisible);
-    setEtat("pret");
+    if (!photo) return 415;
+    return fetch(`/espace/photo/${jeton}/envoyer`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: photo }).then((r) => r.status, () => 0);
   }
 
   if (fini)
     return (
       <>
-        <h1 ref={titre} tabIndex={-1} className="titre-section outline-none">{etat === "recue" ? PHOTO.recueTitre : PHOTO.perimeTitre}</h1>
+        <h1 ref={titre} tabIndex={-1} className="titre-section outline-none">{etat === "recue" ? PHOTO.recueTitre(recues) : PHOTO.perimeTitre}</h1>
         <p className="mt-5 text-xl text-pretty">{etat === "recue" ? PHOTO.recue : PHOTO.perime}</p>
+        {erreur && <p role="alert" className="mt-5 text-lg text-halo">{erreur}</p>}
       </>
     );
   return (
@@ -56,16 +74,17 @@ export function EnvoyerPhoto({ jeton }: { jeton: string }) {
       <div className="mt-8 flex justify-end">
         <label className={`bouton-plein cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-offset-4 ${etat === "envoi" ? "pointer-events-none opacity-60" : ""}`}>
           <Icone nom="photo" />
-          {etat === "envoi" ? PHOTO.envoi : PHOTO.choisir}
+          {etat === "envoi" ? `${PHOTO.envoi}${rang}` : PHOTO.choisir}
           <input
             type="file"
             accept="image/*"
+            multiple
             className="sr-only"
             disabled={etat === "envoi"}
             onChange={(e) => {
-              const fichier = e.target.files?.[0];
+              const fichiers = [...(e.target.files ?? [])];
               e.target.value = "";
-              if (fichier) void envoyer(fichier);
+              if (fichiers.length) void envoyer(fichiers);
             }}
           />
         </label>

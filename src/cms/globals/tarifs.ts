@@ -30,8 +30,8 @@ export const tarifs: GlobalConfig = {
   slug: "tarifs",
   label: "Tarifs",
   access: { read: connecte, update: connecte },
-  admin: { hideAPIURL: true, description: "Le visiteur les voit après avoir touché « Voir mes tarifs ».", preview: () => "/sites-web" },
-  versions: { max: 20 },
+  admin: { hideAPIURL: true, description: "Le visiteur les voit après avoir touché « Voir mes tarifs ».", preview: () => "/apercu?page=/sites-web" },
+  versions: { max: 20, drafts: true },
   hooks: { afterChange: [apresGlobal(ETIQUETTES.tarifs)] },
   fields: [
     {

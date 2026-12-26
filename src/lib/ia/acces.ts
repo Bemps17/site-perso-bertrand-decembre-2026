@@ -11,12 +11,14 @@ import { empreinte, nouveauJeton } from "@/lib/espace/secrets";
 const CLE = "ia-cle";
 const PASSAGE = "ia-passage";
 const PHOTO = "ia-photo";
+/** Par lien : de quoi raconter une journée. */
+export const PHOTOS_MAX = 10;
 const DUREE_LIEN = 15 * 60 * 1000;
 /** Tant que la photo porte ce texte, elle ne peut entrer dans aucun brouillon. */
 export const A_DECRIRE = "[À DÉCRIRE]";
 
 type Cle = { empreinte: string; depuis: string };
-type Photo = { empreinte?: string; fin?: number; image?: number };
+type Photos = { empreinte: string; fin: number; images: number[] };
 export type EtatIA = { depuis: string; vue: string | null } | null;
 
 export async function etatIA(payload: Payload): Promise<EtatIA> {
@@ -46,29 +48,28 @@ export async function cleValable(payload: Payload, entete: string | null): Promi
 /** Un seul lien ouvert à la fois. */
 export async function creerLienPhoto(payload: Payload): Promise<string> {
   const jeton = nouveauJeton();
-  await payload.kv.set(PHOTO, { empreinte: empreinte(jeton), fin: Date.now() + DUREE_LIEN });
+  await payload.kv.set(PHOTO, { empreinte: empreinte(jeton), fin: Date.now() + DUREE_LIEN, images: [] } satisfies Photos);
   return jeton;
 }
 
 export async function lienPhotoValable(payload: Payload, jeton: string): Promise<boolean> {
-  const photo = await payload.kv.get<Photo>(PHOTO);
-  return photo?.empreinte === empreinte(jeton) && (photo.fin ?? 0) > Date.now();
+  const envoi = await payload.kv.get<Photos>(PHOTO);
+  return envoi?.empreinte === empreinte(jeton) && envoi.fin > Date.now() && (envoi.images?.length ?? 0) < PHOTOS_MAX;
 }
 
-/** Le lien s'éteint avant l'enregistrement : deux envois en même temps n'en font pas deux images. */
 export async function recevoirPhoto(payload: Payload, contenu: Buffer): Promise<void> {
-  await payload.kv.delete(PHOTO);
   const { id } = await payload.create({
     collection: "images",
     data: { alt: A_DECRIRE },
     file: { data: contenu, mimetype: "image/jpeg", name: `photo-${new Date().toISOString().slice(0, 10)}.jpg`, size: contenu.length },
   });
-  await payload.kv.set(PHOTO, { image: id });
+  // Relu après l'enregistrement : un lien refait entre-temps garde sa propre liste.
+  const envoi = await payload.kv.get<Photos>(PHOTO);
+  if (envoi) await payload.kv.set(PHOTO, { ...envoi, images: [...(envoi.images ?? []), id] });
 }
 
-export async function photoRecue(payload: Payload) {
-  const id = (await payload.kv.get<Photo>(PHOTO))?.image;
-  return id ? payload.findByID({ collection: "images", id, disableErrors: true }) : null;
+export async function photosRecues(payload: Payload): Promise<number[]> {
+  return (await payload.kv.get<Photos>(PHOTO))?.images ?? [];
 }
 
 export async function contenuImage({ url, filename }: { url?: string | null; filename?: string | null }): Promise<Buffer> {
