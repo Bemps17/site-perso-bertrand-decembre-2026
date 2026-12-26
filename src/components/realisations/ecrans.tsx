@@ -1,15 +1,18 @@
 import Image from "next/image";
 import type { Realisation } from "@/content/realisations";
+import { LienDemo } from "./lien-demo";
 import { Agrandir, VersFiche } from "./toucher";
 
 const TELEPHONE = 1000;
 
 /**
  * Les deux captures d'une réalisation : un ordinateur et un téléphone, ou deux téléphones.
- * Avec `vers`, les toucher ouvre la fiche. Sans, chacune s'agrandit.
+ * Un site d'exemple s'ouvre en les touchant. Sinon, avec `vers`, elles mènent à la fiche ; sans, chacune s'agrandit.
  */
-export function Ecrans({ captures, priorite, vers }: Pick<Realisation, "captures"> & { priorite?: boolean; vers?: string }) {
+export function Ecrans({ captures, priorite, vers, lien, slug, nom }: Pick<Realisation, "captures" | "lien" | "slug" | "nom"> & { priorite?: boolean; vers?: string }) {
   const [grande, petite] = captures;
+  const exemple = lien?.startsWith("/exemples/") ? lien : undefined;
+  const entier = vers || exemple;
   const duo = grande.largeur < TELEPHONE;
   const TEL = "border shadow-2xl shadow-black";
   const places = duo ? ["w-[42%] md:w-[27%]", "w-[42%] md:w-[27%]"] : ["block w-full md:w-[94%]", "absolute right-0 bottom-0 w-[36%] md:w-[23%]"];
@@ -30,10 +33,10 @@ export function Ecrans({ captures, priorite, vers }: Pick<Realisation, "captures
         height={c.hauteur}
         priority={priorite && (duo || i === 0)}
         sizes={tailles[i]}
-        className={`h-auto ${cadres[i]} ${vers ? places[i] : "w-full"}`}
+        className={`h-auto ${cadres[i]} ${entier ? places[i] : "w-full"}`}
       />
     );
-    return vers ? (
+    return entier ? (
       image
     ) : (
       <Agrandir key={c.fichier} vue={i} alt={c.alt} className={places[i]}>
@@ -42,5 +45,6 @@ export function Ecrans({ captures, priorite, vers }: Pick<Realisation, "captures
     );
   });
   const ecrans = <div className={`ecrans aspect-square md:aspect-[16/10] ${duo ? "flex items-center justify-center gap-[6%]" : "relative"}`}>{images}</div>;
+  if (exemple) return <LienDemo href={exemple} slug={slug} nom={nom} ecrans={ecrans} />;
   return vers ? <VersFiche slug={vers}>{ecrans}</VersFiche> : ecrans;
 }

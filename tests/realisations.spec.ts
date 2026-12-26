@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { travaux } from "../src/content/accueil";
 import { pageRealisations, realisations } from "../src/content/realisations";
 import { navigation } from "../src/content/site";
 
@@ -66,4 +67,32 @@ test("toucher l'image d'un projet ouvre sa fiche, puis l'agrandit", async ({ pag
   await expect.poll(async () => (await image.boundingBox())!.width).toBeGreaterThan(avant * 1.5);
   await page.keyboard.press("Escape");
   await expect(fenetre).toBeHidden();
+});
+
+test("toucher la capture d'un site d'exemple ouvre la vraie page", async ({ page }) => {
+  for (const { slug, lien, nom } of realisations.filter((r) => r.lien?.startsWith("/exemples/"))) {
+    await page.goto("/realisations");
+    const ouverture = page.waitForEvent("popup");
+    await page.getByRole("link", { name: `${travaux.page} : ${nom}` }).click();
+    const exemple = await ouverture;
+    await expect(exemple).toHaveURL(lien!);
+    await expect(exemple.getByText("Bertrand Fouquet").first(), slug).toBeAttached();
+    expect(await exemple.evaluate(() => document.documentElement.scrollWidth - innerWidth), slug).toBeLessThanOrEqual(0);
+    await exemple.close();
+  }
+});
+
+test("le curseur avant-après suit la main et le clavier", async ({ page }) => {
+  await page.goto("/exemples/paysagiste/index.html");
+  const curseur = page.getByRole("slider", { name: "Comparer avant et après" });
+  const coupe = () => page.locator(".avant-apres").evaluate((e) => Number(getComputedStyle(e).getPropertyValue("--x")));
+  await curseur.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await curseur.boundingBox())!;
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.8, y + height / 2);
+  await page.mouse.up();
+  await expect.poll(coupe).toBeGreaterThan(0.7);
+  await curseur.press("Home");
+  await expect.poll(coupe).toBe(0);
 });

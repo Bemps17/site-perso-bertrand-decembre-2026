@@ -205,7 +205,7 @@ Pour une application Android ou une PWA, en plus du reste :
 - Plus d'espace au-dessus d'un titre qu'en dessous.
 - Chaque section a sa forme : pas deux grilles de cartes à la suite, jamais de carte dans une carte.
 - De vraies images du produit, jamais de remplissage.
-- **Une image se touche.** Dans une liste, elle ouvre la fiche ; dans la fiche, elle s'agrandit en plein écran, avec glissement d'une image à l'autre et grossissement au toucher.
+- **Une image se touche.** Celle d’un site d’exemple ouvre la vraie page, avec « Ouvrir la page » écrit dessus. Sinon, dans une liste, elle ouvre la fiche ; dans la fiche, elle s'agrandit en plein écran, avec glissement d'une image à l'autre et grossissement au toucher.
 
 ## Mouvement
 

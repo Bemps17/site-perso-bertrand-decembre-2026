@@ -22,6 +22,7 @@ export const travaux = {
   precedent: "Réalisation précédente",
   suivant: "Réalisation suivante",
   ouvrir: "L’essayer",
+  page: "Ouvrir la page",
   toutes: "Toutes mes réalisations",
 } as const;
 
