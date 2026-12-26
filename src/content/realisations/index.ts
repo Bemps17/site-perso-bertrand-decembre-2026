@@ -413,7 +413,7 @@ export const realisations: readonly Realisation[] = [
     cadre: "Modèle de démonstration, avec des textes d’exemple",
     pourQui: "Un plombier chauffagiste qui dépanne, mais veut aussi vendre de plus gros chantiers.",
     probleme: "Aider quelqu’un de pressé, et convaincre celui qui prépare des travaux.",
-    reponse: "On choisit son besoin et le premier conseil s’affiche. Puis la pompe à chaleur, les qualifications, et une partie pour les particuliers, les entreprises et les collectivités.",
+    reponse: "Un premier conseil selon le besoin, la pompe à chaleur expliquée, et une partie pour les particuliers, les entreprises et les collectivités.",
     captures: [
       ordinateur("maison-clapet-accueil-v2-ordinateur", "Accueil du site d’exemple : une promesse, et quatre besoins au choix"),
       telephone("maison-clapet-accueil-v2-telephone", "Le même accueil sur téléphone"),
