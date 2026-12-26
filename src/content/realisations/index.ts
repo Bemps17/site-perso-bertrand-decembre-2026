@@ -76,7 +76,10 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 }
 
 /** Des projets pour apprendre ou pour le plaisir : montrés en petit, après ce qui se vend. */
-const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target"];
+const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target", "guide-interactif"];
+
+/** Leur code ou leurs captures vivent dans le dépôt (`public/exemples`) : ces fiches viennent toujours d'ici, jamais de l'administration. */
+export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif"];
 
 export const GROUPES = [
   { cle: "sites", titre: "Sites internet", icone: "site" },
@@ -143,19 +146,20 @@ export const realisations: readonly Realisation[] = [
     slug: "modele-paysagiste",
     resume: "Un site d’artisan, avec demande de devis.",
     nom: "Site d’un paysagiste",
+    lien: "/exemples/paysagiste/index.html",
     type: "site",
     formats: ["Site web"],
     cadre: "Modèle de démonstration, avec des textes d’exemple",
     pourQui: "Un artisan qui veut montrer son travail et recevoir des demandes.",
     probleme: "Être trouvé, rassurer, et donner envie de demander un devis.",
-    reponse: "Un site qui présente les services et les jardins, avec une demande de devis et un espace pour gérer le contenu.",
+    reponse: "Une seule page, très légère : les services, les plantes, les questions courantes et une demande d’étude.",
     captures: [
-      ordinateur("paysagiste-ordinateur", "Accueil du modèle de site de paysagiste sur ordinateur, avec le bouton « Demander un devis »"),
+      ordinateur("paysagiste-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
       telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
     ],
     galerie: [
-      ordinateur("paysagiste-services", "Page des services : création, entretien et arrosage"),
-      ordinateur("paysagiste-tarifs", "Page des formules, avec des prix d’exemple"),
+      ordinateur("paysagiste-plantes", "Les plantes du bord de mer, en grandes photos"),
+      telephone("paysagiste-contact", "La demande d’étude : nom, commune et projet"),
     ],
   },
   {
@@ -376,6 +380,56 @@ export const realisations: readonly Realisation[] = [
     captures: [
       ordinateur("cv-target-ordinateur", "Accueil sur ordinateur : les quatre étapes, de la source à l’export"),
       telephone("cv-target-telephone", "Le même accueil sur téléphone, avec un profil fictif"),
+    ],
+    galerie: [],
+  },
+  {
+    slug: "tableau-ventes",
+    resume: "Les ventes d’une boutique, d’un coup d’œil.",
+    nom: "Tableau de ventes",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Démonstration, avec des chiffres inventés",
+    pourQui: "Une boutique qui veut suivre ses ventes sans ouvrir un tableur.",
+    probleme: "Savoir ce qui se vend, quand, et ce qu’il faut recommander.",
+    reponse: "Les ventes par jour ou par mois, le panier moyen, les meilleurs produits et les stocks bas.",
+    lien: "/exemples/tableau-ventes/index.html",
+    captures: [
+      ordinateur("tableau-ventes-ordinateur", "Tableau de ventes sur ordinateur : quatre chiffres clés et la courbe des trente derniers jours"),
+      telephone("tableau-ventes-telephone", "Le même tableau sur téléphone"),
+    ],
+    galerie: [ordinateur("tableau-ventes-annee", "Les ventes de l’année, mois par mois")],
+  },
+  {
+    slug: "affiche-ciel-ouvert",
+    resume: "Une affiche A2 à modifier dans la page.",
+    nom: "Affiche « Ciel ouvert »",
+    type: "identite",
+    formats: ["Identité visuelle"],
+    cadre: "Démonstration, pour un événement inventé",
+    pourQui: "Une association ou un commerce qui annonce un événement.",
+    probleme: "Changer une date ou un lieu sans refaire toute l’affiche.",
+    reponse: "Une affiche au format A2, avec sa grille et ses marges d’impression. On touche un texte pour le changer, puis on la garde en PDF.",
+    lien: "/exemples/affiche/index.html",
+    captures: [
+      image("affiche-ciel-ouvert", "Affiche « Ciel ouvert » : deux personnes et une lunette devant un grand soleil orange", 1440, 900),
+      telephone("affiche-telephone", "L’affiche sur téléphone, avec les boutons pour montrer la grille et imprimer"),
+    ],
+    galerie: [image("affiche-reperes", "L’affiche avec sa grille, la ligne de coupe et la zone sûre pour les textes", 1064, 1500)],
+  },
+  {
+    slug: "guide-interactif",
+    resume: "Un guide pas à pas, avec des questions.",
+    nom: "Guide interactif",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Toute personne curieuse de ce qui se passe derrière un site.",
+    probleme: "Un long texte technique se lit mal et s’oublie vite.",
+    reponse: "Des chapitres courts, une question pour vérifier, une recherche et une barre qui montre l’avancée.",
+    captures: [
+      ordinateur("guide-interactif-ordinateur", "Premier chapitre du guide sur ordinateur, avec le sommaire à gauche"),
+      telephone("guide-interactif-telephone", "Une question à trois réponses, sur téléphone"),
     ],
     galerie: [],
   },

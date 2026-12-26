@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Exemple de tableau de ventes pour une boutique. Tous les chiffres sont inventés.">
+<meta name="color-scheme" content="dark">
+<title>Tableau de ventes d’une boutique (exemple)</title>
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Les chiffres sont fabriqués dans le script, en bas : c'est là qu'on brancherait une vraie caisse. -->
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --fond: #0b0b0f; --plaque: #17171d; --trait: #2e2e38; --texte: #f4f2f7; --doux: #aaa8b5; --serie: #f97316; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--texte); background: var(--fond); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--serie); outline-offset: 3px; }
+.avis { padding: .625rem 1.25rem; text-align: center; font-size: .9375rem; background: var(--plaque); border-bottom: 1px solid var(--trait); }
+.avis a { font-weight: 650; white-space: nowrap; }
+.page { width: min(100% - 2rem, 76rem); margin-inline: auto; padding-block: 1.75rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+h2 { font-size: 1.125rem; font-weight: 700; }
+.doux { color: var(--doux); }
+.periodes { display: flex; gap: .25rem; padding: .25rem; border-radius: .75rem; background: var(--plaque); }
+button { min-height: 2.75rem; padding: 0 clamp(.5rem, 3vw, 1rem); white-space: nowrap; border: 0; border-radius: .5rem; font: inherit; font-weight: 600; color: var(--doux); background: none; cursor: pointer; }
+button:hover { color: var(--texte); }
+button[aria-pressed="true"] { color: #0b0b0f; background: var(--texte); }
+.plaque { padding: 1.25rem; border: 1px solid var(--trait); border-radius: 1rem; background: var(--plaque); min-width: 0; }
+.chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.chiffres b { display: block; margin-block: .25rem; font-size: clamp(1.375rem, 5.5vw, 2rem); font-weight: 750; line-height: 1.15; }
+.chiffres small { font-size: .875rem; color: var(--doux); }
+.deux { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (width >= 56rem) { .chiffres { grid-template-columns: repeat(4, 1fr); } .deux { grid-template-columns: 1fr 1fr; } }
+.courbe { position: relative; margin-top: 1rem; touch-action: pan-y; }
+.courbe svg { display: block; width: 100%; height: 16rem; overflow: visible; }
+.courbe text { font-size: 13px; fill: var(--doux); font-variant-numeric: tabular-nums; }
+.bulle { position: absolute; top: 0; padding: .375rem .625rem; border-radius: .5rem; font-size: .875rem; white-space: nowrap; pointer-events: none; color: #0b0b0f; background: var(--texte); translate: -50% 0; }
+.bulle b { display: block; }
+.barres { display: grid; gap: .875rem; margin-top: 1rem; padding: 0; list-style: none; }
+.barres div { display: flex; justify-content: space-between; gap: 1rem; }
+.barres i { display: block; height: .625rem; margin-top: .375rem; border-radius: 0 4px 4px 0; background: var(--serie); transition: width .4s; }
+table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .625rem .25rem; text-align: left; border-top: 1px solid var(--trait); }
+th { font-size: .875rem; font-weight: 600; color: var(--doux); border: 0; }
+:is(th, td):last-child { text-align: right; }
+.etat { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
+.etat svg { width: 1rem; height: 1rem; }
+details { margin-top: 1rem; }
+summary { min-height: 2.75rem; display: list-item; align-content: center; cursor: pointer; color: var(--doux); }
+.defile { max-height: 20rem; overflow: auto; }
+@media (prefers-reduced-motion: reduce) { .barres i { transition: none; } }
+</style>
+</head>
+<body>
+<p class="avis">Exemple : boutique et chiffres inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main class="page">
+  <div class="tete">
+    <div><h1>Ventes de la boutique</h1><p class="doux" id="titre-periode"></p></div>
+    <div class="periodes" role="group" aria-label="Période">
+      <button data-p="7" aria-pressed="false">7 jours</button>
+      <button data-p="30" aria-pressed="true">30 jours</button>
+      <button data-p="365" aria-pressed="false">12 mois</button>
+    </div>
+  </div>
+  <div class="chiffres" aria-live="polite">
+    <div class="plaque"><span class="doux">Ventes</span><b id="ventes"></b><small id="ventes-e"></small></div>
+    <div class="plaque"><span class="doux">Commandes</span><b id="commandes"></b><small id="commandes-e"></small></div>
+    <div class="plaque"><span class="doux">Panier moyen</span><b id="panier"></b><small id="panier-e"></small></div>
+    <div class="plaque"><span class="doux">Meilleur jour</span><b id="jour"></b><small id="jour-e"></small></div>
+  </div>
+  <section class="plaque">
+    <h2 id="titre-courbe"></h2>
+    <div class="courbe" id="courbe"></div>
+    <details><summary>Voir les chiffres en tableau</summary><div class="defile" tabindex="0" role="region" aria-label="Ventes en tableau"><table><thead><tr><th scope="col">Date</th><th scope="col">Ventes</th></tr></thead><tbody id="lignes"></tbody></table></div></details>
+  </section>
+  <div class="deux">
+    <section class="plaque"><h2>Ce qui se vend le mieux</h2><ul class="barres" id="produits"></ul></section>
+    <section class="plaque"><h2>À recommander</h2>
+      <table><thead><tr><th scope="col">Produit</th><th scope="col">Reste</th><th scope="col">État</th></tr></thead><tbody>
+        <tr><td>Marinière enfant</td><td>2</td><td><span class="etat"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ff7b72" d="M8 1l7 13H1z"/></svg>Urgent</span></td></tr>
+        <tr><td>Bougie figuier</td><td>5</td><td><span class="etat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f2cc60"/></svg>Bientôt</span></td></tr>
+        <tr><td>Sac en toile</td><td>7</td><td><span class="etat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f2cc60"/></svg>Bientôt</span></td></tr>
+      </tbody></table>
+    </section>
+  </div>
+  <p class="doux">Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune donnée réelle, rien n’est enregistré.</p>
+</main>
+<script>
+// Deux ans de ventes fictives, toujours les mêmes : samedi fort, dimanche fermé, été et fin d'année en hausse.
+const JOUR = 864e5, FIN = Date.UTC(2026, 11, 24);
+let graine = 17;
+const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+const jours = Array.from({ length: 730 }, (_, i) => {
+  const date = new Date(FIN - (729 - i) * JOUR), j = date.getUTCDay(), m = date.getUTCMonth();
+  const saison = [.75, .75, .85, .95, 1, 1.1, 1.35, 1.4, 1, .9, 1, 1.5][m];
+  const commandes = j === 0 ? 0 : Math.round((9 + hasard() * 7) * saison * (j === 6 ? 1.7 : 1) * (i > 364 ? 1.09 : 1));
+  return { date, commandes, ventes: Math.round(commandes * (29 + hasard() * 9)) };
+});
+const PRODUITS = [["Sac en toile", .24], ["Marinière enfant", .21], ["Bougie figuier", .17], ["Affiche du port", .12], ["Tasse émaillée", .09]];
+
+const $ = (id) => document.getElementById(id);
+const euros = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const dire = (d, o) => d.toLocaleDateString("fr-FR", { timeZone: "UTC", ...o });
+const somme = (l, c) => l.reduce((t, x) => t + x[c], 0);
+const ecart = (a, b) => { const p = Math.round((a / b - 1) * 100); return `${p >= 0 ? "▲ +" : "▼ −"}${Math.abs(p)} % sur la période d’avant`; };
+
+function points(liste, periode) {
+  if (periode < 365) return liste.map((x) => ({ nom: dire(x.date, { day: "numeric", month: "short" }), long: dire(x.date, { weekday: "long", day: "numeric", month: "long" }), v: x.ventes }));
+  const mois = new Map();
+  for (const x of liste) {
+    const cle = dire(x.date, { month: "long", year: "numeric" });
+    const p = mois.get(cle) ?? { nom: dire(x.date, { month: "short" }), long: cle, v: 0 };
+    p.v += x.ventes; mois.set(cle, p);
+  }
+  return [...mois.values()];
+}
+
+let periode = 30;
+function dessiner() {
+  const liste = jours.slice(-periode), avant = jours.slice(-2 * periode, -periode);
+  // Douze mois complets : on part du 1er janvier.
+  const p = points(periode === 365 ? jours.filter((x) => x.date.getUTCFullYear() === 2026) : liste, periode);
+  const v = somme(liste, "ventes"), c = somme(liste, "commandes"), va = somme(avant, "ventes"), ca = somme(avant, "commandes");
+  const top = liste.reduce((a, b) => (b.ventes > a.ventes ? b : a));
+  $("titre-periode").textContent = `Du ${dire(liste[0].date, { day: "numeric", month: "long", year: "numeric" })} au ${dire(liste.at(-1).date, { day: "numeric", month: "long", year: "numeric" })}`;
+  $("titre-courbe").textContent = periode === 365 ? "Ventes par mois en 2026" : "Ventes par jour";
+  $("ventes").textContent = euros(v); $("ventes-e").textContent = ecart(v, va);
+  $("commandes").textContent = c.toLocaleString("fr-FR"); $("commandes-e").textContent = ecart(c, ca);
+  $("panier").textContent = euros(v / c); $("panier-e").textContent = ecart(v / c, va / ca);
+  $("jour").textContent = euros(top.ventes); $("jour-e").textContent = dire(top.date, { weekday: "long", day: "numeric", month: "long" });
+  $("lignes").innerHTML = p.map((x) => `<tr><td>${x.long}</td><td>${euros(x.v)}</td></tr>`).join("");
+  $("produits").innerHTML = PRODUITS.map(([nom, part]) => `<li><div><span>${nom}</span><span>${euros(v * part)}</span></div><i style="width:${(part / PRODUITS[0][1]) * 100}%"></i></li>`).join("");
+  tracer(p);
+}
+
+function tracer(p) {
+  const boite = $("courbe"), L = boite.clientWidth, H = 256, g = 52, d = 12, h = 14, b = 28;
+  const max = Math.max(...p.map((x) => x.v)), brut = max / 4, puis = 10 ** Math.floor(Math.log10(brut));
+  const pas = [1, 2, 2.5, 5, 10].map((k) => k * puis).find((k) => k >= brut), haut = Math.ceil(max / pas) * pas;
+  const x = (i) => g + (i / (p.length - 1)) * (L - g - d), y = (n) => H - b - (n / haut) * (H - h - b);
+  const chemin = p.map((q, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(q.v).toFixed(1)}`).join("");
+  let s = `<svg role="img" aria-label="${$("titre-courbe").textContent}, de ${p[0].long} à ${p.at(-1).long}. Les valeurs sont dans le tableau.">`;
+  for (let n = 0; n <= haut; n += pas) s += `<path d="M${g} ${y(n)}H${L - d}" stroke="#2e2e38"/><text x="${g - 8}" y="${y(n) + 4}" text-anchor="end">${n.toLocaleString("fr-FR")}</text>`;
+  const n = Math.max(2, Math.min(p.length, Math.floor((L - g) / 72)));
+  for (let k = 0; k < n; k++) { const i = Math.round((k / (n - 1)) * (p.length - 1)); s += `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === n - 1 ? "end" : "middle"}">${p[i].nom}</text>`; }
+  boite.innerHTML = s + `<path d="${chemin}V${y(0)}H${x(0)}Z" fill="#f97316" opacity=".1"/><path d="${chemin}" fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/><g id="viseur" visibility="hidden"><path stroke="#aaa8b5" d="M0 ${h}V${H - b}"/><circle r="5" fill="#f97316" stroke="#17171d" stroke-width="2"/></g></svg><div class="bulle" hidden></div>`;
+  const viseur = $("viseur"), bulle = boite.querySelector(".bulle");
+  boite.onpointermove = boite.onpointerdown = (e) => {
+    const i = Math.max(0, Math.min(p.length - 1, Math.round(((e.clientX - boite.getBoundingClientRect().left - g) / (L - g - d)) * (p.length - 1))));
+    viseur.setAttribute("visibility", "visible"); viseur.setAttribute("transform", `translate(${x(i)} 0)`);
+    viseur.lastChild.setAttribute("cy", y(p[i].v));
+    bulle.hidden = false; bulle.innerHTML = `${p[i].long}<b>${euros(p[i].v)}</b>`;
+    const m = bulle.offsetWidth / 2; bulle.style.left = `${Math.max(m, Math.min(L - m, x(i)))}px`;
+  };
+  boite.onpointerleave = () => { viseur.setAttribute("visibility", "hidden"); bulle.hidden = true; };
+}
+
+for (const b of document.querySelectorAll("[data-p]")) b.onclick = () => {
+  periode = +b.dataset.p;
+  for (const a of document.querySelectorAll("[data-p]")) a.setAttribute("aria-pressed", a === b);
+  dessiner();
+};
+let large = 0;
+new ResizeObserver(([e]) => { if (e.contentRect.width !== large) { large = e.contentRect.width; dessiner(); } }).observe($("courbe"));
+</script>
+</body>
+</html>

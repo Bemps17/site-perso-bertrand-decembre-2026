@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icone } from "@/components/ui/icone";
 import { arrivee } from "@/content/accueil";
 import { metiers, TOUR } from "@/content/accueil/metiers";
+import { mesurer } from "@/lib/mesure";
 import { decor, NEUTRE } from "@/scene/decor";
 
 const DESSINS = { boulangerie: Croissant, paysagiste: Leaf, coiffure: Scissors, garage: Car, electricien: Zap, restaurant: UtensilsCrossed, boutique: ShoppingBag, kine: HeartPulse, gite: BedDouble, association: HeartHandshake, autre: Sparkles } as const;
@@ -131,6 +132,11 @@ export function Vitrine() {
             {arrivee.devis}
             <Icone nom="avancer" />
           </Link>
+        ) : metier.exemple ? (
+          <a href={metier.exemple} target="_blank" rel="noopener" className="bouton-verre" onClick={() => mesurer("demo_ouverte", { slug: metier.cle })}>
+            {arrivee.essayer}
+            <Icone nom="dehors" />
+          </a>
         ) : (
           <span>{arrivee.exemples}</span>
         )}

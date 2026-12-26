@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Exemple d’affiche A2 à modifier dans la page. L’événement est inventé.">
+<title>Affiche A2 « Ciel ouvert » (exemple)</title>
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une affiche A2 avec 3 mm de fond perdu : 426 × 600 mm. Toutes les tailles sont en cqw (1 cqw = 4,26 mm), donc l'écran et le papier sont identiques. -->
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --nuit: #08080d; --orange: #f97316; --clair: #fff6ec; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 1rem/1.45 Archivo, system-ui, sans-serif; color: #17171d; background: #e9e7e3; }
+:focus-visible { outline: 3px solid #17171d; outline-offset: 2px; }
+.avis { padding: .625rem 1.25rem; text-align: center; font-size: .9375rem; color: #f4f2f7; background: #17171d; }
+.avis a { color: inherit; font-weight: 650; white-space: nowrap; }
+.avis a:focus-visible { outline-color: var(--orange); }
+.outils { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 1rem; }
+.outils p { flex-basis: 100%; text-align: center; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #77747d; border-radius: .625rem; font: inherit; font-weight: 600; color: inherit; background: #fff; cursor: pointer; }
+button[aria-pressed="true"] { color: #fff; background: #17171d; }
+#imprimer { border-color: transparent; background: var(--orange); }
+.affiche { container-type: inline-size; position: relative; width: min(100% - 2rem, 44rem); aspect-ratio: 426 / 600; margin: 0 auto 3rem; overflow: hidden; color: var(--clair); background: var(--nuit); box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .3); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ciel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bloc { position: absolute; left: 7cqw; right: 7cqw; }
+[contenteditable] { border-radius: .3cqw; }
+[contenteditable]:hover { outline: .25cqw dashed rgb(255 246 236 / .6); outline-offset: .5cqw; }
+[contenteditable]:focus { outline: .4cqw solid var(--orange); outline-offset: .5cqw; }
+.orga { top: 6.5cqw; display: flex; justify-content: space-between; font-size: 2.3cqw; font-weight: 600; }
+h1 { top: 13cqw; font-size: 21cqw; line-height: .86; font-weight: 900; letter-spacing: -.045em; }
+.date { top: 53cqw; font-size: 5.4cqw; font-weight: 750; line-height: 1.15; color: #ffb27a; }
+.infos { bottom: 30cqw; display: grid; grid-template-columns: 1.15fr 1fr 1.1fr; gap: 3cqw; font-size: 2.75cqw; line-height: 1.3; }
+.infos b { display: block; font-size: 2.1cqw; font-weight: 600; color: #ffb27a; }
+.appel { bottom: 13.5cqw; padding: 2.6cqw 3.4cqw; border-radius: 1.4cqw; font-size: 4.2cqw; line-height: 1.15; font-weight: 800; color: #17100a; background: var(--orange); }
+.mentions { bottom: 6.5cqw; font-size: 1.45cqw; color: #cfc8c0; }
+.repere { position: absolute; pointer-events: none; display: none; }
+[data-grille] .grille { display: grid; inset: 0 7cqw; grid-template-columns: repeat(6, 1fr); gap: 1.5cqw; }
+.grille i { background: rgb(110 190 255 / .2); }
+[data-marges] .coupe { display: block; inset: .704cqw; border: .2cqw solid #ff6b81; }
+[data-marges] .surete { display: block; inset: 3cqw; border: .2cqw dashed #6ebeff; }
+.repere span { position: absolute; right: 1cqw; bottom: .6cqw; padding: .1cqw .8cqw; font-size: max(1.5cqw, .6875rem); font-weight: 650; color: #08080d; background: #6ebeff; }
+.coupe span { right: auto; left: 3.4cqw; bottom: auto; top: 3cqw; background: #ff6b81; }
+footer { padding: 0 1.25rem 2.5rem; text-align: center; }
+footer a { color: inherit; }
+@page { size: 426mm 600mm; margin: 0; }
+@media print { .avis, .outils, footer { display: none; } body { background: none; } .affiche { width: 426mm; height: 599.9mm; margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<p class="avis">Exemple : événement inventé. <a href="/devis" target="_top">Je veux la mienne</a></p>
+<div class="outils" role="group" aria-label="Outils de l’affiche">
+  <p>Touchez un texte pour le changer.</p>
+  <button data-repere="grille" aria-pressed="false">Grille</button>
+  <button data-repere="marges" aria-pressed="false">Marges d’impression</button>
+  <button id="imprimer">Imprimer ou garder en PDF</button>
+</div>
+<main class="affiche" id="affiche">
+  <svg class="ciel" id="ciel" viewBox="0 0 426 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="lueur" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb060"/><stop offset=".45" stop-color="#f97316" stop-opacity=".75"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1408"/><stop offset=".35" stop-color="#0c090b"/></linearGradient>
+    </defs>
+    <g id="etoiles" fill="#fff6ec"></g>
+    <ellipse cx="250" cy="418" rx="330" ry="150" fill="url(#lueur)"/>
+    <circle cx="250" cy="392" r="66" fill="#ffd9a8"/>
+    <path d="M-60 442Q213 338 486 442V640H-60Z" fill="url(#sol)"/>
+    <path d="M-60 442Q213 338 486 442" fill="none" stroke="#ffa35c" stroke-width="1.6"/>
+    <!-- Deux personnes et une lunette, en ombres devant l'astre. -->
+    <g fill="#08080d" stroke="#08080d" stroke-linecap="round">
+      <circle cx="232" cy="352" r="5"/><path d="M232 361v18M232 379l-4 15M232 379l4 15M232 365l11 4" stroke-width="6.5" fill="none"/>
+      <circle cx="289" cy="364" r="4"/><path d="M289 371v13M289 384l-3 12M289 384l3 12" stroke-width="5.5" fill="none"/>
+      <path d="M246 370L276 349" stroke-width="7"/><path d="M260 361l-9 34M260 361l9 34M260 361v33" stroke-width="2"/>
+    </g>
+  </svg>
+  <div class="bloc orga"><span data-texte>Les Amis du ciel</span><span data-texte>Soirée d’observation</span></div>
+  <h1 class="bloc" data-texte>Ciel ouvert</h1>
+  <p class="bloc date" data-texte>Samedi 12 juin 2027, dès 21 h</p>
+  <div class="bloc infos">
+    <p><b>Où</b><span data-texte>Esplanade du port, face à la jetée</span></p>
+    <p><b>Combien</b><span data-texte>Entrée libre, sans réservation</span></p>
+    <p><b>À prévoir</b><span data-texte>Un pull, un plaid et de bons yeux</span></p>
+  </div>
+  <p class="bloc appel" data-texte>Levez la tête, on s’occupe des étoiles.</p>
+  <p class="bloc mentions" data-texte>Événement et association inventés pour cet exemple. Ne pas jeter sur la voie publique.</p>
+  <div class="repere grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="repere coupe" aria-hidden="true"><span>Coupe : 3 mm du bord</span></div>
+  <div class="repere surete" aria-hidden="true"><span>Zone sûre pour les textes</span></div>
+</main>
+<footer>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Vos changements restent dans cette page.</footer>
+<script>
+// Un ciel toujours identique : la même graine donne les mêmes étoiles.
+let graine = 11;
+const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+document.getElementById("etoiles").innerHTML = Array.from({ length: 170 }, () => `<circle cx="${(hasard() * 426).toFixed(1)}" cy="${(hasard() * 370).toFixed(1)}" r="${(0.25 + hasard() ** 4 * 1.3).toFixed(2)}" opacity="${(0.35 + hasard() * 0.65).toFixed(2)}"/>`).join("");
+const affiche = document.getElementById("affiche");
+for (const t of document.querySelectorAll("[data-texte]")) { t.contentEditable = "plaintext-only"; t.spellcheck = false; }
+for (const b of document.querySelectorAll("[data-repere]")) b.onclick = () => {
+  const actif = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", actif);
+  affiche.toggleAttribute(`data-${b.dataset.repere}`, actif);
+};
+document.getElementById("imprimer").onclick = () => print();
+</script>
+</body>
+</html>
