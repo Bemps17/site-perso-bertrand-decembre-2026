@@ -101,6 +101,7 @@ Règles :
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
 | `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
+| `/charte` | charte graphique de Bertrand, utilisable seule par un développeur ou un imprimeur, avec un dossier à télécharger. Hors du menu : on y vient par les réalisations et l'identité visuelle |
 | `/aide-ia` | IA, automatisation, réseaux, Google |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |

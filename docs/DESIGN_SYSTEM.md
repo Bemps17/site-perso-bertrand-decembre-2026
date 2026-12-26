@@ -278,3 +278,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | `oversized-h1` à l'accueil | le nom de Bertrand est le sujet du premier écran |
 | `side-tab` dans `lever-etapes` | c'est la ligne qui relie les trois étapes, pas la bordure d'une carte |
 | `low-contrast` sur `horizon` | l'outil compare le texte au point le plus vif du dégradé, situé sous le texte |
+
+## Charte graphique
+
+La page `/charte` montre ces règles à quelqu'un d'extérieur. Couleurs dans `src/content/charte/couleurs.json`, logos dans `public/charte/logos/`. Après un changement de couleur, de logo ou de ce fichier, refaire le dossier à télécharger avec `scripts/charte.py` (mode d'emploi en tête du script).

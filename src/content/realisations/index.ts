@@ -79,7 +79,7 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target", "guide-interactif"];
 
 /** Leur code ou leurs captures vivent dans le dépôt (`public/exemples`) : ces fiches viennent toujours d'ici, jamais de l'administration. */
-export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif"];
+export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif", "charte-graphique"];
 
 export const GROUPES = [
   { cle: "sites", titre: "Sites internet", icone: "site" },
@@ -154,12 +154,12 @@ export const realisations: readonly Realisation[] = [
     probleme: "Être trouvé, rassurer, et donner envie de demander un devis.",
     reponse: "Une seule page, très légère : les services, les plantes, les questions courantes et une demande d’étude.",
     captures: [
-      ordinateur("paysagiste-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
-      telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
+      ordinateur("rive-racines-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
+      telephone("rive-racines-telephone", "Le même accueil sur téléphone"),
     ],
     galerie: [
-      ordinateur("paysagiste-plantes", "Les plantes du bord de mer, en grandes photos"),
-      telephone("paysagiste-contact", "La demande d’étude : nom, commune et projet"),
+      ordinateur("rive-racines-plantes", "Les plantes du bord de mer, en grandes photos"),
+      telephone("rive-racines-contact", "La demande d’étude : nom, commune et projet"),
     ],
   },
   {
@@ -416,6 +416,23 @@ export const realisations: readonly Realisation[] = [
       telephone("affiche-telephone", "L’affiche sur téléphone, avec les boutons pour montrer la grille et imprimer"),
     ],
     galerie: [image("affiche-reperes", "L’affiche avec sa grille, la ligne de coupe et la zone sûre pour les textes", 1064, 1500)],
+  },
+  {
+    slug: "charte-graphique",
+    resume: "Mes logos, mes couleurs et leurs règles.",
+    nom: "Ma charte graphique",
+    type: "identite",
+    formats: ["Identité visuelle", "Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Un développeur, un partenaire ou un imprimeur qui utilise mon image.",
+    probleme: "Un logo mal posé ou une couleur approximative, et l’on ne reconnaît plus la marque.",
+    reponse: "Une page qui montre ce qui est permis et ce qui ne l’est pas. Les logos, la police et les couleurs se téléchargent d’un coup.",
+    lien: "/charte",
+    captures: [
+      ordinateur("charte-logos", "Les quatre versions du logo caméléon, sur fond sombre et sur fond clair"),
+      telephone("charte-interdits", "Six façons de ne pas utiliser le logo, sur téléphone"),
+    ],
+    galerie: [ordinateur("charte-couleurs", "Les six couleurs avec leurs codes pour l’écran et pour l’impression")],
   },
   {
     slug: "guide-interactif",

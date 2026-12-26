@@ -6,7 +6,7 @@ import { ADRESSE } from "@/lib/seo";
 
 export default async function planDuSite(): Promise<MetadataRoute.Sitemap> {
   const [{ toutes }, articles, { avis }] = await Promise.all([lireRealisations(), lireArticles(), lireConfiance()]);
-  const pages = ["", "/sites-web", "/outils-sur-mesure", "/identite-visuelle", "/aide-ia", "/realisations", "/a-propos", "/devis"];
+  const pages = ["", "/sites-web", "/outils-sur-mesure", "/identite-visuelle", "/aide-ia", "/realisations", "/charte", "/a-propos", "/devis"];
   // Une page de blog vide n'a rien à faire dans Google.
   const blog = articles.length > 0 ? ["/blog", ...articles.map((a) => `/blog/${a.slug}`)] : [];
   return [...pages, ...(avis.length > 0 ? ["/avis"] : []), ...toutes.map((r) => `/realisations/${r.slug}`), ...blog].map((chemin) => ({ url: `${ADRESSE}${chemin}` }));

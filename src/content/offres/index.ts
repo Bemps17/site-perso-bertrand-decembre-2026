@@ -161,6 +161,7 @@ export const identite: Offre = {
         icone: "charte",
         avant: "Votre charte graphique",
         apres: "Vos couleurs, vos polices et la façon de s’en servir, réunies dans un document simple à transmettre.",
+        preuve: "charte-graphique",
       },
       {
         icone: "enseigne",
