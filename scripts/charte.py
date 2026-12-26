@@ -28,9 +28,11 @@ LISEZ_MOI = """CHARTE GRAPHIQUE DE BERTRAND FOUQUET
 4-site       feuille de style et règles, pour refaire un site du même style
 
 QUEL LOGO ?
-« fond-sombre » se pose sur un fond sombre, « fond-clair » sur un fond clair.
-perche : le logo principal. cote-a-cote et signature : quand la place manque en hauteur.
-miniature : en dessous de 32 pixels ou de 8 mm. icone : appli et onglet du navigateur.
+Il y en a deux, distincts. Un seul suffit presque toujours.
+1-bf         La signature. bf-orange d'abord ; bf-blanc sur fond sombre, bf-noir sur fond clair.
+2-cameleon   L'emblème. miniature : en dessous de 32 pixels ou de 8 mm. icone : appli et onglet.
+3-ensemble   Les deux réunis, seulement si le support s'y prête. « fond-sombre » et « fond-clair »
+             disent sur quel fond poser le fichier.
 
 PERMIS
 Agrandir ou réduire sans déformer. Laisser autour un vide égal au quart de la hauteur du logo.
@@ -74,8 +76,9 @@ fichiers = {"LISEZ-MOI.txt": LISEZ_MOI.encode("utf-8-sig")}
 with tempfile.TemporaryDirectory() as tampon:
     subprocess.run(["node", "scripts/charte-png.mjs", tampon], cwd=RACINE, check=True)
     for svg in sorted((RACINE / "public/charte/logos").glob("*.svg")):
-        fichiers[f"1-logos/svg/{svg.name}"] = svg.read_bytes()
-        fichiers[f"1-logos/png/{svg.stem}.png"] = Path(tampon, f"{svg.stem}.png").read_bytes()
+        dossier = "1-bf" if svg.stem.startswith("bf-") else "3-ensemble" if "-fond-" in svg.stem else "2-cameleon"
+        fichiers[f"1-logos/{dossier}/{svg.name}"] = svg.read_bytes()
+        fichiers[f"1-logos/{dossier}/{svg.stem}.png"] = Path(tampon, f"{svg.stem}.png").read_bytes()
 for reglage in ((400, 100, "Regular"), (600, 100, "SemiBold"), (700, 100, "Bold"), (700, 118, "Bold")):
     nom, octets = police(sys.argv[1], *reglage)
     fichiers[f"2-police/{nom}"] = octets

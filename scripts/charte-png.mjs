@@ -8,7 +8,7 @@ const page = await navigateur.newPage();
 for (const fichier of readdirSync(source)) {
   const svg = readFileSync(`${source}/${fichier}`, "utf8");
   const [, , l, h] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
-  const large = /icone|miniature/.test(fichier) ? 1024 : 2000;
+  const large = /icone|miniature|cameleon|bf-orange/.test(fichier) ? 1024 : 2000;
   await page.setViewportSize({ width: large, height: Math.round((large * h) / l) });
   await page.setContent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
   await page.screenshot({ path: `${process.argv[2]}/${fichier.replace("svg", "png")}`, omitBackground: true });

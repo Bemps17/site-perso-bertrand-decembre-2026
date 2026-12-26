@@ -75,25 +75,31 @@ export default function Charte() {
         </nav>
 
         <Partie cle="logo" texte={logo.texte}>
-          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
-            {logo.versions.map((v) => (
-              <li key={v.nom}>
-                <div className="charte-logos" data-long={v.sombre.includes("signature") || undefined}>
-                  <div className="bg-[#07060d]">
-                    <Dessin src={v.sombre} />
-                  </div>
-                  <div className="bg-[#f2eff7]">
-                    <Dessin src={v.clair} />
-                  </div>
-                </div>
-                <h3 className="mt-4 text-2xl font-semibold">{v.nom}</h3>
-                <p className="mt-1 max-w-[44ch] text-lg text-brume">{v.usage}</p>
-              </li>
-            ))}
-          </ul>
+          {logo.groupes.map((g) => (
+            <div key={g.titre} className="mt-14">
+              <h3 className="text-3xl font-semibold md:text-4xl">{g.titre}</h3>
+              <p className="mt-3 max-w-[52ch] text-lg text-pretty">{g.texte}</p>
+              <ul className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2">
+                {g.versions.map((v) => (
+                  <li key={v.nom}>
+                    <div className="charte-logos" data-long={v.sombre.includes("signature") || undefined}>
+                      <div className="bg-[#07060d]">
+                        <Dessin src={v.sombre} />
+                      </div>
+                      <div className="bg-[#f2eff7]">
+                        <Dessin src={v.clair} />
+                      </div>
+                    </div>
+                    <h4 className="mt-4 text-xl font-semibold">{v.nom}</h4>
+                    <p className="mt-1 max-w-[44ch] text-lg text-brume">{v.usage}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div className="mt-16 grid items-center gap-8 md:grid-cols-2">
             <div className="charte-vide bg-[#07060d]">
-              <Dessin src={logo.versions[1].sombre} />
+              <Dessin src={logo.groupes[0].versions[0].sombre} />
             </div>
             <div>
               <h3 className="text-2xl font-semibold">{logo.vide.titre}</h3>
@@ -106,7 +112,7 @@ export default function Charte() {
             {logo.interdits.map((i) => (
               <li key={i.nom}>
                 <div className="charte-interdit" data-effet={i.effet}>
-                  <Dessin src={i.effet === "pale" ? "/charte/logos/cameleon-orange.svg" : logo.versions[1].sombre} />
+                  <Dessin src={i.fichier} />
                 </div>
                 <p className="mt-2 flex gap-2">
                   <Icone nom="fermer" className="mt-0.5 size-5 text-aube" />
@@ -115,7 +121,7 @@ export default function Charte() {
               </li>
             ))}
           </ul>
-          <Code>{`<img src="perche-fond-sombre.svg" alt="Bertrand Fouquet" height="96">\n\n<!-- Onglet du navigateur -->\n<link rel="icon" href="icone.svg" type="image/svg+xml">`}</Code>
+          <Code>{`<img src="bf-orange.svg" alt="Bertrand Fouquet" width="48" height="48">\n<img src="cameleon-orange.svg" alt="" width="96" height="96">\n\n<!-- Onglet du navigateur -->\n<link rel="icon" href="icone.svg" type="image/svg+xml">`}</Code>
         </Partie>
 
         <Partie cle="couleurs" texte={charte.couleurs.texte}>
@@ -147,6 +153,7 @@ export default function Charte() {
             ))}
           </ul>
           <h3 className="mt-14 text-2xl font-semibold">{charte.couleurs.lisible}</h3>
+          <p className="mt-2 text-brume">{charte.couleurs.exception}</p>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {charte.couleurs.paires.map(({ fond, texte, permis }) => {
               const [f, t] = [couleur(fond), couleur(texte)];

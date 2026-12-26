@@ -18,7 +18,7 @@
     object-fit: contain;
   }
 }
-/* Le vide vaut un quart de la hauteur du dessin, haut de 883 pour 2000 de large : 11 % de sa largeur. */
+/* Le vide vaut un quart de la hauteur du dessin, ici un carré : 25 % de sa largeur. */
 .charte-vide {
   container-type: inline-size;
   display: grid;
@@ -27,11 +27,11 @@
   border-radius: 1.25rem;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
   img {
-    --largeur: min(80cqw, 18rem);
+    --largeur: min(50cqw, 10rem);
     box-sizing: content-box;
     width: var(--largeur);
     max-width: none;
-    padding: calc(var(--largeur) * 0.1104);
+    padding: calc(var(--largeur) * 0.25);
     outline: 2px dashed #ffbd8a;
     background: linear-gradient(#07060d 0 0) content-box, repeating-linear-gradient(45deg, rgb(249 115 22 / 0.35) 0 2px, transparent 2px 9px);
   }

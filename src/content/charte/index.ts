@@ -22,7 +22,7 @@ export const charte = {
   interdit: "Interdit",
   sommaire: "Dans cette page",
   sections: [
-    { cle: "logo", titre: "Le logo", icone: "signer" },
+    { cle: "logo", titre: "Les deux logos", icone: "signer" },
     { cle: "couleurs", titre: "Les couleurs", icone: "charte" },
     { cle: "police", titre: "La police", icone: "devis" },
     { cle: "elements", titre: "Les éléments", icone: "maquette" },
@@ -30,22 +30,43 @@ export const charte = {
     { cle: "reprendre", titre: "Refaire un site", icone: "site" },
   ] satisfies { cle: string; titre: string; icone: NomIcone }[],
   logo: {
-    texte: "Un caméléon accroché aux lettres BF. Chaque version existe pour fond sombre et pour fond clair.",
-    versions: [
-      { nom: "Principal", usage: "Partout où il y a la place. 24 mm de haut au moins, ou 72 pixels.", sombre: logo("perche-fond-sombre"), clair: logo("perche-fond-clair") },
-      { nom: "Couché", usage: "Quand la hauteur manque. 12 mm de haut au moins, ou 36 pixels.", sombre: logo("cote-a-cote-fond-sombre"), clair: logo("cote-a-cote-fond-clair") },
-      { nom: "Avec le nom", usage: "Carte, courrier, signature. 60 mm de large au moins, ou 220 pixels.", sombre: logo("signature-fond-sombre"), clair: logo("signature-fond-clair") },
-      { nom: "Miniature", usage: "En dessous de 32 pixels ou de 8 mm : un trait plus épais, moins de détails.", sombre: logo("miniature-orange"), clair: logo("miniature-noir") },
+    texte: "J’ai deux logos distincts. Le BF signe, le caméléon illustre. Un seul suffit presque toujours.",
+    groupes: [
+      {
+        titre: "Le BF, ma signature",
+        texte: "Mon logo d’origine : mes initiales sur fond orange. C’est lui qui dit de qui vient le travail.",
+        versions: [
+          { nom: "Sur son fond orange", usage: "La version à choisir d’abord. 8 mm au moins, ou 24 pixels.", sombre: logo("bf-orange"), clair: logo("bf-orange") },
+          { nom: "Sans fond", usage: "Pour signer discrètement, ou en une seule encre. 5 mm de haut au moins, ou 16 pixels.", sombre: logo("bf-blanc"), clair: logo("bf-noir") },
+        ],
+      },
+      {
+        titre: "Le caméléon, mon emblème",
+        texte: "Plus récent. Il donne le ton : une page d’accueil, une affiche, un autocollant.",
+        versions: [
+          { nom: "Complet", usage: "À partir de 32 pixels ou de 8 mm.", sombre: logo("cameleon-orange"), clair: logo("cameleon-noir") },
+          { nom: "Miniature", usage: "En dessous : un trait plus épais, moins de détails.", sombre: logo("miniature-orange"), clair: logo("miniature-noir") },
+        ],
+      },
+      {
+        titre: "Les deux ensemble",
+        texte: "Une option, jamais une obligation. Ils peuvent aussi vivre à deux endroits du même support.",
+        versions: [
+          { nom: "Perché", usage: "Quand il y a de la hauteur. 24 mm de haut au moins, ou 72 pixels.", sombre: logo("perche-fond-sombre"), clair: logo("perche-fond-clair") },
+          { nom: "Côte à côte", usage: "Quand la hauteur manque. 12 mm de haut au moins, ou 36 pixels.", sombre: logo("cote-a-cote-fond-sombre"), clair: logo("cote-a-cote-fond-clair") },
+          { nom: "Avec le nom", usage: "Carte ou courrier. 60 mm de large au moins, ou 220 pixels.", sombre: logo("signature-fond-sombre"), clair: logo("signature-fond-clair") },
+        ],
+      },
     ],
     vide: { titre: "Le vide autour", texte: "Un quart de la hauteur du logo, sur les quatre côtés. Rien n’y entre." },
-    permis: ["L’agrandir ou le réduire d’un bloc", "Le poser sur un fond uni, sombre ou clair", "Le caméléon seul, si le nom est écrit à côté", "Tout en noir ou tout en blanc, pour un tampon ou une gravure"],
+    permis: ["Utiliser le BF seul, ou le caméléon seul", "Signer avec le BF et placer le caméléon ailleurs", "Les agrandir ou les réduire d’un bloc", "Tout en noir ou tout en blanc, pour un tampon ou une gravure"],
     interdits: [
-      { nom: "Le déformer", effet: "etire" },
-      { nom: "Le pencher", effet: "penche" },
-      { nom: "Changer ses couleurs", effet: "teinte" },
-      { nom: "Lui donner une ombre", effet: "ombre" },
-      { nom: "Le poser sur une photo chargée", effet: "charge" },
-      { nom: "L’orange sur du blanc", effet: "pale" },
+      { nom: "Le déformer", effet: "etire", fichier: logo("bf-orange") },
+      { nom: "Le pencher", effet: "penche", fichier: logo("bf-orange") },
+      { nom: "Changer ses couleurs", effet: "teinte", fichier: logo("bf-orange") },
+      { nom: "Lui donner une ombre", effet: "ombre", fichier: logo("cameleon-orange") },
+      { nom: "Le poser sur une photo chargée", effet: "charge", fichier: logo("cameleon-orange") },
+      { nom: "Le caméléon orange sur du blanc", effet: "pale", fichier: logo("cameleon-orange") },
     ],
   },
   couleurs: {
@@ -53,6 +74,7 @@ export const charte = {
     parts: "Sur une page : environ 75 % de nuit, 20 % de clair, 5 % d’orange.",
     toucher: "Touchez un code pour le copier.",
     lisible: "Ce qui se lit",
+    exception: "Pour un texte. Le BF blanc sur orange est un logo : il reste permis.",
     paires: [
       { fond: "nuit", texte: "lune", permis: true },
       { fond: "nuit", texte: "brume", permis: true },

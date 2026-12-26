@@ -419,7 +419,7 @@ export const realisations: readonly Realisation[] = [
   },
   {
     slug: "charte-graphique",
-    resume: "Mes logos, mes couleurs et leurs règles.",
+    resume: "Mes deux logos, mes couleurs et leurs règles.",
     nom: "Ma charte graphique",
     type: "identite",
     formats: ["Identité visuelle", "Site web"],
@@ -429,10 +429,10 @@ export const realisations: readonly Realisation[] = [
     reponse: "Une page qui montre ce qui est permis et ce qui ne l’est pas. Les logos, la police et les couleurs se téléchargent d’un coup.",
     lien: "/charte",
     captures: [
-      ordinateur("charte-logos", "Les quatre versions du logo caméléon, sur fond sombre et sur fond clair"),
-      telephone("charte-interdits", "Six façons de ne pas utiliser le logo, sur téléphone"),
+      ordinateur("charte-deux-logos", "Le logo BF sur son fond orange et sans fond, présenté sur fond sombre et sur fond clair"),
+      telephone("charte-a-eviter", "Six façons de ne pas utiliser le logo, sur téléphone"),
     ],
-    galerie: [ordinateur("charte-couleurs", "Les six couleurs avec leurs codes pour l’écran et pour l’impression")],
+    galerie: [ordinateur("charte-six-couleurs", "Les six couleurs avec leurs codes pour l’écran et pour l’impression")],
   },
   {
     slug: "guide-interactif",

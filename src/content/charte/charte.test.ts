@@ -14,7 +14,7 @@ describe("charte graphique", () => {
 
   it("les fichiers montrés existent, avec le bon orange", () => {
     expect(existsSync(`public${DOSSIER}`)).toBe(true);
-    for (const { sombre, clair } of charte.logo.versions)
-      for (const f of [sombre, clair]) expect(readFileSync(`public${f}`, "utf8").toLowerCase(), f).not.toContain("#ff9a0a");
+    for (const { versions } of charte.logo.groupes)
+      for (const { sombre, clair } of versions) for (const f of [sombre, clair]) expect(readFileSync(`public${f}`, "utf8").toLowerCase(), f).not.toContain("#ff9a0a");
   });
 });
