@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Corps } from "@/components/blog/corps";
+import { Photos } from "@/components/blog/photos";
 import { Credit } from "@/components/blog/credit";
 import { DonneesStructurees } from "@/components/page/donnees-structurees";
 import { PageSimple } from "@/components/page/page-simple";
 import { Icone } from "@/components/ui/icone";
-import { CATEGORIES, OFFRES, blog, dateLongue, minutes } from "@/content/articles";
+import { CATEGORIES, JOURNAL, OFFRES, blog, journal, dateLongue, minutes } from "@/content/articles";
 import { lireArticles } from "@/content/articles/lire";
 import { donneesArticle, filAriane, metadonnees } from "@/lib/seo";
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PageArticle({ params }: Props) {
   const { article, autres } = await trouver(params);
-  const { titre, chapo, categorie, couverture, corps, sources, publieLe, misAJourLe, origine, relu, offreLiee } = article;
+  const { titre, chapo, categorie, couverture, corps, sources, photos = [], publieLe, misAJourLe, origine, relu, offreLiee } = article;
   const { nom, icone } = CATEGORIES[categorie];
   const offre = offreLiee && OFFRES[offreLiee];
   const mention = !relu ? blog.aRelire : origine === "assiste" ? blog.assiste : undefined;
@@ -59,8 +60,12 @@ export default async function PageArticle({ params }: Props) {
           <p className="flex flex-wrap items-center gap-x-2 text-lg text-brume">
             <Icone nom={icone} className="text-aube" />
             {nom}
-            <span aria-hidden="true">·</span>
-            {`${minutes(corps)} ${blog.minutes}`}
+            {categorie !== JOURNAL && (
+              <>
+                <span aria-hidden="true">·</span>
+                {`${minutes(corps)} ${blog.minutes}`}
+              </>
+            )}
           </p>
           <h1 className="titre-section mt-4 md:text-6xl">{titre}</h1>
           <p className="mt-6 text-xl font-semibold text-pretty md:text-2xl">{chapo}</p>
@@ -74,7 +79,12 @@ export default async function PageArticle({ params }: Props) {
             )}
           </p>
         </header>
-        {couverture && (
+        {photos.length > 0 && (
+          <div className="mt-10">
+            <Photos photos={photos} toutes priorite />
+          </div>
+        )}
+        {couverture && photos.length === 0 && (
           <figure className="mt-10">
             <Image
               src={couverture.fichier}
@@ -138,9 +148,9 @@ export default async function PageArticle({ params }: Props) {
             </ul>
           </>
         )}
-        <Link href="/blog" className="bouton-verre mt-8">
+        <Link href={categorie === JOURNAL ? journal.chemin : "/blog"} className="bouton-verre mt-8">
           <Icone nom="revenir" />
-          {blog.tous}
+          {categorie === JOURNAL ? journal.titre : blog.tous}
         </Link>
       </nav>
     </PageSimple>

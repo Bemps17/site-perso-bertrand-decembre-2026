@@ -8,6 +8,8 @@ import { DEMANDES } from "@/content/admin/demandes";
 import { DOCUMENTS } from "@/content/admin/documents";
 import { ADMIN_AVIS } from "@/content/avis";
 import { ADMIN_ESPACE } from "@/content/espace";
+import { ATTENTE } from "@/content/ia";
+import { cheminAdmin, lireAttente } from "@/lib/ia/attente";
 import { lireEnAttente } from "@/lib/avis/avis";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
@@ -31,13 +33,14 @@ const RACCOURCIS: readonly Lien[] = [
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
   after(() => garderPdfs(payload));
-  const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, double] = await Promise.all([
+  const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, brouillons, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
     compterClients(payload),
     bilan(payload),
     lireNouveaux(payload, 5),
     lireEnAttente(payload),
+    lireAttente(payload),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
   const prenom = user && "nom" in user ? user.nom : undefined;
@@ -65,6 +68,27 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
           </span>
         </Link>
       ))}
+      {brouillons.length > 0 && (
+        <section aria-labelledby="brouillons-ia" className="mt-8">
+          <h2 id="brouillons-ia" className="flex items-center gap-3 text-xl font-semibold">
+            <Icone nom="ia" className="size-6 text-aube" />
+            {ATTENTE.titre(brouillons.length)}
+          </h2>
+          <ul className="mt-3 divide-y divide-white/15 border-y border-white/15">
+            {brouillons.map((b) => (
+              <li key={cheminAdmin(b)}>
+                <Link href={cheminAdmin(b)} className="raccourci" prefetch={false}>
+                  <Icone nom="modifier" className="size-6 text-aube" />
+                  <span>
+                    <span className="block text-lg font-semibold">{b.titre}</span>
+                    <span className="block text-brume">{ATTENTE.ou[b.ou]}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="a-traiter">
           <h2 id="a-traiter" className="text-xl font-semibold">

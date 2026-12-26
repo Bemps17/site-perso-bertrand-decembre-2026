@@ -3,7 +3,7 @@ import { ETIQUETTES } from "@/cms/actualiser";
 import { lire } from "@/cms/lire";
 import type { Article as Fiche } from "@/cms/types";
 import { articles } from "./textes";
-import { typo, type Article, type Billet, type Couverture, type Noeud } from ".";
+import { JOURNAL, typo, type ArticleLu, type Billet, type Couverture, type Noeud } from ".";
 
 /** Un aperçu Vercel montre aussi ce qui attend une relecture. En production, jamais. */
 const APERCU = process.env.VERCEL_ENV === "preview";
@@ -17,7 +17,8 @@ function couverture(image: Fiche["couverture"]): Couverture | undefined {
 function versBillet(f: Fiche): Billet[] {
   // Un brouillon peut être incomplet : il attend l'essentiel pour se montrer, même en aperçu.
   if (!f.titre || !f.chapo || !f.categorie) return [];
-  const commun = { titre: typo(f.titre), chapo: typo(f.chapo), categorie: f.categorie, couverture: couverture(f.couverture), publieLe: f.publieLe ?? f.updatedAt, relu: Boolean(f.relu) && f._status === "published" };
+  const photos = f.categorie === JOURNAL ? (f.photos ?? []).flatMap((p) => couverture(p) ?? []) : [];
+  const commun = { titre: typo(f.titre), chapo: typo(f.chapo), categorie: f.categorie, couverture: couverture(f.couverture) ?? photos[0], publieLe: f.publieLe ?? f.updatedAt, relu: Boolean(f.relu) && f._status === "published" };
   if (f.format === "lien") {
     const { adresse, site, auteur, langue } = f.lien ?? {};
     return adresse && site ? [{ ...commun, format: "lien", adresse, site, auteur: auteur ?? undefined, langue: langue ?? "fr" }] : [];
@@ -28,6 +29,7 @@ function versBillet(f: Fiche): Billet[] {
     format: "article",
     slug: f.slug,
     corps: f.corps.root as Noeud,
+    photos,
     sources: (f.sources ?? []).map(({ titre, adresse, consulteLe }) => ({ titre, adresse, consulteLe })),
     seo: { titre: f.seo?.titre || f.titre, description: f.seo?.description || f.chapo },
     misAJourLe: f.misAJourLe ?? undefined,
@@ -51,4 +53,4 @@ export const lireBillets = lire<readonly Billet[]>(ETIQUETTES.articles, articles
 });
 
 /** Ceux qui ont leur page : les liens ouvrent le site d'origine. */
-export const lireArticles = async (): Promise<readonly Article[]> => (await lireBillets()).filter((b) => b.format === "article");
+export const lireArticles = async (): Promise<readonly ArticleLu[]> => (await lireBillets()).filter((b) => b.format === "article");

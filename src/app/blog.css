@@ -24,7 +24,8 @@
 .blog:has(#sujet-web:checked) [data-sujet]:not([data-sujet="web"]),
 .blog:has(#sujet-ia:checked) [data-sujet]:not([data-sujet="ia"]),
 .blog:has(#sujet-cosmos:checked) [data-sujet]:not([data-sujet="cosmos"]),
-.blog:has(#sujet-tech:checked) [data-sujet]:not([data-sujet="tech"]) {
+.blog:has(#sujet-tech:checked) [data-sujet]:not([data-sujet="tech"]),
+.blog:has(#sujet-journal:checked) [data-sujet]:not([data-sujet="journal"]) {
   display: none;
 }
 

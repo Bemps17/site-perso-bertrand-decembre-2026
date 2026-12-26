@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { Carte } from "@/components/blog/carte";
 import { PageSimple } from "@/components/page/page-simple";
 import { Icone } from "@/components/ui/icone";
-import { CATEGORIES, blog, type Categorie } from "@/content/articles";
+import { CATEGORIES, JOURNAL, blog, journal, type Categorie } from "@/content/articles";
 import { lireBillets } from "@/content/articles/lire";
 import { metadonnees } from "@/lib/seo";
 
@@ -32,6 +33,13 @@ export default async function Blog() {
               </label>
             ))}
           </fieldset>
+        )}
+        {sujets.includes(JOURNAL) && (
+          <Link href={journal.chemin} className="plaque group mt-8 flex items-center gap-4 p-5 text-lg font-semibold md:max-w-xl">
+            <Icone nom="photo" className="size-6 text-aube" />
+            <span className="grow group-hover:text-halo">{journal.vers}</span>
+            <Icone nom="avancer" className="size-5 text-aube" />
+          </Link>
         )}
         <ul className="mt-10 grid gap-8 md:mt-14 md:grid-cols-2 md:gap-10">
           {billets.map((b, i) => (

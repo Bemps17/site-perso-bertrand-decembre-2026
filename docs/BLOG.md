@@ -23,8 +23,11 @@ Un article utile vaut mieux que dix articles remplis. Rythme visé : un ou deux 
 | `ia` | IA | ce qu'elle change pour une petite entreprise, méthode de travail |
 | `cosmos` | Cosmos | espace, astronomie, missions |
 | `tech` | Nouvelles technologies | appareils, sécurité, web |
+| `journal` | Mon journal | journées en photos, rencontres, projets en cours : l'espace personnel de Bertrand, demandé le 26 décembre 2026 |
 
-« Sites et applis » amène des clients. Les trois autres donnent sa personnalité au site. Viser environ un article sur deux dans la première.
+« Sites et applis » amène des clients. Les autres donnent sa personnalité au site. Viser environ un article sur deux dans la première.
+
+**Le journal** a sa page, `/blog/journal` : un fil de photos, de la plus récente à la plus ancienne. Le personnel reste là, jamais sur les pages qui vendent. Pas de sources à donner, mais l'accord des personnes nommées ou reconnaissables. Groq ne l'écrit pas : il inventerait la journée.
 
 ## Trois sortes de contenus
 
@@ -46,7 +49,8 @@ Collection `articles` dans Payload.
 | `titre` | 70 caractères au plus |
 | `slug` | unique, ne change plus après publication |
 | `chapo` | 220 caractères au plus, répond déjà à la question |
-| `categorie` | une des quatre clés |
+| `categorie` | une des cinq clés |
+| `photos` | vingt au plus, pour le journal seulement |
 | `couverture` | image, texte alternatif, crédit |
 | `corps` | h2, h3, paragraphes, listes, citation, image, encadré |
 | `sources` | liste : titre, adresse, date de consultation |

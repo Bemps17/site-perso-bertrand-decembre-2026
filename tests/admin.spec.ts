@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { Pool } from "pg";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -109,7 +109,7 @@ async function lireLesVisites(page: Page) {
 }
 
 /** L'IA du propriétaire, avec le client officiel du protocole : elle prépare, elle ne publie pas, et sa clé n'ouvre rien d'autre. */
-async function relierSonIA(page: Page) {
+async function relierSonIA(page: Page, request: APIRequestContext) {
   await page.goto("/admin/securite");
   await page.getByRole("button", { name: "Relier mon Claude" }).tap();
   const codes = page.getByRole("region", { name: "Votre IA" }).locator(".cle code");
@@ -132,21 +132,29 @@ async function relierSonIA(page: Page) {
   await page.goto(lien);
   const photo = page.locator('input[type="file"]');
   await photo.setInputFiles({ name: "faux.jpg", mimeType: "image/jpeg", buffer: Buffer.from("pas une photo") });
-  await expect(page.getByText("Cette photo ne s’ouvre pas")).toBeVisible();
+  await expect(page.getByText("Une photo ne s’ouvre pas")).toBeVisible();
   expect((await fetch(`${lien}/envoyer`, { method: "POST", body: "pas une photo" })).status).toBe(415);
   if (process.env.CAPTURE_PHOTO) await page.screenshot({ path: process.env.CAPTURE_PHOTO });
-  await photo.setInputFiles("public/partage.jpg");
-  await expect(page.getByRole("heading", { name: "Photo reçue" })).toBeVisible();
-  expect((await fetch(`${lien}/envoyer`, { method: "POST", body: "encore" })).status, "un lien sert une fois").toBe(410);
+  await photo.setInputFiles(["public/partage.jpg", "public/partage.jpg", "public/partage.jpg"]);
+  await expect(page.getByRole("heading", { name: "3 photos reçues" })).toBeVisible();
+  // Dix photos par lien, pas une de plus.
+  const { rows: [envoi] } = await base.query("select data from cms.payload_kv where key = 'ia-photo'");
+  await base.query("update cms.payload_kv set data = $1 where key = 'ia-photo'", [{ ...envoi.data, images: Array(10).fill(envoi.data.images[0]) }]);
+  expect((await fetch(`${lien}/envoyer`, { method: "POST", body: "encore" })).status, "un lien a une fin").toBe(410);
   await page.goto(lien);
   await expect(page.getByRole("heading", { name: "Ce lien ne marche plus" })).toBeVisible();
 
-  const [vue, legende] = await appeler("voir_la_photo_recue");
-  expect(vue).toMatchObject({ type: "image", mimeType: "image/jpeg" });
-  const numero = Number(/numéro (\d+)/.exec(legende!.text!)![1]);
+  await base.query("update cms.payload_kv set data = $1 where key = 'ia-photo'", [envoi.data]);
+  const vues = await appeler("voir_les_photos");
+  expect(vues.filter((v) => v.type === "image")).toHaveLength(3);
+  const numeros = vues.flatMap((v) => (/numéro (\d+)/.exec(v.text ?? "") ?? []).slice(1).map(Number));
+  const numero = numeros[0]!;
   const fiche = { nom: "Terrasse de l’IA", resume: "Une terrasse en bois.", pourQui: "Un gîte.", probleme: "Manger dehors.", reponse: "Une terrasse.", type: "site", formats: ["Site web"], cadre: "Essai", photos: [numero, numero] };
-  expect((await appeler("preparer_une_realisation", fiche))[0]!.text).toContain("pas encore de description");
-  await appeler("decrire_la_photo", { description: "Une image d’essai" });
+  expect((await appeler("preparer_une_realisation", fiche))[0]!.text).toContain("Pas encore de description");
+  // Une image déjà décrite et venue d'ailleurs ne change pas.
+  const { rows: [ancienne] } = await base.query("select id from cms.images where not (id = any($1)) limit 1", [numeros]);
+  expect((await appeler("decrire_les_photos", { photos: [{ numero: ancienne.id, description: "Changée par l’IA" }] }))[0]!.text).toContain("ne viennent pas");
+  await appeler("decrire_les_photos", { photos: numeros.map((n) => ({ numero: n, description: `Une image d’essai ${n}` })) });
   expect((await appeler("preparer_une_realisation", { ...fiche, _status: "published" }))[0]!.text).toContain("/admin/collections/realisations/");
   expect((await base.query("select _status from cms.realisations where nom = 'Terrasse de l’IA'")).rows).toEqual([{ _status: "draft" }]);
 
@@ -156,6 +164,54 @@ async function relierSonIA(page: Page) {
   expect((await base.query("select _status, resume from cms.realisations where id = $1", [enLigne.id])).rows[0]).toEqual({ _status: "published", resume: enLigne.resume });
   expect(await (await page.request.get(`/realisations/${enLigne.slug}`)).text()).not.toContain("Changé par l’IA");
   expect((await appeler("lire_une_realisation", { id: enLigne.id }))[0]!.text).toContain("Changé par l’IA");
+
+  // Le journal : préparé, invisible, puis publié par son propriétaire.
+  const jour = { titre: "Une matinée aux Minimes", chapo: "Du vent, des voiles et un café.", blocs: [{ type: "p", texte: "Parti à 7 h, rentré à 12 h 30." }], photos: numeros };
+  const cheminJour = /\/admin\/\S+$/.exec((await appeler("preparer_une_journee", jour))[0]!.text!)![0];
+  expect(await (await page.request.get("/blog")).text()).not.toContain(jour.titre);
+  await page.goto("/admin");
+  const attente = page.getByRole("region", { name: "brouillons de votre IA" });
+  await expect(attente.getByRole("link", { name: jour.titre })).toBeVisible();
+  if (process.env.CAPTURES) await page.screenshot({ path: `${process.env.CAPTURES}/attente.png`, fullPage: true });
+  await page.goto(cheminJour);
+  await expect(page.getByText("Mes photos")).toBeVisible();
+  await page.locator(".tabs-field__tab-button", { hasText: "Publier" }).tap();
+  await page.locator("#field-relu").check();
+  await page.locator("#action-save").tap();
+  await expect.poll(async () => (await page.request.get("/blog/journal")).text()).toContain(jour.titre);
+  expect(await (await page.request.get("/sitemap.xml")).text()).toContain("/blog/journal");
+  await page.goto("/blog/journal");
+  await page.getByRole("button", { name: `Une image d’essai ${numeros[1]}` }).tap();
+  await expect(page.getByRole("dialog")).toContainText("2 / 3");
+  await page.goto("/admin");
+  await expect(attente.getByRole("link", { name: jour.titre })).toHaveCount(0);
+
+  // Un article : pas de chiffre sans source, et un lien inventé redevient du texte.
+  const article = { titre: "Un article de l’IA", chapo: "Une réponse.", categorie: "web", blocs: [{ type: "p", texte: "En moyenne 1 250 €, voir [ceci](https://invente.exemple/x)." }], sources: [] as object[] };
+  expect((await appeler("preparer_un_article", article))[0]!.text).toContain("1 250");
+  const pret = (await appeler("preparer_un_article", { ...article, sources: [{ titre: "Lue", adresse: "https://exemple.fr/lue" }] }))[0]!.text!;
+  const idArticle = Number(/(\d+)$/.exec(pret)![1]);
+  const { rows: [range] } = await base.query("select _status, relu, origine, corps::text as corps from cms.articles where id = $1", [idArticle]);
+  expect(range).toMatchObject({ _status: "draft", relu: false, origine: "assiste" });
+  expect(range.corps).not.toContain("invente.exemple");
+  await appeler("modifier_un_article", { id: idArticle, titre: "Un titre changé" });
+  const relu = JSON.parse((await appeler("lire_un_article", { id: idArticle }))[0]!.text!);
+  expect(relu).toMatchObject({ titre: "Un titre changé", chapo: article.chapo, sources: [{ titre: "Lue" }] });
+  expect(relu.blocs[0].texte).toContain("1 250");
+
+  // Les textes du site : le visiteur ne voit rien avant la publication, et le reste de la page ne bouge pas.
+  const textes = JSON.parse((await appeler("lire_les_textes_du_site"))[0]!.text!);
+  expect(textes).not.toHaveProperty("facturation");
+  await appeler("proposer_textes_accueil", { fin: { titre: "Un titre proposé" } });
+  await appeler("proposer_tarifs", { resumeOptions: "Un résumé proposé." });
+  expect(await (await request.get("/")).text()).not.toMatch(/Un titre proposé|Un résumé proposé/);
+  const apres = JSON.parse((await appeler("lire_les_textes_du_site"))[0]!.text!);
+  expect(apres.textes.fin).toEqual({ ...textes.textes.fin, titre: "Un titre proposé" });
+  expect(apres.tarifs.liste).toEqual(textes.tarifs.liste);
+  await page.goto("/admin/globals/textes");
+  await page.locator("#action-save").tap();
+  await expect.poll(async () => (await request.get("/")).text()).toContain("Un titre proposé");
+  expect(await (await request.get("/")).text()).toContain(textes.textes.bertrand.titre);
 
   await page.goto("/admin/securite");
   await page.getByRole("button", { name: "Couper l’accès" }).tap();
@@ -293,10 +349,10 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   const mention = page.locator("#field-aPart");
   const avant = await mention.inputValue();
   await mention.fill(`${avant} Essai.`);
-  await page.getByRole("button", { name: "Enregistrer" }).tap();
+  await page.locator("#action-save").tap();
   await expect.poll(async () => (await request.get("/sites-web")).text()).toContain("par mois. Essai.");
   await mention.fill(avant);
-  await page.getByRole("button", { name: "Enregistrer" }).tap();
+  await page.locator("#action-save").tap();
   await expect.poll(async () => (await request.get("/sites-web")).text()).not.toContain("par mois. Essai.");
 
   // Un brouillon ne se voit pas sur le site.
@@ -343,7 +399,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
 
   await ecrireAvecIA(page);
   await lireLesVisites(page);
-  await relierSonIA(page);
+  await relierSonIA(page, request);
 
   await page.goto("/admin/demandes");
   const demande = page.getByRole("listitem").filter({ has: page.locator(`input[name="id"][value="${rows[0].id}"]`), hasText: "Rappel demandé" });

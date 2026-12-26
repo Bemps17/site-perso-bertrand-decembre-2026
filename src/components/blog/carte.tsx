@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
-import { CATEGORIES, blog, dateLongue, minutes, type Billet } from "@/content/articles";
+import { CATEGORIES, JOURNAL, blog, dateLongue, minutes, type Billet } from "@/content/articles";
 
 /** Une carte de la liste. Tout le bloc se touche ; un lien vers un autre site ouvre ce site. */
 export function Carte({ billet, premiere = false }: { billet: Billet; premiere?: boolean }) {
@@ -24,7 +24,7 @@ export function Carte({ billet, premiere = false }: { billet: Billet; premiere?:
           <Icone nom={icone} className="size-[1.125rem] text-aube" />
           {nom}
           <span aria-hidden="true">·</span>
-          {billet.format === "article" ? `${minutes(billet.corps)} ${blog.minutes}` : dateLongue(billet.publieLe)}
+          {billet.format === "article" && categorie !== JOURNAL ? `${minutes(billet.corps)} ${blog.minutes}` : dateLongue(billet.publieLe)}
         </p>
         <h2 className="mt-3 text-2xl leading-tight font-bold text-balance md:text-3xl">
           {billet.format === "article" ? (

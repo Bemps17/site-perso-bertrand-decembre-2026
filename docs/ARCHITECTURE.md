@@ -91,10 +91,12 @@ Changer la structure :
 
 Bertrand relie son Claude au site depuis `/admin/securite`. Claude appelle `/ia` (protocole MCP, sans état) avec une clé.
 
-- **Droits** : la liste des outils de `src/lib/ia/outils.ts`, rien d'autre. Lire et préparer des réalisations, recevoir et décrire une photo. Ni publier, ni supprimer, ni lire les clients, les documents ou les comptes.
-- **Toujours en brouillon** : une réalisation en ligne garde sa version tant que Bertrand n'a pas publié la nouvelle.
+- **Droits** : la liste des outils de `src/lib/ia/outils.ts`, rien d'autre. Un fichier par sujet : `articles.ts`, `textes.ts`, `photos.ts`, et les réalisations dans `outils.ts`. Lire et préparer les réalisations, le blog, le journal, les textes de l'accueil, « Qui je suis » et les tarifs ; recevoir et décrire des photos. Ni publier, ni supprimer, ni toucher à la mention de TVA, ni lire les clients, les demandes, les documents ou les comptes.
+- **Hors de portée** : ce qui n'est pas dans l'administration, donc le design, le code et les textes des pages d'offres (`src/content`).
+- **À relire** : ce que l'IA a préparé est listé sur l'accueil de l'administration jusqu'à sa publication (`src/lib/ia/attente.ts`).
+- **Toujours en brouillon** : ce qui est en ligne garde sa version tant que Bertrand n'a pas publié la nouvelle. Les textes et les tarifs ont pour cela un brouillon depuis le 26 décembre 2026.
 - **Clé** : une seule à la fois, montrée une fois, gardée sous forme d'empreinte dans `cms.payload_kv`. Elle n'ouvre ni `/admin` ni `/api`.
-- **Photos** : Claude ne transmet pas une photo jointe à une conversation vers un connecteur ajouté à la main. Il donne donc un lien `/espace/photo/…`, valable quinze minutes et une seule fois. Le téléphone réduit la photo et en retire le lieu. Sans description, elle n'entre dans aucun brouillon.
+- **Photos** : Claude ne transmet pas une photo jointe à une conversation vers un connecteur ajouté à la main. Il donne donc un lien `/espace/photo/…`, valable quinze minutes, pour dix photos au plus. Le téléphone réduit les photos et en retire le lieu. Sans description, elle n'entre dans aucun brouillon.
 - **Aperçus Vercel** : protégés par la connexion Vercel, Claude ne peut pas les joindre. L'essai avec le vrai Claude se fait sur le site en ligne.
 
 ## Devis et factures

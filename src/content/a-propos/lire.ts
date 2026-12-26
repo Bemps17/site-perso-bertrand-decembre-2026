@@ -9,8 +9,8 @@ export type APropos = Pick<Record<keyof typeof aPropos, string>, "intro" | "suit
 };
 
 /** Ce que Bertrand modifie dans l'administration : sa présentation, son parcours et ses outils. */
-export const lireAPropos = lire<APropos>(ETIQUETTES.aPropos, aPropos, async (payload) => {
-  const { intro, suite, etapes, outils } = await payload.findGlobal({ slug: "a-propos", depth: 0 });
+export const lireAPropos = lire<APropos>(ETIQUETTES.aPropos, aPropos, async (payload, brouillon) => {
+  const { intro, suite, etapes, outils } = await payload.findGlobal({ slug: "a-propos", depth: 0, draft: brouillon });
   return {
     intro,
     suite,

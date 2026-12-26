@@ -29,8 +29,22 @@ export const CATEGORIES = {
   ia: { nom: "IA", icone: "autre" },
   cosmos: { nom: "Cosmos", icone: "cosmos" },
   tech: { nom: "Nouvelles technologies", icone: "tech" },
+  journal: { nom: "Mon journal", icone: "photo" },
 } as const satisfies Record<string, { nom: string; icone: NomIcone }>;
 export type Categorie = keyof typeof CATEGORIES;
+
+/** Le journal de Bertrand : ses journées en photos, sur sa propre page. */
+export const JOURNAL = "journal" satisfies Categorie;
+export const journal = {
+  titre: "Mon journal",
+  recherche: "Mon journal en photos, La Rochelle",
+  texte: "Mes journées en photos, à La Rochelle et autour.",
+  description: "Balades, rencontres et projets en cours : le journal en photos de Bertrand Fouquet, à La Rochelle.",
+  vide: "Les premières photos arrivent bientôt.",
+  chemin: "/blog/journal",
+  lire: "Lire la suite",
+  vers: "Voir mes journées en photos",
+} as const;
 
 /** Où mène la fin de l'article. */
 export const OFFRES = {
@@ -62,9 +76,11 @@ export type Article = Commun & {
   origine: "ecrit" | "assiste";
   offreLiee?: OffreLiee;
 };
+/** Un article lu dans la base : ceux du dépôt n'ont pas de photos de journal. */
+export type ArticleLu = Article & { photos?: readonly Couverture[] };
 export type Source = { titre: string; adresse: string; consulteLe: string };
 export type Lien = Commun & { format: "lien"; adresse: string; site: string; auteur?: string; langue: "fr" | "en" };
-export type Billet = Article | Lien;
+export type Billet = ArticleLu | Lien;
 
 /** Un morceau de texte riche, tel que Payload l'enregistre (Lexical). */
 export type Noeud = { type: string; children?: readonly Noeud[]; [cle: string]: unknown };

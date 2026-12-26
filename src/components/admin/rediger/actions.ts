@@ -3,11 +3,11 @@
 import { revalidatePath } from "next/cache";
 import type { Payload } from "payload";
 import * as z from "zod/mini";
-import { adresseDepuis } from "@/cms/adresse";
 import { exigerConnexion } from "@/cms/session";
 import { CLE, COLLER, PANNES, REDIGER } from "@/content/admin/rediger";
 import { CATEGORIES, type Categorie } from "@/content/articles";
 import { PAGES, SCHEMA_ARTICLE, SCHEMA_IDEES, TAILLES, consignes, idees, recherche, type Taille } from "@/lib/redaction/consignes";
+import { adresseLibre } from "@/lib/redaction/adresse-libre";
 import { ErreurGroq, chercherSurLeWeb, garderCle, oublierCle, redigerJson } from "@/lib/redaction/groq";
 import { garderLiens, lirePlan, lireTexte, signalerChiffres, versArticle, type Plan } from "@/lib/redaction/plan";
 
@@ -33,12 +33,7 @@ const dire = (erreur: unknown): Echec => {
 };
 
 async function ranger(payload: Payload, plan: Plan, categorie: Categorie, origine: "ecrit" | "assiste"): Promise<Pret> {
-  // Deux articles au même titre : le second prend une adresse libre.
-  const base = adresseDepuis(plan.titre);
-  const { docs } = await payload.find({ collection: "articles", where: { slug: { like: base } }, limit: 0, depth: 0, draft: true, select: { slug: true } });
-  const prises = new Set(docs.map((d) => d.slug));
-  let slug = base;
-  for (let n = 2; prises.has(slug); n++) slug = `${base.slice(0, 56)}-${n}`;
+  const slug = await adresseLibre(payload, plan.titre);
   const { id } = await payload.create({ collection: "articles", draft: true, data: { ...versArticle(plan, categorie, origine), slug } });
   revalidatePath("/admin", "layout");
   return { id, titre: plan.titre, sources: plan.sources, aVerifier: plan.aVerifier };

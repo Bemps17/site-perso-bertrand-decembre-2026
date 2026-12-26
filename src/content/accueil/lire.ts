@@ -11,8 +11,8 @@ export type Textes = {
 };
 
 /** Les textes que Bertrand modifie dans l'administration. Les autres restent dans `src/content`. */
-export const lireTextes = lire<Textes>(ETIQUETTES.textes, { premierEcran, bertrand, questions, fin }, async (payload) => {
-  const t = await payload.findGlobal({ slug: "textes", depth: 0 });
+export const lireTextes = lire<Textes>(ETIQUETTES.textes, { premierEcran, bertrand, questions, fin }, async (payload, brouillon) => {
+  const t = await payload.findGlobal({ slug: "textes", depth: 0, draft: brouillon });
   return {
     // Le nom ne se change pas ici : il sert aussi au logo, à Google et aux mentions légales.
     premierEcran: { nom: premierEcran.nom, metier: t.premierEcran.metier, suite: t.premierEcran.suite },

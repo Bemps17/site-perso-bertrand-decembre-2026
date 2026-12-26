@@ -8,8 +8,8 @@ export const aPropos: GlobalConfig = {
   slug: "a-propos",
   label: "À propos",
   access: { read: connecte, update: connecte },
-  admin: { hideAPIURL: true, description: "Votre présentation et votre parcours.", preview: () => "/a-propos" },
-  versions: { max: 20 },
+  admin: { hideAPIURL: true, description: "Votre présentation et votre parcours.", preview: () => "/apercu?page=/a-propos" },
+  versions: { max: 20, drafts: true },
   hooks: { afterChange: [apresGlobal(ETIQUETTES.aPropos)] },
   fields: [
     {

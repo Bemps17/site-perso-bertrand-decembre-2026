@@ -3,13 +3,14 @@ import {
   ParagraphFeature, BlockquoteFeature, UnorderedListFeature, UploadFeature, lexicalEditor,
 } from "@payloadcms/richtext-lexical";
 import type { CollectionConfig, Condition } from "payload";
-import { CATEGORIES, OFFRES } from "@/content/articles";
+import { CATEGORIES, JOURNAL, OFFRES } from "@/content/articles";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
 import { adresseDepuis, adresseWeb } from "../adresse";
 
 const calendrier = { pickerAppearance: "dayOnly", displayFormat: "d MMMM yyyy" } as const;
 const estLien: Condition = (data) => data.format === "lien";
+const estJournal: Condition = (data) => data.format !== "lien" && data.categorie === JOURNAL;
 const estArticle: Condition = (data) => data.format !== "lien";
 
 /** Seulement ce que le site sait afficher : voir src/components/blog/corps.tsx. */
@@ -96,7 +97,16 @@ export const articles: CollectionConfig = {
               required: true,
               options: Object.entries(CATEGORIES).map(([value, { nom }]) => ({ value, label: nom })),
             },
-            { name: "couverture", label: "Image", type: "upload", relationTo: "images", admin: { description: "En largeur, de préférence." } },
+            { name: "couverture", label: "Image", type: "upload", relationTo: "images", admin: { description: "En largeur, de préférence. Dans le journal, la première photo sert d’image si rien n’est choisi." } },
+            {
+              name: "photos",
+              label: "Mes photos",
+              type: "upload",
+              relationTo: "images",
+              hasMany: true,
+              maxRows: 20,
+              admin: { condition: estJournal, description: "Dans l’ordre où elles se regardent." },
+            },
             { name: "corps", label: "Texte", type: "richText", required: true, editor: editeur, admin: { condition: estArticle } },
             {
               name: "lien",
@@ -197,7 +207,11 @@ export const articles: CollectionConfig = {
               admin: { condition: estArticle, description: "Remplie toute seule d’après le titre. La changer casse les liens déjà partagés." },
               hooks: {
                 beforeValidate: [
-                  ({ value, data }) => adresseDepuis(typeof value === "string" && value ? value : String(data?.titre ?? "")) || undefined,
+                  ({ value, data }) => {
+                    const adresse = adresseDepuis(typeof value === "string" && value ? value : String(data?.titre ?? ""));
+                    // /blog/journal est la page du journal.
+                    return adresse === JOURNAL ? "mon-journal" : adresse || undefined;
+                  },
                 ],
               },
             },

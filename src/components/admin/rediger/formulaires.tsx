@@ -3,19 +3,20 @@
 import { Link } from "@payloadcms/ui";
 import { useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CLE, COLLER, PANNES, REDIGER } from "@/content/admin/rediger";
-import { CATEGORIES, typo, type Categorie } from "@/content/articles";
+import { CATEGORIES, JOURNAL, typo, type Categorie } from "@/content/articles";
 import { TAILLES, modeleACopier, type Taille } from "@/lib/redaction/consignes";
 import { ChampSecret } from "../champs-acces";
 import { BoutonEnvoi } from "../clients/bouton";
 import { Icone } from "../icone";
 import { chercherFaits, ecrireBrouillon, effacerCle, enregistrerCle, mettreEnPage, proposerIdees, type Pret } from "./actions";
 
+/** Le journal raconte une vraie journée : Groq l’inventerait. Il reste possible en collant un texte. */
 function Rubriques({ valeur, changer }: { valeur?: Categorie; changer?: (c: Categorie) => void }) {
   return (
     <fieldset className="pleine-largeur border-0 p-0">
       <legend className="mb-2 text-lg font-semibold">{REDIGER.categorie}</legend>
       <div className="choix">
-        {Object.entries(CATEGORIES).map(([cle, { nom }]) => (
+        {Object.entries(CATEGORIES).filter(([cle]) => !changer || cle !== JOURNAL).map(([cle, { nom }]) => (
           <label key={cle}>
             <input type="radio" name="categorie" value={cle} {...(changer ? { checked: valeur === cle, onChange: () => changer(cle as Categorie) } : { defaultChecked: cle === "web" })} />
             {nom}

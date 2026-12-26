@@ -241,11 +241,15 @@ export interface Article {
    * Répond déjà à la question. Pour un lien : pourquoi vous le conseillez.
    */
   chapo: string;
-  categorie: 'web' | 'ia' | 'cosmos' | 'tech';
+  categorie: 'web' | 'ia' | 'cosmos' | 'tech' | 'journal';
   /**
-   * En largeur, de préférence.
+   * En largeur, de préférence. Dans le journal, la première photo sert d’image si rien n’est choisi.
    */
   couverture?: (number | null) | Image;
+  /**
+   * Dans l’ordre où elles se regardent.
+   */
+  photos?: (number | Image)[] | null;
   corps?: {
     root: {
       type: string;
@@ -556,6 +560,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   chapo?: T;
   categorie?: T;
   couverture?: T;
+  photos?: T;
   corps?: T;
   lien?:
     | T
@@ -799,6 +804,7 @@ export interface Texte {
     titre: string;
     texte: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -821,6 +827,7 @@ export interface APropo {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -857,6 +864,7 @@ export interface Tarif {
   resumeOptions: string;
   aPart: string;
   tva: string;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -934,6 +942,7 @@ export interface TextesSelect<T extends boolean = true> {
         titre?: T;
         texte?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -954,6 +963,7 @@ export interface AProposSelect<T extends boolean = true> {
         texte?: T;
         id?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -982,6 +992,7 @@ export interface TarifsSelect<T extends boolean = true> {
   resumeOptions?: T;
   aPart?: T;
   tva?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

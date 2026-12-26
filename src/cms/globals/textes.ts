@@ -9,8 +9,8 @@ export const textes: GlobalConfig = {
   slug: "textes",
   label: "Textes",
   access: { read: connecte, update: connecte },
-  admin: { hideAPIURL: true, description: "Les textes de la page d’accueil.", preview: () => "/" },
-  versions: { max: 20 },
+  admin: { hideAPIURL: true, description: "Les textes de la page d’accueil.", preview: () => "/apercu?page=/" },
+  versions: { max: 20, drafts: true },
   hooks: { afterChange: [apresGlobal(ETIQUETTES.textes)] },
   fields: [
     {
