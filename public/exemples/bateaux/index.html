@@ -4,154 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Site d’exemple pour un loueur de bateaux. Le nom, les bateaux et les prix sont inventés.">
+<meta name="description" content="Site d’exemple pour un loueur de bateaux. Le nom, les bateaux, les prix et les avis sont inventés.">
 <title>Bordée Bleue, location de bateaux (site d’exemple)</title>
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="accueil.webp" as="image">
-<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les bateaux et leurs prix dans la page. -->
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les bateaux et leurs prix dans la page (data-prix), les sorties sous la carte. -->
 <style>
 @font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-:root { --fond: #fff; --eau: #e3f0f1; --encre: #05293a; --doux: #46626e; --soleil: #ffb627; --lien: #0a6478; --trait: rgb(5 41 58 / .2); }
+:root { --fond: #fff; --eau: #d8ebee; --encre: #05293a; --doux: #46626e; --soleil: #ffb627; --lien: #0a6478; --trait: rgb(5 41 58 / .2); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body { font: 1.0625rem/1.55 Archivo, system-ui, sans-serif; color: var(--encre); background: var(--fond); }
 h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, 13vw, 8rem); font-weight: 800; letter-spacing: -.035em; line-height: .92; }
+h1 { font-size: clamp(3.25rem, 12vw, 7.5rem); font-weight: 800; letter-spacing: -.035em; line-height: .92; }
 h2 { font-size: clamp(2rem, 6vw, 3.75rem); font-weight: 800; letter-spacing: -.025em; }
-h3 { font-size: 1.375rem; font-weight: 700; }
+h3 { font-size: 1.625rem; font-weight: 800; letter-spacing: -.01em; }
 a { color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
-:focus-visible, .bateau:has(:focus-visible) { outline: 3px solid var(--lien); outline-offset: 3px; }
-.large { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
-section { padding-block: clamp(3.5rem, 9vw, 7rem); }
-.avis { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
-.avis a { font-weight: 600; white-space: nowrap; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
 .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; text-decoration: none; color: var(--encre); background: var(--soleil); cursor: pointer; }
 .bouton:hover { filter: brightness(1.08); }
-.accueil { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: min(90svh, 54rem); padding: 0; color: #fff; isolation: isolate; }
+.accueil { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: min(80svh, 48rem); padding: 0; color: #fff; isolation: isolate; }
 .accueil img { position: absolute; inset: 0; z-index: -2; object-position: 86% 50%; }
-.accueil::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(20 12 6 / .55), transparent 30%, transparent 45%, rgb(12 8 6 / .8)); }
+.accueil::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(20 12 6 / .55), transparent 30%, transparent 40%, rgb(12 8 6 / .8)); }
 .tete { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
 .marque { font-size: 1.375rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.tete a + a { padding-block: .75rem; }
-.accueil .bas { align-self: end; padding-bottom: 3rem; }
-.accueil p { margin: 1.25rem 0 1.75rem; font-size: 1.25rem; max-width: 32ch; }
-.reserver { background: var(--eau); }
-fieldset { min-width: 0; padding: 0; border: 0; }
-legend { padding: 0; font-weight: 700; }
-.bateaux { display: grid; gap: 1rem; margin-top: 2rem; }
-.bateau { position: relative; display: grid; padding: 1.25rem 1.25rem 1.5rem; border: 2px solid transparent; border-radius: .75rem; background: #fff; cursor: pointer; }
-.bateau:hover { border-color: var(--trait); }
-.bateau:has(:checked) { border-color: var(--lien); box-shadow: inset 0 0 0 1px var(--lien); }
-.bateau input { position: absolute; top: 1.25rem; right: 1.25rem; width: 1.5rem; height: 1.5rem; accent-color: var(--lien); }
-.bateau svg { width: 100%; height: 9rem; margin-bottom: 1.25rem; }
-.bateau span { color: var(--doux); }
-.bateau b { margin-top: .75rem; }
-@media (width >= 48rem) { .bateaux { grid-template-columns: repeat(3, 1fr); } }
-.choix { display: grid; gap: 1.25rem; align-items: end; margin-top: 1rem; padding: 1.25rem; border-radius: .75rem; background: #fff; }
-@media (width >= 48rem) { .choix { grid-template-columns: 1fr 1fr auto auto; gap: 1.5rem; } }
+.tete nav { display: flex; gap: 1.75rem; }
+.tete nav a { padding-block: .75rem; }
+@media (width < 40rem) { .tete nav a + a { display: none; } }
+.accueil .bas { align-self: end; padding-bottom: 7rem; }
+.accueil p { margin-top: 1.25rem; font-size: 1.25rem; max-width: 32ch; }
+
+/* La réservation chevauche la photo, comme sur un site de voyage. */
+.choix { position: relative; z-index: 1; display: grid; gap: 1rem; align-items: end; margin-top: -4.5rem; padding: 1.25rem; border-radius: .75rem; background: #fff; box-shadow: 0 1.25rem 3rem rgb(5 41 58 / .2); }
+@media (width >= 56rem) { .choix { grid-template-columns: 1.2fr 1fr 1fr auto auto; gap: 1.25rem; padding: 1.5rem; } }
 .choix label { display: grid; gap: .375rem; font-weight: 700; }
 .choix input, .choix select { width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1px solid var(--doux); border-radius: .5rem; font: inherit; font-weight: 400; color: inherit; background: #fff; }
-output { font-size: 2.25rem; font-weight: 800; line-height: 3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-#envoye { margin-top: 1rem; font-weight: 700; min-height: 1.6em; }
-.sorties { display: grid; gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
-.sorties img { height: auto; aspect-ratio: 4 / 3; border-radius: .75rem; margin-bottom: 1.25rem; }
-.sorties p { margin-top: .5rem; color: var(--doux); max-width: 44ch; }
-@media (width >= 48rem) { .sorties { grid-template-columns: 1fr 1fr; } .sorties li:nth-child(2) { margin-top: 6rem; } }
-ul, ol { padding: 0; list-style: none; }
+output { font-size: 2.25rem; font-weight: 800; line-height: 3rem; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 4.5ch; }
+#envoye { margin-top: 1rem; font-weight: 700; }
+
+/* La flotte défile de côté : un bateau par écran sur téléphone. */
+.titre { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; }
+.titre p { max-width: 38ch; color: var(--doux); }
+.flotte { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 27rem); gap: 1.25rem; margin-top: 2.5rem; padding: 0 max(1.25rem, calc((100vw - 76rem) / 2)) 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.25rem, calc((100vw - 76rem) / 2)); }
+.flotte li { display: grid; grid-template-rows: auto 1fr auto; scroll-snap-align: start; }
+.flotte img { height: auto; aspect-ratio: 4 / 3; border-radius: .75rem; }
+.flotte dl { display: grid; grid-template-columns: auto 1fr; gap: .375rem 1.25rem; margin-block: 1rem 1.25rem; }
+.flotte dt { color: var(--doux); }
+.flotte dd { margin: 0; font-weight: 600; }
+.flotte h3 { margin-top: 1.25rem; }
+.flotte .prix { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.flotte strong { font-size: 1.25rem; }
+
+.sorties { background: var(--eau); }
+.plan { display: grid; gap: 2rem; margin-top: 2.5rem; }
+@media (width >= 62rem) { .plan { grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; } }
+.plan svg { display: block; width: 100%; border-radius: .75rem; background: #a9d3da; }
+.plan text { font: 600 17px Archivo, sans-serif; fill: var(--encre); }
+.route { fill: none; stroke: var(--encre); stroke-width: 4; stroke-dasharray: 3 10; stroke-linecap: round; opacity: .3; }
+[data-sortie="1"] .r1, [data-sortie="2"] .r2, [data-sortie="3"] .r3 { opacity: 1; stroke-width: 6; stroke-dasharray: 10 10; }
+.plan button { display: grid; gap: .25rem; width: 100%; padding: 1.25rem; border: 0; border-radius: .75rem; font: inherit; text-align: left; color: inherit; background: none; cursor: pointer; }
+.plan button:hover { background: rgb(255 255 255 / .5); }
+.plan [aria-pressed="true"], .plan [aria-pressed="true"]:hover { background: #fff; }
+.plan b { font-size: 1.375rem; }
+.plan button span { color: var(--doux); }
+.note { margin-top: .75rem; font-size: .9375rem; color: var(--doux); }
+
+.bande { position: relative; padding: 0; }
+.bande img { height: min(70svh, 40rem); }
+.bande div { padding-block: 3rem; }
+@media (width >= 56rem) { .bande div { position: absolute; right: max(2rem, calc((100vw - 76rem) / 2)); bottom: 3rem; width: 27rem; padding: 2rem; border-radius: .75rem; background: #fff; } .bande .large { margin: 0; } }
+.bande li { padding-block: .875rem; border-top: 1px solid var(--trait); }
+.bande ul { margin-top: 1.25rem; }
+
+.marque-exemple { display: inline-block; padding: .25rem .75rem; border-radius: .375rem; font-size: .9375rem; font-weight: 600; color: var(--encre); background: var(--soleil); }
+.temoins { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.temoins figure { margin: 0; padding-top: 1.5rem; border-top: 4px solid var(--encre); }
+.temoins blockquote { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.35; }
+.temoins figcaption { margin-top: 1rem; color: var(--doux); }
+@media (width >= 56rem) { .temoins { grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; } .temoins :first-child blockquote { font-size: 1.875rem; line-height: 1.25; } }
 .sombre { color: #fff; background: var(--encre); }
-.depart { display: grid; gap: 2rem 4rem; }
-.depart li { padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / .28); font-size: 1.1875rem; }
-@media (width >= 48rem) { .depart { grid-template-columns: 1fr 1.4fr; } }
+.duo { display: grid; gap: 2rem 5rem; }
+@media (width >= 56rem) { .duo { grid-template-columns: 1fr 1.6fr; } }
+details { border-top: 1px solid rgb(255 255 255 / .3); }
+summary { padding-block: 1.125rem; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+details p { padding-bottom: 1.25rem; color: #c8dbe2; max-width: 60ch; }
+.sombre :focus-visible { outline-color: var(--soleil); }
 footer { padding-block: 2rem; font-size: .9375rem; color: var(--doux); }
-.vague { animation: flotter 5s ease-in-out infinite alternate; }
-@keyframes flotter { from { translate: 0 -2px; rotate: -.8deg; } to { translate: 0 3px; rotate: .8deg; } }
-.vague { transform-origin: center; transform-box: fill-box; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vague { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<p class="avis">Site d’exemple : entreprise et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<p class="avis-exemple">Site d’exemple : entreprise, prix et avis inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
 <main>
   <section class="accueil" id="accueil">
     <img src="accueil.webp" alt="Coucher de soleil sur le pont de l’Île de Ré" width="1800" height="1013" fetchpriority="high">
     <header class="large tete">
       <a class="marque" href="#accueil">Bordée Bleue</a>
-      <a href="#sorties">Où aller</a>
+      <nav aria-label="Navigation"><a href="#bateaux">Les bateaux</a><a href="#sorties">Où aller</a><a href="#questions">Questions</a></nav>
     </header>
     <div class="large bas">
       <h1>Prenez la mer.</h1>
       <p>Bateaux à louer à La Rochelle, avec ou sans permis, avec ou sans skipper.</p>
-      <a class="bouton" href="#reserver">Choisir un bateau</a>
     </div>
   </section>
-  <section class="reserver" id="reserver">
-    <form class="large">
-      <fieldset>
-        <legend><h2>Votre bateau</h2></legend>
-        <div class="bateaux">
-          <label class="bateau">
-            <input type="radio" name="bateau" value="Le Bigorneau" data-prix="90" checked>
-            <svg viewBox="0 0 240 130" aria-hidden="true"><g class="vague"><path d="M40 78h150c8 0 14-6 18-12l4 4c-5 20-18 34-36 34H62c-13 0-20-12-22-26z" fill="#05293a"/><path d="M40 78h152" stroke="#ffb627" stroke-width="5"/><path d="M118 76V50h34l10 26z" fill="#cfe3e6"/><path d="M112 50h46" stroke="#05293a" stroke-width="5" stroke-linecap="round"/><rect x="28" y="64" width="13" height="30" rx="4" fill="#46626e"/></g><path d="M8 106q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#0a6478" stroke-width="4" stroke-linecap="round"/></svg>
-            <strong>Le Bigorneau</strong><span>Petit bateau à moteur, sans permis</span><b>90 € la demi-journée</b>
-          </label>
-          <label class="bateau">
-            <input type="radio" name="bateau" value="L’Embrun" data-prix="190">
-            <svg viewBox="0 0 240 130" aria-hidden="true"><g class="vague"><path d="M26 74h168c14 0 22-6 30-14 0 22-18 44-44 44H52c-16 0-26-12-26-30z" fill="#46626e"/><path d="M26 80h176" stroke="#ffb627" stroke-width="6"/><path d="M104 72V44h26l12 28z" fill="#05293a"/><path d="M130 44l14 28" stroke="#cfe3e6" stroke-width="5"/><path d="M50 72V34h26M76 34v38" fill="none" stroke="#05293a" stroke-width="5"/><rect x="14" y="58" width="15" height="40" rx="4" fill="#05293a"/></g><path d="M8 106q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#0a6478" stroke-width="4" stroke-linecap="round"/></svg>
-            <strong>L’Embrun</strong><span>Semi-rigide, permis côtier</span><b>190 € la demi-journée</b>
-          </label>
-          <label class="bateau">
-            <input type="radio" name="bateau" value="La Grande Ourse" data-prix="260">
-            <svg viewBox="0 0 240 130" aria-hidden="true"><g class="vague"><path d="M122 84V2" stroke="#05293a" stroke-width="4"/><path d="M116 6v68H52C84 56 106 34 116 6z" fill="#ffb627"/><path d="M128 14c22 16 40 38 48 60h-48z" fill="#cfe3e6"/><path d="M34 84h176c-8 14-22 22-40 22H70c-20 0-32-8-36-22z" fill="#05293a"/><path d="M88 84l8-8h50l10 8z" fill="#46626e"/></g><path d="M8 108q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#0a6478" stroke-width="4" stroke-linecap="round"/></svg>
-            <strong>La Grande Ourse</strong><span>Voilier, avec skipper</span><b>260 € la demi-journée</b>
-          </label>
-        </div>
-      </fieldset>
-      <div class="choix">
-        <label>Le jour <input type="date" name="jour" required></label>
-        <label>La durée
-          <select name="duree"><option value="1">Une demi-journée</option><option value="1.8">Une journée</option><option value="3.4">Un week-end</option></select>
-        </label>
-        <output aria-label="Prix d’exemple">90 €</output>
-        <button class="bouton">Réserver</button>
-      </div>
-      <p id="envoye" role="status"></p>
-    </form>
+  <form class="large" id="reserver">
+    <div class="choix">
+      <label>Le bateau <select name="bateau"><option data-prix="90">Le Bigorneau, sans permis</option><option data-prix="190">L’Embrun, à moteur</option><option data-prix="260">La Grande Ourse, voilier</option></select></label>
+      <label>Le jour <input type="date" name="jour" required></label>
+      <label>La durée <select name="duree"><option value="1">Une demi-journée</option><option value="1.8">Une journée</option><option value="3.4">Un week-end</option></select></label>
+      <output aria-label="Prix d’exemple">90 €</output>
+      <button class="bouton">Réserver</button>
+    </div>
+    <p id="envoye" role="status"></p>
+  </form>
+
+  <section id="bateaux" style="padding-bottom: clamp(3rem, 6vw, 5rem)">
+    <div class="large titre"><h2>Trois bateaux, trois envies</h2><p>Gilets, carte et matériel de sécurité sont à bord. Le carburant est compté au retour.</p></div>
+    <ul class="flotte" tabindex="0" aria-label="Les bateaux, à faire défiler">
+      <li><img src="sans-permis.webp" alt="Petit bateau ouvert, moteur relevé" width="1000" height="750" loading="lazy">
+        <div><h3>Le Bigorneau</h3><dl><dt>Pour</dt><dd>4 personnes</dd><dt>Permis</dt><dd>Non</dd><dt>Idéal</dt><dd>Première sortie, pique-nique</dd></dl></div>
+        <div class="prix"><strong>dès 90 €</strong><a class="bouton" href="#reserver" data-choix="0">Le choisir</a></div></li>
+      <li><img src="vedette.webp" alt="Bateau à moteur en virage, vu du ciel" width="1000" height="750" loading="lazy">
+        <div><h3>L’Embrun</h3><dl><dt>Pour</dt><dd>8 personnes</dd><dt>Permis</dt><dd>Côtier</dd><dt>Idéal</dt><dd>Tour de Fort Boyard, bouée</dd></dl></div>
+        <div class="prix"><strong>dès 190 €</strong><a class="bouton" href="#reserver" data-choix="1">Le choisir</a></div></li>
+      <li><img src="voilier.webp" alt="Voilier sous voiles" width="1000" height="750" loading="lazy">
+        <div><h3>La Grande Ourse</h3><dl><dt>Pour</dt><dd>6 personnes</dd><dt>Permis</dt><dd>Non, avec skipper</dd><dt>Idéal</dt><dd>Coucher de soleil, week-end</dd></dl></div>
+        <div class="prix"><strong>dès 260 €</strong><a class="bouton" href="#reserver" data-choix="2">Le choisir</a></div></li>
+    </ul>
   </section>
-  <section id="sorties">
+
+  <section class="sorties" id="sorties">
     <div class="large">
       <h2>Où aller ?</h2>
-      <ul class="sorties">
-        <li><img src="falaise.webp" alt="Falaise claire et rochers au bord de l’eau" width="1200" height="900" loading="lazy"><h3>L’Île d’Aix et Fort Boyard</h3><p>Le tour du fort, puis une pause au mouillage.</p></li>
-        <li><img src="carrelets.webp" alt="Cabanes de pêcheurs sur pilotis, filets relevés" width="1200" height="901" loading="lazy"><h3>La côte et ses carrelets</h3><p>Une balade tranquille, le long des cabanes de pêcheurs.</p></li>
-      </ul>
+      <div class="plan" data-sortie="1">
+        <div>
+          <svg viewBox="0 0 600 560" role="img" aria-label="Carte dessinée : La Rochelle, l’Île de Ré, l’Île d’Aix, Fort Boyard et l’Île d’Oléron">
+            <g fill="#f4ead2" stroke="#fff" stroke-width="5">
+              <path d="M346 217Q343 202 322 183Q301 164 273 151Q244 137 216 134Q187 131 182 113Q176 94 156 99Q135 105 124 86Q114 67 83 62Q52 56 40 69Q28 82 50 107Q72 131 109 139Q145 146 176 164Q208 182 239 202Q270 221 309 227Q348 232 346 217z"/>
+              <path d="M206 416Q189 367 219 371Q249 375 281 412Q312 449 340 473Q369 497 387 533Q405 569 421 607Q437 644 426 697Q416 750 379 750Q343 750 338 697Q333 644 307 599Q281 554 252 509Q223 464 206 416z"/>
+              <path d="M728 74Q624 -150 567 -52Q510 44 499 78Q489 112 463 123Q437 134 408 168Q379 202 408 221Q437 239 452 232Q468 224 484 247Q499 269 520 307Q541 344 546 382Q551 419 530 446Q510 472 530 498Q551 524 536 562Q520 599 510 637Q499 674 478 712Q458 750 593 824Q728 899 780 599Q832 299 728 74z"/>
+              <path d="M446 418Q452 419 449 431Q445 442 437 437Q429 431 434 424Q439 416 446 418z" stroke-width="3"/>
+            </g>
+            <path class="route r1" d="M432 244Q400 340 402 440Q418 452 432 440"/>
+            <path class="route r2" d="M430 242Q372 252 366 190Q330 130 246 128"/>
+            <path class="route r3" d="M434 246Q470 270 508 344Q520 390 508 440"/>
+            <rect x="394" y="444" width="15" height="11" rx="5" fill="#8a6b3c"/>
+            <circle cx="432" cy="240" r="9" fill="#ffb627" stroke="#05293a" stroke-width="4"/>
+            <text x="452" y="206">La Rochelle</text><text x="100" y="122" transform="rotate(20 100 122)" dx="6" dy="4">Île de Ré</text><text x="412" y="486" text-anchor="middle">Fort Boyard</text><text x="454" y="420">Aix</text><text x="236" y="418" transform="rotate(48 236 418)">Oléron</text>
+          </svg>
+          <p class="note">Carte dessinée pour se repérer, pas pour naviguer.</p>
+        </div>
+        <div role="group" aria-label="Les sorties">
+          <button aria-pressed="true" data-n="1"><b>Fort Boyard et l’Île d’Aix</b><span>Le tour du fort, puis une pause au mouillage. Une journée, avec L’Embrun.</span></button>
+          <button aria-pressed="false" data-n="2"><b>Saint-Martin-de-Ré</b><span>Sous le pont, puis le port et une glace sur les quais. Une journée, à la voile.</span></button>
+          <button aria-pressed="false" data-n="3"><b>La côte et ses carrelets</b><span>Une balade tranquille, le long des cabanes de pêcheurs. Une demi-journée, avec Le Bigorneau.</span></button>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="sombre">
-    <div class="large depart">
-      <h2>Le jour du départ</h2>
-      <ol>
-        <li>On regarde la météo ensemble. Si elle est mauvaise, on change de date.</li>
-        <li>On vous montre le bateau, les gilets et la carte.</li>
-        <li>On reste joignables pendant toute la sortie.</li>
-      </ol>
+
+  <section class="bande">
+    <img src="carrelets.webp" alt="Cabanes de pêcheurs sur pilotis, filets relevés" width="1600" height="1200" loading="lazy">
+    <div class="large"><h2 style="font-size: 2.25rem">Le jour du départ</h2>
+      <ul><li>On regarde la météo ensemble. Si elle est mauvaise, on change de date.</li><li>On vous montre le bateau, les gilets et la carte.</li><li>On reste joignables pendant toute la sortie.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="large">
+      <div class="titre"><h2>Au retour au port</h2><p><span class="marque-exemple">Avis inventés, pour l’exemple</span></p></div>
+      <div class="temoins">
+        <figure><blockquote>« On n’avait jamais tenu une barre. Vingt minutes plus tard, les enfants se battaient pour la garder. »</blockquote><figcaption>Une famille, Le Bigorneau</figcaption></figure>
+        <figure><blockquote>« Fort Boyard vu d’en bas, c’est immense. »</blockquote><figcaption>Quatre amis, L’Embrun</figcaption></figure>
+        <figure><blockquote>« Le skipper connaît la mer, et les bons silences. »</blockquote><figcaption>Un couple, La Grande Ourse</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sombre" id="questions">
+    <div class="large duo">
+      <h2>Avant d’embarquer</h2>
+      <div>
+        <details open><summary>Et si la météo est mauvaise ?</summary><p>On vous prévient la veille. Vous choisissez une autre date, ou vous êtes remboursé.</p></details>
+        <details><summary>Je n’ai jamais navigué, c’est possible ?</summary><p>Oui, avec le bateau sans permis ou avec un skipper. On fait un tour ensemble avant de vous laisser partir.</p></details>
+        <details><summary>Les enfants peuvent-ils venir ?</summary><p>Oui. On prépare des gilets à leur taille, dites-nous leur âge.</p></details>
+        <details><summary>Faut-il laisser une caution ?</summary><p>Oui, par empreinte de carte. Elle est rendue au retour du bateau.</p></details>
+      </div>
     </div>
   </section>
 </main>
 <footer>
-  <div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune réservation n’est envoyée.</p></div>
+  <div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune réservation n’est envoyée. Photos des bateaux : Pexels.</p></div>
 </footer>
 <script>
 const f = document.querySelector("form");
 const compter = () => {
-  const prix = f.querySelector(":checked[data-prix]").dataset.prix * f.duree.value;
+  const prix = f.bateau.selectedOptions[0].dataset.prix * f.duree.value;
   f.querySelector("output").textContent = Math.round(prix / 10) * 10 + " €";
 };
 f.addEventListener("input", compter);
 compter();
+document.querySelectorAll("[data-choix]").forEach((b) => b.addEventListener("click", () => { f.bateau.selectedIndex = b.dataset.choix; compter(); }));
+const plan = document.querySelector(".plan");
+const sorties = plan.querySelectorAll("button");
+sorties.forEach((b) => b.addEventListener("click", () => {
+  plan.dataset.sortie = b.dataset.n;
+  sorties.forEach((s) => s.setAttribute("aria-pressed", s === b));
+}));
 f.addEventListener("submit", (e) => {
   e.preventDefault();
-  document.querySelector("#envoye").textContent = `${f.bateau.value} : c’est un exemple, rien n’a été réservé.`;
+  document.querySelector("#envoye").textContent = "C’est un exemple : rien n’a été réservé.";
 });
 </script>
 </body>

@@ -58,7 +58,7 @@ nav a:hover { color: var(--or); }
 .plantes figure:hover img { scale: 1.04; }
 .plantes figcaption { position: absolute; inset: auto 0 0; padding: 4rem 1.5rem 1.25rem; color: #fff; background: linear-gradient(transparent, rgb(4 24 19 / .85)); }
 @media (width >= 48rem) { .plantes { grid-template-columns: repeat(2, 1fr); } .plantes figure:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
-/* Avant-après : ce bloc, le bloc « .avant-apres » de la page et la ligne du script suffisent. Changer les deux photos, prises du même endroit. */
+/* Avant-après : ce bloc, le bloc « .avant-apres » de la page et la ligne du script suffisent. Changer les deux photos, prises du même endroit. */
 .avant-apres { --x: .5; --poignee: 3rem; position: relative; margin-top: 2.5rem; overflow: hidden; border-radius: 1rem; aspect-ratio: 1; }
 @media (width >= 40rem) { .avant-apres { aspect-ratio: 1152 / 700; } }
 .avant-apres { --coupe: calc(var(--poignee) / 2 + (100% - var(--poignee)) * var(--x)); }
@@ -76,6 +76,22 @@ nav a:hover { color: var(--or); }
 .etapes p { margin-top: .5rem; color: var(--doux); }
 @media (width >= 40rem) { .etapes { grid-template-columns: repeat(2, 1fr); } }
 @media (width >= 64rem) { .etapes { grid-template-columns: repeat(4, 1fr); } }
+/* Une photo sur toute la largeur, qui reste en place pendant que la page défile. */
+.fond { position: relative; display: grid; align-items: center; min-height: min(100svh, 60rem); color: #fff; clip-path: inset(0); }
+.fond > img { position: fixed; inset: 0; z-index: -2; height: 100lvh; }
+.fond::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(4 24 19 / .62); }
+.saisons { display: grid; gap: 2rem 3rem; margin-top: 2.5rem; padding: 0; list-style: none; }
+.saisons li { padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .5); }
+.saisons p { margin-top: .5rem; }
+@media (width >= 40rem) { .saisons { grid-template-columns: 1fr 1fr; } }
+@media (width >= 64rem) { .saisons { grid-template-columns: repeat(4, 1fr); } }
+.marque-exemple { display: inline-block; margin-top: 1rem; padding: .25rem .75rem; border-radius: .375rem; font-size: .9375rem; font-weight: 600; color: #0a2f28; background: #ecd29c; }
+.temoins { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+.temoins figure { margin: 0; }
+.temoins blockquote { margin: 0; font: 400 1.625rem/1.35 Playfair, Georgia, serif; }
+.temoins figcaption { margin-top: 1rem; color: var(--doux); }
+@media (width >= 48rem) { .temoins { grid-template-columns: 1fr 1fr; gap: 5rem; } .temoins figure + figure { margin-top: 5rem; } }
+@media (prefers-reduced-motion: reduce) { .fond > img { position: absolute; height: 100%; } }
 details { border-top: 1px solid var(--trait); }
 summary { padding-block: 1.25rem; font-size: 1.1875rem; font-weight: 600; cursor: pointer; }
 details p, .duo details p { margin: 0; font-size: 1.0625rem; padding-bottom: 1.5rem; color: var(--doux); max-width: 60ch; }
@@ -89,7 +105,7 @@ footer p + p { margin-top: .5rem; }
 </style>
 </head>
 <body>
-<p class="avis">Site d’exemple : entreprise inventée. <a href="/devis" target="_top">Je veux le mien</a></p>
+<p class="avis">Site d’exemple : entreprise et avis inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
 <header>
   <div class="large">
     <a class="marque" href="#accueil">Rive & Racines</a>
@@ -155,6 +171,18 @@ footer p + p { margin-top: .5rem; }
       </div>
     </div>
   </section>
+  <section class="fond">
+    <img src="fond.webp" alt="" width="1400" height="1700" loading="lazy">
+    <div class="large">
+      <h2>Un jardin, quatre saisons</h2>
+      <ul class="saisons">
+        <li><h3>Automne</h3><p>On plante les arbres et les haies, quand la terre est encore chaude.</p></li>
+        <li><h3>Hiver</h3><p>On taille, on répare, on dessine les projets du printemps.</p></li>
+        <li><h3>Printemps</h3><p>On sème, on paille, on remet l’arrosage en route.</p></li>
+        <li><h3>Été</h3><p>On passe tôt le matin, et on arrose juste ce qu’il faut.</p></li>
+      </ul>
+    </div>
+  </section>
   <section>
     <div class="large">
       <h2>Comment ça se passe</h2>
@@ -164,6 +192,16 @@ footer p + p { margin-top: .5rem; }
         <li><h3>Le chantier</h3><p>Terrasse, arrosage, puis plantations.</p></li>
         <li><h3>Le suivi</h3><p>On repasse voir si tout a bien repris.</p></li>
       </ol>
+    </div>
+  </section>
+  <section>
+    <div class="large">
+      <h2>Au fil des jardins</h2>
+      <p class="marque-exemple">Avis inventés, pour l’exemple</p>
+      <div class="temoins">
+        <figure><blockquote>« On voulait de l’ombre et peu d’arrosage. Deux étés plus tard, on déjeune sous les tamaris. »</blockquote><figcaption>Une maison de famille, à Loix</figcaption></figure>
+        <figure><blockquote>« L’esquisse nous a évité une erreur : la terrasse était prévue en plein vent. »</blockquote><figcaption>Un couple, à La Flotte</figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="teinte" id="questions">
@@ -201,7 +239,7 @@ footer p + p { margin-top: .5rem; }
 <footer>
   <div class="large">
     <p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune information saisie ici n’est envoyée.</p>
-    <p>Photos : vipérine, Thomas Koffel, <a href="https://www.inaturalist.org/observations/4130266">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, recadrée. Les autres viennent aussi d’iNaturalist et sont libres de droits.</p>
+    <p>Photos : vipérine, Thomas Koffel, <a href="https://www.inaturalist.org/observations/4130266">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, recadrée. Les autres plantes viennent aussi d’iNaturalist et sont libres de droits. Chemin de pierres : Pexels.</p>
   </div>
 </footer>
 <script>

@@ -4,183 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Site d’exemple pour un plombier. Le nom et les textes sont inventés.">
-<title>Maison Clapet, plombier (site d’exemple)</title>
+<meta name="description" content="Site d’exemple pour une entreprise de plomberie et chauffage. Le nom, les textes et les avis sont inventés.">
+<title>Maison Clapet, plomberie, chauffage et pompes à chaleur (site d’exemple)</title>
 <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Une seule page, sans bibliothèque ni photo. Pour l'adapter : les couleurs sont juste dessous, les textes dans la page. -->
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les textes dans la page, les conseils de panne dans les boutons. -->
 <style>
 @font-face { font-family: Bricolage; src: url(bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { --fond: #eaf1f4; --carte: #fff; --encre: #0b2436; --doux: #47606f; --cuivre: #b8622b; --cuivre-clair: #e9a877; --eau: #0f6cad; --trait: rgb(11 36 54 / .18); }
+:root { --fond: #fff; --fond-2: #e9f1f5; --encre: #0b2436; --doux: #47606f; --bleu: #0d63a0; --chaud: #ffcf5c; --trait: rgb(11 36 54 / .18); }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 body { font: 1.0625rem/1.55 Bricolage, system-ui, sans-serif; color: var(--encre); background: var(--fond); }
-h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
-h1 { font-size: clamp(3rem, 11vw, 6rem); font-weight: 800; letter-spacing: -.03em; }
-h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.875rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
 h3 { font-size: 1.375rem; font-weight: 700; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
-.large { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
-section { padding-block: clamp(3.5rem, 9vw, 7rem); }
-.avis { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
-.avis a { font-weight: 600; white-space: nowrap; }
-header { position: sticky; top: 0; z-index: 2; background: var(--fond); }
-header .large { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-.marque { font-size: 1.375rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: .625rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--eau); cursor: pointer; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.intro { margin-top: 1rem; font-size: 1.1875rem; color: var(--doux); max-width: 56ch; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+header { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 1px solid var(--trait); }
+header .large { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.75rem; }
+.marque { font-size: 1.375rem; font-weight: 800; line-height: 1.1; text-decoration: none; }
+.marque small { display: block; font-size: .8125rem; font-weight: 500; color: var(--doux); }
+nav { display: none; gap: 1.75rem; }
+nav a { padding-block: .75rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+@media (width >= 62rem) { nav { display: flex; } }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--bleu); cursor: pointer; }
 .bouton:hover { filter: brightness(1.12); }
-.creux { color: var(--encre); background: none; box-shadow: inset 0 0 0 2px var(--encre); }
-.accueil { padding-block: 2rem 0; overflow: hidden; }
-.accueil .large { display: grid; gap: 1rem; }
-.accueil p { margin: 1.25rem 0 1.75rem; font-size: 1.25rem; max-width: 30ch; }
-.accueil svg { display: block; width: 100%; max-width: 30rem; margin-left: auto; overflow: visible; }
-@media (width >= 52rem) { .accueil .large { grid-template-columns: 1.1fr 1fr; align-items: center; } .accueil .large > div { padding-top: 7rem; } }
-.volant { transform-origin: 330px 226px; transition: rotate .7s cubic-bezier(.2, .8, .2, 1); }
-.goutte { animation: tomber 1.5s cubic-bezier(.6, 0, .9, .5) infinite; }
-.rond { transform-origin: 330px 505px; animation: onde 1.5s ease-out infinite; }
-@keyframes tomber { 0% { translate: 0 0; scale: 1; } 85%, 100% { translate: 0 140px; } }
-@keyframes onde { 0% { scale: .3; opacity: .9; } 100% { scale: 1.3; opacity: 0; } }
-.goutte { transform-origin: 330px 352px; }
-.ferme .volant { rotate: 180deg; }
-.ferme .goutte, .ferme .rond { display: none; }
-.pannes { display: grid; gap: .75rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
-.pannes button { min-height: 4rem; padding: .75rem 1rem; border: 2px solid var(--trait); border-radius: .75rem; font: inherit; font-weight: 700; text-align: left; color: inherit; background: var(--carte); cursor: pointer; }
-.pannes button:hover { border-color: var(--eau); }
-.pannes [aria-pressed="true"] { color: #fff; border-color: var(--eau); background: var(--eau); }
-.geste { display: grid; gap: 1.25rem; margin-top: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: .75rem; background: var(--carte); }
-.geste p { margin-top: .5rem; font-size: 1.1875rem; max-width: 52ch; }
-.geste .bouton { justify-self: start; }
-.sombre { color: #fff; background: var(--encre); }
-.metier { display: grid; gap: 2rem 4rem; }
-.metier ul { padding: 0; list-style: none; }
-.metier li { padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / .25); }
-.metier li p { margin-top: .375rem; color: #c3d3dd; }
-@media (width >= 52rem) { .metier { grid-template-columns: 1fr 1.4fr; } }
-.tuyau { position: relative; margin-top: 2.5rem; padding: 0; list-style: none; }
-.tuyau::before { content: ""; position: absolute; inset: 0 auto 0 .75rem; width: 1.25rem; background: linear-gradient(90deg, #8c4519, var(--cuivre) 25%, var(--cuivre-clair) 45%, var(--cuivre) 70%, #8c4519); }
-.tuyau li { position: relative; padding: .25rem 0 3rem 4rem; }
-.tuyau li:last-child { padding-bottom: 1rem; }
-.tuyau li::before { content: ""; position: absolute; left: .375rem; top: .125rem; width: 2rem; height: 2.25rem; border-radius: .25rem; background: linear-gradient(90deg, #6f3512, #a65524 25%, var(--cuivre-clair) 45%, #a65524 70%, #6f3512); }
-.tuyau p { margin-top: .375rem; color: var(--doux); }
-.duo { display: grid; gap: 2.5rem; }
-.duo > div > p { margin-top: 1rem; font-size: 1.1875rem; color: var(--doux); }
-@media (width >= 52rem) { .duo { grid-template-columns: 1fr 1fr; gap: 5rem; } }
-form { display: grid; gap: 1.25rem; }
+
+/* L'arrivée : la promesse à gauche, le besoin à droite. */
+.arrivee { padding-block: clamp(2rem, 5vw, 4.5rem); background: var(--fond-2); }
+.arrivee .large { display: grid; gap: 2.5rem; }
+@media (width >= 62rem) { .arrivee .large { grid-template-columns: 1fr 27rem; gap: 5rem; align-items: center; } }
+.reperes { display: grid; gap: .625rem; margin-top: 1.75rem; }
+.reperes li { display: flex; gap: .75rem; font-weight: 600; }
+.reperes svg { flex: none; width: 1.5rem; height: 1.5rem; margin-top: .125rem; }
+.besoin { padding: 1.5rem; border-radius: .75rem; background: var(--fond); box-shadow: 0 1.25rem 3rem rgb(11 36 54 / .14); }
+.pannes { display: grid; gap: .5rem; margin-top: 1rem; }
+.pannes button { display: flex; align-items: center; gap: .875rem; min-height: 3.25rem; padding: .5rem 1rem; border: 1px solid var(--trait); border-radius: .5rem; font: inherit; font-weight: 600; text-align: left; color: inherit; background: none; cursor: pointer; }
+.pannes button:hover { border-color: var(--bleu); }
+.pannes [aria-pressed="true"] { color: #fff; border-color: var(--bleu); background: var(--bleu); }
+.geste { margin-top: 1rem; min-height: 8.5rem; }
+.geste p { margin-top: .25rem; color: var(--doux); }
+.besoin .bouton { width: 100%; margin-top: 1rem; }
+
+/* Pompe à chaleur : le grand sujet, avec sa photo. */
+.grand { display: grid; gap: 2rem; }
+.grand img { aspect-ratio: 4 / 3; height: auto; border-radius: .75rem; }
+@media (width >= 62rem) { .grand { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; } .grand img { aspect-ratio: 1; } }
+.etapes { counter-reset: e; display: grid; gap: 1.25rem; margin-top: 2rem; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; }
+.etapes li::before { content: counter(e); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .5rem; font-weight: 800; background: var(--chaud); }
+.etapes p { color: var(--doux); }
+
+.services { display: grid; gap: 1px; margin-top: 2.5rem; border: 1px solid var(--trait); border-radius: .75rem; overflow: hidden; background: var(--trait); }
+.services li { padding: 1.5rem; background: var(--fond); }
+.services svg { width: 2rem; height: 2rem; margin-bottom: 1rem; }
+.services p { margin-top: .375rem; color: var(--doux); }
+@media (width >= 40rem) { .services { grid-template-columns: 1fr 1fr; } }
+@media (width >= 62rem) { .services { grid-template-columns: repeat(3, 1fr); } .services li { padding: 2rem; } }
+svg.trait { fill: none; stroke: var(--bleu); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.publics { background: var(--encre); color: #fff; }
+.publics .intro, .publics .fiche p { color: #c5d5df; }
+.onglets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.onglets button { min-height: 3rem; padding: .5rem 1.25rem; border: 1px solid rgb(255 255 255 / .4); border-radius: .5rem; font: inherit; font-weight: 700; color: inherit; background: none; cursor: pointer; }
+.onglets [aria-selected="true"] { color: var(--encre); border-color: var(--chaud); background: var(--chaud); }
+.onglets :focus-visible { outline-color: #fff; }
+.fiche { display: grid; gap: 2rem; margin-top: 2rem; }
+.fiche[hidden] { display: none; }
+.fiche img { aspect-ratio: 16 / 10; height: auto; border-radius: .75rem; }
+.fiche li { padding-block: .875rem; border-top: 1px solid rgb(255 255 255 / .25); }
+.fiche p { margin-block: .5rem 1.25rem; }
+@media (width >= 62rem) { .fiche { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; } }
+
+.preuves { display: grid; gap: 1rem 3rem; margin-top: 2rem; }
+.preuves dt { font-weight: 700; font-size: 1.1875rem; }
+.preuves dd { margin: 0; color: var(--doux); }
+.preuves div { padding-block: 1.125rem; border-top: 1px solid var(--trait); }
+@media (width >= 48rem) { .preuves { grid-template-columns: 1fr 1fr; } }
+.marque-exemple { display: inline-block; margin-top: 1rem; padding: .25rem .75rem; border-radius: .375rem; font-size: .9375rem; font-weight: 600; background: var(--chaud); }
+
+.temoins { display: grid; gap: 1rem; margin-top: 2rem; }
+.temoins figure { margin: 0; padding: 1.5rem; border-radius: .75rem; background: var(--fond); }
+.temoins blockquote { margin: 0; font-size: 1.1875rem; }
+.temoins figcaption { margin-top: 1rem; font-weight: 600; color: var(--doux); }
+@media (width >= 62rem) { .temoins { grid-template-columns: repeat(3, 1fr); } }
+
+.duo { display: grid; gap: 3rem; }
+@media (width >= 62rem) { .duo { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+details { border-top: 1px solid var(--trait); }
+summary { padding-block: 1.125rem; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+details p { padding-bottom: 1.25rem; color: var(--doux); }
+form { display: grid; gap: 1.125rem; margin-top: 1.5rem; }
 label { display: grid; gap: .375rem; font-weight: 700; }
-input, select, textarea { width: 100%; min-height: 3rem; padding: .75rem .875rem; border: 1px solid var(--doux); border-radius: .625rem; font: inherit; font-weight: 400; color: inherit; background: var(--carte); }
+input, select { width: 100%; min-height: 3rem; padding: .75rem .875rem; border: 1px solid var(--doux); border-radius: .5rem; font: inherit; font-weight: 400; color: inherit; background: var(--fond); }
 #envoye { font-weight: 700; }
 footer { padding-block: 2rem; font-size: .9375rem; color: var(--doux); border-top: 1px solid var(--trait); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .volant { transition: none; } .goutte, .rond { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<p class="avis">Site d’exemple : entreprise inventée. <a href="/devis" target="_top">Je veux le mien</a></p>
+<p class="avis-exemple">Site d’exemple : entreprise et avis inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
 <header>
   <div class="large">
-    <a class="marque" href="#accueil">Maison Clapet</a>
-    <a class="bouton" href="#contact">Être rappelé</a>
+    <a class="marque" href="#accueil">Maison Clapet<small>Plomberie, chauffage, énergie</small></a>
+    <nav aria-label="Navigation"><a href="#pac">Pompe à chaleur</a><a href="#services">Services</a><a href="#publics">Pour qui</a><a href="#preuves">Qualifications</a></nav>
+    <a class="bouton" href="#contact">Un devis</a>
   </div>
 </header>
 <main>
-  <section class="accueil" id="accueil">
+  <section class="arrivee" id="accueil">
     <div class="large">
       <div>
-        <h1>Une fuite ? On arrive.</h1>
-        <p>Plombier à La Rochelle et autour. Dépannage, salle de bain, chauffe-eau.</p>
-        <button class="bouton creux" id="robinet" type="button">Couper l’eau</button>
+        <h1>L’eau, le chauffage, et la facture qui baisse</h1>
+        <p class="intro">De la fuite à réparer à la pompe à chaleur, pour les maisons, les entreprises et les bâtiments publics autour de La Rochelle.</p>
+        <ul class="reperes">
+          <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Une étude avant chaque installation</li>
+          <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Un prix écrit, sans surprise</li>
+          <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>L’entretien assuré, année après année</li>
+        </ul>
       </div>
-      <svg viewBox="0 0 480 540" aria-hidden="true">
-        <defs>
-          <linearGradient id="h" x2="0" y2="1"><stop stop-color="#8c4519"/><stop offset=".25" stop-color="#b8622b"/><stop offset=".42" stop-color="#f0b98e"/><stop offset=".65" stop-color="#b8622b"/><stop offset="1" stop-color="#7a3a13"/></linearGradient>
-          <linearGradient id="v"><stop stop-color="#8c4519"/><stop offset=".25" stop-color="#b8622b"/><stop offset=".42" stop-color="#f0b98e"/><stop offset=".65" stop-color="#b8622b"/><stop offset="1" stop-color="#7a3a13"/></linearGradient>
-          <radialGradient id="c" gradientUnits="userSpaceOnUse" cx="270" cy="120" r="82"><stop offset=".46" stop-color="#7a3a13"/><stop offset=".65" stop-color="#b8622b"/><stop offset=".78" stop-color="#f0b98e"/><stop offset=".88" stop-color="#b8622b"/><stop offset="1" stop-color="#8c4519"/></radialGradient>
-        </defs>
-        <rect x="-900" y="38" width="1170" height="44" fill="url(#h)"/>
-        <path d="M270 38a82 82 0 0 1 82 82h-44a38 38 0 0 0-38-38z" fill="url(#c)"/>
-        <rect x="308" y="120" width="44" height="190" fill="url(#v)"/>
-        <rect x="246" y="30" width="26" height="60" rx="4" fill="url(#h)"/>
-        <rect x="60" y="30" width="34" height="60" rx="4" fill="url(#h)"/>
-        <rect x="300" y="118" width="60" height="26" rx="4" fill="url(#v)"/>
-        <rect x="296" y="178" width="68" height="96" rx="10" fill="url(#v)"/>
-        <path d="M302 304h56l-8 38h-40z" fill="url(#v)"/>
-        <g class="volant"><path d="M330 226v-46M330 226l40 23M330 226l-40 23" stroke="#a3271f" stroke-width="13"/><circle cx="330" cy="226" r="48" fill="none" stroke="#c9342a" stroke-width="17"/><circle cx="330" cy="226" r="15" fill="#7f1d17"/></g>
-        <path class="goutte" d="M330 346c7 11 12 17 12 24a12 12 0 0 1-24 0c0-7 5-13 12-24z" fill="#0f6cad"/>
-        <ellipse cx="330" cy="505" rx="92" ry="15" fill="#0f6cad" opacity=".3"/>
-        <ellipse class="rond" cx="330" cy="505" rx="82" ry="13" fill="none" stroke="#0f6cad" stroke-width="3"/>
-      </svg>
-    </div>
-  </section>
-  <section id="pannes">
-    <div class="large">
-      <h2>Que se passe-t-il ?</h2>
-      <div class="pannes" role="group" aria-label="Votre panne">
-        <button aria-pressed="true" data-geste="Fermez l’arrivée d’eau, souvent près du compteur. Puis ouvrez un robinet pour vider les tuyaux.">Une fuite</button>
-        <button aria-pressed="false" data-geste="N’utilisez plus la chasse d’eau, et évitez les produits chimiques : ils abîment les tuyaux et compliquent la réparation.">Un WC bouché</button>
-        <button aria-pressed="false" data-geste="Regardez si le disjoncteur du chauffe-eau a sauté. S’il saute encore, n’insistez pas et laissez-le coupé.">Plus d’eau chaude</button>
-        <button aria-pressed="false" data-geste="Rien ne presse. Prenez une photo du robinet : elle aide à venir avec la bonne pièce.">Un robinet qui goutte</button>
-      </div>
-      <div class="geste" aria-live="polite">
-        <div>
-          <h3>En attendant</h3>
-          <p id="geste">Fermez l’arrivée d’eau, souvent près du compteur. Puis ouvrez un robinet pour vider les tuyaux.</p>
+      <div class="besoin">
+        <h2 style="font-size: 1.5rem">De quoi avez-vous besoin ?</h2>
+        <div class="pannes" role="group" aria-label="Votre besoin">
+          <button aria-pressed="true" data-titre="En attendant" data-geste="Fermez l’arrivée d’eau, souvent près du compteur. Puis ouvrez un robinet pour vider les tuyaux.">J’ai une fuite</button>
+          <button aria-pressed="false" data-titre="À vérifier d’abord" data-geste="Regardez si le disjoncteur du chauffe-eau a sauté. S’il saute encore, laissez-le coupé et appelez-nous.">Je n’ai plus d’eau chaude</button>
+          <button aria-pressed="false" data-titre="À vérifier d’abord" data-geste="Regardez le thermostat, puis la pression sur l’appareil. Notez le code affiché : il nous fait gagner du temps.">Le chauffage ne marche plus</button>
+          <button aria-pressed="false" data-titre="Pour préparer la visite" data-geste="Gardez vos dernières factures d’énergie, la surface et l’année de la maison. L’étude part de là.">Je veux changer de chauffage</button>
         </div>
-        <a class="bouton" href="#contact">Demander un dépannage</a>
+        <div class="geste" aria-live="polite"><h3 id="titre-geste">En attendant</h3><p id="geste">Fermez l’arrivée d’eau, souvent près du compteur. Puis ouvrez un robinet pour vider les tuyaux.</p></div>
+        <a class="bouton" href="#contact">Être rappelé</a>
       </div>
     </div>
   </section>
-  <section class="sombre">
-    <div class="large metier">
-      <h2>Du joint à la salle de bain</h2>
-      <ul>
-        <li><h3>Dépanner</h3><p>Fuites, canalisations bouchées, chasses d’eau, robinets.</p></li>
-        <li><h3>Remplacer</h3><p>Chauffe-eau, éviers, WC, mitigeurs.</p></li>
-        <li><h3>Rénover</h3><p>Votre salle de bain, de la dépose de l’ancienne à la dernière finition.</p></li>
+
+  <section id="pac">
+    <div class="large grand">
+      <img src="pac.webp" alt="Unité extérieure d’une pompe à chaleur, contre une maison" width="1200" height="1200" loading="lazy">
+      <div>
+        <h2>Une pompe à chaleur à la bonne taille</h2>
+        <p class="intro">Trop petite, elle peine l’hiver. Trop grande, elle s’use et consomme plus. On calcule avant de poser.</p>
+        <ol class="etapes">
+          <li><div><h3>L’étude thermique</h3><p>Pièce par pièce : l’isolation, les fenêtres, les radiateurs, vos habitudes.</p></div></li>
+          <li><div><h3>Le choix</h3><p>Air-eau, air-air ou géothermie, avec le coût, les aides possibles et le bruit.</p></div></li>
+          <li><div><h3>La pose et les réglages</h3><p>On installe, on règle, et on vous montre comment vous en servir.</p></div></li>
+          <li><div><h3>Le suivi</h3><p>On revient après le premier hiver, puis pour l’entretien.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background: var(--fond-2)">
+    <div class="large">
+      <h2>Tout ce qu’on fait</h2>
+      <ul class="services">
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg><h3>Dépannage</h3><p>Fuites, canalisations bouchées, robinets et chasses d’eau.</p></li>
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="10" cy="12" r="4"/><path d="M17 9v6"/></svg><h3>Chauffage</h3><p>Pompes à chaleur, chaudières, radiateurs et planchers chauffants.</p></li>
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 16h4M12 7v5"/></svg><h3>Eau chaude</h3><p>Chauffe-eau classiques, thermodynamiques ou solaires.</p></li>
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><h3>Salle de bain</h3><p>Rénovation complète, et douches faciles d’accès.</p></li>
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10zM9 14l2 2 4-4"/></svg><h3>Étude thermique</h3><p>Pour savoir par où commencer, avant de dépenser.</p></li>
+        <li><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 0 0 5 5l-8 8a2.800 2.800 0 0 1-4-4zM5 4v4M3 6h4"/></svg><h3>Entretien</h3><p>Un contrat, une visite planifiée, une attestation à garder.</p></li>
       </ul>
     </div>
   </section>
-  <section>
+
+  <section class="publics" id="publics">
     <div class="large">
-      <h2>Pas de mauvaise surprise</h2>
-      <ol class="tuyau">
-        <li><h3>Vous décrivez le problème</h3><p>Une photo aide souvent plus qu’un long message.</p></li>
-        <li><h3>Vous recevez un prix écrit</h3><p>Rien ne commence avant votre accord.</p></li>
-        <li><h3>On répare, puis on teste</h3><p>L’eau est remise devant vous, et le chantier est nettoyé.</p></li>
-      </ol>
+      <h2>Chez vous, au travail, en mairie</h2>
+      <div class="onglets" role="tablist" aria-label="Pour qui">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Particuliers</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Entreprises</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Collectivités</button>
+      </div>
+      <div class="fiche" id="p1" role="tabpanel" aria-labelledby="t1">
+        <div><h3>Une maison confortable</h3><p>On vous aide à choisir, sans pousser à tout changer.</p><ul><li>Remplacer une vieille chaudière</li><li>Refaire la salle de bain</li><li>Préparer le dossier d’aides</li></ul></div>
+        <img src="particuliers.webp" alt="Salle de bain claire avec une douche à l’italienne" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="fiche" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+        <div><h3>Sans arrêter votre activité</h3><p>On intervient tôt, tard ou par zones, selon vos horaires.</p><ul><li>Bureaux, commerces, restaurants, hôtels</li><li>Eau chaude en grande quantité</li><li>Contrat d’entretien pour plusieurs sites</li></ul></div>
+        <img src="entreprises.webp" alt="Un technicien règle des vannes dans un local technique" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="fiche" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+        <div><h3>Des bâtiments qui consomment moins</h3><p>De l’étude au suivi, avec les documents qu’il vous faut.</p><ul><li>Écoles, gymnases, salles des fêtes</li><li>Réponse aux marchés publics</li><li>Suivi des consommations, bâtiment par bâtiment</li></ul></div>
+        <img src="collectivites.webp" alt="Façade d’un bâtiment public" width="1200" height="750" loading="lazy">
+      </div>
     </div>
   </section>
-  <section id="contact" style="background: #fff">
+
+  <section id="preuves">
+    <div class="large">
+      <h2>Les qualifications à regarder</h2>
+      <p class="marque-exemple">Entreprise d’exemple : sur votre site, vos vrais certificats et leurs numéros</p>
+      <dl class="preuves">
+        <div><dt>RGE</dt><dd>Demandé pour que le client ait droit à la plupart des aides à la rénovation.</dd></div>
+        <div><dt>QualiPAC</dt><dd>La qualification RGE des installateurs de pompes à chaleur.</dd></div>
+        <div><dt>Fluides frigorigènes</dt><dd>L’attestation obligatoire pour intervenir sur le circuit d’une pompe à chaleur.</dd></div>
+        <div><dt>Professionnel du gaz</dt><dd>L’appellation des entreprises suivies pour leurs installations au gaz.</dd></div>
+        <div><dt>Qualibat</dt><dd>Un repère souvent regardé par les entreprises et les collectivités.</dd></div>
+        <div><dt>Garantie décennale</dt><dd>L’assurance qui couvre les gros défauts pendant dix ans.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section style="background: var(--fond-2)">
+    <div class="large">
+      <h2>Ils nous ont appelés</h2>
+      <p class="marque-exemple">Avis inventés, pour l’exemple</p>
+      <div class="temoins">
+        <figure><blockquote>« On nous a déconseillé le plus gros modèle. La maison est chaude, et le silence est revenu. »</blockquote><figcaption>Une famille, à Aytré</figcaption></figure>
+        <figure><blockquote>« Travaux faits avant l’ouverture, trois matins de suite. Aucun client ne s’en est aperçu. »</blockquote><figcaption>Une boulangerie, à Lagord</figcaption></figure>
+        <figure><blockquote>« Un dossier clair pour le conseil municipal, et un chantier fini avant la rentrée. »</blockquote><figcaption>Une école, près de La Rochelle</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
     <div class="large duo">
       <div>
-        <h2>On vous rappelle</h2>
-        <p>Dites-nous ce qui ne va pas, et où vous êtes.</p>
+        <h2>Vos questions</h2>
+        <div style="margin-top: 1.5rem">
+          <details open><summary>Une pompe à chaleur s’entretient-elle ?</summary><p>Oui. Pour la plupart des maisons, une visite est obligatoire au moins tous les deux ans.</p></details>
+          <details><summary>Ai-je droit à une aide ?</summary><p>Cela dépend de vos revenus, du logement et des travaux. On regarde avec vous avant de signer.</p></details>
+          <details><summary>Faut-il changer mes radiateurs ?</summary><p>Pas toujours. L’étude dit lesquels garder.</p></details>
+          <details><summary>Et si ma maison est mal isolée ?</summary><p>On vous le dit. Isoler d’abord permet souvent de choisir un appareil plus petit.</p></details>
+        </div>
       </div>
-      <form>
-        <label>Votre téléphone <input type="tel" name="telephone" autocomplete="off" required></label>
-        <label>Votre commune <input name="commune" autocomplete="off" required></label>
-        <label>Le problème
-          <select name="panne"><option>Une fuite</option><option>Un WC bouché</option><option>Plus d’eau chaude</option><option>Un robinet qui goutte</option><option>Un projet de rénovation</option></select>
-        </label>
-        <button class="bouton">Être rappelé</button>
-        <p id="envoye" role="status"></p>
-      </form>
+      <div>
+        <h2>Parlons de votre projet</h2>
+        <form>
+          <label>Vous êtes <select name="public"><option>Un particulier</option><option>Une entreprise</option><option>Une collectivité</option></select></label>
+          <label>Votre besoin <select name="besoin"><option>J’ai une fuite</option><option>Je n’ai plus d’eau chaude</option><option>Le chauffage ne marche plus</option><option>Je veux changer de chauffage</option><option>Autre chose</option></select></label>
+          <label>Votre commune <input name="commune" autocomplete="off" required></label>
+          <label>Votre téléphone <input type="tel" name="telephone" autocomplete="off" required></label>
+          <button class="bouton">Être rappelé</button>
+          <p id="envoye" role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 <footer>
-  <div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune information saisie ici n’est envoyée.</p></div>
+  <div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune information saisie ici n’est envoyée. Photos : Pexels.</p></div>
 </footer>
 <script>
 const $ = (s) => document.querySelector(s);
-$("#robinet").addEventListener("click", (e) => {
-  const ferme = $(".accueil").classList.toggle("ferme");
-  e.target.textContent = ferme ? "Rouvrir l’eau" : "Couper l’eau";
-});
 const pannes = document.querySelectorAll(".pannes button");
 pannes.forEach((b) => b.addEventListener("click", () => {
   pannes.forEach((p) => p.setAttribute("aria-pressed", p === b));
+  $("#titre-geste").textContent = b.dataset.titre;
   $("#geste").textContent = b.dataset.geste;
-  $("select").value = b.textContent;
+  $("[name=besoin]").value = b.textContent;
 }));
+const onglets = [...document.querySelectorAll("[role=tab]")];
+const ouvrir = (o) => onglets.forEach((x) => {
+  x.setAttribute("aria-selected", x === o);
+  x.tabIndex = x === o ? 0 : -1;
+  document.getElementById(x.getAttribute("aria-controls")).hidden = x !== o;
+});
+onglets.forEach((o, i) => {
+  o.addEventListener("click", () => { ouvrir(o); $("[name=public]").selectedIndex = i; });
+  o.addEventListener("keydown", (e) => {
+    const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!pas) return;
+    const suivant = onglets[(i + pas + onglets.length) % onglets.length];
+    ouvrir(suivant);
+    suivant.focus();
+  });
+});
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   e.target.reset();
