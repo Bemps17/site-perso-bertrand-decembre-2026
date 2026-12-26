@@ -121,6 +121,9 @@
 | 26/12/2026 | Logo orange sur fond blanc permis, et ombre douce quand elle aide à le lire. Un logo n'est pas soumis aux seuils de contraste ; un texte orange sur blanc (2,8 pour 1) reste à éviter | Bertrand |
 | 26/12/2026 | Carte d'une réalisation : titre, image, description, lien. Sur ordinateur, les grandes présentations gardent l'image à côté du texte | Bertrand |
 | 26/12/2026 | Valeurs proposées dans la charte, à confirmer : vide d'un quart de la hauteur du logo, tailles minimales de chaque logo, équivalents CMJN calculés sans profil d'imprimeur | Claude |
+| 26/12/2026 | Sites d'exemple : plombier, location de bateaux et restaurant s'ajoutent au paysagiste. Une page chacun, rien ne fonctionne vraiment, et c'est écrit en haut. Nom, carte et prix inventés | Bertrand pour les métiers et la simplicité, Claude pour les noms |
+| 26/12/2026 | Toucher la capture d'un site d'exemple ouvre la vraie page dans un nouvel onglet ; le bouton garde l'accès à la fiche. Les autres projets ne changent pas | Bertrand |
+| 26/12/2026 | Curseur avant-après dans `public/exemples/paysagiste` (bloc `.avant-apres`), à recopier pour un maçon ou un plaquiste. Les deux images sont créées avec l'IA par Bertrand, et la page le dit | Bertrand |
 
 ## Ouvertes
 

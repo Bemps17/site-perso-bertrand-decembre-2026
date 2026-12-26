@@ -58,6 +58,24 @@ nav a:hover { color: var(--or); }
 .plantes figure:hover img { scale: 1.04; }
 .plantes figcaption { position: absolute; inset: auto 0 0; padding: 4rem 1.5rem 1.25rem; color: #fff; background: linear-gradient(transparent, rgb(4 24 19 / .85)); }
 @media (width >= 48rem) { .plantes { grid-template-columns: repeat(2, 1fr); } .plantes figure:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
+/* Avant-après : ce bloc, le bloc « .avant-apres » de la page et la ligne du script suffisent. Changer les deux photos, prises du même endroit. */
+.avant-apres { --x: .5; --poignee: 3rem; position: relative; margin-top: 2.5rem; overflow: hidden; border-radius: 1rem; aspect-ratio: 1; }
+@media (width >= 40rem) { .avant-apres { aspect-ratio: 1152 / 700; } }
+.avant-apres { --coupe: calc(var(--poignee) / 2 + (100% - var(--poignee)) * var(--x)); }
+.avant-apres img { position: absolute; inset: 0; object-position: 68% 50%; }
+.avant-apres .avant { clip-path: inset(0 calc(100% - var(--coupe)) 0 0); }
+.avant-apres::after { content: ""; position: absolute; inset: 0 auto 0 var(--coupe); width: 3px; translate: -50%; background: #fff; pointer-events: none; }
+.avant-apres span { position: absolute; top: 1rem; padding: .25rem .75rem; border-radius: .5rem; font-weight: 600; color: #fff; background: rgb(4 24 19 / .75); pointer-events: none; }
+.avant-apres input { appearance: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 1rem; background: none; cursor: ew-resize; touch-action: pan-y; }
+.avant-apres input:focus-visible { outline-offset: -4px; }
+.avant-apres input::-webkit-slider-thumb { appearance: none; width: var(--poignee); height: var(--poignee); border: 0; border-radius: .75rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a2f28' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.75rem no-repeat; box-shadow: 0 2px 12px rgb(0 0 0 / .4); }
+.avant-apres input::-moz-range-thumb { width: var(--poignee); height: var(--poignee); border: 0; border-radius: .75rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a2f28' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.75rem no-repeat; box-shadow: 0 2px 12px rgb(0 0 0 / .4); }
+.intro { margin-top: 1rem; font-size: 1.1875rem; color: var(--doux); }
+.note { margin-top: .875rem; font-size: .9375rem; color: var(--doux); }
+.etapes { display: grid; gap: 2rem 3rem; margin-top: 2.5rem; padding: 0; list-style: none; }
+.etapes p { margin-top: .5rem; color: var(--doux); }
+@media (width >= 40rem) { .etapes { grid-template-columns: repeat(2, 1fr); } }
+@media (width >= 64rem) { .etapes { grid-template-columns: repeat(4, 1fr); } }
 details { border-top: 1px solid var(--trait); }
 summary { padding-block: 1.25rem; font-size: 1.1875rem; font-weight: 600; cursor: pointer; }
 details p, .duo details p { margin: 0; font-size: 1.0625rem; padding-bottom: 1.5rem; color: var(--doux); max-width: 60ch; }
@@ -77,6 +95,7 @@ footer p + p { margin-top: .5rem; }
     <a class="marque" href="#accueil">Rive & Racines</a>
     <nav aria-label="Navigation">
       <a href="#services">Services</a>
+      <a href="#avant-apres">Avant-après</a>
       <a href="#plantes">Plantes</a>
       <a href="#questions">Questions</a>
     </nav>
@@ -89,7 +108,7 @@ footer p + p { margin-top: .5rem; }
     <div class="large">
       <h1>L’art de sculpter le vivant</h1>
       <p>Jardins et terrasses sur l’Île de Ré, dessinés pour le vent, le sel et le soleil.</p>
-      <a class="bouton" href="#plantes">Voir les plantes</a>
+      <a class="bouton" href="#avant-apres">Voir un avant-après</a>
     </div>
   </section>
   <section>
@@ -112,7 +131,21 @@ footer p + p { margin-top: .5rem; }
       </ul>
     </div>
   </section>
-  <section id="plantes">
+  <section id="avant-apres">
+    <div class="large">
+      <h2>Le même endroit, avant et après</h2>
+      <p class="intro">Faites glisser la poignée. Même le désert finit par fleurir.</p>
+      <div class="avant-apres">
+        <img src="apres.webp" alt="Après : haies taillées, pelouses et palmiers au pied du Sphinx" width="1152" height="700" loading="lazy">
+        <img class="avant" src="avant.webp" alt="Avant : du sable et des cailloux au pied du Sphinx" width="1152" height="700" loading="lazy">
+        <span style="left: 1rem">Avant</span>
+        <span style="right: 1rem">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+      <p class="note">Un clin d’œil : ces deux images sont créées avec l’IA. Sur votre site, ce seront vos chantiers.</p>
+    </div>
+  </section>
+  <section class="teinte" id="plantes">
     <div class="large">
       <h2>Elles aiment le sel</h2>
       <div class="plantes">
@@ -120,6 +153,17 @@ footer p + p { margin-top: .5rem; }
         <figure><img src="plante-2.webp" alt="Fleur étoilée d’un panicaut, aux feuilles bleu argenté" width="1000" height="750" loading="lazy"><figcaption><h3>Panicaut maritime</h3></figcaption></figure>
         <figure><img src="plante-3.webp" alt="Branches de tamaris couvertes de petites fleurs roses" width="1000" height="750" loading="lazy"><figcaption><h3>Tamaris</h3></figcaption></figure>
       </div>
+    </div>
+  </section>
+  <section>
+    <div class="large">
+      <h2>Comment ça se passe</h2>
+      <ol class="etapes">
+        <li><h3>La visite</h3><p>On fait le tour du terrain ensemble.</p></li>
+        <li><h3>L’esquisse</h3><p>Vous voyez le jardin avant de décider.</p></li>
+        <li><h3>Le chantier</h3><p>Terrasse, arrosage, puis plantations.</p></li>
+        <li><h3>Le suivi</h3><p>On repasse voir si tout a bien repris.</p></li>
+      </ol>
     </div>
   </section>
   <section class="teinte" id="questions">
@@ -161,6 +205,7 @@ footer p + p { margin-top: .5rem; }
   </div>
 </footer>
 <script>
+document.querySelectorAll(".avant-apres input").forEach((c) => c.addEventListener("input", () => c.parentElement.style.setProperty("--x", c.value / 100)));
 document.querySelector("form").addEventListener("submit", (e) => {
   e.preventDefault();
   e.target.reset();
