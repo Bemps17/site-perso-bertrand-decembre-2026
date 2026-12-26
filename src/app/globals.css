@@ -101,15 +101,16 @@
 
 /*
  * L'image fixe du décor. L'astre y est à 39,3 % de la hauteur en portrait, 75 % en paysage :
- * on l'agrandit vers le bas pour qu'il tombe à `--astre`, sous les textes.
+ * on l'agrandit vers le bas, ou vers le haut en portrait, pour qu'il tombe à `--astre`, sous les textes.
  */
 [data-image] img {
   position: absolute;
-  inset: 0 0 auto;
+  inset: min(0px, calc(100% - (100% - var(--astre, 39.3%)) / 0.607)) 0 auto;
   width: 100%;
-  height: max(100%, calc(var(--astre, 0px) / 0.393));
+  height: max(calc(var(--astre, 39.3%) / 0.393), calc((100% - var(--astre, 39.3%)) / 0.607));
   object-fit: cover;
   @media (orientation: landscape) {
+    top: 0;
     height: max(100%, calc(var(--astre, 0px) / 0.75));
   }
 }
@@ -120,7 +121,7 @@
     background: linear-gradient(#a5cff5, #bfdff9);
   }
   [data-image] img {
-    --naturel: max(39.3lvh, var(--astre, 0px));
+    --naturel: var(--astre, 39.3lvh);
     transform: translateY(calc(var(--coucher) - var(--naturel)));
     mask-image: linear-gradient(transparent, black 22%);
     @media (orientation: landscape) {

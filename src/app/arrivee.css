@@ -5,14 +5,20 @@
   gap: 1.25rem;
   min-height: 100svh;
   padding: 5.25rem 1.25rem 0.75rem;
+  /* Ce que fait Bertrand, collé au petit site qui le montre. L'astre se lève au-dessus, sous le titre. */
   p {
-    margin-top: 0.875rem;
+    margin-top: clamp(3.25rem, calc((100svh - 44rem) * 0.8), 9.5rem);
     max-width: 27ch;
-    font-size: clamp(1.125rem, 4.9vw, 1.625rem);
-    line-height: 1.35;
+    font-size: clamp(1.1875rem, 5.3vw, 1.75rem);
+    line-height: 1.3;
+    font-weight: 600;
     text-wrap: balance;
     animation: arrivee-monte 800ms 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+}
+/* Sur téléphone, le titre et la phrase se placent chacun dans l'écran ; sur ordinateur, ils restent ensemble. */
+.arrivee-textes {
+  display: contents;
 }
 .arrivee-nom {
   display: block;
@@ -136,7 +142,6 @@ html[data-cameleon] .arrivee {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: clamp(3.25rem, calc((100svh - 44rem) * 0.8), 9.5rem);
   perspective: 60rem;
 }
 .vitrine {
@@ -399,6 +404,13 @@ html[data-cameleon] .arrivee {
     column-gap: clamp(2rem, 4vw, 4rem);
     padding: clamp(4.5rem, 14svh, 7rem) clamp(1.25rem, 4.5vw, 4rem) 1rem;
   }
+  .arrivee-textes {
+    display: block;
+    max-width: fit-content;
+  }
+  .arrivee p {
+    margin-top: 0.875rem;
+  }
   .arrivee-metier {
     font-size: clamp(2.5rem, 4.9vw, 6rem);
   }
@@ -407,7 +419,6 @@ html[data-cameleon] .arrivee {
   }
   .vitrine-bloc {
     gap: clamp(1rem, 4svh, 2rem);
-    margin-top: 0;
   }
   .vitrine {
     width: min(100%, 38rem, 95svh);

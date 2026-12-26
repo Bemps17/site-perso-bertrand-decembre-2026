@@ -26,7 +26,7 @@ export default async function Accueil() {
       <Scene />
       <main className="overflow-x-clip">
         <section className="arrivee">
-          <div className="max-w-fit" data-textes>
+          <div className="arrivee-textes" data-textes>
             <h1>
               <span className="arrivee-nom">{premierEcran.nom} </span>
               <span className="arrivee-metier">{premierEcran.metier}</span>

@@ -114,7 +114,7 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 
 | # | Section | Répond à | Mots max |
 |---|---|---|---|
-| 1 | Premier écran : nom, « Caméléon du numérique », une phrase, un site qui change selon le métier | Qu'est-ce que c'est ? | 30 |
+| 1 | Premier écran : nom, « Caméléon du numérique », « Votre activité mérite un site web à la hauteur de votre savoir-faire. », un site qui change selon le métier | Qu'est-ce que c'est ? | 31 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
 | 3 | Trois offres : site, outil interne, identité visuelle. Une plus discrète dessous : le coup de main | Est-ce pour moi ? | 135 |
 | 4 | Déroulé en trois étapes (cinq sur la page des outils sur mesure) | Comment ça se passe ? | 60 |

@@ -263,7 +263,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 - **Rangée de métiers** (`.metiers`) : une seule ligne, qui glisse sous le doigt. Seul le bouton choisi montre son nom ; les autres le gardent pour les lecteurs d'écran.
 - **Ordre d'une carte** : titre, image, description, lien, dès que tout s'empile. Sans le titre, une capture d'écran ne dit pas ce qu'elle montre. Image à côté du texte : l'ordre du HTML reste le même.
 - **Cadre de réalisation** (`components/realisations/cadre.tsx`) : l'étiquette encadrée dit le statut du projet (pour un client, projet réel, démonstration, projet personnel). À reprendre partout où un projet est montré.
-- Premier écran : « Bertrand Fouquet », « Caméléon du numérique », une phrase, puis la preuve : un petit site qui change selon le métier (`Vitrine`). Une flèche discrète invite à descendre, sans bouton de contact.
+- Premier écran : « Bertrand Fouquet », « Caméléon du numérique », puis « Votre activité mérite un site web à la hauteur de votre savoir-faire. », collée à la preuve sur téléphone : un petit site qui change selon le métier (`Vitrine`). Une flèche discrète invite à descendre, sans bouton de contact.
 - Contrôler aussi en 300 px de large : Bertrand utilise un affichage agrandi.
 - Menu du haut, pas de barre d'onglets : essayée le 23 décembre 2026, écartée par Bertrand, car elle prenait trop de place.
 - Les pages « Sites web » et « Applis sur mesure » s'ouvrent depuis l'accueil. Le pied de page y mène aussi. Elles ne sont pas dans le menu, où elles faisaient doublon avec les réalisations.

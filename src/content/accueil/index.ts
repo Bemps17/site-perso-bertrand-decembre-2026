@@ -1,11 +1,11 @@
 import type { NomIcone } from "@/components/ui/icone";
 
 /** Textes de l'accueil. Plafonds de mots : docs/PRODUIT.md, vérifiés par `accueil.test.ts`. */
-/** Phrase de Bertrand, 24 décembre 2026 : rien d'autre sur le premier écran. */
+/** Phrases de Bertrand, 24 et 26 décembre 2026 : rien d'autre sur le premier écran. */
 export const premierEcran = {
   nom: "Bertrand Fouquet",
   metier: "Caméléon du numérique",
-  suite: "Capable de s’adapter à votre projet et à votre situation.",
+  suite: "Votre activité mérite un site web à la hauteur de votre savoir-faire.",
 } as const;
 
 export const arrivee = {

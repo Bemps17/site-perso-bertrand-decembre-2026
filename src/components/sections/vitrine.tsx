@@ -46,19 +46,22 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
     };
   }, []);
 
-  // L'astre se lève entre les textes et la vitrine sur téléphone, sous les textes sur ordinateur : jamais derrière un mot.
+  // L'astre se lève entre le titre et la phrase sur téléphone, sous les textes sur ordinateur : jamais derrière un mot.
   useEffect(() => {
     const section = cadre.current!.closest("section")!;
     const textes = section.querySelector("[data-textes]")!;
+    const titre = textes.querySelector("h1")!;
+    const phrase = textes.querySelector("p")!;
     const placer = () => {
-      const bas = textes.getBoundingClientRect().bottom + scrollY;
+      const empile = getComputedStyle(textes).display === "contents" && innerWidth < innerHeight;
+      const bas = empile ? titre.getBoundingClientRect().bottom + scrollY : phrase.offsetTop + phrase.offsetHeight;
       // Le cadre serré des lignes, pas celui du bloc.
       const lignes = document.createRange();
-      lignes.selectNodeContents(textes);
+      lignes.selectNodeContents(empile ? titre : textes);
       const { left, top, right } = lignes.getBoundingClientRect();
       decor.texte = [left, top + scrollY, right, bas];
       if (innerWidth < innerHeight) {
-        const vitrine = cadre.current!.parentElement!.offsetTop;
+        const vitrine = empile ? phrase.offsetTop : cadre.current!.parentElement!.offsetTop;
         decor.vitrine = vitrine;
         decor.rayon = Math.min(74, Math.max(36, (vitrine - bas) * 0.38));
         // Au milieu de l'espace. S'il est trop petit, l'astre descend derrière la vitrine.
@@ -75,7 +78,8 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
     };
     const mesureur = new ResizeObserver(placer);
     mesureur.observe(section);
-    mesureur.observe(textes);
+    mesureur.observe(titre);
+    mesureur.observe(phrase);
     return () => {
       mesureur.disconnect();
       decor.y = undefined;

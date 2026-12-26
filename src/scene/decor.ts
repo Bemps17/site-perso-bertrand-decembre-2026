@@ -6,10 +6,10 @@ export const NEUTRE: Teinte = [1, 1, 1];
 export type Decor = {
   /** Couleur du métier montré, pour le bas de l'écran. */
   teinte: Teinte;
-  /** Hauteur du centre de l'astre et son rayon : il tient entre les textes et le petit site. */
+  /** Hauteur du centre de l'astre et son rayon : il tient entre le titre et ce qui suit. */
   y: number | undefined;
   rayon: number;
-  /** Haut du petit site sur téléphone : l'œil du caméléon se pose au-dessus. */
+  /** Haut de ce qui suit le titre sur téléphone : l'œil du caméléon se pose au-dessus. */
   vitrine: number | undefined;
   /** Le cadre des textes : gauche, haut, droite, bas. */
   texte: readonly [number, number, number, number];
