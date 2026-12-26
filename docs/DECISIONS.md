@@ -121,6 +121,8 @@
 | 26/12/2026 | Logo orange sur fond blanc permis, et ombre douce quand elle aide à le lire. Un logo n'est pas soumis aux seuils de contraste ; un texte orange sur blanc (2,8 pour 1) reste à éviter | Bertrand |
 | 26/12/2026 | Carte d'une réalisation : titre, image, description, lien. Sur ordinateur, les grandes présentations gardent l'image à côté du texte | Bertrand |
 | 26/12/2026 | Valeurs proposées dans la charte, à confirmer : vide d'un quart de la hauteur du logo, tailles minimales de chaque logo, équivalents CMJN calculés sans profil d'imprimeur | Claude |
+| 26/12/2026 | Relier d'abord le site de Bertrand à son Claude, avant d'annoncer l'offre aux clients | Bertrand |
+| 26/12/2026 | Une dépendance ajoutée, `@modelcontextprotocol/sdk` (bibliothèque officielle du protocole). `@payloadcms/plugin-mcp` essayé puis écarté : il impose une version de zod avec une faille connue, ajoute une table et laisse publier | Claude |
 
 ## Ouvertes
 

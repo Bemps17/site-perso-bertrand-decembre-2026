@@ -8,8 +8,10 @@ import { listerAppareils } from "@/cms/appareils";
 import { etatDouble } from "@/cms/double-authentification";
 import { Logo } from "@/components/ui/logo";
 import { SECURITE } from "@/content/admin/acces";
+import { etatIA } from "@/lib/ia/acces";
 import { FormulaireConnexion, FormulaireCreation } from "./acces-formulaires";
 import { Appareils } from "./appareils";
+import { VotreIA } from "./ia";
 import { DoubleAuthentification, MotDePasse } from "./securite";
 
 const suiteSure = (redirection: string | string[] | undefined) => getSafeRedirect({ fallbackTo: "/admin", redirectTo: redirection ?? "" });
@@ -45,7 +47,7 @@ export function PremierCompte() {
 export async function Securite({ initPageResult, params, searchParams }: AdminViewServerProps) {
   const { req, permissions, visibleEntities, locale } = initPageResult;
   if (!req.user) redirect("/admin/login?redirect=/admin/securite");
-  const [etat, appareils] = await Promise.all([etatDouble(req.payload, req.user.id), listerAppareils(req.payload, req.user)]);
+  const [etat, appareils, ia] = await Promise.all([etatDouble(req.payload, req.user.id), listerAppareils(req.payload, req.user), etatIA(req.payload)]);
   return (
     <DefaultTemplate
       i18n={req.i18n}
@@ -63,6 +65,7 @@ export async function Securite({ initPageResult, params, searchParams }: AdminVi
         <h1 className="titre-ecran">{SECURITE.titre}</h1>
         <DoubleAuthentification {...etat} />
         <Appareils liste={appareils} />
+        <VotreIA etat={ia} />
         <MotDePasse compte={req.user.id} email={req.user.email ?? ""} />
       </div>
     </DefaultTemplate>
