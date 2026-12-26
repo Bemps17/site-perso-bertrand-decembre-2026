@@ -44,8 +44,8 @@ export const charte = {
         titre: "Le caméléon, mon emblème",
         texte: "Plus récent. Il donne le ton : une page d’accueil, une affiche, un autocollant.",
         versions: [
-          { nom: "Complet", usage: "À partir de 32 pixels ou de 8 mm.", sombre: logo("cameleon-orange"), clair: logo("cameleon-noir") },
-          { nom: "Miniature", usage: "En dessous : un trait plus épais, moins de détails.", sombre: logo("miniature-orange"), clair: logo("miniature-noir") },
+          { nom: "Complet", usage: "En orange, sur fond sombre comme sur fond blanc. 8 mm au moins, ou 32 pixels.", sombre: logo("cameleon-orange"), clair: logo("cameleon-orange") },
+          { nom: "Miniature", usage: "En dessous de cette taille : un trait plus épais, moins de détails. Ici en orange et en noir.", sombre: logo("miniature-orange"), clair: logo("miniature-noir") },
         ],
       },
       {
@@ -59,14 +59,23 @@ export const charte = {
       },
     ],
     vide: { titre: "Le vide autour", texte: "Un quart de la hauteur du logo, sur les quatre côtés. Rien n’y entre." },
-    permis: ["Utiliser le BF seul, ou le caméléon seul", "Signer avec le BF et placer le caméléon ailleurs", "Les agrandir ou les réduire d’un bloc", "Tout en noir ou tout en blanc, pour un tampon ou une gravure"],
+    ombre: {
+      titre: "L’ombre qui aide",
+      texte: "Une ombre douce et sombre est permise quand elle détache le logo du fond. Si l’on voit l’ombre avant le logo, elle est de trop.",
+      exemples: [
+        { nom: "Légère, sur fond blanc", effet: "douce", fichier: logo("cameleon-orange") },
+        { nom: "Légère, sous le BF", effet: "douce", fichier: logo("bf-orange") },
+        { nom: "Plus forte, sur une photo", effet: "photo", fichier: logo("cameleon-blanc") },
+      ],
+    },
+    permis: ["Utiliser le BF seul, ou le caméléon seul", "Signer avec le BF et placer le caméléon ailleurs", "L’orange sur fond blanc, pour les deux logos", "Les agrandir ou les réduire d’un bloc", "Tout en noir ou tout en blanc, pour un tampon ou une gravure"],
     interdits: [
       { nom: "Le déformer", effet: "etire", fichier: logo("bf-orange") },
       { nom: "Le pencher", effet: "penche", fichier: logo("bf-orange") },
       { nom: "Changer ses couleurs", effet: "teinte", fichier: logo("bf-orange") },
-      { nom: "Lui donner une ombre", effet: "ombre", fichier: logo("cameleon-orange") },
-      { nom: "Le poser sur une photo chargée", effet: "charge", fichier: logo("cameleon-orange") },
-      { nom: "Le caméléon orange sur du blanc", effet: "pale", fichier: logo("cameleon-orange") },
+      { nom: "Une ombre dure et décalée", effet: "dure", fichier: logo("cameleon-orange") },
+      { nom: "Une ombre colorée", effet: "coloree", fichier: logo("cameleon-orange") },
+      { nom: "Une photo chargée, sans ombre pour le détacher", effet: "charge", fichier: logo("cameleon-orange") },
     ],
   },
   couleurs: {
@@ -74,7 +83,7 @@ export const charte = {
     parts: "Sur une page : environ 75 % de nuit, 20 % de clair, 5 % d’orange.",
     toucher: "Touchez un code pour le copier.",
     lisible: "Ce qui se lit",
-    exception: "Pour un texte. Le BF blanc sur orange est un logo : il reste permis.",
+    exception: "Ces limites valent pour un texte à lire. Un logo n’y est pas soumis : l’orange et le blanc vont ensemble.",
     paires: [
       { fond: "nuit", texte: "lune", permis: true },
       { fond: "nuit", texte: "brume", permis: true },

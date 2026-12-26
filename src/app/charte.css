@@ -36,7 +36,7 @@
     background: linear-gradient(#07060d 0 0) content-box, repeating-linear-gradient(45deg, rgb(249 115 22 / 0.35) 0 2px, transparent 2px 9px);
   }
 }
-.charte-interdit {
+.charte-planche {
   display: grid;
   place-items: center;
   height: 8rem;
@@ -58,14 +58,23 @@
   &[data-effet="teinte"] img {
     filter: hue-rotate(220deg) saturate(1.4);
   }
-  &[data-effet="ombre"] img {
+  &[data-effet="dure"] img {
     filter: drop-shadow(5px 6px 0 #6d6880);
   }
-  &[data-effet="charge"] {
+  &[data-effet="coloree"] img {
+    filter: drop-shadow(0 0 3px #38bdf8) drop-shadow(0 0 10px #38bdf8);
+  }
+  &[data-effet="douce"] {
+    background: #fff;
+    img {
+      filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4));
+    }
+  }
+  &:is([data-effet="charge"], [data-effet="photo"]) {
     background: url("/exemples/paysagiste/plante-3.webp") center / cover;
   }
-  &[data-effet="pale"] {
-    background: #fff;
+  &[data-effet="photo"] img {
+    filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.7)) drop-shadow(0 3px 10px rgb(0 0 0 / 0.7));
   }
 }
 /* Le nom ne descend pas sous sa largeur minimale : au téléphone, les deux fonds s'empilent. */

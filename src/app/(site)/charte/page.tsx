@@ -51,6 +51,25 @@ function Partie({ cle, texte, children }: { cle: (typeof charte.sections)[number
 // eslint-disable-next-line @next/next/no-img-element
 const Dessin = ({ src, className = "" }: { src: string; className?: string }) => <img src={src} alt="" loading="lazy" className={className} />;
 
+/** Un logo mis en situation : `data-effet` lui donne son fond et son ombre dans `charte.css`. */
+function Planches({ liste, icone }: { liste: readonly { nom: string; effet: string; fichier: string }[]; icone: "valide" | "fermer" }) {
+  return (
+    <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-8">
+      {liste.map((p) => (
+        <li key={p.nom}>
+          <div className="charte-planche" data-effet={p.effet}>
+            <Dessin src={p.fichier} />
+          </div>
+          <p className="mt-2 flex gap-2">
+            <Icone nom={icone} className="mt-0.5 size-5 text-aube" />
+            {p.nom}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Charte() {
   return (
     <PageSimple>
@@ -107,21 +126,12 @@ export default function Charte() {
             </div>
           </div>
           <Regles permis={logo.permis} />
+          <h3 className="mt-12 text-2xl font-semibold">{logo.ombre.titre}</h3>
+          <p className="mt-2 max-w-[52ch] text-lg text-pretty">{logo.ombre.texte}</p>
+          <Planches liste={logo.ombre.exemples} icone="valide" />
           <h3 className="mt-12 text-2xl font-semibold">{charte.interdit}</h3>
-          <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-8">
-            {logo.interdits.map((i) => (
-              <li key={i.nom}>
-                <div className="charte-interdit" data-effet={i.effet}>
-                  <Dessin src={i.fichier} />
-                </div>
-                <p className="mt-2 flex gap-2">
-                  <Icone nom="fermer" className="mt-0.5 size-5 text-aube" />
-                  {i.nom}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <Code>{`<img src="bf-orange.svg" alt="Bertrand Fouquet" width="48" height="48">\n<img src="cameleon-orange.svg" alt="" width="96" height="96">\n\n<!-- Onglet du navigateur -->\n<link rel="icon" href="icone.svg" type="image/svg+xml">`}</Code>
+          <Planches liste={logo.interdits} icone="fermer" />
+          <Code>{`<img src="bf-orange.svg" alt="Bertrand Fouquet" width="48" height="48">\n<img src="cameleon-orange.svg" alt="" width="96" height="96">\n\n<!-- Onglet du navigateur -->\n<link rel="icon" href="icone.svg" type="image/svg+xml">\n\n/* Ombre permise : fond blanc, puis photo */\nfilter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4));\nfilter: drop-shadow(0 0 2px rgb(0 0 0 / 0.7)) drop-shadow(0 3px 10px rgb(0 0 0 / 0.7));`}</Code>
         </Partie>
 
         <Partie cle="couleurs" texte={charte.couleurs.texte}>

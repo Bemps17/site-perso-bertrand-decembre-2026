@@ -429,8 +429,8 @@ export const realisations: readonly Realisation[] = [
     reponse: "Une page qui montre ce qui est permis et ce qui ne l’est pas. Les logos, la police et les couleurs se téléchargent d’un coup.",
     lien: "/charte",
     captures: [
-      ordinateur("charte-deux-logos", "Le logo BF sur son fond orange et sans fond, présenté sur fond sombre et sur fond clair"),
-      telephone("charte-a-eviter", "Six façons de ne pas utiliser le logo, sur téléphone"),
+      ordinateur("charte-bf-et-cameleon", "Le logo BF sur son fond orange et sans fond, présenté sur fond sombre et sur fond clair"),
+      telephone("charte-regles-logo", "Ce qui est permis et interdit avec les logos, sur téléphone"),
     ],
     galerie: [ordinateur("charte-six-couleurs", "Les six couleurs avec leurs codes pour l’écran et pour l’impression")],
   },

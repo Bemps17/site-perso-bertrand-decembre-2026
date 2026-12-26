@@ -34,19 +34,21 @@ export default async function Realisations() {
             <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {g.projets.map((r) => (
                 <li key={r.slug}>
+                  <h3 className="mb-5 text-2xl font-bold text-balance">{r.nom}</h3>
                   <Ecrans {...r} vers={r.slug} />
-                  <Textes projet={r} petit />
+                  <Textes projet={r} className="mt-6 text-lg" />
                 </li>
               ))}
             </ul>
           ) : (
             <ul className="mt-12 grid gap-24 md:mt-16 md:gap-32">
               {g.projets.map((r, i) => (
-                <li key={r.slug} className="group grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-16 md:even:grid-cols-[2fr_3fr]">
-                  <div className="md:group-even:order-last">
+                <li key={r.slug} className="group grid md:grid-cols-[3fr_2fr] md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-16 md:even:grid-cols-[2fr_3fr]">
+                  <h3 className="text-3xl font-bold text-balance md:col-start-2 md:row-start-2 md:text-4xl md:group-even:col-start-1">{r.nom}</h3>
+                  <div className="mt-6 md:col-start-1 md:row-span-full md:mt-0 md:self-center md:group-even:col-start-2">
                     <Ecrans {...r} vers={r.slug} priorite={rang === 0 && i === 0} />
                   </div>
-                  <Textes projet={r} />
+                  <Textes projet={r} className="mt-8 text-xl md:col-start-2 md:row-start-3 md:mt-3 md:group-even:col-start-1" />
                 </li>
               ))}
             </ul>
@@ -57,12 +59,12 @@ export default async function Realisations() {
   );
 }
 
-function Textes({ projet, petit }: { projet: Realisation; petit?: boolean }) {
+/** Ce qui suit l'image. Le titre, lui, passe avant : sans lui, on ne sait pas ce qu'on regarde. */
+function Textes({ projet, className }: { projet: Realisation; className: string }) {
   return (
-    <div className={petit ? "mt-6" : undefined}>
-      <h3 className={`font-bold text-balance ${petit ? "text-2xl" : "text-3xl md:text-4xl"}`}>{projet.nom}</h3>
-      <p className={`mt-3 text-pretty ${petit ? "text-lg" : "text-xl"}`}>{projet.resume}</p>
-      <Cadre projet={projet} className="mt-3" />
+    <div className={className}>
+      <p className="text-pretty">{projet.resume}</p>
+      <Cadre projet={projet} className="mt-3 text-base" />
       <Link href={`/realisations/${projet.slug}`} className="bouton-verre mt-6">
         {textes.detail}
         <span className="sr-only"> : {projet.nom}</span>

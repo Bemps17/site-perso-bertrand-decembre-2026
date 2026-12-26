@@ -29,18 +29,16 @@ export async function PageOffre({ offre }: { offre: Offre }) {
       </div>
       <Deplacement className="mt-5" />
       {preuve && (
-      <figure className="mx-auto mt-20 max-w-5xl md:mt-28">
-        <Ecrans {...preuve} priorite />
-        <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <div>
-            <p className="text-xl font-semibold">{preuve.nom}</p>
-            <Cadre projet={preuve} />
-          </div>
-          <Link href={`/realisations/${preuve.slug}`} className="bouton-verre">
-            {textesOffres.voir}
-            <Icone nom="avancer" />
-          </Link>
-        </figcaption>
+      <figure className="mx-auto mt-20 grid max-w-5xl md:mt-28 md:grid-cols-[1fr_auto] md:gap-x-8">
+        <figcaption className="text-2xl font-semibold md:row-start-2 md:mt-8 md:text-xl">{preuve.nom}</figcaption>
+        <div className="mt-5 md:col-span-full md:row-start-1 md:mt-0">
+          <Ecrans {...preuve} priorite />
+        </div>
+        <Cadre projet={preuve} className="mt-8 md:mt-2" />
+        <Link href={`/realisations/${preuve.slug}`} className="bouton-verre mt-6 justify-self-start md:col-start-2 md:row-span-2 md:row-start-2 md:mt-8 md:self-center">
+          {textesOffres.voir}
+          <Icone nom="avancer" />
+        </Link>
       </figure>
       )}
 

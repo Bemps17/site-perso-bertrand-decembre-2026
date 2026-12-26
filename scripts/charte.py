@@ -35,10 +35,11 @@ Il y en a deux, distincts. Un seul suffit presque toujours.
              disent sur quel fond poser le fichier.
 
 PERMIS
-Agrandir ou réduire sans déformer. Laisser autour un vide égal au quart de la hauteur du logo.
+Agrandir ou réduire sans déformer. Orange sur fond sombre ou sur fond blanc. Une ombre douce et sombre,
+quand elle détache le logo du fond. Laisser autour un vide égal au quart de la hauteur du logo.
 
 INTERDIT
-Déformer, pencher, changer les couleurs, ajouter une ombre, poser sur une photo chargée.
+Déformer, pencher, changer les couleurs, ombre dure ou colorée, photo chargée sans ombre.
 
 IMPRESSION
 Les valeurs CMJN sont une base de départ, pas un étalon : l'orange de l'écran n'existe pas tout à fait

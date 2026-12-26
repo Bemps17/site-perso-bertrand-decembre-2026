@@ -118,6 +118,8 @@
 | 26/12/2026 | Charte graphique sur une page du site. Factures faites dans l'administration ; Tiime plus tard, seulement pour recevoir les factures électroniques | Bertrand |
 | 26/12/2026 | La charte est un vrai cahier des charges graphiques, donné tel quel à un développeur, un partenaire ou un imprimeur, et repris pour d'autres sites | Bertrand |
 | 26/12/2026 | Deux logos distincts : le BF blanc sur fond orange, logo de base et signature ; le caméléon, ajout récent et emblème. Utilisables seuls ou ensemble, jamais réunis d'office | Bertrand |
+| 26/12/2026 | Logo orange sur fond blanc permis, et ombre douce quand elle aide à le lire. Un logo n'est pas soumis aux seuils de contraste ; un texte orange sur blanc (2,8 pour 1) reste à éviter | Bertrand |
+| 26/12/2026 | Carte d'une réalisation : titre, image, description, lien. Sur ordinateur, les grandes présentations gardent l'image à côté du texte | Bertrand |
 | 26/12/2026 | Valeurs proposées dans la charte, à confirmer : vide d'un quart de la hauteur du logo, tailles minimales de chaque logo, équivalents CMJN calculés sans profil d'imprimeur | Claude |
 
 ## Ouvertes

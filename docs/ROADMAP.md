@@ -111,10 +111,10 @@ Feuille de route de Bertrand, plan validé par lui.
 
 | Lot | Travail | Terminé quand |
 |---|---|---|
-| 8.1 (à relire) | Dix métiers sur l'accueil, page des outils sur mesure, réalisations par groupes, orange du logo | Bertrand a vu l'aperçu et donné son accord |
-| 8.2 (un site sur trois, à relire) | Trois sites de démonstration légers, ouverts depuis les métiers de l'accueil | chaque site tient en un dossier, sans bibliothèque, et reste fluide au téléphone |
+| 8.1 ✓ | Dix métiers sur l'accueil, page des outils sur mesure, réalisations par groupes, orange du logo | Bertrand a vu l'aperçu et donné son accord |
+| 8.2 (un site sur trois fait) | Trois sites de démonstration légers, ouverts depuis les métiers de l'accueil | chaque site tient en un dossier, sans bibliothèque, et reste fluide au téléphone |
 | 8.3 | Site Hangar 8 dans les réalisations | statut confirmé par Bertrand, aucune donnée personnelle |
-| 8.4 (page à relire) | Charte graphique sur une page du site (`/charte`, `public/charte`), puis dans Figma | couleurs, logos et règles à jour avec le code |
+| 8.4 (page faite, reste Figma) | Charte graphique sur une page du site (`/charte`, `public/charte`), puis dans Figma | couleurs, logos et règles à jour avec le code |
 
 ## Ensuite
 
