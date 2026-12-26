@@ -79,7 +79,7 @@ export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "fo
 const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target", "guide-interactif"];
 
 /** Leur code ou leurs captures vivent dans le dépôt (`public/exemples`) : ces fiches viennent toujours d'ici, jamais de l'administration. */
-export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif", "charte-graphique"];
+export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "modele-restaurant", "modele-plombier", "modele-bateaux", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif", "charte-graphique"];
 
 export const GROUPES = [
   { cle: "sites", titre: "Sites internet", icone: "site" },
@@ -152,14 +152,14 @@ export const realisations: readonly Realisation[] = [
     cadre: "Modèle de démonstration, avec des textes d’exemple",
     pourQui: "Un artisan qui veut montrer son travail et recevoir des demandes.",
     probleme: "Être trouvé, rassurer, et donner envie de demander un devis.",
-    reponse: "Une seule page, très légère : les services, les plantes, les questions courantes et une demande d’étude.",
+    reponse: "Une seule page, très légère : les services, un curseur avant-après à faire glisser, les plantes et une demande d’étude.",
     captures: [
-      ordinateur("rive-racines-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
-      telephone("rive-racines-telephone", "Le même accueil sur téléphone"),
+      ordinateur("rive-racines-accueil-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
+      telephone("rive-racines-accueil-telephone", "Le même accueil sur téléphone"),
     ],
     galerie: [
-      ordinateur("rive-racines-plantes", "Les plantes du bord de mer, en grandes photos"),
-      telephone("rive-racines-contact", "La demande d’étude : nom, commune et projet"),
+      ordinateur("rive-racines-avant-apres", "Le curseur avant-après : du sable d’un côté, un jardin à la française de l’autre"),
+      telephone("rive-racines-etude", "La demande d’étude : nom, commune et projet"),
     ],
   },
   {
@@ -382,6 +382,66 @@ export const realisations: readonly Realisation[] = [
       telephone("cv-target-telephone", "Le même accueil sur téléphone, avec un profil fictif"),
     ],
     galerie: [],
+  },
+  {
+    slug: "modele-restaurant",
+    resume: "La carte du jour, puis une table à réserver.",
+    nom: "Site d’un restaurant",
+    lien: "/exemples/restaurant/index.html",
+    type: "site",
+    formats: ["Site web"],
+    cadre: "Modèle de démonstration, avec des textes d’exemple",
+    pourQui: "Un restaurant qui veut montrer sa carte et remplir ses tables.",
+    probleme: "Trouver la carte et les horaires en quelques secondes, depuis un téléphone.",
+    reponse: "La carte se lit sans ouvrir de fichier. On choisit le jour, l’heure et le nombre de personnes en trois touches.",
+    captures: [
+      ordinateur("sel-sarments-accueil-ordinateur", "Accueil du site d’exemple : un poisson dessiné dans une grande assiette, sur fond rouge"),
+      telephone("sel-sarments-accueil-telephone", "Le même accueil sur téléphone"),
+    ],
+    galerie: [
+      ordinateur("sel-sarments-carte", "La carte du jour, avec des plats et des prix inventés"),
+      telephone("sel-sarments-table", "La réservation : le jour, l’heure et le nombre de personnes"),
+    ],
+  },
+  {
+    slug: "modele-plombier",
+    resume: "Le bon geste, puis une demande de rappel.",
+    nom: "Site d’un plombier",
+    lien: "/exemples/plombier/index.html",
+    type: "site",
+    formats: ["Site web"],
+    cadre: "Modèle de démonstration, avec des textes d’exemple",
+    pourQui: "Un artisan appelé surtout quand il y a une urgence.",
+    probleme: "Aider quelqu’un de pressé, et recevoir une demande déjà précise.",
+    reponse: "On choisit sa panne, le bon geste s’affiche, et la demande de rappel est déjà remplie.",
+    captures: [
+      ordinateur("maison-clapet-accueil-ordinateur", "Accueil du site d’exemple : un tuyau de cuivre traverse la page et goutte"),
+      telephone("maison-clapet-accueil-telephone", "Le même accueil sur téléphone"),
+    ],
+    galerie: [
+      ordinateur("maison-clapet-pannes", "Quatre pannes au choix, avec le premier geste à faire"),
+      telephone("maison-clapet-panne", "Le choix de la panne sur téléphone"),
+    ],
+  },
+  {
+    slug: "modele-bateaux",
+    resume: "Choisir un bateau et voir le prix aussitôt.",
+    nom: "Site de location de bateaux",
+    lien: "/exemples/bateaux/index.html",
+    type: "site",
+    formats: ["Site web"],
+    cadre: "Modèle de démonstration, avec des textes d’exemple",
+    pourQui: "Un loueur de bateaux, de vélos ou de matériel.",
+    probleme: "Comparer, connaître le prix et réserver sans passer un appel.",
+    reponse: "On choisit un bateau et une durée, et le prix se calcule tout de suite.",
+    captures: [
+      ordinateur("bordee-bleue-accueil-ordinateur", "Accueil du site d’exemple : coucher de soleil sur le pont de l’Île de Ré"),
+      telephone("bordee-bleue-accueil-telephone", "Le même accueil sur téléphone"),
+    ],
+    galerie: [
+      ordinateur("bordee-bleue-bateaux", "Trois bateaux dessinés, avec des prix inventés"),
+      telephone("bordee-bleue-reserver", "Le choix du bateau sur téléphone"),
+    ],
   },
   {
     slug: "tableau-ventes",

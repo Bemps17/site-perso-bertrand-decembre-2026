@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour un restaurant. Le nom, la carte et les prix sont inventés.">
+<title>Sel et Sarments, restaurant (site d’exemple)</title>
+<link rel="preload" href="dm-serif.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, la carte dans la page. -->
+<style>
+@font-face { font-family: Titre; src: url(dm-serif.woff2) format("woff2"); font-display: swap; }
+:root { --rouge: #b92b1c; --sur-rouge: #fff; --fond: #fff; --encre: #2a0d0a; --doux: #6d504b; --rose: #fbe4df; --trait: rgb(42 13 10 / .2); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.0625rem/1.55 system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+h1, h2, h3, .marque { font-family: Titre, Georgia, serif; font-weight: 400; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(3.75rem, min(17vw, 16svh), 9rem); letter-spacing: -.02em; line-height: .88; }
+h2 { font-size: clamp(2.5rem, 8vw, 5rem); }
+h3 { font-size: 1.75rem; }
+a { color: inherit; }
+:focus-visible, .puces label:has(:focus-visible) { outline: 3px solid var(--encre); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+section { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.avis { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
+.avis a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--rouge); cursor: pointer; }
+.bouton:hover { filter: brightness(1.12); }
+.accueil { position: relative; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; min-height: min(88svh, 50rem); padding: 0; color: var(--sur-rouge); background: var(--rouge); isolation: isolate; }
+.accueil :focus-visible { outline-color: #fff; }
+.tete { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
+.marque { font-size: 1.5rem; text-decoration: none; white-space: nowrap; }
+.tete a + a { padding-block: .75rem; font-weight: 600; }
+.accueil .bas { display: grid; align-content: end; justify-items: start; padding-bottom: 3rem; }
+.accueil p { margin: 1.5rem 0; font-size: 1.25rem; max-width: 30ch; }
+.accueil .bouton { color: var(--rouge); background: #fff; }
+.accueil svg { justify-self: end; width: min(20rem, 72vw); margin: 0 -4.5rem 1.5rem; }
+@media (width >= 52rem) { .accueil { grid-template-rows: auto 1fr; } .accueil svg { position: absolute; z-index: -1; top: 52%; right: 6vw; width: min(40vw, 34rem); margin: 0; translate: 0 -50%; } .accueil .bas { align-content: center; } }
+.carte { display: grid; gap: 3rem 5rem; margin-top: 3rem; }
+@media (width >= 52rem) { .carte { grid-template-columns: 1fr 1fr; } .carte > :nth-child(2) { grid-area: 1 / 2 / span 2; } }
+.carte ul { margin-top: 1rem; padding: 0; list-style: none; }
+.carte li { padding-block: 1rem; border-top: 1px solid var(--trait); }
+.plat { display: flex; justify-content: space-between; gap: 1.5rem; font-size: 1.1875rem; font-weight: 600; }
+.carte li p { margin-top: .25rem; color: var(--doux); }
+.maison { padding: 0; background: var(--encre); color: #fff; }
+.maison .deux { display: grid; }
+.maison img { display: block; width: 100%; height: 100%; max-height: 40rem; object-fit: cover; }
+.maison .deux > div { align-self: center; padding: 3.5rem 1.25rem; }
+.maison p { margin-top: 1.25rem; font-size: 1.1875rem; color: #e9d3ce; max-width: 40ch; }
+@media (width >= 52rem) { .maison .deux { grid-template-columns: 1fr 1fr; } .maison .deux > div { padding: 5rem; } }
+.reserver { background: var(--rose); }
+form { display: grid; gap: 2rem; margin-top: 2.5rem; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: .75rem; font-weight: 700; font-size: 1.1875rem; }
+.puces { display: flex; flex-wrap: wrap; gap: .625rem; }
+.puces label { position: relative; display: grid; place-items: center; min-width: 3.5rem; min-height: 3rem; padding: .5rem 1rem; border-radius: .5rem; font-weight: 600; background: #fff; cursor: pointer; }
+.puces input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.puces label:has(:checked) { color: #fff; background: var(--rouge); }
+form .bouton { justify-self: start; }
+#envoye { font-weight: 700; min-height: 1.6em; }
+.pratique { display: grid; gap: 2rem; }
+.pratique p { margin-top: .5rem; color: var(--doux); }
+@media (width >= 52rem) { .pratique { grid-template-columns: repeat(3, 1fr); } }
+footer { padding-block: 2rem; font-size: .9375rem; color: var(--doux); border-top: 1px solid var(--trait); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis">Site d’exemple : restaurant et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main>
+  <section class="accueil" id="accueil">
+    <header class="large tete">
+      <a class="marque" href="#accueil">Sel et Sarments</a>
+      <a href="#carte">La carte</a>
+    </header>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="196" fill="#fff"/><circle cx="200" cy="200" r="140" fill="none" stroke="#f0c9c1" stroke-width="3"/>
+      <g transform="rotate(-24 200 200)">
+        <path d="M78 200c34-50 122-66 186-10l52-38c-6 26-8 70 0 96l-52-38c-64 56-152 40-186-10z" fill="#2a0d0a"/>
+        <circle cx="122" cy="190" r="7" fill="#fff"/>
+        <path d="M150 166c12 20 12 48 0 68M180 172c8 16 8 40 0 56M208 172c8 16 8 40 0 56M234 180c5 12 5 28 0 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(262 292)"><circle r="33" fill="#f6b73c"/><circle r="25" fill="#ffe08a"/><path d="M0-22V22M-22 0H22M-15-15 15 15M15-15-15 15" stroke="#f6b73c" stroke-width="4"/></g>
+      <path d="M96 296c20-10 34-26 40-46M112 284c-10-2-16-8-18-16 10 0 18 6 18 16zM126 268c-10-4-14-10-14-20 10 2 16 10 14 20zM114 288c8 4 18 4 24-2-8-6-18-6-24 2z" fill="#4d7a3a" stroke="#4d7a3a" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <div class="large bas">
+      <h1>La mer,<br>au feu<br>de bois.</h1>
+      <p>Une carte courte, qui change avec la marée.</p>
+      <a class="bouton" href="#reserver">Réserver une table</a>
+    </div>
+  </section>
+  <section id="carte">
+    <div class="large">
+      <h2>La carte du jour</h2>
+      <div class="carte">
+        <div>
+          <h3>Entrées</h3>
+          <ul>
+            <li><div class="plat"><span>Six huîtres</span><span>12 €</span></div><p>Pain de seigle, vinaigre d’échalote</p></li>
+            <li><div class="plat"><span>Poireaux grillés</span><span>9 €</span></div><p>Œuf mollet, moutarde</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Plats</h3>
+          <ul>
+            <li><div class="plat"><span>Daurade entière, braisée</span><span>24 €</span></div><p>Fenouil, citron brûlé</p></li>
+            <li><div class="plat"><span>Mouclade de la maison</span><span>17 €</span></div><p>Moules de bouchot, crème, curry doux</p></li>
+            <li><div class="plat"><span>Côte de cochon</span><span>22 €</span></div><p>Pommes grenaille au sel de l’île</p></li>
+            <li><div class="plat"><span>Chou pointu rôti</span><span>16 €</span></div><p>Noisettes, beurre d’algues. Sans viande ni poisson</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Desserts</h3>
+          <ul>
+            <li><div class="plat"><span>Galette charentaise</span><span>8 €</span></div><p>Crème légère, fruits de saison</p></li>
+            <li><div class="plat"><span>Chocolat, fleur de sel</span><span>9 €</span></div><p>Servi tiède</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="maison">
+    <div class="deux">
+      <img src="carrelet.webp" alt="Cabane de pêcheur sur pilotis, en noir et blanc" width="1000" height="1351" loading="lazy">
+      <div>
+        <h2>Tout près d’ici</h2>
+        <p>Le poisson vient de la criée, les légumes des maraîchers voisins. Le feu fait le reste.</p>
+      </div>
+    </div>
+  </section>
+  <section class="reserver" id="reserver">
+    <div class="large">
+      <h2>Votre table</h2>
+      <form>
+        <fieldset><legend>Quel jour ?</legend><div class="puces" id="jours"></div></fieldset>
+        <fieldset><legend>À quelle heure ?</legend><div class="puces">
+          <label><input type="radio" name="heure" value="12 h 15">12 h 15</label><label><input type="radio" name="heure" value="13 h">13 h</label><label><input type="radio" name="heure" value="19 h 30" checked>19 h 30</label><label><input type="radio" name="heure" value="20 h 15">20 h 15</label>
+        </div></fieldset>
+        <fieldset><legend>Combien de personnes ?</legend><div class="puces">
+          <label><input type="radio" name="places" value="1">1</label><label><input type="radio" name="places" value="2" checked>2</label><label><input type="radio" name="places" value="3">3</label><label><input type="radio" name="places" value="4">4</label><label><input type="radio" name="places" value="5 ou plus">5 et plus</label>
+        </div></fieldset>
+        <button class="bouton">Réserver</button>
+        <p id="envoye" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section>
+    <div class="large pratique">
+      <div><h3>Horaires</h3><p>Du mercredi au dimanche, midi et soir</p></div>
+      <div><h3>Adresse</h3><p>Votre adresse, avec le plan pour venir</p></div>
+      <div><h3>Allergies</h3><p>Dites-le en réservant, on s’adapte</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune réservation n’est envoyée.</p></div>
+</footer>
+<script>
+const f = document.querySelector("form");
+// Les cinq prochains jours d'ouverture : fermé le lundi et le mardi.
+const jours = [];
+for (const d = new Date(); jours.length < 5; d.setDate(d.getDate() + 1)) {
+  if (d.getDay() !== 1 && d.getDay() !== 2) jours.push(d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" }));
+}
+document.querySelector("#jours").innerHTML = jours.map((j, i) => `<label><input type="radio" name="jour" value="${j}" ${i ? "" : "checked"}>${j}</label>`).join("");
+f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.querySelector("#envoye").textContent = `Table pour ${f.places.value}, ${f.jour.value} à ${f.heure.value}. C’est un exemple : rien n’a été réservé.`;
+});
+</script>
+</body>
+</html>
