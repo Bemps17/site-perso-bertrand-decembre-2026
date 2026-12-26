@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { expect, test, type Page } from "@playwright/test";
 import { Pool } from "pg";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { blog } from "../src/content/articles";
 import { navigation } from "../src/content/site";
 import { codeDuPas } from "../src/cms/codes";
@@ -106,6 +108,62 @@ async function lireLesVisites(page: Page) {
   posthog.close();
 }
 
+/** L'IA du propriétaire, avec le client officiel du protocole : elle prépare, elle ne publie pas, et sa clé n'ouvre rien d'autre. */
+async function relierSonIA(page: Page) {
+  await page.goto("/admin/securite");
+  await page.getByRole("button", { name: "Relier mon Claude" }).tap();
+  const codes = page.getByRole("region", { name: "Votre IA" }).locator(".cle code");
+  await expect(codes).toHaveCount(2);
+  const [adresse, cle] = (await codes.allInnerTexts()) as [string, string];
+  if (process.env.CAPTURE_IA) await page.getByRole("region", { name: "Votre IA" }).screenshot({ path: process.env.CAPTURE_IA });
+  // Seule l'empreinte est dans la base, et la clé ne revient pas dans la page.
+  expect(JSON.stringify((await base.query("select data from cms.payload_kv")).rows)).not.toContain(cle);
+  expect(await (await page.request.get("/admin/securite")).text()).not.toContain(cle);
+  const entetes = { Authorization: `Bearer ${cle}` };
+  for (const chemin of ["/api/clients", "/api/documents", "/api/comptes", "/exporter-clients"]) expect([401, 403], chemin).toContain((await fetch(new URL(chemin, adresse), { headers: entetes })).status);
+
+  const ia = new Client({ name: "essai", version: "1" });
+  await ia.connect(new StreamableHTTPClientTransport(new URL(adresse), { requestInit: { headers: entetes } }));
+  type Contenu = { type: string; text?: string; mimeType?: string }[];
+  const appeler = async (name: string, args = {}) => (await ia.callTool({ name, arguments: args })).content as Contenu;
+  expect((await ia.listTools()).tools.map((o) => o.name).filter((n) => /publi|suppr|client|document/.test(n))).toEqual([]);
+
+  const lien = (await appeler("lien_pour_envoyer_une_photo"))[0]!.text!;
+  await page.goto(lien);
+  const photo = page.locator('input[type="file"]');
+  await photo.setInputFiles({ name: "faux.jpg", mimeType: "image/jpeg", buffer: Buffer.from("pas une photo") });
+  await expect(page.getByText("Cette photo ne s’ouvre pas")).toBeVisible();
+  expect((await fetch(`${lien}/envoyer`, { method: "POST", body: "pas une photo" })).status).toBe(415);
+  if (process.env.CAPTURE_PHOTO) await page.screenshot({ path: process.env.CAPTURE_PHOTO });
+  await photo.setInputFiles("public/partage.jpg");
+  await expect(page.getByRole("heading", { name: "Photo reçue" })).toBeVisible();
+  expect((await fetch(`${lien}/envoyer`, { method: "POST", body: "encore" })).status, "un lien sert une fois").toBe(410);
+  await page.goto(lien);
+  await expect(page.getByRole("heading", { name: "Ce lien ne marche plus" })).toBeVisible();
+
+  const [vue, legende] = await appeler("voir_la_photo_recue");
+  expect(vue).toMatchObject({ type: "image", mimeType: "image/jpeg" });
+  const numero = Number(/numéro (\d+)/.exec(legende!.text!)![1]);
+  const fiche = { nom: "Terrasse de l’IA", resume: "Une terrasse en bois.", pourQui: "Un gîte.", probleme: "Manger dehors.", reponse: "Une terrasse.", type: "site", formats: ["Site web"], cadre: "Essai", photos: [numero, numero] };
+  expect((await appeler("preparer_une_realisation", fiche))[0]!.text).toContain("pas encore de description");
+  await appeler("decrire_la_photo", { description: "Une image d’essai" });
+  expect((await appeler("preparer_une_realisation", { ...fiche, _status: "published" }))[0]!.text).toContain("/admin/collections/realisations/");
+  expect((await base.query("select _status from cms.realisations where nom = 'Terrasse de l’IA'")).rows).toEqual([{ _status: "draft" }]);
+
+  // Une réalisation en ligne ne bouge pas : la proposition attend dans un brouillon.
+  const { rows: [enLigne] } = await base.query("select id, slug, resume from cms.realisations where _status = 'published' limit 1");
+  await appeler("proposer_une_modification", { id: enLigne.id, resume: "Changé par l’IA" });
+  expect((await base.query("select _status, resume from cms.realisations where id = $1", [enLigne.id])).rows[0]).toEqual({ _status: "published", resume: enLigne.resume });
+  expect(await (await page.request.get(`/realisations/${enLigne.slug}`)).text()).not.toContain("Changé par l’IA");
+  expect((await appeler("lire_une_realisation", { id: enLigne.id }))[0]!.text).toContain("Changé par l’IA");
+
+  await page.goto("/admin/securite");
+  await page.getByRole("button", { name: "Couper l’accès" }).tap();
+  await expect(page.getByText("L’accès est coupé.")).toBeVisible();
+  await expect(appeler("mes_realisations")).rejects.toThrow();
+  await base.query("delete from cms.payload_kv");
+}
+
 test("un visiteur n'accède à rien", async ({ page, request }) => {
   for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
@@ -118,6 +176,8 @@ test("un visiteur n'accède à rien", async ({ page, request }) => {
   }
   for (const adresse of ["/exporter-clients", "/exporter-recettes", "/document-pdf/1", "/document-pdf/1?original", "/fichier-client/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
   expect((await request.get("/apercu?page=//exemple.fr")).status()).toBe(400);
+  for (const headers of [undefined, { Authorization: "Bearer " }, { Authorization: `Bearer ${"x".repeat(43)}` }]) expect((await request.post("/ia", { headers, data: {} })).status()).toBe(401);
+  expect((await request.post("/espace/photo/invente/envoyer", { data: "x" })).status()).toBe(410);
 });
 
 test("depuis un téléphone : modifier le site, garder un brouillon, traiter une demande", async ({ browser, page, request }, { project }) => {
@@ -283,6 +343,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
 
   await ecrireAvecIA(page);
   await lireLesVisites(page);
+  await relierSonIA(page);
 
   await page.goto("/admin/demandes");
   const demande = page.getByRole("listitem").filter({ has: page.locator(`input[name="id"][value="${rows[0].id}"]`), hasText: "Rappel demandé" });

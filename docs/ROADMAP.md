@@ -115,6 +115,7 @@ Feuille de route de Bertrand, plan validé par lui.
 | 8.2 (un site sur trois fait) | Trois sites de démonstration légers, ouverts depuis les métiers de l'accueil | chaque site tient en un dossier, sans bibliothèque, et reste fluide au téléphone |
 | 8.3 | Site Hangar 8 dans les réalisations | statut confirmé par Bertrand, aucune donnée personnelle |
 | 8.4 (page faite, reste Figma) | Charte graphique sur une page du site (`/charte`, `public/charte`), puis dans Figma | couleurs, logos et règles à jour avec le code |
+| 8.5 (à essayer) | Relier l'administration au Claude de Bertrand : photos et réalisations en brouillon | Bertrand a ajouté une réalisation depuis son téléphone |
 
 ## Ensuite
 
