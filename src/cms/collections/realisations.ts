@@ -2,7 +2,7 @@ import type { CollectionConfig } from "payload";
 import type { Realisation } from "@/content/realisations";
 import { connecte } from "../acces";
 import { ETIQUETTES, apresCollection, apresSuppression } from "../actualiser";
-import { adresseDepuis, adresseWeb } from "../adresse";
+import { adresseDepuis, adresseWebOuPage } from "../adresse";
 
 const TYPES: Record<Realisation["type"], string> = { site: "Un site", outil: "Une appli", identite: "Une identité visuelle" };
 const FORMATS: readonly Realisation["formats"][number][] = ["Site web", "Appli à installer", "Appli Android", "Identité visuelle"];
@@ -112,8 +112,8 @@ export const realisations: CollectionConfig = {
               name: "lien",
               label: "Adresse pour l’essayer",
               type: "text",
-              admin: { placeholder: "https://…", description: "Facultatif." },
-              validate: adresseWeb,
+              admin: { placeholder: "https://…", description: "Facultatif. Une page de ce site s’écrit « /charte »." },
+              validate: adresseWebOuPage,
             },
             {
               name: "slug",
