@@ -1,5 +1,5 @@
 import {
-  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, Building2, CalendarCheck, CalendarDays, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
+  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, Building2, CalendarCheck, CalendarDays, Camera, Check, ChevronDown, Download, ChevronLeft, ChevronRight, Clock, Copy, Cpu, Eye, EyeOff,
   FileText, Globe, House, Images, Leaf, LifeBuoy, Lightbulb, LockKeyhole, LogOut, Mail, MapPin, Maximize2, MessageCircle, Newspaper, Orbit, Palette, Pause, PencilRuler, Phone, Play, Plus, Printer, RefreshCw, Rocket, Rss, Search, Send, Shapes, Share2, Signature,
   Smartphone, Sparkles, Store, Tag, User, Users, Wallet, Workflow, X, Zap,
 } from "lucide-react";
@@ -28,6 +28,7 @@ const ICONES = {
   avancer: ArrowRight,
   revenir: ArrowLeft,
   descendre: ChevronDown,
+  telecharger: Download,
   remonter: ArrowUp,
   dehors: ArrowUpRight,
   precedent: ChevronLeft,

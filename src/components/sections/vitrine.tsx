@@ -1,33 +1,43 @@
 "use client";
 
-import { Car, Croissant, Leaf, Scissors } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Icone } from "@/components/ui/icone";
 import { arrivee } from "@/content/accueil";
-import { metiers } from "@/content/accueil/metiers";
+import { metiers, TOUR, type Metier } from "@/content/accueil/metiers";
+import { mesurer } from "@/lib/mesure";
 import { decor, NEUTRE } from "@/scene/decor";
 
-const DESSINS = { boulangerie: Croissant, paysagiste: Leaf, coiffure: Scissors, garage: Car } as const;
 const PAUSE = 2600;
 
-/** Un site miniature qui change de peau et de disposition selon le métier. La lumière du décor change avec lui. */
-export function Vitrine() {
+/** Un site miniature qui change de peau et de disposition selon le métier. La lumière du décor change avec lui.
+ * Les dessins viennent du serveur : ils n'alourdissent pas le JavaScript de l'accueil. */
+export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode> }) {
   const [choix, setChoix] = useState(0);
   const cadre = useRef<HTMLDivElement>(null);
+  const rangee = useRef<HTMLDivElement>(null);
   const visite = useRef(0);
   const metier = metiers[choix] ?? metiers[0];
-  const Dessin = DESSINS[metier.cle];
 
   useEffect(() => {
     decor.teinte = metier.teinte;
   }, [metier]);
 
-  // Fait le tour des métiers une seule fois, puis attend qu'on le touche.
+  // Garde le métier choisi au milieu de la rangée, sans jamais bouger la page.
+  useEffect(() => {
+    const liste = rangee.current!;
+    const bouton = liste.children[choix] as HTMLElement;
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    liste.scrollTo({ left: bouton.offsetLeft - (liste.clientWidth - bouton.offsetWidth) / 2, behavior: calme ? "instant" : "smooth" });
+  }, [choix]);
+
+  // Fait le tour des premiers métiers une seule fois, puis attend qu'on le touche.
   useEffect(() => {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let n = 0;
       visite.current = window.setInterval(() => {
-        setChoix(++n % metiers.length);
-        if (n === metiers.length) clearInterval(visite.current);
+        setChoix(++n % TOUR);
+        if (n === TOUR) clearInterval(visite.current);
       }, PAUSE);
     }
     return () => {
@@ -75,13 +85,13 @@ export function Vitrine() {
   const style = { "--m-couleur": metier.couleur, "--m-fond": metier.fond, "--m-encre": metier.encre } as CSSProperties;
   return (
     <div className="vitrine-bloc">
-      <div ref={cadre} className="vitrine" data-metier={metier.cle} style={style} aria-hidden="true">
+      <div ref={cadre} className="vitrine" data-metier={metier.cle} data-forme={metier.forme} style={style} aria-hidden="true">
         <div className="vitrine-barre">
           <i /> <i /> <i />
         </div>
         <div className="vitrine-page">
           <div className="vitrine-image">
-            <Dessin key={metier.cle} strokeWidth={1.4} />
+            <Fragment key={metier.cle}>{dessins[metier.cle]}</Fragment>
           </div>
           <div className="vitrine-texte">
             <b>{metier.titre}</b>
@@ -94,24 +104,37 @@ export function Vitrine() {
           ))}
         </div>
       </div>
-      <div className="metiers" role="group" aria-label={arrivee.choisir}>
-        {metiers.map((m, i) => {
-          const Signe = DESSINS[m.cle];
-          return (
-            <button
-              key={m.cle}
-              type="button"
-              aria-pressed={i === choix}
-              onClick={() => {
-                clearInterval(visite.current);
-                setChoix(i);
-              }}
-            >
-              <Signe aria-hidden="true" className="size-5 shrink-0" />
-              <span>{m.nom}</span>
-            </button>
-          );
-        })}
+      <div ref={rangee} className="metiers" role="group" aria-label={arrivee.choisir}>
+        {metiers.map((m, i) => (
+          <button
+            key={m.cle}
+            type="button"
+            title={m.nom}
+            aria-pressed={i === choix}
+            onClick={() => {
+              clearInterval(visite.current);
+              setChoix(i);
+            }}
+          >
+            {dessins[m.cle]}
+            <span>{m.nom}</span>
+          </button>
+        ))}
+      </div>
+      <div className="metiers-note">
+        {metier.cle === "autre" ? (
+          <Link href="/devis" className="bouton-verre">
+            {arrivee.devis}
+            <Icone nom="avancer" />
+          </Link>
+        ) : metier.exemple ? (
+          <a href={metier.exemple} target="_blank" rel="noopener" className="bouton-verre" onClick={() => mesurer("demo_ouverte", { slug: metier.cle })}>
+            {arrivee.essayer}
+            <Icone nom="dehors" />
+          </a>
+        ) : (
+          <span>{arrivee.exemples}</span>
+        )}
       </div>
     </div>
   );

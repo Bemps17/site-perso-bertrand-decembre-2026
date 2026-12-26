@@ -11,6 +11,9 @@ export const premierEcran = {
 export const arrivee = {
   descendre: "Voir mes réalisations",
   choisir: "Voir un site s’adapter à un métier",
+  exemples: "Quelques exemples parmi d’autres. Votre métier n’y est pas ? On part de vos besoins.",
+  devis: "Parlez-moi de votre métier",
+  essayer: "Ouvrir un site d’exemple",
 } as const;
 
 export const travaux = {
@@ -37,7 +40,7 @@ export const offres = {
       besoin: "« On perd du temps avec nos papiers. »",
       reponse: "Une petite appli faite pour votre façon de travailler, sur téléphone et ordinateur.",
       page: { href: "/outils-sur-mesure", texte: "Les applis sur mesure" },
-      exemples: ["Pointage des heures", "Suivi des clients et des devis", "Tâches répétitives automatisées"],
+      exemples: ["Suivi des clients et des devis", "Planning et rendez-vous", "Tâches répétitives automatisées"],
     },
     {
       icone: "identite",

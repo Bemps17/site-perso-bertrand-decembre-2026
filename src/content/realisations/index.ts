@@ -1,3 +1,5 @@
+import type { NomIcone } from "@/components/ui/icone";
+
 /**
  * Réalisations montrées sur le site, dans l'ordre d'affichage.
  * Rien d'inventé : ce qui manque est marqué `[À FOURNIR : …]`, et une fiche
@@ -59,14 +61,42 @@ const video = (nom: string, alt: string): Video => ({
 
 const image = (nom: string, alt: string, largeur: number, hauteur: number): Capture => ({ fichier: `/media/realisations/${nom}.webp`, alt, largeur, hauteur });
 
-/** « Projet personnel. Appli à installer et appli Android. » */
+/** L'étiquette posée sur chaque projet : le visiteur sait tout de suite ce qu'il regarde. */
+export function etiquette(cadre: string): string {
+  if (/client/i.test(cadre)) return "Pour un client";
+  if (/^réalisé pour/i.test(cadre)) return "Projet réel";
+  if (/mod[èe]le|démonstration/i.test(cadre)) return "Démonstration";
+  return "Projet personnel";
+}
+
+/** « Appli à installer et appli Android. » Le cadre s'ajoute quand il en dit plus que l'étiquette. */
 export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "formats">): string {
-  return `${cadre}. ${formats.join(" et ").replace(" et Appli", " et appli")}.`;
+  const format = `${formats.join(" et ").replace(" et Appli", " et appli")}.`;
+  return cadre === etiquette(cadre) ? format : `${cadre}. ${format}`;
+}
+
+/** Des projets pour apprendre ou pour le plaisir : montrés en petit, après ce qui se vend. */
+const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target", "guide-interactif"];
+
+/** Leur code ou leurs captures vivent dans le dépôt (`public/exemples`) : ces fiches viennent toujours d'ici, jamais de l'administration. */
+export const DU_DEPOT: readonly string[] = ["modele-paysagiste", "tableau-ventes", "affiche-ciel-ouvert", "guide-interactif", "charte-graphique"];
+
+export const GROUPES = [
+  { cle: "sites", titre: "Sites internet", icone: "site" },
+  { cle: "outils", titre: "Applis et outils", icone: "appli" },
+  { cle: "identite", titre: "Identité visuelle", icone: "identite" },
+  { cle: "essais", titre: "Expérimentations", icone: "autre" },
+] as const satisfies readonly { cle: string; titre: string; icone: NomIcone }[];
+
+/** Range les projets par groupe, dans l'ordre de l'administration. Un groupe vide ne s'affiche pas. */
+export function grouper(liste: readonly Realisation[]) {
+  const groupe = ({ slug, type }: Realisation) => (EXPERIMENTATIONS.includes(slug) ? "essais" : type === "site" ? "sites" : type === "identite" ? "identite" : "outils");
+  return GROUPES.map((g) => ({ ...g, projets: liste.filter((r) => groupe(r) === g.cle) })).filter((g) => g.projets.length > 0);
 }
 
 export const pageRealisations = {
   titre: "Mes réalisations",
-  texte: "Des projets conçus et réalisés par moi. Plusieurs s’essaient en un clic.",
+  texte: "Chaque projet répond à un besoin précis. Voici ce que j’ai réalisé, et quelques expérimentations.",
   description: "Sites, applis et identité visuelle conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, enseigne.",
   detail: "Voir le projet",
   pourQui: "Pour qui",
@@ -76,7 +106,7 @@ export const pageRealisations = {
   reponseIdentite: "Ce que j’ai créé",
   suivante: "Réalisation suivante",
   toutes: "Toutes les réalisations",
-  aussi: "Et aussi",
+  groupes: "Types de projets",
   galerie: "D’autres écrans",
   galerieIdentite: "Le même logo, partout",
   lire: "Lire la vidéo",
@@ -116,19 +146,20 @@ export const realisations: readonly Realisation[] = [
     slug: "modele-paysagiste",
     resume: "Un site d’artisan, avec demande de devis.",
     nom: "Site d’un paysagiste",
+    lien: "/exemples/paysagiste/index.html",
     type: "site",
     formats: ["Site web"],
     cadre: "Modèle de démonstration, avec des textes d’exemple",
     pourQui: "Un artisan qui veut montrer son travail et recevoir des demandes.",
     probleme: "Être trouvé, rassurer, et donner envie de demander un devis.",
-    reponse: "Un site qui présente les services et les jardins, avec une demande de devis et un espace pour gérer le contenu.",
+    reponse: "Une seule page, très légère : les services, les plantes, les questions courantes et une demande d’étude.",
     captures: [
-      ordinateur("paysagiste-ordinateur", "Accueil du modèle de site de paysagiste sur ordinateur, avec le bouton « Demander un devis »"),
-      telephone("paysagiste-telephone", "Le même accueil sur téléphone"),
+      ordinateur("rive-racines-ordinateur", "Accueil du site d’exemple sur ordinateur : fleurs roses face à l’océan, au soleil couchant"),
+      telephone("rive-racines-telephone", "Le même accueil sur téléphone"),
     ],
     galerie: [
-      ordinateur("paysagiste-services", "Page des services : création, entretien et arrosage"),
-      ordinateur("paysagiste-tarifs", "Page des formules, avec des prix d’exemple"),
+      ordinateur("rive-racines-plantes", "Les plantes du bord de mer, en grandes photos"),
+      telephone("rive-racines-contact", "La demande d’étude : nom, commune et projet"),
     ],
   },
   {
@@ -349,6 +380,73 @@ export const realisations: readonly Realisation[] = [
     captures: [
       ordinateur("cv-target-ordinateur", "Accueil sur ordinateur : les quatre étapes, de la source à l’export"),
       telephone("cv-target-telephone", "Le même accueil sur téléphone, avec un profil fictif"),
+    ],
+    galerie: [],
+  },
+  {
+    slug: "tableau-ventes",
+    resume: "Les ventes d’une boutique, d’un coup d’œil.",
+    nom: "Tableau de ventes",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Démonstration, avec des chiffres inventés",
+    pourQui: "Une boutique qui veut suivre ses ventes sans ouvrir un tableur.",
+    probleme: "Savoir ce qui se vend, quand, et ce qu’il faut recommander.",
+    reponse: "Les ventes par jour ou par mois, le panier moyen, les meilleurs produits et les stocks bas.",
+    lien: "/exemples/tableau-ventes/index.html",
+    captures: [
+      ordinateur("tableau-ventes-ordinateur", "Tableau de ventes sur ordinateur : quatre chiffres clés et la courbe des trente derniers jours"),
+      telephone("tableau-ventes-telephone", "Le même tableau sur téléphone"),
+    ],
+    galerie: [ordinateur("tableau-ventes-annee", "Les ventes de l’année, mois par mois")],
+  },
+  {
+    slug: "affiche-ciel-ouvert",
+    resume: "Une affiche A2 à modifier dans la page.",
+    nom: "Affiche « Ciel ouvert »",
+    type: "identite",
+    formats: ["Identité visuelle"],
+    cadre: "Démonstration, pour un événement inventé",
+    pourQui: "Une association ou un commerce qui annonce un événement.",
+    probleme: "Changer une date ou un lieu sans refaire toute l’affiche.",
+    reponse: "Une affiche au format A2, avec sa grille et ses marges d’impression. On touche un texte pour le changer, puis on la garde en PDF.",
+    lien: "/exemples/affiche/index.html",
+    captures: [
+      image("affiche-ciel-ouvert", "Affiche « Ciel ouvert » : deux personnes et une lunette devant un grand soleil orange", 1440, 900),
+      telephone("affiche-telephone", "L’affiche sur téléphone, avec les boutons pour montrer la grille et imprimer"),
+    ],
+    galerie: [image("affiche-reperes", "L’affiche avec sa grille, la ligne de coupe et la zone sûre pour les textes", 1064, 1500)],
+  },
+  {
+    slug: "charte-graphique",
+    resume: "Mes deux logos, mes couleurs et leurs règles.",
+    nom: "Ma charte graphique",
+    type: "identite",
+    formats: ["Identité visuelle", "Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Un développeur, un partenaire ou un imprimeur qui utilise mon image.",
+    probleme: "Un logo mal posé ou une couleur approximative, et l’on ne reconnaît plus la marque.",
+    reponse: "Une page qui montre ce qui est permis et ce qui ne l’est pas. Les logos, la police et les couleurs se téléchargent d’un coup.",
+    lien: "/charte",
+    captures: [
+      ordinateur("charte-bf-et-cameleon", "Le logo BF sur son fond orange et sans fond, présenté sur fond sombre et sur fond clair"),
+      telephone("charte-regles-logo", "Ce qui est permis et interdit avec les logos, sur téléphone"),
+    ],
+    galerie: [ordinateur("charte-six-couleurs", "Les six couleurs avec leurs codes pour l’écran et pour l’impression")],
+  },
+  {
+    slug: "guide-interactif",
+    resume: "Un guide pas à pas, avec des questions.",
+    nom: "Guide interactif",
+    type: "outil",
+    formats: ["Site web"],
+    cadre: "Projet personnel",
+    pourQui: "Toute personne curieuse de ce qui se passe derrière un site.",
+    probleme: "Un long texte technique se lit mal et s’oublie vite.",
+    reponse: "Des chapitres courts, une question pour vérifier, une recherche et une barre qui montre l’avancée.",
+    captures: [
+      ordinateur("guide-interactif-ordinateur", "Premier chapitre du guide sur ordinateur, avec le sommaire à gauche"),
+      telephone("guide-interactif-telephone", "Une question à trois réponses, sur téléphone"),
     ],
     galerie: [],
   },

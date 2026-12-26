@@ -2,12 +2,13 @@ import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { PageSimple } from "@/components/page/page-simple";
+import { Cadre } from "@/components/realisations/cadre";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { Deplacement } from "@/components/sections/deplacement";
 import { Deroule } from "@/components/sections/deroule";
 import { Questions } from "@/components/sections/questions";
 import { textesOffres, type Offre } from "@/content/offres";
-import { presentation, type Realisation } from "@/content/realisations";
+import type { Realisation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
 
 const TYPE: Partial<Record<Offre["pour"], Realisation["type"]>> = { site: "site", appli: "outil", identite: "identite" };
@@ -18,6 +19,7 @@ export async function PageOffre({ offre }: { offre: Offre }) {
   // Une réalisation peut être retirée dans l'administration : une autre du même genre prend sa place.
   const preuve = offre.preuve && (realisations.find((r) => r.slug === offre.preuve) ?? realisations.find((r) => r.type === TYPE[offre.pour]) ?? realisations[0]!);
   const exemple = (slug?: string) => realisations.find((r) => r.slug === slug)?.nom;
+  const exemples = (offre.exemples?.projets ?? []).flatMap((slug) => realisations.find((r) => r.slug === slug) ?? []);
   return (
     <PageSimple>
       <h1 className="titre max-w-[14ch]">{offre.titre}</h1>
@@ -27,18 +29,16 @@ export async function PageOffre({ offre }: { offre: Offre }) {
       </div>
       <Deplacement className="mt-5" />
       {preuve && (
-      <figure className="mx-auto mt-20 max-w-5xl md:mt-28">
-        <Ecrans {...preuve} priorite />
-        <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <span>
-            <span className="block text-xl font-semibold">{preuve.nom}</span>
-            <span className="mt-1 block text-brume">{presentation(preuve)}</span>
-          </span>
-          <Link href={`/realisations/${preuve.slug}`} className="bouton-verre">
-            {textesOffres.voir}
-            <Icone nom="avancer" />
-          </Link>
-        </figcaption>
+      <figure className="mx-auto mt-20 grid max-w-5xl md:mt-28 md:grid-cols-[1fr_auto] md:gap-x-8">
+        <figcaption className="text-2xl font-semibold md:row-start-2 md:mt-8 md:text-xl">{preuve.nom}</figcaption>
+        <div className="mt-5 md:col-span-full md:row-start-1 md:mt-0">
+          <Ecrans {...preuve} priorite />
+        </div>
+        <Cadre projet={preuve} className="mt-8 md:mt-2" />
+        <Link href={`/realisations/${preuve.slug}`} className="bouton-verre mt-6 justify-self-start md:col-start-2 md:row-span-2 md:row-start-2 md:mt-8 md:self-center">
+          {textesOffres.voir}
+          <Icone nom="avancer" />
+        </Link>
       </figure>
       )}
 
@@ -69,9 +69,26 @@ export async function PageOffre({ offre }: { offre: Offre }) {
         </ul>
       </section>
 
+      {offre.exemples && exemples.length > 0 && (
+        <section className="pb-12 md:pb-16">
+          <h2 className="titre-section">{offre.exemples.titre}</h2>
+          <p className="mt-4 text-xl">{offre.exemples.texte}</p>
+          <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3">
+            {exemples.map((r) => (
+              <li key={r.slug} className="flex flex-col">
+                <Ecrans {...r} vers={r.slug} />
+                <h3 className="mt-6 text-2xl font-bold">{r.nom}</h3>
+                <p className="mt-2 text-lg text-pretty">{r.resume}</p>
+                <Cadre projet={r} className="mt-3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Ces sections portent déjà leurs marges de bord d'écran. */}
       <div className="-mx-5 md:-mx-12">
-        <Deroule etapes={offre.etapes} />
+        <Deroule etapes={offre.etapes} suite={offre.suite} />
         <Questions liste={offre.questions} emplacement="offre" pour={offre.pour} />
       </div>
     </PageSimple>

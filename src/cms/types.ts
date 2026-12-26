@@ -169,7 +169,7 @@ export interface Realisation {
    */
   cadre: string;
   /**
-   * Facultatif.
+   * Facultatif. Une page de ce site s’écrit « /charte ».
    */
   lien?: string | null;
   /**
@@ -833,7 +833,7 @@ export interface APropo {
 export interface Tarif {
   id: number;
   /**
-   * Montrés sur l’accueil et sur la page concernée.
+   * Montrés sur l’accueil et sur la page concernée. Les applis s’affichent « sur devis », quel que soit le prix noté ici.
    */
   liste?:
     | {

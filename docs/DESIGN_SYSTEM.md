@@ -4,8 +4,8 @@ description: Noir profond, verre et orange vif. Simple, efficace, pensé pour le
 colors:
   nuit: "#07060D"
   ombre: "#0F0E13"
-  aube: "#FF9A0A"
-  halo: "#FFCB80"
+  aube: "#F97316"
+  halo: "#FFBD8A"
   lune: "#F2EFF7"
   brume: "#D0CCDC"
 typography:
@@ -71,12 +71,12 @@ Simple, efficace, pas trop chargé. Noir profond, panneaux en verre, un orange v
 |---|---|---|
 | `nuit` | `#07060D` | fond, texte sur l'orange |
 | `ombre` | `#0F0E13` | panneau plein, quand le verre est impossible |
-| `aube` | `#FF9A0A` | action principale, icônes qui illustrent |
-| `halo` | `#FFCB80` | contour de focus, message d'erreur |
+| `aube` | `#F97316` | action principale, icônes qui illustrent |
+| `halo` | `#FFBD8A` | contour de focus, message d'erreur |
 | `lune` | `#F2EFF7` | texte |
 | `brume` | `#D0CCDC` | texte secondaire |
 
-**Mode clair** (`html[data-mode="clair"]`) : les mêmes noms, d'autres valeurs. `nuit` devient `#F3F7FC`, `ombre` blanc, `lune` `#14121C`, `brume` `#4C4A5A`, `aube` `#A84A00`, `halo` `#8F3F00`. `white` et `black` s'échangent aussi.
+**Mode clair** (`html[data-mode="clair"]`) : les mêmes noms, d'autres valeurs. `nuit` devient `#F3F7FC`, `ombre` blanc, `lune` `#14121C`, `brume` `#4C4A5A`, `aube` `#B0440A`, `halo` `#943807`. `white` et `black` s'échangent aussi.
 
 - Écrire avec les noms, jamais avec une valeur : l'élément marche alors dans les deux modes.
 - `encre` (`#07060D`) est le texte posé sur l'orange vif des boutons. Il ne change pas de mode.
@@ -260,6 +260,9 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 
 ## Choix du site
 
+- **Rangée de métiers** (`.metiers`) : une seule ligne, qui glisse sous le doigt. Seul le bouton choisi montre son nom ; les autres le gardent pour les lecteurs d'écran.
+- **Ordre d'une carte** : titre, image, description, lien, dès que tout s'empile. Sans le titre, une capture d'écran ne dit pas ce qu'elle montre. Image à côté du texte : l'ordre du HTML reste le même.
+- **Cadre de réalisation** (`components/realisations/cadre.tsx`) : l'étiquette encadrée dit le statut du projet (pour un client, projet réel, démonstration, projet personnel). À reprendre partout où un projet est montré.
 - Premier écran : « Bertrand Fouquet », « Caméléon du numérique », une phrase, puis la preuve : un petit site qui change selon le métier (`Vitrine`). Une flèche discrète invite à descendre, sans bouton de contact.
 - Contrôler aussi en 300 px de large : Bertrand utilise un affichage agrandi.
 - Menu du haut, pas de barre d'onglets : essayée le 23 décembre 2026, écartée par Bertrand, car elle prenait trop de place.
@@ -276,3 +279,7 @@ L'univers, la scène 3D et l'administration sont dans `docs/DESIGN.md`.
 | `oversized-h1` à l'accueil | le nom de Bertrand est le sujet du premier écran |
 | `side-tab` dans `lever-etapes` | c'est la ligne qui relie les trois étapes, pas la bordure d'une carte |
 | `low-contrast` sur `horizon` | l'outil compare le texte au point le plus vif du dégradé, situé sous le texte |
+
+## Charte graphique
+
+La page `/charte` montre ces règles à quelqu'un d'extérieur. Couleurs dans `src/content/charte/couleurs.json`, logos dans `public/charte/logos/`. Après un changement de couleur, de logo ou de ce fichier, refaire le dossier à télécharger avec `scripts/charte.py` (mode d'emploi en tête du script).

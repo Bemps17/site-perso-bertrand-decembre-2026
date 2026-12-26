@@ -5,6 +5,7 @@ import { Deroule } from "@/components/sections/deroule";
 import { Offres } from "@/components/sections/offres";
 import { Questions } from "@/components/sections/questions";
 import { Travaux } from "@/components/sections/travaux";
+import { dessins } from "@/components/sections/dessins";
 import { Vitrine } from "@/components/sections/vitrine";
 import { Cachette } from "@/components/ui/cachette";
 import { Icone } from "@/components/ui/icone";
@@ -32,7 +33,7 @@ export default async function Accueil() {
             </h1>
             <p>{premierEcran.suite}</p>
           </div>
-          <Vitrine />
+          <Vitrine dessins={dessins} />
           <a href="#travaux" aria-label={arrivee.descendre} className="arrivee-fleche">
             <Icone nom="descendre" className="size-7" />
           </a>

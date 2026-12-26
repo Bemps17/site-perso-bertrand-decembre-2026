@@ -36,7 +36,7 @@ Les tarifs ne s'affichent pas d'emblée. Un bouton **« Voir mes tarifs »** les
 - Aucun numéro ni e-mail n'est demandé pour voir les prix. Un formulaire à cet endroit ferait fuir.
 - Le panneau montre un prix de départ par offre, ce qu'il comprend, la mention de TVA, puis « Être rappelé » et « Demander un devis ».
 - Les montants vivent dans `src/content/tarifs`, à un seul endroit.
-- Un outil interne s'achète seul, sans site. Le calcul de novembre ajoutait toujours le site : ne pas le reprendre tel quel.
+- Un outil interne s'achète seul, sans site. Aucun prix affiché : Bertrand étudie le besoin, puis fait un devis. Le calcul de novembre ajoutait toujours le site : ne pas le reprendre tel quel.
 
 Grille choisie par Bertrand le 23 décembre 2026, complétée le 24 pour l'identité visuelle :
 
@@ -45,8 +45,7 @@ Grille choisie par Bertrand le 23 décembre 2026, complétée le 24 pour l'ident
 | Site d'une page | 750 € |
 | Site de 4 pages | 1 200 € |
 | Refonte | dès 750 € |
-| Application interne, sans site | dès 1 500 € |
-| Mini-CRM, sans site | dès 1 900 € |
+| Application ou outil sur mesure | sur devis, après étude du besoin |
 | Espace client | 1 500 € |
 | Suivi de projet en temps réel | 600 € |
 | Back-office chantiers | 500 € |
@@ -102,6 +101,7 @@ Règles :
 | `/sites-web` | vitrine et refonte |
 | `/outils-sur-mesure` | outils internes, avec démonstrations |
 | `/identite-visuelle` | logo, charte, enseigne et imprimés, avec Hangar 8 en preuve. Prix derrière « Voir mes tarifs », impression et fabrication à part |
+| `/charte` | charte graphique de Bertrand, utilisable seule par un développeur ou un imprimeur, avec un dossier à télécharger. Hors du menu : on y vient par les réalisations et l'identité visuelle |
 | `/aide-ia` | IA, automatisation, réseaux, Google |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
@@ -117,14 +117,14 @@ Le blog a sa phase dans la roadmap et son cadre dans [BLOG.md](BLOG.md). L'assis
 | 1 | Premier écran : nom, « Caméléon du numérique », une phrase, un site qui change selon le métier | Qu'est-ce que c'est ? | 30 |
 | 2 | Réalisations en situation | Est-il bon ? | 60 |
 | 3 | Trois offres : site, outil interne, identité visuelle. Une plus discrète dessous : le coup de main | Est-ce pour moi ? | 135 |
-| 4 | Déroulé en trois étapes | Comment ça se passe ? | 60 |
+| 4 | Déroulé en trois étapes (cinq sur la page des outils sur mesure) | Comment ça se passe ? | 60 |
 | 5 | Bertrand, avec photo si accord | À qui je parle ? | 60 |
 | 6 | Quatre questions, dont « Combien ça coûte ? » avec le bouton « Voir mes tarifs » | Et si… ? | 160 |
 | 7 | Être rappelé | Je fais quoi ? | 25 |
 
 ## Preuves
 
-Douze projets dans `src/content/realisations`. Les sept premiers (`vedettes`), choisis par Bertrand, défilent sur l'accueil ; la page montre aussi les autres, chacun avec sa fiche, ses captures et parfois une courte vidéo de l'appli. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
+Douze projets dans `src/content/realisations`. Les sept premiers (`vedettes`), choisis par Bertrand, défilent sur l'accueil ; la page montre aussi les autres, rangés en quatre groupes (sites, applis et outils, identité visuelle, expérimentations), chacun avec sa fiche, ses captures et parfois une courte vidéo de l'appli. Pour chacun : à qui il sert, ce qu'il règle, deux captures et un lien qui marche. Dire clairement si c'est un projet client, personnel ou un modèle de démonstration. Aucun avis client n'a été trouvé dans les dépôts : en obtenir deux ou trois vaut mieux que n'importe quel effet visuel.
 
 ## Ton
 

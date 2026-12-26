@@ -9,5 +9,5 @@ test.each([
   ["coup de main", aide],
 ])("%s ne cite que des réalisations qui existent", (_, offre) => {
   const slugs = realisations.map((r) => r.slug);
-  for (const s of [offre.preuve ?? [], ...offre.besoins.liste.flatMap((b) => b.preuve ?? [])].flat()) expect(slugs).toContain(s);
+  for (const s of [offre.preuve ?? [], offre.exemples?.projets ?? [], ...offre.besoins.liste.flatMap((b) => b.preuve ?? [])].flat()) expect(slugs).toContain(s);
 });

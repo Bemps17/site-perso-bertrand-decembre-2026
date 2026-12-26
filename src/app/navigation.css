@@ -134,7 +134,7 @@
   }
   [data-contact="true"] & {
     color: var(--color-encre);
-    background: linear-gradient(#ffb43c, #ff9a0a 48%, #f58300);
+    background: linear-gradient(var(--color-orange-haut), var(--color-orange) 48%, var(--color-orange-bas));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(120 50 0 / 0.45);
     svg {
       color: inherit;
@@ -272,7 +272,7 @@
     scale: 1.12 0.92;
   }
   [aria-checked="true"] > & {
-    background: #ff9a0a;
+    background: var(--color-orange);
     i {
       translate: 1.5rem 0;
     }
@@ -438,7 +438,7 @@
 
 /* ---------- Le menu du téléphone : un mur de lumière en plein écran ---------- */
 .neon {
-  --chaud: #ffb765;
+  --chaud: #ffb183;
   --froid: #6ff3ee;
   width: 100%;
   max-width: none;
@@ -507,10 +507,10 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(90% 55% at 100% 42%, rgb(255 120 20 / 0.5), rgb(255 90 0 / 0.14) 55%, transparent 80%),
+    radial-gradient(90% 55% at 100% 42%, rgb(249 110 22 / 0.5), rgb(255 90 0 / 0.14) 55%, transparent 80%),
     radial-gradient(60% 40% at 0 100%, rgb(20 200 200 / 0.2), transparent 75%),
-    linear-gradient(rgb(255 180 110 / 0.13) 2px, transparent 2px) 0 1rem / 100% 3rem,
-    linear-gradient(90deg, rgb(255 180 110 / 0.1) 2px, transparent 2px) 1.5rem 0 / 6rem 100%,
+    linear-gradient(rgb(255 165 105 / 0.13) 2px, transparent 2px) 0 1rem / 100% 3rem,
+    linear-gradient(90deg, rgb(255 165 105 / 0.1) 2px, transparent 2px) 1.5rem 0 / 6rem 100%,
     #070405;
   /* Le tube, sur la tranche droite. */
   &::before {
@@ -519,8 +519,8 @@
     inset: 12% 0.1875rem 12% auto;
     width: 0.3125rem;
     border-radius: 9rem;
-    background: linear-gradient(90deg, #ffb04a, #fff6e6 45% 60%, #ffb04a);
-    box-shadow: 0 0 0.5rem #ff9a0a, 0 0 1.75rem rgb(255 130 10 / 0.95), 0 0 5rem 0.5rem rgb(255 100 0 / 0.75);
+    background: linear-gradient(90deg, #ffa05c, #fff6e6 45% 60%, #ffa05c);
+    box-shadow: 0 0 0.5rem #f97316, 0 0 1.75rem rgb(249 115 22 / 0.95), 0 0 5rem 0.5rem rgb(255 100 0 / 0.75);
     animation: mur-tube 420ms 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
@@ -557,12 +557,12 @@
 .neon-corps li a {
   border: 2px solid #ffd9a8;
   border-radius: 0.875rem;
-  background: linear-gradient(270deg, rgb(255 140 30 / 0.34), rgb(255 120 20 / 0.1));
-  box-shadow: 0 0 0.375rem #ff8a00, 0 0 1.375rem rgb(255 110 0 / 0.6), inset 0 0 0.375rem #ff8a00, inset 0 0 1.25rem rgb(255 110 0 / 0.42);
-  text-shadow: 0 0 1px #ffd9a0, 0 0 0.625rem #ff9a0a, 0 0 1.75rem #ff6e00;
+  background: linear-gradient(270deg, rgb(249 125 40 / 0.34), rgb(249 110 22 / 0.1));
+  box-shadow: 0 0 0.375rem #f97316, 0 0 1.375rem rgb(249 100 10 / 0.6), inset 0 0 0.375rem #f97316, inset 0 0 1.25rem rgb(249 100 10 / 0.42);
+  text-shadow: 0 0 1px #ffd2b0, 0 0 0.625rem #f97316, 0 0 1.75rem #ff6e00;
   svg {
     color: #ffd9a8;
-    filter: drop-shadow(0 0 5px #ff8a00);
+    filter: drop-shadow(0 0 5px #f97316);
   }
   /* La page où l'on est : une enseigne d'une autre couleur. */
   &[aria-current] {
@@ -640,7 +640,7 @@
     height: auto;
     padding: 1rem 1.25rem 1.25rem;
     border-radius: 1.5rem;
-    background: linear-gradient(160deg, rgb(255 140 30 / 0.16), transparent 60%), #0c0a10;
+    background: linear-gradient(160deg, rgb(249 125 40 / 0.16), transparent 60%), #0c0a10;
     box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 190 110 / 0.3);
     &[open] {
       animation: panneau-entre 220ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
@@ -732,7 +732,7 @@ html[data-effets="legers"] {
   .neon-corps li[data-choisi="true"] {
     animation: neon-choisi 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     a {
-      text-shadow: 0 0 2px #fff, 0 0 14px #ffb040, 0 0 40px #ff8a00, 0 0 90px #ff6a00;
+      text-shadow: 0 0 2px #fff, 0 0 14px #ffa05c, 0 0 40px #f97316, 0 0 90px #ff6a00;
     }
   }
 }

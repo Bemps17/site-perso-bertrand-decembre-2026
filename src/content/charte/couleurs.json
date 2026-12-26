@@ -1,0 +1,8 @@
+[
+  { "cle": "orange", "nom": "Orange", "hex": "#F97316", "cmjn": [0, 65, 95, 0], "usage": "Le fond du BF, le caméléon et l’action principale. En petite quantité." },
+  { "cle": "nuit", "nom": "Nuit", "hex": "#07060D", "cmjn": [70, 65, 55, 90], "usage": "Le fond, et le texte posé sur l’orange." },
+  { "cle": "lune", "nom": "Lune", "hex": "#F2EFF7", "cmjn": [4, 5, 0, 0], "usage": "Le texte et les lettres BF sur fond sombre." },
+  { "cle": "brume", "nom": "Brume", "hex": "#D0CCDC", "cmjn": [18, 18, 7, 0], "usage": "Le texte secondaire sur fond sombre." },
+  { "cle": "halo", "nom": "Halo", "hex": "#FFBD8A", "cmjn": [0, 31, 46, 0], "usage": "Le contour d’un champ actif, un message d’erreur." },
+  { "cle": "braise", "nom": "Braise", "hex": "#B0440A", "cmjn": [18, 82, 100, 8], "usage": "L’orange du texte et des icônes sur fond clair." }
+]

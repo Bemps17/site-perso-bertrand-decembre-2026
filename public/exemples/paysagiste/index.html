@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour un paysagiste. Le nom et les textes sont inventés.">
+<meta name="color-scheme" content="light dark">
+<title>Rive & Racines, paysagiste (site d’exemple)</title>
+<link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="accueil.webp" as="image">
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les textes dans la page, les photos dans ce dossier. -->
+<style>
+@font-face { font-family: Playfair; src: url(playfair.woff2) format("woff2"); font-display: swap; }
+:root { --fond: #fcfbf7; --fond-2: #f1efe6; --encre: #0a2f28; --doux: #53605c; --or: #86662a; --bouton: #0a2f28; --sur-bouton: #fcfbf7; --trait: rgb(10 47 40 / .16); }
+@media (prefers-color-scheme: dark) { :root { --fond: #0a2620; --fond-2: #103329; --encre: #edeae0; --doux: #b3beb9; --or: #d3b377; --bouton: #d3b377; --sur-bouton: #0a2620; --trait: rgb(237 234 224 / .18); } }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font: 1.0625rem/1.6 system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+h1, h2, h3, .marque { font-family: Playfair, Georgia, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 9vw, 6rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h3 { font-size: 1.5rem; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+section { padding-block: clamp(4rem, 10vw, 8rem); }
+.avis { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fcfbf7; background: #0a2f28; }
+.avis a { font-weight: 600; white-space: nowrap; }
+header { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 1px solid var(--trait); }
+header .large { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.marque { font-size: 1.5rem; text-decoration: none; white-space: nowrap; }
+nav { display: none; gap: 2rem; }
+nav a { text-decoration: none; padding-block: .75rem; }
+nav a:hover { color: var(--or); }
+@media (width >= 48rem) { nav { display: flex; } }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: .625rem; font: inherit; font-weight: 600; text-decoration: none; color: var(--sur-bouton); background: var(--bouton); cursor: pointer; }
+.bouton:hover { filter: brightness(1.15); }
+.accueil { position: relative; display: grid; align-items: end; min-height: min(86svh, 52rem); padding: 0; color: #fff; isolation: isolate; }
+.accueil img { position: absolute; inset: 0; z-index: -2; }
+.accueil::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 15%, rgb(4 24 19 / .82)); }
+.accueil .large { padding-block: 6rem 3rem; }
+.accueil p { margin: 1rem 0 2rem; font-size: 1.25rem; max-width: 34ch; }
+.accueil .bouton { color: #0a2f28; background: #ecd29c; }
+.duo { display: grid; gap: 2.5rem; align-items: center; }
+.duo p { margin-top: 1.5rem; font-size: 1.1875rem; color: var(--doux); max-width: 46ch; }
+.duo img { aspect-ratio: 4 / 5; max-height: 36rem; border-radius: 1rem; }
+@media (width >= 48rem) { .duo { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+.teinte { background: var(--fond-2); }
+.services { display: grid; gap: 0 3rem; margin-top: 2.5rem; padding: 0; list-style: none; }
+.services li { padding-block: 1.75rem; border-top: 1px solid var(--trait); }
+.services p { margin-top: .625rem; color: var(--doux); }
+@media (width >= 48rem) { .services { grid-template-columns: repeat(3, 1fr); } }
+.plantes { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.plantes figure { position: relative; overflow: hidden; border-radius: 1rem; aspect-ratio: 4 / 3; }
+.plantes img { transition: scale .6s; }
+.plantes figure:hover img { scale: 1.04; }
+.plantes figcaption { position: absolute; inset: auto 0 0; padding: 4rem 1.5rem 1.25rem; color: #fff; background: linear-gradient(transparent, rgb(4 24 19 / .85)); }
+@media (width >= 48rem) { .plantes { grid-template-columns: repeat(2, 1fr); } .plantes figure:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
+details { border-top: 1px solid var(--trait); }
+summary { padding-block: 1.25rem; font-size: 1.1875rem; font-weight: 600; cursor: pointer; }
+details p, .duo details p { margin: 0; font-size: 1.0625rem; padding-bottom: 1.5rem; color: var(--doux); max-width: 60ch; }
+form { display: grid; gap: 1.25rem; }
+label { display: grid; gap: .375rem; font-weight: 600; }
+input, select, textarea { width: 100%; min-height: 3rem; padding: .75rem .875rem; border: 1px solid var(--doux); border-radius: .625rem; font: inherit; color: inherit; background: var(--fond); }
+#envoye { font-weight: 600; }
+footer { padding-block: 2rem; font-size: .9375rem; color: var(--doux); border-top: 1px solid var(--trait); }
+footer p + p { margin-top: .5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .plantes img { transition: none; } .plantes figure:hover img { scale: 1; } }
+</style>
+</head>
+<body>
+<p class="avis">Site d’exemple : entreprise inventée. <a href="/devis" target="_top">Je veux le mien</a></p>
+<header>
+  <div class="large">
+    <a class="marque" href="#accueil">Rive & Racines</a>
+    <nav aria-label="Navigation">
+      <a href="#services">Services</a>
+      <a href="#plantes">Plantes</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="bouton" href="#contact">Une étude</a>
+  </div>
+</header>
+<main>
+  <section class="accueil" id="accueil">
+    <img src="accueil.webp" alt="" width="1600" height="1067" fetchpriority="high">
+    <div class="large">
+      <h1>L’art de sculpter le vivant</h1>
+      <p>Jardins et terrasses sur l’Île de Ré, dessinés pour le vent, le sel et le soleil.</p>
+      <a class="bouton" href="#plantes">Voir les plantes</a>
+    </div>
+  </section>
+  <section>
+    <div class="large duo">
+      <div>
+        <h2>Un jardin qui vous ressemble</h2>
+        <p>Tout commence par une visite. On regarde la lumière, le sol et les arbres déjà là, puis on parle de la façon dont vous vivez dehors.</p>
+        <p>Le dessin vient ensuite, avec des plantes qui tiennent au bord de l’océan.</p>
+      </div>
+      <img src="detail.webp" alt="Épis bleus de vipérine au soleil" width="900" height="1125" loading="lazy">
+    </div>
+  </section>
+  <section class="teinte" id="services">
+    <div class="large">
+      <h2>Du dessin à l’entretien</h2>
+      <ul class="services">
+        <li><h3>Dessiner le jardin</h3><p>Étude du terrain, esquisses, choix des plantes, gestion de l’eau de pluie.</p></li>
+        <li><h3>Construire la terrasse</h3><p>Bois ou pierre, avec l’éclairage et l’écoulement prévus dès le départ.</p></li>
+        <li><h3>Entretenir toute l’année</h3><p>Taille, arrosage et passages à chaque saison, même quand vous n’êtes pas là.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section id="plantes">
+    <div class="large">
+      <h2>Elles aiment le sel</h2>
+      <div class="plantes">
+        <figure><img src="plante-1.webp" alt="Fleurs mauves de lavande de mer au bord d’un chemin clair" width="1600" height="686" loading="lazy"><figcaption><h3>Lavande de mer</h3></figcaption></figure>
+        <figure><img src="plante-2.webp" alt="Fleur étoilée d’un panicaut, aux feuilles bleu argenté" width="1000" height="750" loading="lazy"><figcaption><h3>Panicaut maritime</h3></figcaption></figure>
+        <figure><img src="plante-3.webp" alt="Branches de tamaris couvertes de petites fleurs roses" width="1000" height="750" loading="lazy"><figcaption><h3>Tamaris</h3></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="teinte" id="questions">
+    <div class="large duo" style="align-items: start">
+      <h2>Vos questions</h2>
+      <div>
+        <details open><summary>Où intervenez-vous ?</summary><p>Dans les dix communes de l’Île de Ré, de Rivedoux aux Portes.</p></details>
+        <details><summary>Quel budget prévoir ?</summary><p>Une première fourchette vous est donnée après la visite et l’esquisse.</p></details>
+        <details><summary>Travaillez-vous avec un architecte ?</summary><p>Oui, dès le plan de la maison si le projet s’y prête.</p></details>
+        <details><summary>Et si je ne suis là que l’été ?</summary><p>L’entretien se fait en votre absence, avec des photos après chaque passage.</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="large duo" style="align-items: start">
+      <div>
+        <h2>Parlons de votre jardin</h2>
+        <p>Trois réponses suffisent pour préparer une première visite.</p>
+      </div>
+      <form>
+        <label>Votre nom <input name="nom" autocomplete="off" required></label>
+        <label>Commune
+          <select name="commune" required>
+            <option value="">Choisir</option>
+            <option>Ars-en-Ré</option><option>La Couarde-sur-Mer</option><option>La Flotte</option><option>Le Bois-Plage-en-Ré</option><option>Les Portes-en-Ré</option><option>Loix</option><option>Rivedoux-Plage</option><option>Saint-Clément-des-Baleines</option><option>Saint-Martin-de-Ré</option><option>Sainte-Marie-de-Ré</option>
+          </select>
+        </label>
+        <label>Votre projet <textarea name="projet" rows="4" required></textarea></label>
+        <button class="bouton">Demander une étude</button>
+        <p id="envoye" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="large">
+    <p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune information saisie ici n’est envoyée.</p>
+    <p>Photos : vipérine, Thomas Koffel, <a href="https://www.inaturalist.org/observations/4130266">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, recadrée. Les autres viennent aussi d’iNaturalist et sont libres de droits.</p>
+  </div>
+</footer>
+<script>
+document.querySelector("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  e.target.reset();
+  document.querySelector("#envoye").textContent = "C’est un exemple : rien n’a été envoyé.";
+});
+</script>
+</body>
+</html>

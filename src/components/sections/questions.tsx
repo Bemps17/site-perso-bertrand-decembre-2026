@@ -4,7 +4,7 @@ import { Icone } from "@/components/ui/icone";
 import { Contact } from "@/components/contact/contact";
 import { Tarifs } from "@/components/tarifs/tarifs";
 import { questions } from "@/content/accueil";
-import type { TypeOffre } from "@/content/tarifs";
+import { SUR_DEVIS, type TypeOffre } from "@/content/tarifs";
 import { lireTarifs } from "@/content/tarifs/lire";
 import type { Emplacement } from "@/lib/contact/valeurs";
 
@@ -19,7 +19,7 @@ type Props = {
 export async function Questions({ liste, emplacement, pour }: Props) {
   const tarifs = await lireTarifs();
   // Une offre peut ne pas avoir de prix : le bouton des tarifs apparaît dès que l'administration en contient un.
-  const avecPrix = tarifs.liste.some((t) => !pour || t.pour === pour);
+  const avecPrix = tarifs.liste.some((t) => (!pour || t.pour === pour) && t.prix !== SUR_DEVIS);
   const versDevis = (
     <Link href="/devis" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-aube underline-offset-4">
       <Icone nom="devis" className="size-4.5" />

@@ -12,9 +12,15 @@ for (const [i, offre] of [sitesWeb, outils].entries())
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(offre.titre);
     await expect(page.locator('main [data-porte="offre"]').getByRole("button", { name: contact.bouton })).toBeVisible();
 
-    await page.getByRole("button", { name: tarifs.bouton }).click();
-    for (const { nom, pour } of tarifs.liste)
-      await expect(page.getByText(nom, { exact: true })).toBeVisible({ visible: pour === offre.pour });
+    // Les applis sont sur devis : la page n'a ni prix ni bouton de tarifs.
+    if (offre.pour === "appli") {
+      await expect(page.getByRole("button", { name: tarifs.bouton })).toHaveCount(0);
+      await expect(page.locator("main")).not.toContainText("€");
+    } else {
+      await page.getByRole("button", { name: tarifs.bouton }).click();
+      for (const { nom, pour } of tarifs.liste)
+        await expect(page.getByText(nom, { exact: true })).toBeVisible({ visible: pour === offre.pour });
+    }
     await page.locator("main").getByRole("link", { name: tarifs.devis }).click();
     await expect(page).toHaveURL(/\/devis$/);
   });

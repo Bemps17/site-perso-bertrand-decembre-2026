@@ -111,6 +111,16 @@
 | 25/12/2026 | Un ou plusieurs appareils de confiance pour l'administration, à la demande de Bertrand. 90 jours renouvelés, 12 heures sans la case : l'administration ouvre les données des clients, donc la case n'est pas cochée d'avance. Écrit avec les sessions de Payload, sans dépendance | Bertrand pour le besoin, Claude pour les durées |
 | 25/12/2026 | Visites mesurées sans bannière de cookies, avec la ville, et un tableau dans l'administration. La ville vient de Vercel. Une bannière pourra venir plus tard, pour suivre les retours | Bertrand, sur proposition de Claude |
 | 25/12/2026 | Page La Rochelle retirée : Bertrand la trouve vide. La Rochelle et le déplacement selon le projet sont dits dans « Qui je suis », sur l'accueil et sur les offres. L'accueil vise « création de site internet à La Rochelle » | Bertrand pour l'idée, Claude pour les emplacements |
+| 26/12/2026 | On garde « je » dans tous les textes | Bertrand |
+| 26/12/2026 | Orange du site : celui du logo d'origine, `#f97316`, partout, icônes et caméléon compris | Bertrand |
+| 26/12/2026 | Applis et outils sur devis, après étude du besoin : une première version avec l'essentiel, puis des améliorations selon les retours du client. Remplace les prix « dès 1 500 € » et « dès 1 900 € » | Bertrand |
+| 26/12/2026 | Dix métiers sur le premier écran, plus « Et le vôtre ? ». Réalisations rangées par groupes, avec leur statut écrit | Bertrand |
+| 26/12/2026 | Charte graphique sur une page du site. Factures faites dans l'administration ; Tiime plus tard, seulement pour recevoir les factures électroniques | Bertrand |
+| 26/12/2026 | La charte est un vrai cahier des charges graphiques, donné tel quel à un développeur, un partenaire ou un imprimeur, et repris pour d'autres sites | Bertrand |
+| 26/12/2026 | Deux logos distincts : le BF blanc sur fond orange, logo de base et signature ; le caméléon, ajout récent et emblème. Utilisables seuls ou ensemble, jamais réunis d'office | Bertrand |
+| 26/12/2026 | Logo orange sur fond blanc permis, et ombre douce quand elle aide à le lire. Un logo n'est pas soumis aux seuils de contraste ; un texte orange sur blanc (2,8 pour 1) reste à éviter | Bertrand |
+| 26/12/2026 | Carte d'une réalisation : titre, image, description, lien. Sur ordinateur, les grandes présentations gardent l'image à côté du texte | Bertrand |
+| 26/12/2026 | Valeurs proposées dans la charte, à confirmer : vide d'un quart de la hauteur du logo, tailles minimales de chaque logo, équivalents CMJN calculés sans profil d'imprimeur | Claude |
 
 ## Ouvertes
 

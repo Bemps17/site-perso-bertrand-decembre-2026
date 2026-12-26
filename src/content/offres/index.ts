@@ -12,11 +12,15 @@ export type Offre = {
   texte: string;
   /** Réalisation montrée en haut de page. Absente tant qu’il n’y a rien de vrai à montrer. */
   preuve?: string;
+  /** Plusieurs réalisations côte à côte, à la place de `preuve`. */
+  exemples?: { titre: string; texte: string; projets: readonly string[] };
   besoins: {
     titre: string;
     liste: readonly { icone: NomIcone; avant: string; apres: string; preuve?: string }[];
   };
-  /** Les trois étapes, quand celles de l'accueil, écrites pour un site, ne conviennent pas. */
+  /** Une phrase sous les étapes. */
+  suite?: string;
+  /** Les étapes, quand celles de l'accueil, écrites pour un site, ne conviennent pas. */
   etapes?: readonly Etape[];
   questions: readonly { question: string; reponse: string }[];
 };
@@ -58,6 +62,16 @@ export const sitesWeb: Offre = {
         apres: "Le site prend les rendez-vous et les demandes de devis à votre place.",
       },
       {
+        icone: "maquette",
+        avant: "Vous avez déjà une maquette",
+        apres: "Je la transforme en site, fidèle au dessin et réglé pour le téléphone.",
+      },
+      {
+        icone: "refonte",
+        avant: "Votre site a besoin d’entretien",
+        apres: "Corrections, mises à jour, nouvelle page : je m’en occupe au temps passé, sans abonnement.",
+      },
+      {
         icone: "photo",
         avant: "Vous n’avez pas le temps de le faire vivre",
         apres: "En complément du site, je peux m’occuper de photos, de petites vidéos et de vos publications. On en discute, et c’est chiffré dans le devis.",
@@ -65,6 +79,10 @@ export const sitesWeb: Offre = {
     ],
   },
   questions: [
+    {
+      question: "Travaillez-vous pour mon métier ?",
+      reponse: "Les métiers montrés sur l’accueil sont des exemples. Chaque activité a ses besoins : j’adapte le design, les fonctions et les textes au vôtre.",
+    },
     {
       question: "Le site sera-t-il à moi ?",
       reponse: "Oui. L’hébergement et le nom de domaine sont à votre nom, et vous pouvez confier le site à quelqu’un d’autre.",
@@ -80,39 +98,38 @@ export const outils: Offre = {
   pour: "appli",
   recherche: "Application métier sur mesure à La Rochelle",
   description:
-    "Une petite appli faite pour votre façon de travailler : heures, clients, budget. Sur téléphone et ordinateur, par Bertrand Fouquet, La Rochelle.",
+    "Une petite appli faite pour votre façon de travailler : clients, planning, suivi. Sur téléphone et ordinateur, par Bertrand Fouquet, La Rochelle.",
   titre: "Une appli faite pour votre travail.",
-  texte: "Une application métier remplace un cahier, un tableau ou des papiers qui se perdent. Seulement ce qu’il vous faut, sur téléphone et ordinateur.",
-  preuve: "pointeuse",
+  texte: "Vos logiciels ne suivent pas votre façon de travailler ? Je regarde avec vous si un outil sur mesure vaut le coup.",
   besoins: {
-    titre: "Ce qu’elle remplace",
+    titre: "Ce qu’on peut construire",
     liste: [
-      {
-        icone: "heures",
-        avant: "La feuille d’heures",
-        apres: "Un seul bouton pour pointer. Les totaux se calculent tout seuls.",
-        preuve: "pointeuse",
-      },
-      {
-        icone: "budget",
-        avant: "Le tableau du budget",
-        apres: "Ce qu’il reste ce mois-ci s’affiche en grand, puis le détail par catégorie.",
-        preuve: "budget",
-      },
-      {
-        icone: "agenda",
-        avant: "L’agenda, les tâches et les notes, chacun de son côté",
-        apres: "Tout au même endroit, avec des rappels sur le téléphone.",
-        preuve: "zenith",
-      },
-      {
-        icone: "clients",
-        avant: "Le fichier clients",
-        apres: "Vos contacts, vos devis et vos relances dans une même liste, partout avec vous.",
-      },
+      { icone: "clients", avant: "Suivre vos clients", apres: "Contacts, devis et relances dans une même liste, sans payer un gros logiciel dont vous n’utilisez rien." },
+      { icone: "agenda", avant: "Gérer planning et rendez-vous", apres: "Qui fait quoi, quand et où. Chacun le voit sur son téléphone." },
+      { icone: "budget", avant: "Voir vos chiffres d’un coup d’œil", apres: "Un tableau de bord avec seulement ce qui vous aide à décider." },
+      { icone: "heures", avant: "Remplacer un cahier ou un tableau", apres: "Heures, stock, interventions : on note une fois, et les totaux se calculent tout seuls." },
+      { icone: "automatiser", avant: "Automatiser ce qui se répète", apres: "Un document à remplir, un rappel à envoyer : l’outil s’en charge." },
+      { icone: "autre", avant: "Autre chose ?", apres: "C’est même le but. Racontez-moi ce qui vous fait perdre du temps." },
     ],
   },
+  exemples: {
+    titre: "Ce que je sais faire",
+    texte: "Des exemples, pas des produits à vendre.",
+    projets: ["pointeuse", "budget", "zenith"],
+  },
+  etapes: [
+    { icone: "rappel", titre: "Je comprends", texte: "Vous me racontez le problème, tel qu’il est au quotidien." },
+    { icone: "recherche", titre: "Je cherche", texte: "Un outil qui existe déjà suffit parfois." },
+    { icone: "valide", titre: "On décide", texte: "Si le sur-mesure ne vaut pas le coup, je vous le dis." },
+    { icone: "maquette", titre: "On trie", texte: "On garde les fonctions indispensables pour commencer." },
+    { icone: "devis", titre: "Vous recevez un devis", texte: "Selon la complexité du projet. Rien ne démarre avant votre accord." },
+  ],
+  suite: "On commence par l’essentiel, puis on améliore selon vos retours.",
   questions: [
+    {
+      question: "Et si un logiciel fait déjà l’affaire ?",
+      reponse: "Je vous le dis, et je peux vous aider à l’installer.",
+    },
     {
       question: "Me faut-il aussi un site ?",
       reponse: "Non, l’appli se commande seule. On pourra ajouter un site plus tard si vous en avez besoin.",
@@ -144,6 +161,7 @@ export const identite: Offre = {
         icone: "charte",
         avant: "Votre charte graphique",
         apres: "Vos couleurs, vos polices et la façon de s’en servir, réunies dans un document simple à transmettre.",
+        preuve: "charte-graphique",
       },
       {
         icone: "enseigne",

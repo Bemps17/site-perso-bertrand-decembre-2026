@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { Cadre } from "@/components/realisations/cadre";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { travaux } from "@/content/accueil";
-import { presentation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { Icone } from "@/components/ui/icone";
@@ -15,16 +15,16 @@ export async function Travaux() {
       <Orbite titre={travaux.titre}>
         {vedettes.map((r) => (
           <li key={r.slug} className="ecran relative w-(--ecran-l) shrink-0 snap-center">
+            <h3 className="mb-5 text-2xl font-bold md:text-3xl">
+              <Link href={`/realisations/${r.slug}`} className="underline decoration-white/30 decoration-1 underline-offset-8 hover:decoration-aube">
+                {r.nom}
+              </Link>
+            </h3>
             <Ecrans {...r} vers={r.slug} />
             <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
               <div>
-                <h3 className="text-2xl font-bold md:text-3xl">
-                  <Link href={`/realisations/${r.slug}`} className="underline decoration-white/30 decoration-1 underline-offset-8 hover:decoration-aube">
-                    {r.nom}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-lg">{r.resume}</p>
-                <p className="mt-1 text-brume">{presentation(r)}</p>
+                <p className="text-lg">{r.resume}</p>
+                <Cadre projet={r} />
               </div>
               {r.lien && <LienDemo href={r.lien} slug={r.slug} nom={r.nom} />}
             </div>

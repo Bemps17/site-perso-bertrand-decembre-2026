@@ -56,8 +56,8 @@
 /* Rappel du lever de soleil, sans 3D : la courbe de la Terre, éclairée d'un côté. */
 @utility horizon {
   background:
-    radial-gradient(120vmax 120vmax at 50% calc(100% + 105vmax), var(--color-nuit) 99%, rgb(255 154 10 / 0.9) 99.5%, rgb(255 203 128 / 0.35) 100.6%, transparent 106%) no-repeat,
-    radial-gradient(60vmax 24vmax at 72% 100%, rgb(255 154 10 / 0.22), transparent) no-repeat;
+    radial-gradient(120vmax 120vmax at 50% calc(100% + 105vmax), var(--color-nuit) 99%, rgb(249 115 22 / 0.9) 99.5%, rgb(255 189 138 / 0.35) 100.6%, transparent 106%) no-repeat,
+    radial-gradient(60vmax 24vmax at 72% 100%, rgb(249 115 22 / 0.22), transparent) no-repeat;
 }
 
 /* Le portrait est détouré : rien du décor ne passe à travers. Seuls le bas et l'épaule coupée s'effacent. */
