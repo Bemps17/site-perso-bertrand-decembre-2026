@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { Cadre } from "@/components/realisations/cadre";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { travaux } from "@/content/accueil";
-import { presentation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { Icone } from "@/components/ui/icone";
@@ -24,7 +24,7 @@ export async function Travaux() {
                   </Link>
                 </h3>
                 <p className="mt-1 text-lg">{r.resume}</p>
-                <p className="mt-1 text-brume">{presentation(r)}</p>
+                <Cadre projet={r} />
               </div>
               {r.lien && <LienDemo href={r.lien} slug={r.slug} nom={r.nom} />}
             </div>

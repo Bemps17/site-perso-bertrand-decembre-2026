@@ -45,6 +45,10 @@
   height: 3rem;
   margin: auto auto 0;
   color: var(--color-brume);
+  @media (width < 40rem) {
+    height: 2.5rem;
+    margin-bottom: -0.5rem;
+  }
   svg {
     animation: arrivee-fleche 1.6s 2.5s ease-in-out 3;
   }
@@ -132,7 +136,7 @@ html[data-cameleon] .arrivee {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: clamp(3.25rem, calc((100svh - 38rem) * 0.8), 9.5rem);
+  margin-top: clamp(3.25rem, calc((100svh - 44rem) * 0.8), 9.5rem);
   perspective: 60rem;
 }
 .vitrine {
@@ -166,7 +170,7 @@ html[data-cameleon] .arrivee {
     background: rgb(0 0 0 / 0.22);
   }
 }
-/* Les blocs changent de place : chaque métier a sa disposition. */
+/* Les blocs changent de place : quatre dispositions, une par métier. */
 .vitrine-page {
   position: relative;
   aspect-ratio: 1.5;
@@ -244,7 +248,7 @@ html[data-cameleon] .arrivee {
   background: rgb(255 255 255 / 0.85);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07);
 }
-[data-metier="paysagiste"] {
+[data-forme="bandeau"] {
   .vitrine-image {
     --x: 0%;
     --y: 0%;
@@ -265,7 +269,7 @@ html[data-cameleon] .arrivee {
     --h: 18%;
   }
 }
-[data-metier="coiffure"] {
+[data-forme="colonne"] {
   .vitrine-image {
     --x: 60%;
     --y: 0%;
@@ -285,7 +289,7 @@ html[data-cameleon] .arrivee {
     --y: calc(54% + var(--i) * 14.5%);
   }
 }
-[data-metier="garage"] {
+[data-forme="pied"] {
   .vitrine-image {
     --x: 4%;
     --y: 50%;
@@ -308,11 +312,19 @@ html[data-cameleon] .arrivee {
 
 /* Le choix du métier : des icônes, et le nom de celui qui est montré. */
 .metiers {
+  position: relative;
   display: flex;
-  justify-content: center;
   gap: 0.375rem;
+  /* Une seule rangée, qui glisse sous le doigt d'un bord à l'autre de l'écran. */
+  margin-inline: -1.25rem;
+  padding: 0.25rem 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black 1.25rem calc(100% - 1.25rem), transparent);
+  justify-content: safe center;
   button {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
@@ -324,6 +336,15 @@ html[data-cameleon] .arrivee {
     font-weight: 650;
     background: var(--bouton-verre-fond);
     box-shadow: var(--bouton-verre-ombre);
+  }
+  /* À la souris, des boutons un peu plus petits : les onze tiennent sur une ligne. */
+  @media (width >= 64rem) and (pointer: fine) {
+    gap: 0.25rem;
+    button {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      padding-inline: 0.625rem;
+    }
   }
   button[aria-pressed="true"] {
     color: var(--color-nuit);
@@ -340,16 +361,27 @@ html[data-cameleon] .arrivee {
       display: none;
     }
   }
-  @media (width < 64rem) {
-    /* Caché à l'œil seulement : le nom reste lu par les lecteurs d'écran. */
-    button[aria-pressed="false"] span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+  /* Caché à l'œil seulement : le nom reste lu par les lecteurs d'écran. */
+  button[aria-pressed="false"] span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
+}
+/* Même hauteur pour la phrase et pour le lien : rien ne saute en passant de l'un à l'autre. */
+.metiers-note {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  margin-inline: auto;
+  max-width: 24rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-brume);
+  text-wrap: balance;
 }
 
 /* Deux colonnes dès que l'écran est couché, téléphone compris. */

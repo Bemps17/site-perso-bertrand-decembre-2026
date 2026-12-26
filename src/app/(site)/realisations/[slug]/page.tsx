@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icone } from "@/components/ui/icone";
 import { PageSimple } from "@/components/page/page-simple";
+import { Cadre } from "@/components/realisations/cadre";
 import { Ecrans } from "@/components/realisations/ecrans";
 import { Galerie } from "@/components/realisations/galerie";
 import { LienDemo } from "@/components/realisations/lien-demo";
 import { Visionneuse } from "@/components/realisations/visionneuse";
 import { VueRealisation } from "@/components/realisations/vue-realisation";
-import { pageRealisations as textes, presentation } from "@/content/realisations";
+import { pageRealisations as textes } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
 import { DonneesStructurees } from "@/components/page/donnees-structurees";
 import { filAriane, metadonnees } from "@/lib/seo";
@@ -52,7 +53,7 @@ export default async function FicheRealisation({ params }: Props) {
             <div>
               <h1 className="titre-section md:text-7xl">{fiche.nom}</h1>
               <p className="mt-5 max-w-[34ch] text-xl text-pretty md:text-2xl">{fiche.resume}</p>
-              <p className="mt-2 text-brume">{presentation(fiche)}</p>
+              <Cadre projet={fiche} className="mt-4" />
             </div>
             {fiche.lien && <LienDemo href={fiche.lien} slug={fiche.slug} nom={fiche.nom} />}
           </div>

@@ -10,8 +10,12 @@
   --color-black: #000;
   --color-nuit: #07060d;
   --color-ombre: #0f0e13;
-  --color-aube: #ff9a0a;
-  --color-halo: #ffcb80;
+  /* L'orange du logo de Bertrand, 26 décembre 2026. Le changer ici, puis dans icon.svg et apple-icon.png. */
+  --color-orange: #f97316;
+  --color-orange-haut: #ff9a52;
+  --color-orange-bas: #e85f06;
+  --color-aube: #f97316;
+  --color-halo: #ffbd8a;
   --color-lune: #f2eff7;
   --color-brume: #d0ccdc;
   --color-encre: #07060d;
@@ -46,8 +50,8 @@
   --color-black: #000;
   --color-nuit: #07060d;
   --color-ombre: #0f0e13;
-  --color-aube: #ff9a0a;
-  --color-halo: #ffcb80;
+  --color-aube: #f97316;
+  --color-halo: #ffbd8a;
   --color-lune: #f2eff7;
   --color-brume: #d0ccdc;
   color: var(--color-lune);
@@ -58,8 +62,8 @@ html[data-mode="clair"] {
   --color-black: #fff;
   --color-nuit: #f3f7fc;
   --color-ombre: #ffffff;
-  --color-aube: #a84a00;
-  --color-halo: #8f3f00;
+  --color-aube: #b0440a;
+  --color-halo: #943807;
   --color-lune: #14121c;
   --color-brume: #4c4a5a;
   --bouton-ombre: 0 1px 2px rgb(60 40 10 / 0.3), 0 8px 18px -8px rgb(120 60 0 / 0.5);
@@ -91,7 +95,7 @@ html[data-mode="clair"] {
   }
 
   ::selection {
-    background: #ff9a0a;
+    background: var(--color-orange);
     color: var(--color-encre);
   }
 }
@@ -143,7 +147,7 @@ html[data-mode="clair"] {
 @utility bouton-plein {
   @apply bouton;
   color: var(--color-encre);
-  background: linear-gradient(#ffb43c, #ff9a0a 48%, #f58300);
+  background: linear-gradient(var(--color-orange-haut), var(--color-orange) 48%, var(--color-orange-bas));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.6),
     inset 0 -2px 0 rgb(120 50 0 / 0.45),
@@ -220,7 +224,7 @@ html[data-mode="clair"] {
   color: var(--color-aube);
   [data-plein="true"] > & {
     color: var(--color-nuit);
-    background: linear-gradient(#ffb43c, var(--color-aube) 48%, #f58300);
+    background: linear-gradient(var(--color-orange-haut), var(--color-aube) 48%, var(--color-orange-bas));
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.6),
       inset 0 -2px 0 rgb(120 50 0 / 0.45);

@@ -1,3 +1,5 @@
+import type { NomIcone } from "@/components/ui/icone";
+
 /**
  * Réalisations montrées sur le site, dans l'ordre d'affichage.
  * Rien d'inventé : ce qui manque est marqué `[À FOURNIR : …]`, et une fiche
@@ -59,14 +61,39 @@ const video = (nom: string, alt: string): Video => ({
 
 const image = (nom: string, alt: string, largeur: number, hauteur: number): Capture => ({ fichier: `/media/realisations/${nom}.webp`, alt, largeur, hauteur });
 
-/** « Projet personnel. Appli à installer et appli Android. » */
+/** L'étiquette posée sur chaque projet : le visiteur sait tout de suite ce qu'il regarde. */
+export function etiquette(cadre: string): string {
+  if (/client/i.test(cadre)) return "Pour un client";
+  if (/^réalisé pour/i.test(cadre)) return "Projet réel";
+  if (/mod[èe]le|démonstration/i.test(cadre)) return "Démonstration";
+  return "Projet personnel";
+}
+
+/** « Appli à installer et appli Android. » Le cadre s'ajoute quand il en dit plus que l'étiquette. */
 export function presentation({ cadre, formats }: Pick<Realisation, "cadre" | "formats">): string {
-  return `${cadre}. ${formats.join(" et ").replace(" et Appli", " et appli")}.`;
+  const format = `${formats.join(" et ").replace(" et Appli", " et appli")}.`;
+  return cadre === etiquette(cadre) ? format : `${cadre}. ${format}`;
+}
+
+/** Des projets pour apprendre ou pour le plaisir : montrés en petit, après ce qui se vend. */
+const EXPERIMENTATIONS = ["pool-story", "pool-master-one", "h8-timer", "coupe-du-monde", "divvy", "jobtrack", "cv-target"];
+
+export const GROUPES = [
+  { cle: "sites", titre: "Sites internet", icone: "site" },
+  { cle: "outils", titre: "Applis et outils", icone: "appli" },
+  { cle: "identite", titre: "Identité visuelle", icone: "identite" },
+  { cle: "essais", titre: "Expérimentations", icone: "autre" },
+] as const satisfies readonly { cle: string; titre: string; icone: NomIcone }[];
+
+/** Range les projets par groupe, dans l'ordre de l'administration. Un groupe vide ne s'affiche pas. */
+export function grouper(liste: readonly Realisation[]) {
+  const groupe = ({ slug, type }: Realisation) => (EXPERIMENTATIONS.includes(slug) ? "essais" : type === "site" ? "sites" : type === "identite" ? "identite" : "outils");
+  return GROUPES.map((g) => ({ ...g, projets: liste.filter((r) => groupe(r) === g.cle) })).filter((g) => g.projets.length > 0);
 }
 
 export const pageRealisations = {
   titre: "Mes réalisations",
-  texte: "Des projets conçus et réalisés par moi. Plusieurs s’essaient en un clic.",
+  texte: "Chaque projet répond à un besoin précis. Voici ce que j’ai réalisé, et quelques expérimentations.",
   description: "Sites, applis et identité visuelle conçus par Bertrand Fouquet à La Rochelle : pointeuse, budget, agenda, enseigne.",
   detail: "Voir le projet",
   pourQui: "Pour qui",
@@ -76,7 +103,7 @@ export const pageRealisations = {
   reponseIdentite: "Ce que j’ai créé",
   suivante: "Réalisation suivante",
   toutes: "Toutes les réalisations",
-  aussi: "Et aussi",
+  groupes: "Types de projets",
   galerie: "D’autres écrans",
   galerieIdentite: "Le même logo, partout",
   lire: "Lire la vidéo",

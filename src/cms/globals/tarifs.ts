@@ -37,7 +37,7 @@ export const tarifs: GlobalConfig = {
     {
       type: "tabs",
       tabs: [
-        { label: "Prix", fields: [prix("liste", "Prix de départ", "Montrés sur l’accueil et sur la page concernée.")] },
+        { label: "Prix", fields: [prix("liste", "Prix de départ", "Montrés sur l’accueil et sur la page concernée. Les applis s’affichent « sur devis », quel que soit le prix noté ici.")] },
         {
           label: "Options",
           fields: [

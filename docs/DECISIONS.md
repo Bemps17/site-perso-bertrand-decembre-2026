@@ -111,6 +111,11 @@
 | 25/12/2026 | Un ou plusieurs appareils de confiance pour l'administration, à la demande de Bertrand. 90 jours renouvelés, 12 heures sans la case : l'administration ouvre les données des clients, donc la case n'est pas cochée d'avance. Écrit avec les sessions de Payload, sans dépendance | Bertrand pour le besoin, Claude pour les durées |
 | 25/12/2026 | Visites mesurées sans bannière de cookies, avec la ville, et un tableau dans l'administration. La ville vient de Vercel. Une bannière pourra venir plus tard, pour suivre les retours | Bertrand, sur proposition de Claude |
 | 25/12/2026 | Page La Rochelle retirée : Bertrand la trouve vide. La Rochelle et le déplacement selon le projet sont dits dans « Qui je suis », sur l'accueil et sur les offres. L'accueil vise « création de site internet à La Rochelle » | Bertrand pour l'idée, Claude pour les emplacements |
+| 26/12/2026 | On garde « je » dans tous les textes | Bertrand |
+| 26/12/2026 | Orange du site : celui du logo d'origine, `#f97316`, partout, icônes et caméléon compris | Bertrand |
+| 26/12/2026 | Applis et outils sur devis, après étude du besoin : une première version avec l'essentiel, puis des améliorations selon les retours du client. Remplace les prix « dès 1 500 € » et « dès 1 900 € » | Bertrand |
+| 26/12/2026 | Dix métiers sur le premier écran, plus « Et le vôtre ? ». Réalisations rangées par groupes, avec leur statut écrit | Bertrand |
+| 26/12/2026 | Charte graphique sur une page du site. Factures faites dans l'administration ; Tiime plus tard, seulement pour recevoir les factures électroniques | Bertrand |
 
 ## Ouvertes
 

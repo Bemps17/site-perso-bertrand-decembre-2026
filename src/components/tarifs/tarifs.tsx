@@ -42,7 +42,7 @@ export function Tarifs({ tarifs, emplacement, pour, children }: Props) {
         )}
         {!pour && <p className="mt-4">{tarifs.resumeOptions}</p>}
         <p className="mt-3 text-base text-brume">
-          {(!pour || pour === "site" || pour === "appli") && tarifs.aPart} {(!pour || pour === "identite") && tarifs.aPartIdentite} {tarifs.tva}
+          {(!pour || pour === "site") && tarifs.aPart} {(!pour || pour === "identite") && tarifs.aPartIdentite} {tarifs.tva}
         </p>
         <div className="mt-6">{children}</div>
       </div>

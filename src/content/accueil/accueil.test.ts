@@ -8,7 +8,7 @@ function mots(valeur: unknown): number {
 }
 
 test.each([
-  ["premier écran", accueil.premierEcran, 30],
+  ["premier écran", [accueil.premierEcran, accueil.arrivee.exemples], 30],
   ["réalisations", [accueil.travaux.titre, vedettes.map((r) => r.resume)], 60],
   ["offres", accueil.offres, 135],
   ["déroulé", accueil.deroule, 60],

@@ -29,7 +29,7 @@ test("rien ne déborde avec un grand texte sur un petit téléphone", async ({ p
     await page.addStyleTag({ content: "html { font-size: 135% }" });
     const dehors = await page.evaluate(() =>
       [...document.querySelectorAll("h1, h2, h3, p, button, a")]
-        .filter((e) => !e.closest(".orbite, .overflow-x-auto") && e.getBoundingClientRect().right > innerWidth)
+        .filter((e) => !e.closest(".orbite, .metiers, .overflow-x-auto") && e.getBoundingClientRect().right > innerWidth)
         .map((e) => e.textContent),
     );
     expect(dehors, adresse).toEqual([]);

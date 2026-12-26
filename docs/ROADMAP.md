@@ -105,6 +105,17 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.8 ✓ | Rester connecté à l'administration : appareils de confiance, liste et retrait | conversation principale, Opus | 7.1 ✓ | case cochée : 90 jours, renouvelés à chaque visite ; sinon 12 heures ; un appareil retiré est déconnecté tout de suite |
 | 7.4 ✓ | Tableau des visites dans l'administration : combien, quand, quelles pages, d'où, quelles actions. Sans cookie ni bannière, avec la ville | conversation principale, Opus | 2.3 | les vraies visites s'affichent une fois la clé PostHog de Bertrand collée |
 
+## Phase 8 : améliorations du 26 décembre 2026
+
+Feuille de route de Bertrand, plan validé par lui.
+
+| Lot | Travail | Terminé quand |
+|---|---|---|
+| 8.1 (à relire) | Dix métiers sur l'accueil, page des outils sur mesure, réalisations par groupes, orange du logo | Bertrand a vu l'aperçu et donné son accord |
+| 8.2 | Trois sites de démonstration légers, ouverts depuis les métiers de l'accueil | chaque site tient en un dossier, sans bibliothèque, et reste fluide au téléphone |
+| 8.3 | Site Hangar 8 dans les réalisations | statut confirmé par Bertrand, aucune donnée personnelle |
+| 8.4 | Charte graphique sur une page du site, puis dans Figma | couleurs, logos et règles à jour avec le code |
+
 ## Ensuite
 
 Démonstrations des outils à essayer sans compte. À classer selon les demandes réelles.

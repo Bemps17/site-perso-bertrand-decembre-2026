@@ -1,13 +1,16 @@
 export type TypeOffre = "site" | "appli" | "identite" | "aide";
 export type Tarif = { nom: string; prix: string; pour: TypeOffre };
 
+/** Décision de Bertrand, 26 décembre 2026 : une appli se chiffre après étude du besoin, jamais avant. */
+export const SUR_DEVIS = "sur devis";
+export const APPLI: Tarif = { nom: "Appli sur mesure", prix: SUR_DEVIS, pour: "appli" };
+
 /** Grille choisie par Bertrand le 23 décembre 2026, identité visuelle ajoutée le 24. Le seul endroit où les prix sont écrits. */
 const liste: readonly Tarif[] = [
   { nom: "Site d’une page", prix: "750\u00a0€", pour: "site" },
   { nom: "Site de 4 pages", prix: "1\u202f200\u00a0€", pour: "site" },
   { nom: "Refonte de votre site", prix: "dès 750\u00a0€", pour: "site" },
-  { nom: "Appli sur mesure", prix: "dès 1\u202f500\u00a0€", pour: "appli" },
-  { nom: "Suivi des clients (mini-CRM)", prix: "dès 1\u202f900\u00a0€", pour: "appli" },
+  APPLI,
   { nom: "Logo", prix: "dès 300\u00a0€", pour: "identite" },
   { nom: "Logo et charte graphique", prix: "dès 550\u00a0€", pour: "identite" },
   { nom: "Projet d’enseigne", prix: "dès 200\u00a0€", pour: "identite" },
