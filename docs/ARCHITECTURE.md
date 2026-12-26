@@ -20,6 +20,7 @@ Versions publiées sur npm le 23 décembre 2026. Le lot 1.1 a installé et figé
 | CMS | Payload, avec `@payloadcms/{next,ui,db-postgres,storage-s3,richtext-lexical,translations}` à la même version, `graphql` (exigé, interface GraphQL coupée) et `sharp` | 3.97 |
 | Fichiers des clients | `@aws-sdk/{client-s3,s3-request-presigner}`, seulement par `src/lib/espace/depot.ts`, sur le serveur | 3.1197 |
 | Images envoyées | Neon Object Storage, compartiment `images`, lecture publique | |
+| IA du propriétaire | `@modelcontextprotocol/sdk`, seulement par `src/app/(payload)/ia` et `src/lib/ia`, sur le serveur | 1.32 |
 | Mesure | posthog-js, version réduite, chargée après la page | 1.467 |
 | Contrôle du code | ESLint + eslint-config-next | 9.39 / 16.5 |
 | Tests | Vitest + Playwright | 5.1 / 1.66 |
@@ -85,6 +86,16 @@ Changer la structure :
 - **Effacement** : un prospect sans échange depuis onze mois apparaît dans « À effacer ». Ni un client, ni une fiche « Ne plus contacter », qui sert à ne pas rappeler la personne par erreur.
 - **Annuaire** : API Recherche d'entreprises, gratuite et sans clé, appelée par le serveur. Les codes d'activité changent dans la nuit du 5 au 6 janvier 2027 : `src/lib/clients/annuaire.ts` porte les anciens et les nouveaux. Retirer les anciens une fois la bascule constatée. Une entreprise qui a déclaré refuser la prospection (`opposition_diffusion_commerciale`) s'affiche, mais ne peut pas être ajoutée.
 - **Export** : `/exporter-clients`, un CSV que l'import sait relire.
+
+## Votre IA
+
+Bertrand relie son Claude au site depuis `/admin/securite`. Claude appelle `/ia` (protocole MCP, sans état) avec une clé.
+
+- **Droits** : la liste des outils de `src/lib/ia/outils.ts`, rien d'autre. Lire et préparer des réalisations, recevoir et décrire une photo. Ni publier, ni supprimer, ni lire les clients, les documents ou les comptes.
+- **Toujours en brouillon** : une réalisation en ligne garde sa version tant que Bertrand n'a pas publié la nouvelle.
+- **Clé** : une seule à la fois, montrée une fois, gardée sous forme d'empreinte dans `cms.payload_kv`. Elle n'ouvre ni `/admin` ni `/api`.
+- **Photos** : Claude ne transmet pas une photo jointe à une conversation vers un connecteur ajouté à la main. Il donne donc un lien `/espace/photo/…`, valable quinze minutes et une seule fois. Le téléphone réduit la photo et en retire le lieu. Sans description, elle n'entre dans aucun brouillon.
+- **Aperçus Vercel** : protégés par la connexion Vercel, Claude ne peut pas les joindre. L'essai avec le vrai Claude se fait sur le site en ligne.
 
 ## Devis et factures
 

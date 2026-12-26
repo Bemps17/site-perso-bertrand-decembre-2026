@@ -125,6 +125,8 @@
 | 26/12/2026 | Toucher la capture d'un site d'exemple ouvre la vraie page dans un nouvel onglet ; le bouton garde l'accès à la fiche. Les autres projets ne changent pas | Bertrand |
 | 26/12/2026 | Curseur avant-après dans `public/exemples/paysagiste` (bloc `.avant-apres`), à recopier pour un maçon ou un plaquiste. Les deux images sont créées avec l'IA par Bertrand, et la page le dit | Bertrand |
 | 26/12/2026 | Les quatre sites d'exemple ont chacun leur mise en page, plus fournie, sans le jeu de la fuite. Avis clients inventés et signalés comme tels, à côté du titre ; qualifications du plombier nommées sans logo ni numéro. Photos Pexels (usage commercial permis), logos de marque effacés ; photos de bord de mer de Bertrand | Bertrand pour le contenu, Claude pour les photos |
+| 26/12/2026 | Relier d'abord le site de Bertrand à son Claude, avant d'annoncer l'offre aux clients | Bertrand |
+| 26/12/2026 | Une dépendance ajoutée, `@modelcontextprotocol/sdk` (bibliothèque officielle du protocole). `@payloadcms/plugin-mcp` essayé puis écarté : il impose une version de zod avec une faille connue, ajoute une table et laisse publier | Claude |
 
 ## Ouvertes
 

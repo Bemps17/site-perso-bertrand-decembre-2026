@@ -11,7 +11,7 @@ import { Icone } from "./icone";
 
 type Preparation = { cle: string; adresse: string; qr: string };
 
-function Copier({ texte, libelle, className }: { texte: string; libelle: string; className: string }) {
+export function Copier({ texte, libelle, className }: { texte: string; libelle: string; className: string }) {
   const [copie, setCopie] = useState(false);
   return (
     <button type="button" className={className} onClick={() => navigator.clipboard.writeText(texte).then(() => setCopie(true), () => undefined)}>
