@@ -84,7 +84,7 @@ test("toucher le site montré ouvre la vraie page du métier", async ({ page, co
     await site.close();
   }
   await vitrine.click();
-  await expect(page).toHaveURL(/\/devis$/);
+  await expect(page).toHaveURL(/\/essayer$/);
 });
 
 test("glisser le site montré passe au métier voisin, sans l'ouvrir", async ({ page, context, isMobile }) => {

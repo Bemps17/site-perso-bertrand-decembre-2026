@@ -116,7 +116,8 @@ Feuille de route de Bertrand, plan validé par lui.
 | 8.3 | Site Hangar 8 dans les réalisations | statut confirmé par Bertrand, aucune donnée personnelle |
 | 8.4 (page faite, reste Figma) | Charte graphique sur une page du site (`/charte`, `public/charte`), puis dans Figma | couleurs, logos et règles à jour avec le code |
 | 8.5 (à essayer) | Relier l'administration au Claude de Bertrand : réalisations, blog, journal en photos, textes et tarifs, en brouillon | Bertrand a publié une journée du journal depuis son téléphone |
-| 8.6 (fait, accord attendu) | Un site d'exemple pour chaque métier de l'accueil, ouvert en touchant le site miniature | les onze métiers ouvrent une page simple, fluide au téléphone, et Bertrand a donné son accord |
+| 8.6 ✓ | Un site d'exemple pour chaque métier de l'accueil, ouvert en touchant le site miniature | les onze métiers ouvrent une page simple, fluide au téléphone, et Bertrand a donné son accord |
+| 8.7 ✓ | Essai de site : `/essayer`, ouvert depuis « Et le vôtre ? » sur l'accueil et la page des sites web | Bertrand l’a essayé et a donné son accord |
 
 ## Ensuite
 

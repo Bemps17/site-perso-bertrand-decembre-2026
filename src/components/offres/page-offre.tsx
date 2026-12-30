@@ -7,6 +7,7 @@ import { Ecrans } from "@/components/realisations/ecrans";
 import { Deplacement } from "@/components/sections/deplacement";
 import { Deroule } from "@/components/sections/deroule";
 import { Questions } from "@/components/sections/questions";
+import { generateur } from "@/content/generateur";
 import { textesOffres, type Offre } from "@/content/offres";
 import type { Realisation } from "@/content/realisations";
 import { lireRealisations } from "@/content/realisations/lire";
@@ -68,6 +69,17 @@ export async function PageOffre({ offre }: { offre: Offre }) {
           ))}
         </ul>
       </section>
+
+      {offre.pour === "site" && (
+        <section className="pb-12 md:pb-16">
+          <h2 className="titre-section">{generateur.lien.titre}</h2>
+          <p className="mt-4 text-xl">{generateur.lien.texte}</p>
+          <Link href="/essayer" className="bouton-verre mt-6">
+            {generateur.lien.bouton}
+            <Icone nom="avancer" />
+          </Link>
+        </section>
+      )}
 
       {offre.exemples && exemples.length > 0 && (
         <section className="pb-12 md:pb-16">

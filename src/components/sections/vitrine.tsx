@@ -91,7 +91,7 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
   const style = { "--m-couleur": metier.couleur, "--m-fond": metier.fond, "--m-encre": metier.encre } as CSSProperties;
   const lien =
     metier.cle === "autre"
-      ? { href: "/devis" }
+      ? { href: "/essayer" }
       : { href: `/exemples/${metier.cle}/index.html`, target: "_blank", rel: "noopener", onClick: () => mesurer("demo_ouverte", { slug: metier.cle }) };
   const arreter = () => clearInterval(visite.current);
   const suivre = (e: PointerEvent<HTMLElement>) => {
@@ -163,8 +163,8 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
       </div>
       <div className="metiers-note">
         {metier.cle === "autre" ? (
-          <Link href="/devis" className="bouton-verre">
-            {arrivee.devis}
+          <Link href="/essayer" className="bouton-verre">
+            {arrivee.essai}
             <Icone nom="avancer" />
           </Link>
         ) : (

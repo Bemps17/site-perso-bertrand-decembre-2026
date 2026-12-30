@@ -9,6 +9,7 @@ import { erreursRappel } from "@/content/contact";
 import { budgets, devis, echeances, erreursDevis, fonctions, iconesEcheance, iconesProjet, tailles, typesProjet } from "@/content/devis";
 import { demanderDevis } from "@/lib/contact/actions";
 import { BUDGETS, ECHEANCES, FONCTIONS_PAR_TYPE, TAILLES, TYPES_PROJET, type Budget, type Echeance, type Fonction, type Taille, type TypeProjet } from "@/lib/contact/valeurs";
+import { reprendre } from "@/lib/generateur/ebauche";
 import { mesurer } from "@/lib/mesure";
 
 type Saisie = {
@@ -65,6 +66,12 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
 
   useEffect(() => {
     arrivee.current = performance.now();
+    // Venu de l'essai de site : ses réponses sont déjà écrites, il les relit et complète.
+    const ebauche = reprendre();
+    if (!ebauche) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- le stockage du navigateur n'existe pas sur le serveur
+    setSaisie((s) => ({ ...s, ...ebauche, typeProjet: "site" }));
+    setEtape("precisions");
   }, []);
 
   // Après un changement d'étape, la lecture reprend au titre de l'étape.
