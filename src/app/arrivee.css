@@ -410,7 +410,8 @@ html[data-cameleon] .arrivee {
     margin-top: 0;
   }
   .vitrine {
-    width: min(100%, 38rem, 95svh);
+    /* Toute l'arrivée tient dans l'écran, flèche comprise, même quand la fenêtre est basse. */
+    width: min(100%, 38rem, max(19rem, 117svh - 20rem));
   }
 }
 @media (prefers-reduced-motion: reduce) {

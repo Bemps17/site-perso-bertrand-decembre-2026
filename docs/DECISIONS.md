@@ -132,6 +132,8 @@
 | 30/12/2026 | Essai de site (`/essayer`) : le visiteur écrit son activité et ses besoins, une page HTML, CSS et JavaScript se fabrique dans son navigateur (`src/lib/generateur`), sans serveur ni Python. Elle s’affiche dans un cadre isolé. « Je veux ce site » remplit la demande de devis | idée de Bertrand, choix techniques de Claude, à valider par Bertrand |
 | 30/12/2026 | Pas d’IA dans ce premier essai : un formulaire public relié à la clé Groq pourrait être détourné ou épuiser le quota du générateur d’articles. Si on l’ajoute : clé à part, limite par visiteur et par jour, et retour à la version sans IA quand la limite est atteinte | Claude, à valider par Bertrand |
 | 30/12/2026 | Photos de `public/exemples/photos` : Pexels, usage commercial permis. Le numéro de chaque photo est dans le message du commit qui les ajoute | Claude |
+| 30/12/2026 | Sur ordinateur, le soleil est à droite du titre et l'arrivée entière tient dans l'écran à 100 % de zoom | Bertrand |
+| 30/12/2026 | Pied de page : pattes plus courtes, petit rebond à la chute, ventre à peine arrondi. « La Rochelle » est soulignée et ouvre Google Maps | Bertrand |
 
 ## Ouvertes
 

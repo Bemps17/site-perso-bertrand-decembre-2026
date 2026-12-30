@@ -100,7 +100,7 @@
 }
 
 /*
- * L'image fixe du décor. L'astre y est à 39,3 % de la hauteur en portrait, 75 % en paysage :
+ * L'image fixe du décor. En portrait, l'astre y est à 39,3 % de la hauteur :
  * on l'agrandit vers le bas pour qu'il tombe à `--astre`, sous les textes.
  */
 [data-image] img {
@@ -109,8 +109,14 @@
   width: 100%;
   height: max(100%, calc(var(--astre, 0px) / 0.393));
   object-fit: cover;
+  /* En paysage, elle déborde de partout : son astre, à 40 % et 62 %, tombe où la page le demande. */
   @media (orientation: landscape) {
-    height: max(100%, calc(var(--astre, 0px) / 0.75));
+    --large: max(130vw, 240lvh);
+    top: calc(var(--astre, 50lvh) - 0.31 * var(--large));
+    left: calc(var(--astre-x, 42vw) - 0.4 * var(--large));
+    width: var(--large);
+    max-width: none;
+    height: calc(var(--large) / 2);
   }
 }
 /* En bas de page, elle glisse pour que son astre tombe à la place réservée. Son haut se fond dans le ciel. */
@@ -124,7 +130,7 @@
     transform: translateY(calc(var(--coucher) - var(--naturel)));
     mask-image: linear-gradient(transparent, black 22%);
     @media (orientation: landscape) {
-      --naturel: max(75lvh, var(--astre, 0px));
+      --naturel: var(--astre, 50lvh);
     }
   }
 }

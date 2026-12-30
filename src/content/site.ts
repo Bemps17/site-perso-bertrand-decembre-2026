@@ -3,8 +3,9 @@ export const site = {
   nom: "Bertrand Fouquet",
   titre: "Création de sites internet à La Rochelle, Bertrand Fouquet",
   description: "Création de sites internet et d’applis sur mesure à La Rochelle, par un seul interlocuteur. Laissez votre numéro, je vous rappelle sous 24 heures.",
-  /** Jamais promis à tous : Bertrand se déplace selon le projet. */
-  deplacement: "Je suis de La Rochelle. Selon le projet, je peux venir vous voir.",
+  lieu: { nom: "La\u00a0Rochelle", carte: "https://www.google.com/maps/search/?api=1&query=La+Rochelle", titre: "Voir La Rochelle sur Google Maps (nouvel onglet)" },
+  /** Jamais promis à tous : Bertrand se déplace selon le projet. La phrase suit le nom de la ville, qui ouvre la carte. */
+  deplacement: { avant: "Je suis de ", apres: ". Selon le projet, je peux venir vous voir." },
 } as const;
 
 export const navigation = {
@@ -31,7 +32,7 @@ export const navigation = {
 
 export const pied = {
   nom: "Pied de page",
-  lieu: "Création de sites à La\u00a0Rochelle",
+  lieu: "Création de sites à",
   nourrir: "Donner le logo à manger au caméléon",
   remonter: "Remonter",
   /** Pour Bertrand : un cadenas discret. La page demande toujours son mot de passe et son code. */

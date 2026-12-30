@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
+import { LienVille } from "@/components/ui/lien-ville";
 import { Signature } from "@/components/ui/logo";
 import { Repas } from "@/components/ui/repas";
 import { pied, site } from "@/content/site";
@@ -20,7 +21,8 @@ export function Pied() {
           <p className="text-brume">
             {site.nom}
             <br />
-            {pied.lieu}
+            <Icone nom="lieu" className="mr-1.5 inline size-4.5 align-[-0.2em] text-aube" />
+            {pied.lieu} <LienVille />
           </p>
         </div>
       </div>

@@ -41,7 +41,10 @@ test("l'offre d'identité visuelle montre Hangar 8, puis ses prix après un clic
 test("La Rochelle est dite dans « Qui je suis », et l'ancienne page y mène", async ({ page }) => {
   await page.goto("/creation-site-internet-la-rochelle");
   await expect(page).toHaveURL(/\/a-propos$/);
-  await expect(page.getByText(site.deplacement)).toBeVisible();
+  await expect(page.getByText(site.deplacement.apres)).toBeVisible();
+  // La ville ouvre la carte, ici et en bas de page.
+  await expect(page.getByRole("link", { name: site.lieu.nom })).toHaveCount(2);
+  await expect(page.locator("main").getByRole("link", { name: site.lieu.nom })).toHaveAttribute("href", site.lieu.carte);
   await expect(page).toHaveTitle(/La Rochelle/);
 });
 

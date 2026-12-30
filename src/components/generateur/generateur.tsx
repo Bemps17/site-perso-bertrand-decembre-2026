@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icone } from "@/components/ui/icone";
 import { BESOINS, COULEURS, STYLES, besoins, couleurs, generateur as t, styles, type Besoin, type Couleur } from "@/content/generateur";
 import { garder } from "@/lib/generateur/ebauche";
+import { integrerPhotos } from "@/lib/generateur/photos";
 import { fabriquer, trouverFamille, type Demande } from "@/lib/generateur/fabriquer";
 import { mesurer } from "@/lib/mesure";
 
@@ -33,7 +34,16 @@ export function Generateur() {
   const resultat = useRef<HTMLHeadingElement>(null);
   const fenetre = useRef<HTMLDialogElement>(null);
   const present = Boolean(montre);
-  const html = useMemo(() => (montre ? fabriquer(montre) : ""), [montre]);
+  const [html, setHtml] = useState("");
+
+  useEffect(() => {
+    if (!montre) return;
+    let perime = false;
+    integrerPhotos(fabriquer(montre)).then((page) => !perime && setHtml(page));
+    return () => {
+      perime = true;
+    };
+  }, [montre]);
 
   useEffect(() => {
     if (!present) return;

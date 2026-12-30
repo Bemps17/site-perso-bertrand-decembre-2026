@@ -30,6 +30,16 @@ export const familles: readonly Famille[] = [
     photos: [["/exemples/paysagiste/accueil.webp", "Jardin fleuri"], ["/exemples/paysagiste/fond.webp", "Allée dans un jardin"]],
   },
   {
+    cle: "nature",
+    mots: ["apicul", "agricul", "maraich", "vigneron", "viticul", "eleveur", "ferme", "producteur", "miel"],
+    couleur: "#5c5a14",
+    titre: "Du producteur à votre table",
+    intro: "Ce qui pousse en ce moment, où nous trouver, et comment commander.",
+    services: [["En ce moment", "Ce que la saison a de meilleur."], ["Vente directe", "Sur place, à qui vient nous voir."], ["Sur commande", "Réservez, c’est prêt à votre passage."], ["Visites", "Venez voir comment on travaille."]],
+    besoins: ["commande", "horaires"],
+    photos: [["/exemples/paysagiste/fond.webp", "Allée bordée de plantes"], ["/exemples/paysagiste/accueil.webp", "Jardin fleuri"]],
+  },
+  {
     cle: "boulangerie",
     mots: ["boulang", "patiss", "chocolat", "confiser", "glacier", "biscuit"],
     couleur: "#9a4f0d",
@@ -170,5 +180,5 @@ export const familleLibre: Famille = {
   intro: "Ce que vous faites, pour qui, et comment vous joindre : tout est là dès la première page.",
   services: [["Votre premier service", "Une phrase pour dire ce que le client y gagne."], ["Votre deuxième service", "Une phrase simple, sans jargon."], ["Votre troisième service", "Celui qu’on vous demande le plus souvent."]],
   besoins: ["devis", "horaires"],
-  photos: [],
+  photos: [["/exemples/photos/conseil-2.webp", "Une pièce claire et une grande table"]],
 };

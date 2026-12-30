@@ -39,7 +39,7 @@ L'orange du logo devient la couleur de l'aube : il a une raison d'être là. Cet
 
 **Le fond cosmos**, derrière toutes les pages : de vraies photos, jamais de dessin d'astre. Le ciel est loin et bouge à peine. Les astres sont sur un seul plan, l'un après l'autre : ils ne se croisent pas. Ils s'effacent là où la scène du soleil est visible. Les grandes zones claires sont plafonnées pour que les textes se lisent. Avant d'ajouter une image : vérifier sa licence et compléter les crédits dans `src/content/legal/index.ts`.
 
-L'astre ne passe jamais derrière un texte : il se lève entre les textes et le petit site sur téléphone, sous les textes sur ordinateur. La couleur du métier ne touche que le bas de l'écran.
+L'astre ne passe jamais derrière un texte : il se lève entre les textes et le petit site sur téléphone, au bout du titre sur ordinateur. Aucun voile sombre ne se voit sous les textes. Sur ordinateur, toute l'arrivée tient dans l'écran, soleil et flèche compris, dès 650 px de haut. La couleur du métier ne touche que le bas de l'écran.
 
 Bertrand a choisi cette piste le 23 décembre 2026, après l'avoir comparée sur prototype à « Atelier en orbite » (un site en verre qui s'assemble dans l'espace). Il a aussi aimé du socle son côté « simple et efficace et pas trop chargé » : garder cet esprit.
 

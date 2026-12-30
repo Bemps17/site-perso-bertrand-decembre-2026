@@ -9,7 +9,7 @@ const melanger = (a: number, b: number, t: number) => a + (b - a) * t;
 /** Prépare la suite d'images d'un mode. `peindre(delta)` avance le temps et dessine. */
 export function creerPeintre(dessin: Dessin, mode: Mode, gestes: Gestes, arret: boolean) {
   const { gl, place, tracer } = dessin;
-  const e = { temps: arret ? DUREE_LEVER : 0, x: 0, y: 0, defilement: 0, fin: 0, teinte: [...decor.teinte] as [number, number, number], pose: NaN };
+  const e = { temps: arret ? DUREE_LEVER : 0, x: 0, y: 0, defilement: 0, fin: 0, teinte: [...decor.teinte] as [number, number, number], pose: NaN, cote: NaN };
 
   return function peindre(brut: number) {
     const delta = Math.min(brut, 0.1);
@@ -27,6 +27,10 @@ export function creerPeintre(dessin: Dessin, mode: Mode, gestes: Gestes, arret: 
     // Hauteur de l'astre à l'écran, 0 = centre. Une page qui bouge ne le fait pas sauter.
     const pose = decor.y === undefined ? -0.1 : 0.5 - decor.y / (gl.canvas as HTMLCanvasElement).clientHeight;
     e.pose = Number.isNaN(e.pose) ? pose : amortir(e.pose, pose, 4, arret ? 9 : delta);
+    // Sa place de gauche à droite, 0 = centre, en part de la hauteur d'écran.
+    const toile = gl.canvas as HTMLCanvasElement;
+    const cote = decor.x === undefined ? (portrait ? 0.15 : -0.5) : (decor.x - toile.clientWidth / 2) / toile.clientHeight;
+    e.cote = Number.isNaN(e.cote) ? cote : amortir(e.cote, cote, 4, arret ? 9 : delta);
     // Il défile avec la page, en haut comme en bas : aucun titre ne passe devant lui.
     const y = e.fin ? 0.5 - gestes.coucher.y / (gl.canvas as HTMLCanvasElement).clientHeight : e.pose + (arret ? 0 : gestes.defilement);
     const lever = lisser(e.temps / DUREE_LEVER);
@@ -38,7 +42,7 @@ export function creerPeintre(dessin: Dessin, mode: Mode, gestes: Gestes, arret: 
     const haut = (gl.canvas as HTMLCanvasElement).clientHeight;
     const rayon = (e.fin ? gestes.coucher.rayon : decor.rayon) / haut;
     if (mode === "clair") {
-      const x = melanger(portrait ? 0.15 : -0.5, portrait ? 0.12 : 0.45, e.fin);
+      const x = melanger(e.cote, portrait ? 0.12 : 0.45, e.fin);
       gl.uniform2f(place("uLune"), x + e.x * 0.02, y - (1 - lever) * 0.3 + e.y * 0.012);
       gl.uniform1f(place("uRayon"), rayon);
       gl.uniform1f(place("uHorizon"), y - rayon * 1.05);
@@ -46,7 +50,7 @@ export function creerPeintre(dessin: Dessin, mode: Mode, gestes: Gestes, arret: 
     } else {
       const focale = portrait ? 1.25 : 1.15;
       const roulis = -0.12 * (1 - e.defilement);
-      const base = melanger(portrait ? 0.12 : -0.41, portrait ? 0.1 : 0.34, e.fin);
+      const base = melanger(Math.atan(e.cote / focale), portrait ? 0.1 : 0.34, e.fin);
       const azimut = base + e.x * (portrait ? 0.03 : 0.06);
       const altitude = 1.09 + e.defilement * 0.1;
       // Une fois levé, le soleil touche encore l'horizon par le bas.

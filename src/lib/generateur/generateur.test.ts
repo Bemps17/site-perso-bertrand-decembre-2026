@@ -16,7 +16,7 @@ describe("la famille d'une activité", () => {
   it.each([
     ["Menuisier ébéniste", "batiment"], ["Électricien", "batiment"], ["salon de coiffure", "coiffure"], ["Pâtisserie", "boulangerie"], ["mécano", "garage"],
     ["Ostéopathe", "sante"], ["Chambres d’hôtes", "gite"], ["Avocate", "conseil"], ["fleuriste", "boutique"], ["professeur de yoga", "sport"],
-    ["barbier", "coiffure"], ["bar à vin", "restaurant"], ["Salon de thé", "restaurant"], ["Auto-école", "garage"], ["apiculteur", "libre"], ["dompteur de licornes", "libre"],
+    ["barbier", "coiffure"], ["bar à vin", "restaurant"], ["Salon de thé", "restaurant"], ["Auto-école", "garage"], ["apiculteur", "nature"], ["dompteur de licornes", "libre"],
   ])("%s", (activite, cle) => expect(trouverFamille(activite).cle).toBe(cle));
 });
 
@@ -49,7 +49,7 @@ it("porte du texte blanc lisible sur chaque couleur", () => {
 });
 
 it("trouve chaque photo", () => {
-  for (const [fichier] of familles.flatMap((f) => f.photos)) expect(existsSync(`public${fichier}`), fichier).toBe(true);
+  for (const [fichier] of [...familles, familleLibre].flatMap((f) => f.photos)) expect(existsSync(`public${fichier}`), fichier).toBe(true);
 });
 
 it("prépare la demande de devis", () => {

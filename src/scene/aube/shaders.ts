@@ -237,7 +237,7 @@ void main() {
       vec3 droite = normalize(cross(uSoleil, vec3(0.0, 1.0, 0.0)));
       vec3 ecart = d - uSoleil;
       c = etoile(vec2(dot(ecart, droite), dot(ecart, cross(droite, uSoleil))) / rayon, disque) * passe * uLever;
-      c *= mix(0.12, 1.0, max(disque, smoothstep(0.0, 0.045, loinTexte)));
+      c *= mix(0.45, 1.0, max(disque, smoothstep(0.0, 0.12, loinTexte)));
     }
     float eteint = smoothstep(0.05, 0.75, angle + (1.0 - uLever) * 0.7);
     c += etoiles(d) * passe * eteint * 0.8;
@@ -246,7 +246,7 @@ void main() {
   angle = max(0.0, angle - 0.0095 * uGrand) / (1.0 + uGrand * 0.09);
 
   // Éblouissement : ce que l'objectif ajoute autour du soleil dégagé.
-  c += uLever * mix(0.30, 0.0, disque) * mix(0.35, 1.0, smoothstep(-0.02, 0.2, loinTexte)) * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
+  c += uLever * mix(0.30, 0.0, disque) * mix(0.7, 1.0, smoothstep(0.0, 0.3, loinTexte)) * (vec3(1.0, 0.70, 0.42) * 0.00055 / (angle * angle + 0.00035)
      + vec3(0.95, 0.36, 0.10) * 0.022 * exp(-angle * 7.0) + vec3(0.95, 0.30, 0.08) * 0.05 * exp(-angle * 20.0));
 
   // Le métier choisi colore la nuit d'en bas, jamais le ciel.
