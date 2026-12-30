@@ -66,7 +66,7 @@ Changer la structure :
 
 1. Modifier la collection, puis `pnpm payload generate:types` et `pnpm payload migrate:create <nom>`.
 2. En local, `pnpm cms:installer` applique les migrations et importe les fiches manquantes.
-3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis retirer la variable. Laissée en place, elle ferait revenir les fiches supprimées dans l'administration.
+3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis la remettre à `non`. Seules les tables changent : les fiches du dépôt ne sont plus importées, car la vraie base a déjà les siennes et une fiche supprimée reviendrait.
 4. Pour chaque nouvelle table à sauvegarder : `GRANT SELECT ON cms.<table> TO sauvegarde;`. Sans cela, la sauvegarde s'arrête et prévient Bertrand par e-mail.
 
 **Accès.** Écrans maison : `src/components/admin/acces.tsx` et `securite.tsx`, textes dans `src/content/admin/acces.ts`. La double authentification (`src/cms/double-authentification.ts`) est contrôlée dans la connexion de Payload : aucune session sans le code, quel que soit le chemin.
