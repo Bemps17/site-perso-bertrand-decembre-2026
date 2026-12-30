@@ -136,6 +136,7 @@
 | 30/12/2026 | Pied de page : pattes plus courtes, petit rebond à la chute, ventre à peine arrondi. « La Rochelle » est soulignée et ouvre Google Maps | Bertrand |
 | 30/12/2026 | Toucher le site miniature de l'accueil ouvre un vrai site d'exemple, pour chaque métier proposé ; « Et le vôtre ? » mène au devis. Sept pages s'ajoutent (boulangerie, coiffure, garage, boutique, kiné, gîte, association), chacune avec sa mise en page. Pas dans « Mes réalisations ». Pas d'avis de patients chez le kiné | Bertrand pour la demande, Claude pour les noms et les mises en page |
 | 30/12/2026 | Le site miniature se glisse aussi sur le côté, au doigt ou à la souris, pour passer au métier voisin, en boucle. Un glissement n'ouvre jamais le site | Bertrand |
+| 30/12/2026 | Le site a un numéro de version, un journal des nouveautés et un journal des erreurs, dans `/admin/versions` (« À propos » y désigne déjà la page « Qui je suis »). Le message d'une erreur n'est jamais gardé : il peut citer un client | demande de Bertrand, forme choisie par Claude |
 
 ## Ouvertes
 

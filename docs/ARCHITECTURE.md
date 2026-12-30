@@ -129,6 +129,16 @@ Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace
 - **Logo** : copié d'un fichier privé du client vers les images publiques, seulement avec son accord. S'il le retire, l'image est effacée.
 - **Règles suivies** : dates de l'avis et du travail, contrôle, classement, contrepartie, durée et motifs de refus affichés ([articles D.111-16 à D.111-19](https://www.inc-conso.fr/content/avis-en-ligne-ce-qui-change-au-1er-janvier-2018), [fiche DGCCRF](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/avis-en-ligne-attention-aux-faux-commentaires)). Aucune donnée structurée d'avis pour Google : un site ne peut pas se noter lui-même.
 
+## Versions et erreurs
+
+`/admin/versions` montre le numéro de version, les erreurs du site et les nouveautés.
+
+- **Versions** : `src/content/admin/versions.ts` est la seule source. Chaque PR visible y ajoute ses lignes ; la date est celle de la mise en ligne. 1.6 devient 1.7 pour une nouveauté, 1.6.1 pour une correction.
+- **Erreurs** : table `technique.erreurs`, une ligne par sorte d'erreur avec un compteur, effacée 90 jours après la dernière fois. Elle est hors de Payload et de la sauvegarde.
+- **Ce qui est noté** : le nom et le code de l'erreur, le modèle de l'adresse (`/blog/[slug]`) et les endroits du code. **Jamais le message**, qui peut citer un numéro, un nom ou une requête (`src/lib/erreurs/trier.ts`).
+- **D'où** : `src/instrumentation.ts` (pages, boutons, adresses), `afterError` de Payload (réponses 500), et les échecs déjà rattrapés, avec `noterErreur`.
+- **Limites** : rien depuis les aperçus, ni depuis le navigateur du visiteur. Si la base entière est en panne, l'erreur reste seulement dans les journaux de Vercel.
+
 ## Sauvegarde
 
 `scripts/sauvegarde.gs` tourne chaque lundi dans le Google Apps Script de Bertrand. Il copie les données (douze semaines gardées) et les nouvelles images dans son Drive, dossier « Sauvegardes du site ». Chaque client a son dossier dans « Clients » : `Échanges.txt`, devis et factures en PDF, fichiers reçus et envoyés. Un client ou un fichier effacé du site y reste douze semaines, puis va à la corbeille. Il lit la base avec le compte `sauvegarde` : lecture seule, sans les comptes de l'administration. Les fichiers se lisent avec une clé de stockage en lecture seule. L'adresse de la base et cette clé ne sont que dans sa copie privée du script, jamais dans ce dépôt.

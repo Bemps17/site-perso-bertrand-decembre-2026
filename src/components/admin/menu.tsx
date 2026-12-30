@@ -60,6 +60,7 @@ export function Menu({ aTraiter }: { aTraiter: ATraiter }) {
         <button type="button" popoverTarget="menu-plus" className="onglet" data-actif={PLUS.some((e) => estIci(chemin, e.href))}>
           <Icone nom="plus" className="size-6" />
           Plus
+          <Pastille nombre={PLUS.reduce((total, e) => total + (aTraiter[e.icone] ?? 0), 0)} />
         </button>
       </nav>
       <div ref={plus} id="menu-plus" popover="auto" className="menu-plus panneau-plus">
@@ -67,6 +68,7 @@ export function Menu({ aTraiter }: { aTraiter: ATraiter }) {
           <Link key={e.href} href={e.href} aria-current={actif(e.href)} className="colonne-lien" prefetch={false}>
             <Icone nom={e.icone} />
             {e.texte}
+            <Pastille nombre={aTraiter[e.icone]} />
           </Link>
         ))}
         <a href={SITE.href} target="_blank" rel="noreferrer" className="colonne-lien">

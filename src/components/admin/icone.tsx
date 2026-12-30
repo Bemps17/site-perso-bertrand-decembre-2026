@@ -1,5 +1,5 @@
 import {
-  Building2, CalendarDays, ChartColumn, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, House, Image as Photo, Images, Inbox, Lightbulb, LogOut, MessageCircle, Mail, Milestone, MonitorSmartphone,
+  Building2, CalendarDays, ChartColumn, Check, ChevronRight, Copy, Download, Ellipsis, Eye, EyeOff, FileText, Flag, Globe, History, House, Image as Photo, Images, Inbox, Lightbulb, LogOut, MessageCircle, Mail, Milestone, MonitorSmartphone,
   Newspaper, Pencil, Phone, Plus, Quote, RotateCcw, Search, Send, ShieldCheck, SlidersHorizontal, Sparkles, StickyNote, Tag, Trash2, TriangleAlert, Type, Upload, User, UserPlus, Users, UserX,
 } from "lucide-react";
 
@@ -49,6 +49,7 @@ const ICONES = {
   avis: Quote,
   ia: Sparkles,
   idee: Lightbulb,
+  versions: History,
 } as const;
 
 export type NomIcone = keyof typeof ICONES;

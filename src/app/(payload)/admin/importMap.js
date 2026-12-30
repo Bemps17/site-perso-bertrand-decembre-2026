@@ -28,6 +28,7 @@ import { TableauDeBord as TableauDeBord_14f27d1a26786590d0c90398270d4f9a } from 
 import { Demandes as Demandes_60274418f32ce316fef4a6767a848e53 } from '../../../components/admin/demandes'
 import { Clients as Clients_aa2003e010536473d5cc5551da05e241 } from '../../../components/admin/clients/ecran'
 import { Visites as Visites_70e0b3a3fd8e8bfa6d8b8d56f1bb798a } from '../../../components/admin/visites/ecran'
+import { Versions as Versions_6a31fc9468722de90faed9aa6b83f7ce } from '../../../components/admin/versions/ecran'
 import { Rediger as Rediger_52e4ead79c1cac18ae1872920a6e91bf } from '../../../components/admin/rediger/ecran'
 import { Documents as Documents_1a6ae7355e18967ff5e91c32499181f6 } from '../../../components/admin/documents/ecran'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -65,6 +66,7 @@ export const importMap = {
   "/demandes#Demandes": Demandes_60274418f32ce316fef4a6767a848e53,
   "/clients/ecran#Clients": Clients_aa2003e010536473d5cc5551da05e241,
   "/visites/ecran#Visites": Visites_70e0b3a3fd8e8bfa6d8b8d56f1bb798a,
+  "/versions/ecran#Versions": Versions_6a31fc9468722de90faed9aa6b83f7ce,
   "/rediger/ecran#Rediger": Rediger_52e4ead79c1cac18ae1872920a6e91bf,
   "/documents/ecran#Documents": Documents_1a6ae7355e18967ff5e91c32499181f6,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

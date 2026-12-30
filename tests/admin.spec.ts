@@ -6,6 +6,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { blog } from "../src/content/articles";
 import { navigation } from "../src/content/site";
 import { codeDuPas } from "../src/cms/codes";
+import { VERSIONS } from "../src/content/admin/versions";
 
 test.skip(!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET, "base ou clé absente : administration non testée");
 test.describe.configure({ mode: "serial" });
@@ -109,6 +110,20 @@ async function lireLesVisites(page: Page) {
 }
 
 /** L'IA du propriétaire, avec le client officiel du protocole : elle prépare, elle ne publie pas, et sa clé n'ouvre rien d'autre. */
+/** Le numéro de version, ce qui a changé, et une erreur que l'on range une fois réglée. */
+async function lireLesVersions(page: Page) {
+  await base.query("insert into technique.erreurs (sorte, lieu, code, trace, version, nombre) values ('page', '/essai', 'TypeError', '', '1.0', 3)");
+  await page.goto("/admin/versions");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Version ${VERSIONS[0].numero}`);
+  await expect(page.getByText(VERSIONS[0].titre)).toBeVisible();
+  const erreur = page.getByRole("listitem").filter({ hasText: "/essai · TypeError" });
+  await expect(erreur).toContainText("3 fois");
+  await erreur.getByRole("button", { name: "C’est réglé" }).tap();
+  await expect(erreur).toHaveCount(0);
+  await page.getByText(VERSIONS.at(-1)!.titre).tap();
+  await expect(page.getByText("L’espace client : messages")).toBeVisible();
+}
+
 async function relierSonIA(page: Page, request: APIRequestContext) {
   await page.goto("/admin/securite");
   await page.getByRole("button", { name: "Relier mon Claude" }).tap();
@@ -168,7 +183,8 @@ async function relierSonIA(page: Page, request: APIRequestContext) {
   // Le journal : préparé, invisible, puis publié par son propriétaire.
   const jour = { titre: "Une matinée aux Minimes", chapo: "Du vent, des voiles et un café.", blocs: [{ type: "p", texte: "Parti à 7 h, rentré à 12 h 30." }], photos: numeros };
   const cheminJour = /\/admin\/\S+$/.exec((await appeler("preparer_une_journee", jour))[0]!.text!)![0];
-  expect(await (await page.request.get("/blog")).text()).not.toContain(jour.titre);
+  // Les deux pages sont refaites ici : sinon la première lecture après « Publier » peut croiser l'enregistrement et garder l'ancienne liste.
+  for (const adresse of ["/blog", "/blog/journal"]) expect(await (await page.request.get(adresse)).text(), adresse).not.toContain(jour.titre);
   await page.goto("/admin");
   const attente = page.getByRole("region", { name: "brouillons de votre IA" });
   await expect(attente.getByRole("link", { name: jour.titre })).toBeVisible();
@@ -226,7 +242,7 @@ test("un visiteur n'accède à rien", async ({ page, request }) => {
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/admin/versions", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
@@ -399,6 +415,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
 
   await ecrireAvecIA(page);
   await lireLesVisites(page);
+  await lireLesVersions(page);
   await relierSonIA(page, request);
 
   await page.goto("/admin/demandes");

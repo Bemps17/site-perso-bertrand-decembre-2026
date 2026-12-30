@@ -1,5 +1,6 @@
 import "server-only";
 import type { Payload } from "payload";
+import { noterErreur } from "@/lib/erreurs/journal";
 import { base } from "./base";
 import { adresseDEnvoi, effacer, tailleRecue } from "./depot";
 import { FICHIERS_MAX, lireFichier, type RefusFichier } from "./regles";
@@ -52,7 +53,7 @@ export async function preparerFichier(payload: Payload, client: number, duClient
   const pool = base(payload);
   // Un envoi interrompu ne prend pas de place dans le compte du client.
   const { rows: restes } = await pool.query<{ cle: string }>("delete from cms.fichiers where client_id = $1 and pret_le is null and cree_le < now() - interval '1 hour' returning cle", [client]);
-  await effacer(restes.map((r) => r.cle)).catch(() => console.error("espace_effacement"));
+  await effacer(restes.map((r) => r.cle)).catch((erreur: unknown) => noterErreur("fichiers", "espace_effacement", erreur));
   const { rows } = await pool.query<{ id: number; cle: string }>(
     `insert into cms.fichiers (client_id, du_client, nom, type, taille)
      select $1, $2, $3, $4, $5 where (select count(*) from cms.fichiers where client_id = $1) < $6 returning id, cle`,

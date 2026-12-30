@@ -21,6 +21,7 @@ export const PLUS: readonly Entree[] = [
   { href: "/admin/collections/images", texte: "Images", icone: "images" },
   { href: "/admin/account", texte: "Mon compte", icone: "compte" },
   { href: "/admin/securite", texte: "Sécurité", icone: "securite" },
+  { href: "/admin/versions", texte: "Versions", icone: "versions" },
 ];
 
 export const SITE: Entree = { href: "/", texte: "Voir le site", icone: "site" };
