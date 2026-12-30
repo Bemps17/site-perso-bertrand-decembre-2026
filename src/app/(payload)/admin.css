@@ -1461,3 +1461,51 @@ html[data-theme="dark"] .payload-toast-container .payload-toast-item {
     background: var(--color-aube);
   }
 }
+
+/* ---------- Versions ---------- */
+
+.code-erreur {
+  overflow-wrap: anywhere;
+  color: var(--color-brume);
+  font-size: 0.875rem;
+}
+
+.version {
+  & > summary {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 4.5rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+  & .numero {
+    color: var(--color-aube);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  &[open] .fleche {
+    rotate: 90deg;
+  }
+  & h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-brume);
+  }
+  & ul {
+    max-width: 60ch;
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 1.125rem;
+  }
+  & li {
+    padding-block: 0.25rem;
+  }
+}

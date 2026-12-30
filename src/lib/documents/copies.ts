@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgresAdapter } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
+import { noterErreur } from "@/lib/erreurs/journal";
 import { lireDocument, nomDocument } from "./documents";
 
 /**
@@ -26,6 +27,7 @@ export async function garderPdfs(payload: Payload): Promise<void> {
       );
     }
   } catch (erreur) {
-    console.error("copies_pdf", erreur instanceof Error ? erreur.message : "");
+    console.error("copies_pdf", erreur instanceof Error ? erreur.name : "");
+    await noterErreur("pdf", "copies_pdf", erreur);
   }
 }

@@ -103,6 +103,7 @@ Demande de Bertrand du 24 décembre 2026 : tout gérer depuis ce site. Point de 
 | 7.6 ✓ | Avis de clients et logos des entreprises : demandés depuis l'espace client avec leur accord, ajoutés depuis l'administration. Rien ne s'affiche sur le site tant qu'il n'y en a pas | conversation principale, Opus | 7.3 ✓ | règles françaises sur les avis choisis vérifiées à la source ; aucun avis ni logo sans accord écrit |
 | 7.7 (à installer) | Sauvegarde : un dossier par client dans le Drive (devis et factures en PDF, échanges, fichiers) | conversation principale, Opus | 7.3 ✓ | copie retrouvée dans le Drive de Bertrand après la première exécution |
 | 7.8 ✓ | Rester connecté à l'administration : appareils de confiance, liste et retrait | conversation principale, Opus | 7.1 ✓ | case cochée : 90 jours, renouvelés à chaque visite ; sinon 12 heures ; un appareil retiré est déconnecté tout de suite |
+| 7.9 ✓ | Page « Versions » : numéro de version, nouveautés, erreurs du site | conversation principale, Opus | 7.8 ✓ | une vraie panne provoquée en local apparaît dans la page, sans aucune donnée personnelle |
 | 7.4 ✓ | Tableau des visites dans l'administration : combien, quand, quelles pages, d'où, quelles actions. Sans cookie ni bannière, avec la ville | conversation principale, Opus | 2.3 | les vraies visites s'affichent une fois la clé PostHog de Bertrand collée |
 
 ## Phase 8 : améliorations du 26 décembre 2026

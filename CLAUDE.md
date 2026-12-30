@@ -46,4 +46,4 @@ Bertrand, puis ce fichier et `docs/`, puis les skills. Les skills tiers sont éc
 
 ## Fin de lot
 
-Vérifie les critères du lot, coche-le dans la roadmap, et donne dans la PR : ce qui change pour le visiteur, ce qui a été vérifié et comment, ce qui manque. Pour un lot visuel, joins des captures à 390 px et 1440 px.
+Vérifie les critères du lot, coche-le dans la roadmap, ajoute ce qui se voit dans `src/content/admin/versions.ts` (page « Versions » de l'administration), et donne dans la PR : ce qui change pour le visiteur, ce qui a été vérifié et comment, ce qui manque. Pour un lot visuel, joins des captures à 390 px et 1440 px.

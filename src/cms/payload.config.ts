@@ -6,6 +6,7 @@ import { fr } from "@payloadcms/translations/languages/fr";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { MESSAGES } from "../content/admin/acces";
+import { noterErreur } from "../lib/erreurs/journal";
 import { articles } from "./collections/articles";
 import { clients, echanges } from "./collections/clients";
 import { comptes } from "./collections/comptes";
@@ -51,6 +52,14 @@ export default buildConfig({
   },
   collections: [realisations, articles, images, clients, echanges, documents, comptes],
   globals: [textes, aPropos, tarifs, facturation],
+  hooks: {
+    // Un refus normal (mot de passe faux, champ vide) porte un statut 4xx : seules les pannes sont notées.
+    afterError: [
+      async ({ error, collection }) => {
+        if (((error as { status?: unknown }).status ?? 500) === 500) await noterErreur("administration", collection?.slug ?? "administration", error);
+      },
+    ],
+  },
   sharp,
   typescript: { outputFile: path.join(dossier, "types.ts") },
   // Payload range ses tables dans son propre tiroir : il ne voit ni `rappels`, ni `devis`.
@@ -103,6 +112,7 @@ export default buildConfig({
         demandes: { Component: "/demandes#Demandes", path: "/demandes", exact: true, meta: { title: "Demandes" } },
         clients: { Component: "/clients/ecran#Clients", path: "/clients", exact: false, meta: { title: "Clients" } },
         visites: { Component: "/visites/ecran#Visites", path: "/visites", exact: false, meta: { title: "Visites" } },
+        versions: { Component: "/versions/ecran#Versions", path: "/versions", exact: true, meta: { title: "Versions" } },
         rediger: { Component: "/rediger/ecran#Rediger", path: "/rediger", exact: false, meta: { title: "Nouvel article" } },
         documents: { Component: "/documents/ecran#Documents", path: "/documents", exact: false, meta: { title: "Devis et factures" } },
       },

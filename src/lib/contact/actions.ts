@@ -1,6 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { noterErreur } from "@/lib/erreurs/journal";
 import { compterRecents, empreinteIp, enregistrerDevis, enregistrerRappel, noterCourriel } from "./base";
 import { courrielDevis, courrielRappel } from "./courriel";
 import { traiterDemande, type Resultat } from "./demande";
@@ -48,4 +50,7 @@ async function empreinte(): Promise<string> {
 function signaler(code: string, erreur: unknown) {
   const detail = (erreur as { code?: unknown } | null)?.code;
   console.error(code, typeof detail === "string" ? detail : (erreur as Error)?.name);
+  // Tant qu'aucun e-mail n'est branché, son absence n'est pas une panne.
+  if (code === "demande_courriel" && !process.env.RESEND_API_KEY) return;
+  after(() => noterErreur(code === "demande_courriel" ? "courriel" : "demande", code, erreur));
 }

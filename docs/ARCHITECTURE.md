@@ -66,7 +66,7 @@ Changer la structure :
 
 1. Modifier la collection, puis `pnpm payload generate:types` et `pnpm payload migrate:create <nom>`.
 2. En local, `pnpm cms:installer` applique les migrations et importe les fiches manquantes.
-3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis retirer la variable. Laissée en place, elle ferait revenir les fiches supprimées dans l'administration.
+3. Pour la vraie base, poser `CMS_MIGRATION=oui` dans Vercel pour la seule branche concernée, déployer, puis la remettre à `non`. Seules les tables changent : les fiches du dépôt ne sont plus importées, car la vraie base a déjà les siennes et une fiche supprimée reviendrait.
 4. Pour chaque nouvelle table à sauvegarder : `GRANT SELECT ON cms.<table> TO sauvegarde;`. Sans cela, la sauvegarde s'arrête et prévient Bertrand par e-mail.
 
 **Accès.** Écrans maison : `src/components/admin/acces.tsx` et `securite.tsx`, textes dans `src/content/admin/acces.ts`. La double authentification (`src/cms/double-authentification.ts`) est contrôlée dans la connexion de Payload : aucune session sans le code, quel que soit le chemin.
@@ -128,6 +128,16 @@ Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace
 - **Avis négatifs** : `/avis` les montre tous. L'accueil en montre trois au plus, choisis par Bertrand, et dit combien il y en a. Refuser demande une raison parmi trois, que le client voit. Il n'y a volontairement pas de bouton « négatif ».
 - **Logo** : copié d'un fichier privé du client vers les images publiques, seulement avec son accord. S'il le retire, l'image est effacée.
 - **Règles suivies** : dates de l'avis et du travail, contrôle, classement, contrepartie, durée et motifs de refus affichés ([articles D.111-16 à D.111-19](https://www.inc-conso.fr/content/avis-en-ligne-ce-qui-change-au-1er-janvier-2018), [fiche DGCCRF](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/avis-en-ligne-attention-aux-faux-commentaires)). Aucune donnée structurée d'avis pour Google : un site ne peut pas se noter lui-même.
+
+## Versions et erreurs
+
+`/admin/versions` montre le numéro de version, les erreurs du site et les nouveautés.
+
+- **Versions** : `src/content/admin/versions.ts` est la seule source. Chaque PR visible y ajoute ses lignes ; la date est celle de la mise en ligne. 1.6 devient 1.7 pour une nouveauté, 1.6.1 pour une correction.
+- **Erreurs** : table `technique.erreurs`, une ligne par sorte d'erreur avec un compteur, effacée 90 jours après la dernière fois. Elle est hors de Payload et de la sauvegarde.
+- **Ce qui est noté** : le nom et le code de l'erreur, le modèle de l'adresse (`/blog/[slug]`) et les endroits du code. **Jamais le message**, qui peut citer un numéro, un nom ou une requête (`src/lib/erreurs/trier.ts`).
+- **D'où** : `src/instrumentation.ts` (pages, boutons, adresses), `afterError` de Payload (réponses 500), et les échecs déjà rattrapés, avec `noterErreur`.
+- **Limites** : rien depuis les aperçus, ni depuis le navigateur du visiteur. Si la base entière est en panne, l'erreur reste seulement dans les journaux de Vercel.
 
 ## Sauvegarde
 

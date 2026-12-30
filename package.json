@@ -15,7 +15,7 @@
     "test": "vitest run",
     "budget": "node scripts/budget.mjs",
     "e2e": "playwright test",
-    "vercel-build": "if [ \"$CMS_MIGRATION\" = oui ]; then pnpm cms:installer; fi && next build",
+    "vercel-build": "if [ \"$CMS_MIGRATION\" = oui ]; then pnpm payload migrate; fi && next build",
     "cms:installer": "pnpm payload migrate && pnpm payload run src/cms/importer.ts && pnpm payload run src/cms/verifier-depot.ts",
     "payload": "PAYLOAD_CONFIG_PATH=src/cms/payload.config.ts payload"
   },
