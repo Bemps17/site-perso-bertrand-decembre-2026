@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour une boulangerie. Le nom, les horaires et les prix sont inventés.">
+<title>Le Fournil du Phare, boulangerie (site d’exemple)</title>
+<link rel="preload" href="caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les fournées et les produits dans la page. -->
+<style>
+@font-face { font-family: Caprasimo; src: url(caprasimo.woff2) format("woff2"); font-display: swap; }
+:root { --beurre: #ffd45e; --croute: #4a1d07; --doux: #6f4023; --mie: #fff; --rouge: #b8320f; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.0625rem/1.55 system-ui, sans-serif; color: var(--croute); background: var(--beurre); }
+h1, h2, h3, .prix, .heure { font-family: Caprasimo, Georgia, serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 13vw, 8.5rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+h3 { font-size: 1.5rem; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--croute); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: .625rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--rouge); cursor: pointer; }
+.bouton:hover { filter: brightness(1.1); }
+
+.haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-top: 1.5rem; font-weight: 600; }
+.accueil { padding-block: clamp(2rem, 6vw, 4.5rem) 2.5rem; }
+.accueil p { margin: 1.25rem 0 1.75rem; font-size: 1.25rem; max-width: 34ch; }
+
+/* La journée du four : une ligne d'heures, la prochaine en avant. */
+.fournees { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 3rem; }
+.fournees li { display: flex; align-items: baseline; gap: 1rem; padding: .75rem 1rem; border-radius: .625rem; background: rgb(255 255 255 / .45); }
+.fournees .heure { font-size: 1.5rem; min-width: 5.5rem; }
+.fournees li[aria-current] { color: #fff; background: var(--croute); }
+.fournees li[aria-current]::after { content: "La prochaine"; margin-left: auto; font-size: .875rem; font-weight: 700; color: var(--beurre); }
+@media (width >= 60rem) {
+  .fournees { grid-template-columns: repeat(5, 1fr); align-items: end; }
+  .fournees li { flex-direction: column; gap: .25rem; min-height: 8rem; padding: 1.25rem; }
+  .fournees li[aria-current] { min-height: 11rem; }
+  .fournees li[aria-current]::after { margin: auto 0 0; }
+}
+.etal { height: clamp(14rem, 45vw, 34rem); }
+
+.commande { padding-block: clamp(3rem, 8vw, 6rem); background: var(--mie); }
+.commande .large { display: grid; gap: 2.5rem; }
+.produits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.75rem; }
+.produits li { display: grid; grid-template-columns: clamp(4rem, 22vw, 6rem) minmax(0, 1fr); gap: .75rem; align-items: center; }
+.produits img, .produits .dessin { width: 100%; height: auto; aspect-ratio: 1; border-radius: .625rem; }
+.produits p { color: var(--doux); font-size: .9375rem; }
+.ligne { display: flex; align-items: center; justify-content: space-between; margin-top: .375rem; }
+.prix { font-size: 1.25rem; }
+.compte { display: flex; align-items: center; gap: .25rem; }
+.compte button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--croute); border-radius: .625rem; font: 700 1.25rem/1 system-ui; color: inherit; background: none; cursor: pointer; }
+.compte button:hover { background: var(--beurre); }
+.compte output { min-width: 2rem; text-align: center; font-weight: 700; }
+/* Le ticket de caisse, bord dentelé. */
+.ticket { align-self: start; padding: 1.75rem 1.5rem 2.5rem; background: var(--beurre); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 1rem 51% repeat-x, linear-gradient(#000 0 0) top / 100% 50% no-repeat; }
+.ticket ul { min-height: 6rem; margin-block: 1rem; }
+.ticket li, .total { display: flex; justify-content: space-between; gap: 1rem; padding-block: .375rem; }
+.total { padding-top: .75rem; border-top: 2px dashed var(--croute); font-weight: 700; font-size: 1.25rem; }
+.ticket label { display: grid; gap: .25rem; margin-block: 1rem; font-weight: 700; }
+select { min-height: 3rem; padding-inline: .75rem; border: 2px solid var(--croute); border-radius: .625rem; font: inherit; color: inherit; background: #fff; }
+.ticket .bouton { width: 100%; }
+#envoye { margin-top: .75rem; min-height: 1.6em; font-weight: 700; }
+@media (width >= 60rem) { .commande .large { grid-template-columns: 1fr 22rem; gap: 5rem; } .ticket { position: sticky; top: 1.5rem; } }
+@media (width >= 75rem) { .produits { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+
+.pratique { padding-block: clamp(3rem, 8vw, 5rem); }
+.pratique .large { display: grid; gap: 2.5rem; }
+.pratique h3 { margin-bottom: .5rem; }
+@media (width >= 60rem) { .pratique .large { grid-template-columns: repeat(3, 1fr); } }
+footer { padding-block: 1.75rem; font-size: .9375rem; color: #fff; background: var(--croute); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : boulangerie et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main>
+  <div class="large haut"><span>Le Fournil du Phare</span><span>Ouvert de 6 h 30 à 19 h 30, sauf le lundi</span></div>
+  <section class="large accueil">
+    <h1>Le pain sort du four.</h1>
+    <p>Regardez l’heure de la prochaine fournée, et réservez votre pain encore chaud.</p>
+    <a class="bouton" href="#commande">Commander</a>
+  </section>
+  <ol class="large fournees" aria-label="Les fournées du jour">
+    <li data-h="6.5"><span class="heure">6 h 30</span><span>Baguettes, croissants</span></li>
+    <li data-h="8"><span class="heure">8 h</span><span>Pains de campagne</span></li>
+    <li data-h="11.5"><span class="heure">11 h 30</span><span>Baguettes, fougasses</span></li>
+    <li data-h="16"><span class="heure">16 h</span><span>Brioches du goûter</span></li>
+    <li data-h="18"><span class="heure">18 h</span><span>Baguettes du soir</span></li>
+  </ol>
+  <div class="etal"><img src="etal.webp" alt="Des pains rangés sur des étagères en bois" width="1500" height="850"></div>
+
+  <section class="commande" id="commande">
+    <div class="large">
+      <div>
+        <h2>Mettez-le de côté</h2>
+        <ul class="produits">
+          <li data-nom="Pain de campagne" data-prix="4.2"><img src="campagne.webp" alt="" width="700" height="700" loading="lazy"><div><h3>Campagne</h3><p>Levain, farine de blé, sel</p><div class="ligne"><span class="prix">4,20 €</span><span class="compte"></span></div></div></li>
+          <li data-nom="Pain de seigle" data-prix="4.8"><img src="seigle.webp" alt="" width="700" height="700" loading="lazy"><div><h3>Seigle</h3><p>Se garde quatre jours</p><div class="ligne"><span class="prix">4,80 €</span><span class="compte"></span></div></div></li>
+          <li data-nom="Croissant" data-prix="1.3"><img src="croissants.webp" alt="" width="700" height="700" loading="lazy"><div><h3>Croissant</h3><p>Au beurre, plié à la main</p><div class="ligne"><span class="prix">1,30 €</span><span class="compte"></span></div></div></li>
+          <li data-nom="Baguette" data-prix="1.2"><img src="etal.webp" alt="" width="1500" height="850" loading="lazy"><div><h3>Baguette</h3><p>Trois cuissons par jour</p><div class="ligne"><span class="prix">1,20 €</span><span class="compte"></span></div></div></li>
+        </ul>
+      </div>
+      <form class="ticket">
+        <h3>Votre sachet</h3>
+        <ul id="lignes"></ul>
+        <p class="total"><span>Total</span><span id="total">0,00 €</span></p>
+        <label>Je passe <select><option>demain à 8 h</option><option>demain à 11 h 30</option><option>demain à 18 h</option></select></label>
+        <button class="bouton">Réserver</button>
+        <p id="envoye" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="pratique">
+    <div class="large">
+      <div><h3>Allergènes</h3><p>Gluten, lait, œufs et fruits à coque sont utilisés au fournil. La liste par produit est en boutique.</p></div>
+      <div><h3>Grandes commandes</h3><p>Pour un mariage ou une fête d’école, prévenez-nous une semaine avant.</p></div>
+      <div><h3>Nous trouver</h3><p>Votre adresse ici, avec le plan et le parking le plus proche.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune commande n’est envoyée. Photos : Pexels.</p></div></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const euros = (n) => n.toFixed(2).replace(".", ",") + " €";
+const heure = new Date().getHours() + new Date().getMinutes() / 60;
+const fournees = [...document.querySelectorAll("[data-h]")];
+(fournees.find((f) => f.dataset.h > heure) ?? fournees[0]).setAttribute("aria-current", "true");
+const produits = [...document.querySelectorAll("[data-prix]")].map((li) => ({ li, nom: li.dataset.nom, prix: +li.dataset.prix, n: 0 }));
+const ecrire = () => {
+  const pris = produits.filter((p) => p.n);
+  $("#lignes").innerHTML = pris.map((p) => `<li><span>${p.n} × ${p.nom}</span><span>${euros(p.n * p.prix)}</span></li>`).join("") || "<li>Rien pour l’instant.</li>";
+  $("#total").textContent = euros(pris.reduce((s, p) => s + p.n * p.prix, 0));
+};
+produits.forEach((p, i) => {
+  p.n = i === 0 ? 1 : i === 2 ? 4 : 0;
+  const c = p.li.querySelector(".compte");
+  c.innerHTML = `<button type="button" aria-label="Retirer : ${p.nom}">−</button><output>${p.n}</output><button type="button" aria-label="Ajouter : ${p.nom}">+</button>`;
+  const [moins, plus] = c.querySelectorAll("button");
+  const bouger = (d) => { p.n = Math.max(0, p.n + d); c.querySelector("output").textContent = p.n; ecrire(); };
+  moins.onclick = () => bouger(-1);
+  plus.onclick = () => bouger(1);
+});
+ecrire();
+$("form").addEventListener("submit", (e) => { e.preventDefault(); $("#envoye").textContent = "C’est un exemple : rien n’a été réservé."; });
+</script>
+</body>
+</html>

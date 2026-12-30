@@ -131,6 +131,8 @@
 | 26/12/2026 | Le Claude de Bertrand prépare tout le contenu du site en brouillon ; clients, demandes, devis et factures lui restent fermés | Bertrand pour l'étendue, Claude pour les exclusions |
 | 30/12/2026 | Sur ordinateur, le soleil est à droite du titre et l'arrivée entière tient dans l'écran à 100 % de zoom | Bertrand |
 | 30/12/2026 | Pied de page : pattes plus courtes, petit rebond à la chute, ventre à peine arrondi. « La Rochelle » est soulignée et ouvre Google Maps | Bertrand |
+| 30/12/2026 | Toucher le site miniature de l'accueil ouvre un vrai site d'exemple, pour chaque métier proposé ; « Et le vôtre ? » mène au devis. Sept pages s'ajoutent (boulangerie, coiffure, garage, boutique, kiné, gîte, association), chacune avec sa mise en page. Pas dans « Mes réalisations ». Pas d'avis de patients chez le kiné | Bertrand pour la demande, Claude pour les noms et les mises en page |
+| 30/12/2026 | Le site miniature se glisse aussi sur le côté, au doigt ou à la souris, pour passer au métier voisin, en boucle. Un glissement n'ouvre jamais le site | Bertrand |
 
 ## Ouvertes
 

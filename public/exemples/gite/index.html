@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour un gîte. Le nom, les dates et les prix sont inventés.">
+<title>La Maison aux Glycines, gîte (site d’exemple)</title>
+<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="maison.webp" as="image">
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, le prix et les jours pris dans le script. -->
+<style>
+@font-face { font-family: Marcellus; src: url(marcellus.woff2) format("woff2"); font-display: swap; }
+:root { --fond: #eef3ee; --carte: #fff; --encre: #17324a; --doux: #4d6272; --porte: #1f4e6e; --feuille: #cfe0b8; --trait: #b8c8c8; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.0625rem/1.65 system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+h1, h2, h3 { font-family: Marcellus, Georgia, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 10vw, 7rem); }
+h2 { font-size: clamp(2.125rem, 5.5vw, 3.75rem); }
+h3 { font-size: 1.625rem; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--porte); outline-offset: 3px; }
+.large { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.75rem; border: 0; border-radius: .25rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--porte); cursor: pointer; }
+.bouton:hover { filter: brightness(1.2); }
+
+/* La façade en entier, puis le nom posé dessous, comme une carte postale. */
+.facade { height: min(68svh, 52rem); }
+.carte { position: relative; margin-top: -4rem; padding: clamp(1.75rem, 5vw, 4rem); background: var(--carte); display: grid; gap: 1.5rem; }
+.carte p { font-size: 1.1875rem; max-width: 44ch; }
+.faits { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; }
+@media (width >= 60rem) { .carte { grid-template-columns: 1.4fr 1fr; align-items: end; } .carte h1 { grid-row: span 2; } }
+
+.pieces { display: grid; gap: clamp(3rem, 7vw, 6rem); padding-block: clamp(4rem, 9vw, 7rem); }
+.piece { display: grid; gap: 1.25rem; align-items: center; }
+.piece img { aspect-ratio: 7 / 5; }
+.piece p { margin-top: .75rem; max-width: 40ch; color: var(--doux); }
+@media (width >= 60rem) { .piece { grid-template-columns: 1.7fr 1fr; gap: 4rem; } .piece:nth-child(even) { grid-template-columns: 1fr 1.7fr; } .piece:nth-child(even) img { order: 1; } }
+
+.dates { padding-block: clamp(3.5rem, 8vw, 6rem); background: var(--feuille); }
+.dates .large { display: grid; gap: 2.5rem; }
+.mois { padding: 1.25rem; background: var(--carte); }
+.mois .tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.mois .tete button { width: 3rem; height: 3rem; border: 1px solid var(--trait); border-radius: .25rem; font-size: 1.25rem; color: inherit; background: none; cursor: pointer; }
+.mois .tete button:disabled { opacity: .35; cursor: not-allowed; }
+.mois h3::first-letter { text-transform: uppercase; }
+.grille { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: .25rem; text-align: center; }
+.grille span { padding-block: .25rem; font-size: .875rem; color: var(--doux); }
+.grille button { min-height: 2.875rem; padding: 0; border: 0; font: inherit; color: inherit; background: none; cursor: pointer; }
+.grille button:hover:enabled { background: var(--fond); }
+.grille button:disabled { color: #6d7b84; text-decoration: line-through; cursor: not-allowed; }
+.grille .dedans { background: var(--feuille); }
+.grille [aria-pressed="true"] { color: #fff; background: var(--porte) !important; }
+.sejour { align-self: center; }
+.sejour p { margin-block: 1rem; font-size: 1.1875rem; }
+.sejour .prix { font: 400 3.25rem/1 Marcellus, Georgia, serif; }
+@media (width >= 60rem) { .dates .large { grid-template-columns: 28rem 1fr; gap: 5rem; } }
+
+.autour { display: grid; }
+.autour > img { max-height: 46rem; }
+.autour > div { padding: clamp(3rem, 7vw, 6rem) 1.25rem; }
+.autour li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+.autour li b { white-space: nowrap; }
+.autour ul { margin-top: 1.5rem; }
+@media (width >= 60rem) { .autour { grid-template-columns: 1fr 1fr; } .autour > div { align-self: center; padding-inline: 5rem; } }
+footer { padding-block: 1.75rem; font-size: .9375rem; color: #fff; background: var(--encre); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : gîte, dates et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main>
+  <div class="facade"><img src="maison.webp" alt="Une maison en pierre couverte de glycine, avec une porte bleue" width="1300" height="867" fetchpriority="high"></div>
+  <section class="large carte">
+    <h1>La Maison aux Glycines</h1>
+    <p>Posez vos valises dans une vieille maison en pierre, avec un grand jardin clos et personne en face.</p>
+    <div class="faits"><span>6 personnes</span><span>3 chambres</span><span>Chiens acceptés</span></div>
+  </section>
+
+  <section class="large pieces">
+    <div class="piece"><img src="chambre-1.webp" alt="Grande chambre sous des poutres en bois, avec un mur en pierre" width="1200" height="850" loading="lazy"><div><h2>Sous les poutres</h2><p>La grande chambre, à l’étage. Un lit double, un lit bébé, et le mur de pierre d’origine.</p></div></div>
+    <div class="piece"><img src="chambre-2.webp" alt="Petite chambre grise, un lit simple et un chapeau de paille au mur" width="1200" height="850" loading="lazy"><div><h2>Au calme</h2><p>La petite chambre, côté champs. Un lit simple et une table pour écrire.</p></div></div>
+    <div class="piece"><img src="table.webp" alt="Une table dressée dehors, avec des plats à partager" width="1200" height="850" loading="lazy"><div><h2>Dehors, le soir</h2><p>Une table pour huit, un barbecue, et des bougies dans le tiroir du haut.</p></div></div>
+  </section>
+
+  <section class="dates" id="dates">
+    <div class="large">
+      <div class="mois"><div class="tete"><button id="avant" aria-label="Mois précédent">‹</button><h3 id="titre" aria-live="polite"></h3><button id="apres" aria-label="Mois suivant">›</button></div><div class="grille" id="grille"></div></div>
+      <div class="sejour"><h2>Vos dates</h2><p id="resume" role="status">Touchez le jour d’arrivée, puis le jour du départ.</p><p class="prix" id="prix">95 € la nuit</p><button class="bouton" id="demander">Demander ces dates</button></div>
+    </div>
+  </section>
+
+  <section class="autour">
+    <img src="jardin.webp" alt="Un rosier blanc grimpe sur un mur de pierre, au soleil" width="900" height="1200" loading="lazy">
+    <div><h2>Autour de la maison</h2><ul><li><span>Boulangerie</span><b>5 min à pied</b></li><li><span>Marché, le samedi</span><b>10 min à vélo</b></li><li><span>Plage</span><b>20 min en voiture</b></li><li><span>Gare</span><b>25 min en voiture</b></li></ul></div>
+  </section>
+</main>
+<footer><div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune réservation n’est envoyée. Photos : Pexels.</p></div></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const NUIT = 95;
+const pris = (d) => d.getDate() % 13 > 9; // Des jours déjà réservés, pour l'exemple.
+const auj = new Date(new Date().setHours(0, 0, 0, 0));
+let mois = new Date(auj.getFullYear(), auj.getMonth() + 1, 1), debut, fin;
+const dit = (d) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }).replace(/^1 /, "1er ");
+const dessiner = () => {
+  $("#titre").textContent = mois.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+  $("#avant").disabled = mois <= auj;
+  const total = new Date(mois.getFullYear(), mois.getMonth() + 1, 0).getDate();
+  let html = ["L", "M", "M", "J", "V", "S", "D"].map((j) => `<span aria-hidden="true">${j}</span>`).join("");
+  for (let n = 1; n <= total; n++) {
+    const d = new Date(mois.getFullYear(), mois.getMonth(), n);
+    const bout = +d === +debut || +d === +fin;
+    html += `<button data-d="${+d}" aria-label="${dit(d)}" aria-pressed="${bout}"${d > debut && d < fin ? ' class="dedans"' : ""}${d < auj || pris(d) ? " disabled" : ""}${n === 1 ? ` style="grid-column: ${((d.getDay() + 6) % 7) + 1}"` : ""}>${n}</button>`;
+  }
+  $("#grille").innerHTML = html;
+};
+$("#grille").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = new Date(+b.dataset.d);
+  if (!debut || fin || d <= debut) { debut = d; fin = undefined; } else fin = d;
+  const nuits = fin ? Math.round((fin - debut) / 864e5) : 0;
+  let libre = true;
+  for (let i = 1; i < nuits; i++) if (pris(new Date(debut.getFullYear(), debut.getMonth(), debut.getDate() + i))) libre = false;
+  if (!libre) { fin = undefined; debut = d; }
+  $("#resume").textContent = fin ? `Du ${dit(debut)} au ${dit(fin)}, ${nuits} nuit${nuits > 1 ? "s" : ""}.` : `${libre ? "" : "La maison est prise entre ces deux jours. "}Arrivée le ${dit(debut)}. Et le départ ?`;
+  $("#prix").textContent = fin ? `${nuits * NUIT} €` : "95 € la nuit";
+  dessiner();
+  $(`[data-d="${+d}"]`).focus();
+});
+$("#avant").onclick = () => { mois.setMonth(mois.getMonth() - 1); dessiner(); };
+$("#apres").onclick = () => { mois.setMonth(mois.getMonth() + 1); dessiner(); };
+$("#demander").onclick = () => { $("#resume").textContent = fin ? "C’est un exemple : aucune demande n’a été envoyée." : "Choisissez d’abord une arrivée et un départ."; };
+dessiner();
+</script>
+</body>
+</html>

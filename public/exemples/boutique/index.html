@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour une boutique. Le nom, les objets et les prix sont inventés.">
+<title>Petit Ruban, boutique d’objets (site d’exemple)</title>
+<link rel="preload" href="familjen.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les objets dans la liste du script. -->
+<style>
+@font-face { font-family: Familjen; src: url(familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --fond: #fff; --encre: #21183a; --doux: #655d79; --violet: #5a35b8; --lilas: #ece6fb; --trait: #d6cfe6; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font: 1.0625rem/1.5 Familjen, system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; line-height: 1.15; }
+a { color: inherit; }
+img { display: block; width: 100%; height: auto; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.large { width: min(100% - 2rem, 88rem); margin-inline: auto; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; color: #fff; background: var(--encre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: .75rem; font-weight: 700; text-decoration: none; color: #fff; background: var(--violet); }
+.bouton:hover { filter: brightness(1.15); }
+
+header { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 1px solid var(--trait); }
+header .large { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+.marque { font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; }
+.panier { min-height: 3rem; padding-inline: 1.125rem; border: 0; border-radius: .75rem; font-weight: 700; background: var(--lilas); }
+.panier b { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; margin-left: .375rem; border-radius: .375rem; color: #fff; background: var(--violet); }
+
+/* Une boutique ouvre sur ses rayons : pas de grande annonce, les objets tout de suite. */
+.magasin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem 4rem; }
+.rayons { display: flex; gap: .5rem; overflow-x: auto; margin-inline: -1rem; padding: .25rem 1rem; }
+.rayons button { flex: none; min-height: 2.75rem; padding-inline: 1.125rem; border: 1px solid var(--trait); border-radius: .75rem; background: none; }
+.rayons [aria-pressed="true"] { color: #fff; border-color: var(--violet); background: var(--violet); }
+.objets { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem .75rem; }
+.objets li { position: relative; }
+.objets img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: .75rem; background: var(--lilas); }
+.objets h2 { margin-top: .75rem; font-size: 1.125rem; }
+.objets p { font-size: .9375rem; color: var(--doux); }
+.objets .pied { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; justify-content: space-between; margin-top: .375rem; }
+.objets .pied button { min-height: 2.75rem; padding-inline: .875rem; border: 1px solid var(--violet); border-radius: .75rem; font-weight: 700; color: var(--violet); background: none; }
+.objets .pied button:hover { color: #fff; background: var(--violet); }
+.etiquette { position: absolute; top: .625rem; left: .625rem; padding: .125rem .625rem; border-radius: .375rem; font-size: .875rem; font-weight: 700; background: #ffe27a; }
+@media (width >= 60rem) {
+  .magasin { grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; padding-top: 2.5rem; }
+  .cote { position: sticky; top: 7rem; align-self: start; }
+  .rayons { flex-direction: column; margin: 1.5rem 0 0; padding: 0; overflow: visible; }
+  .rayons button { text-align: left; }
+  .objets { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.5rem; }
+  .objets h2 { font-size: 1.25rem; }
+}
+.cote p { margin-top: .5rem; color: var(--doux); }
+
+.services { background: var(--lilas); }
+.services .large { display: grid; gap: 1.75rem; padding-block: 3rem; }
+.services p { margin-top: .375rem; max-width: 34ch; }
+@media (width >= 60rem) { .services .large { grid-template-columns: repeat(3, 1fr); } }
+
+dialog { width: min(100%, 27rem); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 1.5rem; border: 0; color: inherit; background: var(--fond); }
+dialog::backdrop { background: rgb(33 24 58 / .55); }
+dialog .tete { display: flex; justify-content: space-between; align-items: center; }
+dialog .tete button { min-height: 2.75rem; padding-inline: 1rem; border: 0; border-radius: .75rem; background: var(--lilas); }
+dialog li { display: grid; grid-template-columns: 4rem 1fr auto; gap: .875rem; align-items: center; padding-block: .875rem; border-bottom: 1px solid var(--trait); }
+dialog li img { aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+dialog li button { min-height: 2.75rem; padding: 0; border: 0; color: var(--doux); text-decoration: underline; background: none; }
+dialog .total { display: flex; justify-content: space-between; margin-block: 1.25rem; font-size: 1.25rem; font-weight: 700; }
+dialog .bouton { width: 100%; }
+#envoye { margin-top: .75rem; font-weight: 700; }
+footer { padding-block: 1.75rem; font-size: .9375rem; color: var(--doux); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : boutique, objets et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<header><div class="large"><span class="marque">Petit Ruban</span><button class="panier" id="ouvrir" aria-haspopup="dialog">Panier <b id="nombre">0</b></button></div></header>
+<main>
+  <section class="large magasin">
+    <div class="cote">
+      <h1>Les nouveautés sont là</h1>
+      <p>Réservez ici, passez prendre en boutique.</p>
+      <div class="rayons" role="group" aria-label="Rayons"></div>
+    </div>
+    <ul class="objets" id="objets"></ul>
+  </section>
+  <section class="services">
+    <div class="large">
+      <div><h2>Retrait en deux heures</h2><p>On vous prévient dès que c’est prêt, du mardi au samedi.</p></div>
+      <div><h2>Paquet cadeau</h2><p>Offert toute l’année. Dites-nous la couleur du ruban.</p></div>
+      <div><h2>Un doute ?</h2><p>Appelez, on vous décrit l’objet et on vous envoie une photo.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucune commande n’est envoyée. Photos : Pexels.</p></div></footer>
+<dialog id="panier" aria-label="Votre panier">
+  <div class="tete"><h2>Votre panier</h2><button id="fermer">Fermer</button></div>
+  <ul id="lignes"></ul>
+  <p class="total"><span>Total</span><span id="total"></span></p>
+  <button class="bouton" id="reserver">Réserver en boutique</button>
+  <p id="envoye" role="status"></p>
+</dialog>
+<script>
+const $ = (s) => document.querySelector(s);
+const objets = [
+  { nom: "Bol Citron", detail: "Peint à la main", prix: 34, rayon: "Table", image: "bol", alt: "Bol blanc peint de citrons jaunes", neuf: true },
+  { nom: "Tasse Matin", detail: "Avec sa coupelle en bois", prix: 22, rayon: "Table", image: "tasse", alt: "Tasse blanche sur une coupelle en bois" },
+  { nom: "Vase Lune", detail: "Pour une seule fleur", prix: 48, rayon: "Maison", image: "vase", alt: "Vase blanc rond au col étroit", neuf: true },
+  { nom: "Sac Marché", detail: "Coton épais", prix: 18, rayon: "À porter", image: "sac-marche", alt: "Sac en toile écrue" },
+  { nom: "Bougie Soir", detail: "Verre strié, 30 heures", prix: 26, rayon: "Maison", image: "bougie", alt: "Bougie allumée à côté d’un carnet et d’un café" },
+  { nom: "Duo de tasses", detail: "La paire", prix: 38, rayon: "Table", image: "duo", alt: "Deux tasses blanches côte à côte" },
+];
+const panier = [];
+const montrer = (rayon) => {
+  document.querySelectorAll(".rayons button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === rayon));
+  $("#objets").innerHTML = objets.map((o, i) => (rayon === "Tout" || o.rayon === rayon ? `<li>${o.neuf ? '<span class="etiquette">Nouveau</span>' : ""}<img src="${o.image}.webp" alt="${o.alt}" width="800" height="1000"><h2>${o.nom}</h2><p>${o.detail}</p><div class="pied"><b>${o.prix} €</b><button data-i="${i}" aria-label="Ajouter : ${o.nom}">Ajouter</button></div></li>` : "")).join("");
+};
+const rayons = ["Tout", ...new Set(objets.map((o) => o.rayon))];
+$(".rayons").innerHTML = rayons.map((r) => `<button>${r}</button>`).join("");
+$(".rayons").addEventListener("click", (e) => { if (e.target.matches("button")) montrer(e.target.textContent); });
+montrer("Tout");
+const ecrire = () => {
+  $("#nombre").textContent = panier.length;
+  $("#lignes").innerHTML = panier.map((o, i) => `<li><img src="${o.image}.webp" alt=""><span>${o.nom}<br><b>${o.prix} €</b></span><button data-i="${i}" aria-label="Retirer : ${o.nom}">Retirer</button></li>`).join("") || "<li>Rien pour l’instant.</li>";
+  $("#total").textContent = panier.reduce((s, o) => s + o.prix, 0) + " €";
+  $("#envoye").textContent = "";
+};
+ecrire();
+$("#objets").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  panier.push(objets[b.dataset.i]);
+  ecrire();
+  b.textContent = "Ajouté";
+  setTimeout(() => { b.textContent = "Ajouter"; }, 1200);
+});
+$("#lignes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { panier.splice(b.dataset.i, 1); ecrire(); $("#fermer").focus(); } });
+$("#ouvrir").onclick = () => $("#panier").showModal();
+$("#fermer").onclick = () => $("#panier").close();
+$("#panier").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("#reserver").onclick = () => { $("#envoye").textContent = panier.length ? "C’est un exemple : rien n’a été réservé." : "Ajoutez d’abord un objet."; };
+</script>
+</body>
+</html>
