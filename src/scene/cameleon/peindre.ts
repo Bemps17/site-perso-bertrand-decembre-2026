@@ -29,7 +29,7 @@ export function creerPeau(dessin: Dessin, gestes: Gestes, arret: boolean, ouvert
     for (const i of [0, 1, 2] as const) teinte[i] = amortir(teinte[i], decor.teinte[i], 3, arret ? 9 : delta);
 
     const rayon = decor.rayon * (portrait ? 0.86 : 1);
-    const oeil = [portrait ? l / 2 + h * 0.15 : l / 2 - h * 0.5, Math.min(decor.y ?? h * 0.4, (decor.vitrine ?? Infinity) - rayon * 1.2)] as const;
+    const oeil = [decor.x ?? (portrait ? l / 2 + h * 0.15 : l / 2 - h * 0.5), Math.min(decor.y ?? h * 0.4, (decor.vitrine ?? Infinity) - rayon * 1.2)] as const;
     // Il suit le doigt ou la souris. Sans eux, il regarde ailleurs par à-coups, comme le vrai.
     const libre = gestes.x === 0 && gestes.y === 0;
     const coup = Math.floor(e.temps / 1.7);

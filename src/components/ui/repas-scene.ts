@@ -9,7 +9,7 @@ const DUREE = 5.4;
 /** L'instant montré à qui ne veut pas d'animation : le logo avalé. */
 const REPU = 3;
 /** Le sol, sous le perchoir, et l'échelle de l'animal dans la signature. */
-const CHUTE = 216, ECHELLE = 0.72, COIN: Point = [75, -18.3];
+const CHUTE = 233, ECHELLE = 0.72, COIN: Point = [75, -18.3];
 const PIVOT: Point = [240, 250];
 const BOUT_DU_F: Point = [330, 235];
 
@@ -34,6 +34,8 @@ const tourner = ([x, y]: Point, degres: number, [cx, cy]: Point): Point => {
 };
 
 const VENTRE: Trace = [[300, 194], [295, 212], [283, 225], [266.5, 233.5], [250, 242], [229, 246], [206, 246]];
+/** Part de l'arrondi reçue par chaque point du ventre. Les deux bouts ne bougent pas. */
+const ROND = [0, 0.55, 1, 1.05, 1, 0.55, 0];
 /** Du museau à la base de la queue, pour cacher ce qui passe derrière lui. */
 const DOS = "M258 194H348C366 192 376 178 370 160C350 106 300 58 226 38C238 72 230 104 200 104C112 104 44 156 44 262A62 62 0 0 0 168 262";
 
@@ -52,9 +54,9 @@ const patte = (hanche: Point, genou: Point, cheville: Point, main: Pick<Patte, "
 const POSES = {
   serre: [patte([208, 246], [200, 274], [212, 301], serree(212)), patte([272, 231], [294, 262], [292, 301], serree(292))],
   // En l'air, tout s'écarte.
-  vol: [patte([210, 246], [212, 288], [184, 326], ouverte([184, 326], 32)), patte([276, 229], [322, 236], [346, 276], ouverte([346, 276], -44))],
+  vol: [patte([210, 246], [208, 276], [188, 302], ouverte([188, 302], 32)), patte([276, 229], [310, 234], [328, 262], ouverte([328, 262], -44))],
   // Au sol, bien campé.
-  sol: [patte([208, 246], [172, 292], [176, 352], ouverte([176, 352], 0)), patte([274, 230], [332, 276], [326, 352], ouverte([326, 352], 0))],
+  sol: [patte([208, 246], [180, 284], [182, 328], ouverte([182, 328], 0)), patte([274, 230], [322, 268], [318, 328], ouverte([318, 328], 0))],
 } satisfies Record<string, Patte[]>;
 const melerPatte = (a: Patte, b: Patte, x: number): Patte => {
   const [hanche, genou, cheville] = meler([a.hanche, a.genou, a.cheville], [b.hanche, b.genou, b.cheville], x) as [Point, Point, Point];
@@ -82,11 +84,13 @@ function preparer(racine: Element) {
     const tombe = entre(t, 1.42, 1.84) ** 2, saut = entre(t, 3.78, 4.42);
     const arc = 4 * saut * (1 - saut) * 74;
     const barre = 9 * choc(t - 4.42, 15, 5);
-    const y = CHUTE * tombe * (1 - saut) - arc + barre;
+    // Il rebondit deux fois, de moins en moins haut.
+    const bond = (a: number, b: number, haut: number) => 4 * haut * entre(t, a, b) * (1 - entre(t, a, b));
+    const y = CHUTE * tombe * (1 - saut) - arc + barre - bond(1.92, 2.24, 46) - bond(2.3, 2.5, 15);
 
     // Au sol, il s'écrase et se redresse ; avant de rendre le logo, il prend son élan.
     const pose = passage(t, 1.84, 1.9) * (1 - passage(t, 3.78, 3.86));
-    const ecrase = 30 * choc(t - 1.84, 11, 4.2) * pose + 16 * passage(t, 3.4, 3.72) * (1 - passage(t, 3.74, 3.84));
+    const ecrase = (26 * choc(t - 1.84, 19, 9) + 16 * choc(t - 2.24, 17, 7)) * pose + 16 * passage(t, 3.4, 3.72) * (1 - passage(t, 3.74, 3.84));
     const vise = passage(t, 0.05, 0.45) * (1 - passage(t, 0.86, 1.2));
     const tire = passage(t, 0.86, 1.22) * (1 - passage(t, 1.36, 1.6));
     const penche = 13 * vise - 9 * tire + 1.2 * tire * Math.sin(t * 70) - 11 * passage(t, 2.02, 2.34) * (1 - passage(t, 2.4, 2.85)) + 8 * entre(t, 1.5, 1.84) * (1 - passage(t, 1.84, 2.2)) - 7 * passage(t, 3.35, 3.7) * (1 - saut) + 5 * choc(t - 4.42, 13, 5);
@@ -169,8 +173,11 @@ function preparer(racine: Element) {
       a.style.color = vert ? `color-mix(in oklab, #2fbf71 ${vert}%, var(--color-aube))` : "";
     }
     corps.setAttribute("transform", `translate(0 ${ecrase.toFixed(1)}) rotate(${penche.toFixed(2)} ${PIVOT.join(" ")})`);
-    ventre.setAttribute("d", courbe(VENTRE));
-    fond.setAttribute("d", `${DOS}L${courbe([...VENTRE].reverse()).slice(1)}Z`);
+    // Le ventre s'arrondit un peu quand le logo y descend, puis se vide quand il le rend.
+    const plein = 15 * passage(t, 2.02, 2.6) * (1 - passage(t, 3.5, 3.78));
+    const rond = VENTRE.map(([a, b], i): Point => [a + ROND[i]! * plein * 0.35, b + ROND[i]! * plein]);
+    ventre.setAttribute("d", courbe(rond));
+    fond.setAttribute("d", `${DOS}L${courbe([...rond].reverse()).slice(1)}Z`);
   }
 
   function ranger() {
