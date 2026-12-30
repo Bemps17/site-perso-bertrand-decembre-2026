@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour un salon de coiffure. Le nom, les prix et les rendez-vous sont inventés.">
+<title>Salon Mèche, coiffure (site d’exemple)</title>
+<link rel="preload" href="syne.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les prix dans la page, les créneaux dans le script. -->
+<style>
+@font-face { font-family: Syne; src: url(syne.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { --noir: #111; --blanc: #fff; --rose: #ff9fc6; --gris: #595959; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.0625rem/1.5 system-ui, sans-serif; color: var(--noir); background: var(--blanc); }
+h1, h2, h3, .marque { font-family: Syne, system-ui, sans-serif; font-weight: 800; line-height: .95; letter-spacing: -.03em; }
+h1 { font-size: 9.1vw; }
+h2 { font-size: clamp(1.75rem, 7vw, 5rem); }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.large { width: min(100% - 2.5rem, 84rem); margin-inline: auto; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .875rem; background: var(--rose); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.75rem; border: 2px solid var(--noir); border-radius: 0; font: inherit; font-weight: 700; text-decoration: none; color: var(--blanc); background: var(--noir); cursor: pointer; }
+.bouton:hover { color: var(--noir); background: var(--rose); }
+
+/* Une couverture de magazine : le titre passe devant la photo. */
+.couverture { display: grid; padding-top: 1.25rem; }
+.tete { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; align-items: center; padding-bottom: 1rem; }
+.marque { font-size: 1.5rem; }
+.une { display: grid; grid-template-columns: minmax(0, 1fr); }
+.une h1 span { display: block; white-space: nowrap; }
+.une h1 { position: relative; z-index: 1; margin-bottom: 1.25rem; }
+.une figure { margin: 0; aspect-ratio: 4 / 5; }
+.une .suite { padding-block: 1.5rem 0; display: grid; gap: 1.25rem; justify-items: start; font-size: 1.1875rem; }
+@media (width >= 56rem) {
+  .une { grid-template-columns: 1.1fr 1fr 1fr; }
+  .une h1 { grid-area: 1 / 1 / 2 / 4; align-self: start; margin: 5rem 0 0; font-size: min(6.2vw, 6.5rem); line-height: 1.05; pointer-events: none; }
+  .une figure { grid-area: 1 / 2 / 3 / 4; aspect-ratio: auto; height: min(44rem, 82svh); }
+  .une h1 span { display: block; width: max-content; padding-inline: .12em; margin-left: -.12em; background: var(--blanc); }
+  .une .suite { grid-area: 2 / 1; align-self: end; padding: 0 2rem 1rem 0; }
+}
+
+.prix { padding-block: clamp(4rem, 10vw, 8rem); }
+.onglets { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-block: 2rem 1rem; }
+.onglets button { min-height: 3rem; padding: 0; border: 0; border-bottom: 4px solid transparent; font: 700 1.25rem/1 Syne, system-ui; color: var(--gris); background: none; cursor: pointer; }
+.onglets [aria-selected="true"] { color: var(--noir); border-color: var(--rose); }
+.liste li { display: flex; align-items: baseline; gap: 1rem; padding-block: 1.125rem; border-top: 2px solid var(--noir); font-size: clamp(1.125rem, 2.5vw, 1.75rem); font-weight: 600; }
+.liste small { font-size: 1rem; font-weight: 400; color: var(--gris); }
+.liste b { margin-left: auto; white-space: nowrap; }
+.liste[hidden] { display: none; }
+
+.bandeau { height: clamp(16rem, 50vw, 42rem); }
+.agenda { padding-block: clamp(4rem, 10vw, 7rem); background: var(--rose); }
+.agenda > .large { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.jours { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8rem, 1fr); gap: .5rem; overflow-x: auto; padding: .25rem; margin-inline: -.25rem; }
+.jours h3 { margin-bottom: .75rem; font: 700 1.0625rem/1.2 system-ui, sans-serif; letter-spacing: 0; }
+.jours button { display: block; width: 100%; min-height: 3rem; margin-bottom: .5rem; border: 2px solid var(--noir); font: inherit; font-weight: 700; color: inherit; background: none; cursor: pointer; }
+.jours button:hover { background: rgb(255 255 255 / .5); }
+.jours [aria-pressed="true"] { color: var(--blanc); background: var(--noir); }
+.jours button:disabled { border-color: transparent; font-weight: 400; text-decoration: line-through; cursor: not-allowed; background: none; }
+.valider { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; font-size: 1.1875rem; font-weight: 600; }
+.maison { display: grid; }
+.maison > div { padding: clamp(2.5rem, 6vw, 5rem) 1.25rem; }
+.maison p { margin-top: 1.25rem; max-width: 42ch; font-size: 1.125rem; }
+@media (width >= 56rem) { .maison { grid-template-columns: 1fr 1fr; } .maison > div { align-self: center; padding-inline: 5rem; } }
+footer { padding-block: 1.75rem; font-size: .9375rem; color: #fff; background: var(--noir); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : salon et prix inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main>
+  <section class="couverture large">
+    <div class="tete"><span class="marque">Salon Mèche</span><a href="#agenda">Rendez-vous</a></div>
+    <div class="une">
+      <h1><span>Un moment</span><span>pour vous</span></h1>
+      <figure><img src="coupe.webp" alt="Un coiffeur coupe des cheveux blonds, un peigne orange à la main" width="1200" height="1300" fetchpriority="high"></figure>
+      <div class="suite"><p>On parle d’abord, on coupe ensuite. Du mardi au samedi, sur rendez-vous.</p><a class="bouton" href="#agenda">Prendre rendez-vous</a></div>
+    </div>
+  </section>
+
+  <section class="prix large">
+    <h2>Les prix</h2>
+    <div class="onglets" role="tablist" aria-label="Longueur">
+      <button role="tab" id="o1" aria-controls="l1" aria-selected="true">Cheveux longs</button>
+      <button role="tab" id="o2" aria-controls="l2" aria-selected="false" tabindex="-1">Cheveux courts</button>
+      <button role="tab" id="o3" aria-controls="l3" aria-selected="false" tabindex="-1">Enfants</button>
+    </div>
+    <ul class="liste" id="l1" role="tabpanel" aria-labelledby="o1"><li><span>Coupe et séchage <small>45 min</small></span><b>48 €</b></li><li><span>Couleur végétale <small>1 h 30</small></span><b>75 €</b></li><li><span>Balayage <small>2 h 30</small></span><b>110 €</b></li><li><span>Soin profond <small>20 min</small></span><b>22 €</b></li></ul>
+    <ul class="liste" id="l2" role="tabpanel" aria-labelledby="o2" hidden><li><span>Coupe <small>30 min</small></span><b>28 €</b></li><li><span>Coupe et barbe <small>45 min</small></span><b>39 €</b></li><li><span>Contours <small>15 min</small></span><b>14 €</b></li></ul>
+    <ul class="liste" id="l3" role="tabpanel" aria-labelledby="o3" hidden><li><span>Moins de 6 ans <small>20 min</small></span><b>16 €</b></li><li><span>De 6 à 12 ans <small>30 min</small></span><b>20 €</b></li><li><span>Première coupe <small>avec la mèche souvenir</small></span><b>18 €</b></li></ul>
+  </section>
+
+  <div class="bandeau"><img src="salon.webp" alt="Le salon : miroirs ronds éclairés et fauteuils noirs" width="1600" height="1000" loading="lazy"></div>
+
+  <section class="agenda" id="agenda">
+    <div class="large">
+      <h2>Choisissez l’heure</h2>
+      <div class="jours" id="jours"></div>
+      <div class="valider"><p id="choix" role="status">Touchez une heure libre.</p><button class="bouton" id="valider">Réserver</button></div>
+    </div>
+  </section>
+
+  <section class="maison">
+    <img src="ciseaux.webp" alt="Des ciseaux coupent une mèche de cheveux bruns" width="1000" height="800" loading="lazy">
+    <div><h2>Sans surprise</h2><p>Le prix est donné avant de commencer. Si la coupe ne vous va pas une fois rentré, revenez dans la semaine.</p><p>Votre adresse ici, avec le plan et l’arrêt de bus.</p></div>
+  </section>
+</main>
+<footer><div class="large"><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucun rendez-vous n’est pris. Photos : Pexels.</p></div></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const onglets = [...document.querySelectorAll("[role=tab]")];
+const ouvrir = (o) => onglets.forEach((x) => {
+  x.setAttribute("aria-selected", x === o);
+  x.tabIndex = x === o ? 0 : -1;
+  document.getElementById(x.getAttribute("aria-controls")).hidden = x !== o;
+});
+onglets.forEach((o, i) => {
+  o.onclick = () => ouvrir(o);
+  o.onkeydown = (e) => {
+    const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!pas) return;
+    const s = onglets[(i + pas + onglets.length) % onglets.length];
+    ouvrir(s);
+    s.focus();
+  };
+});
+// Les cinq prochains jours ouverts, avec des heures déjà prises pour l'exemple.
+const heures = ["9 h 30", "11 h", "14 h", "15 h 30", "17 h"];
+const jour = new Date();
+for (let n = 0; n < 5; ) {
+  jour.setDate(jour.getDate() + 1);
+  if ([0, 1].includes(jour.getDay())) continue;
+  const nom = jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "short" });
+  $("#jours").insertAdjacentHTML("beforeend", `<div><h3>${nom}</h3>${heures.map((h, i) => `<button aria-pressed="false" data-quand="${nom} à ${h}"${(i * 3 + n * 2) % 5 < 2 ? " disabled" : ""}>${h}</button>`).join("")}</div>`);
+  n++;
+}
+let quand = "";
+$("#jours").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("#jours button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  quand = b.dataset.quand;
+  $("#choix").textContent = `Votre choix : ${quand}.`;
+});
+$("#valider").onclick = () => { $("#choix").textContent = quand ? "C’est un exemple : aucun rendez-vous n’a été pris." : "Touchez d’abord une heure libre."; };
+</script>
+</body>
+</html>

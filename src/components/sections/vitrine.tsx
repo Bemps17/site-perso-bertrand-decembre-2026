@@ -14,7 +14,7 @@ const PAUSE = 2600;
  * Les dessins viennent du serveur : ils n'alourdissent pas le JavaScript de l'accueil. */
 export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode> }) {
   const [choix, setChoix] = useState(0);
-  const cadre = useRef<HTMLDivElement>(null);
+  const cadre = useRef<HTMLAnchorElement>(null);
   const rangee = useRef<HTMLDivElement>(null);
   const visite = useRef(0);
   const metier = metiers[choix] ?? metiers[0];
@@ -87,9 +87,16 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
   }, []);
 
   const style = { "--m-couleur": metier.couleur, "--m-fond": metier.fond, "--m-encre": metier.encre } as CSSProperties;
+  const lien =
+    metier.cle === "autre"
+      ? { href: "/devis" }
+      : { href: `/exemples/${metier.cle}/index.html`, target: "_blank", rel: "noopener", onClick: () => mesurer("demo_ouverte", { slug: metier.cle }) };
+  const arreter = () => clearInterval(visite.current);
   return (
     <div className="vitrine-bloc">
-      <div ref={cadre} className="vitrine" data-metier={metier.cle} data-forme={metier.forme} style={style} aria-hidden="true">
+      {/* Au clavier et à la lecture d'écran, le lien écrit sous la rangée mène au même endroit.
+          La visite s'arrête dès qu'on approche : le site ouvert est bien celui qu'on voit. */}
+      <a {...lien} ref={cadre} className="vitrine" data-metier={metier.cle} data-forme={metier.forme} style={style} aria-hidden="true" tabIndex={-1} onPointerEnter={arreter}>
         <div className="vitrine-barre">
           <i /> <i /> <i />
         </div>
@@ -107,7 +114,7 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
             </div>
           ))}
         </div>
-      </div>
+      </a>
       <div ref={rangee} className="metiers" role="group" aria-label={arrivee.choisir}>
         {metiers.map((m, i) => (
           <button
@@ -116,7 +123,7 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
             title={m.nom}
             aria-pressed={i === choix}
             onClick={() => {
-              clearInterval(visite.current);
+              arreter();
               setChoix(i);
             }}
           >
@@ -131,13 +138,11 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
             {arrivee.devis}
             <Icone nom="avancer" />
           </Link>
-        ) : metier.exemple ? (
-          <a href={metier.exemple} target="_blank" rel="noopener" className="bouton-verre" onClick={() => mesurer("demo_ouverte", { slug: metier.cle })}>
+        ) : (
+          <a {...lien} className="bouton-verre">
             {arrivee.essayer}
             <Icone nom="dehors" />
           </a>
-        ) : (
-          <span>{arrivee.exemples}</span>
         )}
       </div>
     </div>

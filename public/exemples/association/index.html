@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour une association. Le nom, les dates et les montants sont inventés.">
+<title>Le Potager du Coin, association (site d’exemple)</title>
+<link rel="preload" href="bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les rendez-vous dans le script. -->
+<style>
+@font-face { font-family: Bowlby; src: url(bowlby.woff2) format("woff2"); font-display: swap; }
+:root { --tomate: #e9432b; --sombre: #1c2b16; --pousse: #a9d84f; --ciel: #bfe3f5; --blanc: #fff; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.125rem/1.5 system-ui, sans-serif; color: var(--sombre); background: var(--blanc); }
+h1, h2, h3, .gros { font-family: Bowlby, Impact, sans-serif; font-weight: 400; line-height: 1; }
+h1 { font-size: clamp(2.75rem, 11.5vw, 8.5rem); }
+h2 { font-size: clamp(1.75rem, 6vw, 4rem); overflow-wrap: anywhere; }
+h3 { font-size: 1.25rem; line-height: 1.2; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 4px solid var(--sombre); outline-offset: 3px; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .9375rem; color: #fff; background: var(--sombre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.5rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--sombre); cursor: pointer; }
+.bouton:hover { filter: brightness(1.6); }
+.bloc { padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem); }
+
+/* Des affiches collées bord à bord. */
+.murs { display: grid; }
+.titre { background: var(--pousse); }
+.titre p { margin: 1.5rem 0 2rem; font-size: 1.375rem; font-weight: 600; max-width: 28ch; }
+.photo { min-height: 18rem; }
+.chiffre { background: var(--ciel); }
+.chiffre .gros { font-size: clamp(4rem, 12vw, 8rem); }
+.appel { color: #fff; background: #b32a16; }
+.appel p { margin-top: 1rem; font-weight: 600; }
+@media (width >= 60rem) {
+  .murs { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; }
+  .titre { grid-column: 1 / 3; }
+  .haute { grid-column: 3; }
+  .murs .large { grid-column: 1; }
+}
+
+.agenda li { display: grid; grid-template-columns: 5rem 1fr; gap: .5rem 1.25rem; align-items: center; padding-block: 1.25rem; border-top: 4px solid var(--sombre); }
+.agenda .jour { text-align: center; }
+.agenda .jour b { display: block; font: 400 2.5rem/1 Bowlby, Impact, sans-serif; }
+.agenda button { grid-column: 2; justify-self: start; }
+.agenda .bouton[aria-pressed="true"] { color: var(--sombre); background: var(--pousse); }
+.agenda .bouton[aria-pressed="true"]:hover { filter: none; }
+.agenda ul { margin-top: 2rem; }
+@media (width >= 48rem) { .agenda li { grid-template-columns: 7rem 1fr auto; } .agenda button { grid-column: auto; min-width: 11rem; } }
+
+.aider { display: grid; grid-template-columns: minmax(0, 1fr); }
+.don { background: var(--pousse); }
+.montants { display: flex; flex-wrap: wrap; gap: .625rem; margin-block: 1.75rem 1.25rem; }
+.montants button { min-width: 5rem; min-height: 4rem; border: 3px solid var(--sombre); border-radius: .5rem; font: 400 1.375rem/1 Bowlby, Impact, sans-serif; color: inherit; background: none; cursor: pointer; }
+.montants [aria-pressed="true"] { color: #fff; background: var(--sombre); }
+#effet { min-height: 3.5em; font-size: 1.25rem; font-weight: 600; }
+.adherer { background: var(--ciel); }
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; max-width: 26rem; }
+label { display: grid; gap: .25rem; font-weight: 700; }
+input, select { min-height: 3.25rem; padding-inline: .875rem; border: 3px solid var(--sombre); border-radius: .5rem; font: inherit; color: inherit; background: #fff; min-width: 0; width: 100%; }
+.message { min-height: 1.5em; margin-top: 1rem; font-weight: 700; }
+@media (width >= 60rem) { .aider { grid-template-columns: 1fr 1fr; } }
+footer { padding: 1.75rem clamp(1.25rem, 4vw, 4rem); font-size: .9375rem; color: #fff; background: var(--sombre); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : association, dates et montants inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<main>
+  <section class="murs">
+    <div class="bloc titre"><h1>Le Potager du Coin</h1><p>Un jardin partagé au milieu des immeubles. Venez comme vous êtes, on prête les gants.</p><a class="bouton" href="#adherer">Nous rejoindre</a></div>
+    <div class="photo haute"><img src="mains.webp" alt="Deux mains gantées mettent une jeune pousse en terre" width="1400" height="1000" fetchpriority="high"></div>
+    <div class="photo large"><img src="recolte.webp" alt="Une caisse de tomates et de piments, posée dans le potager" width="1200" height="800"></div>
+    <div class="bloc chiffre"><p class="gros">24</p><p>parcelles, dont six à hauteur de fauteuil</p></div>
+    <div class="bloc appel"><h3>On cherche une brouette</h3><p>Et quelqu’un qui sait réparer une pompe à eau.</p></div>
+  </section>
+
+  <section class="bloc agenda"><h2>Les prochains rendez-vous</h2><ul id="agenda"></ul></section>
+  <div class="photo" style="height: clamp(16rem, 38vw, 34rem)"><img src="repas.webp" alt="Un repas partagé autour d’une table en bois, vu du dessus" width="1200" height="800" loading="lazy"></div>
+
+  <section class="aider">
+    <div class="bloc don"><h2>Donner un coup de pouce</h2><div class="montants" role="group" aria-label="Montant du don"></div><p id="effet" aria-live="polite"></p><button class="bouton" id="donner">Faire un don</button><p class="message" id="merci" role="status"></p></div>
+    <div class="bloc adherer" id="adherer"><h2>Adhérer</h2><form><label>Votre prénom <input name="prenom" autocomplete="off" required></label><label>Vous venez plutôt <select><option>le mercredi</option><option>le samedi</option><option>quand je peux</option></select></label><button class="bouton">Je m’inscris</button></form><p class="message" id="inscrit" role="status"></p></div>
+  </section>
+</main>
+<footer><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucun don ni aucune inscription n’est envoyé. Photos : Pexels.</p></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const rendezVous = [["Semis sous abri", "14 h, on fournit les graines", 9, 6], ["Repas des voisins", "12 h 30, chacun apporte un plat", 23, 14], ["Atelier compost", "10 h, avec les enfants", 6, 21]];
+$("#agenda").innerHTML = rendezVous.map(([nom, detail, inscrits, dans]) => {
+  const d = new Date();
+  d.setDate(d.getDate() + dans + ((6 - d.getDay() + 7) % 7));
+  return `<li><div class="jour"><b>${d.getDate()}</b>${d.toLocaleDateString("fr-FR", { month: "long" })}</div><div><h3>${nom}</h3><p>${detail}. <span data-n="${inscrits}">${inscrits}</span> personnes viennent.</p></div><button class="bouton" aria-pressed="false" aria-label="Je viens : ${nom}">Je viens</button></li>`;
+}).join("");
+$("#agenda").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const oui = b.getAttribute("aria-pressed") === "false";
+  b.setAttribute("aria-pressed", oui);
+  b.textContent = oui ? "À bientôt" : "Je viens";
+  const n = b.parentElement.querySelector("[data-n]");
+  n.textContent = +n.dataset.n + oui;
+});
+const dons = { 5: "Un sachet de graines pour une parcelle.", 15: "Un sac de terreau pour les bacs à hauteur de fauteuil.", 30: "Une paire de gants et un sécateur pour l’atelier des enfants.", 60: "Un récupérateur d’eau de pluie, à moitié payé." };
+const choisir = (m) => {
+  document.querySelectorAll(".montants button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === m));
+  $("#effet").textContent = dons[m];
+};
+$(".montants").innerHTML = Object.keys(dons).map((m) => `<button data-m="${m}">${m} €</button>`).join("");
+$(".montants").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choisir(b.dataset.m); });
+choisir("15");
+$("#donner").onclick = () => { $("#merci").textContent = "C’est un exemple : aucun don n’a été fait."; };
+$("form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); $("#inscrit").textContent = "C’est un exemple : rien n’a été envoyé."; });
+</script>
+</body>
+</html>

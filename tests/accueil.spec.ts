@@ -66,6 +66,27 @@ test("le site montré prend le métier choisi et y reste", async ({ page }) => {
   await expect(vitrine).toHaveAttribute("data-metier", metiers.at(-1)!.cle);
 });
 
+test("toucher le site montré ouvre la vraie page du métier", async ({ page, context }) => {
+  test.slow();
+  await page.goto("/?niveau=fixe");
+  const vitrine = page.locator("[data-metier]");
+  for (const { cle, nom } of metiers) {
+    await page.getByRole("group", { name: arrivee.choisir }).getByRole("button", { name: nom }).click();
+    await expect(vitrine).toHaveAttribute("data-metier", cle);
+    if (cle === "autre") continue;
+    const ouverture = context.waitForEvent("page");
+    await vitrine.click();
+    const site = await ouverture;
+    await expect(site).toHaveURL(new RegExp(`/exemples/${cle}/index.html$`));
+    await expect(site.getByText("Site d’exemple :")).toBeVisible();
+    await expect(site.locator("h1")).toBeVisible();
+    expect(await site.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await site.close();
+  }
+  await vitrine.click();
+  await expect(page).toHaveURL(/\/devis$/);
+});
+
 test("les réalisations défilent avec les boutons, sans élargir la page", async ({ page }) => {
   await page.goto("/?niveau=fixe");
   const [premiere, deuxieme] = [realisations[0]!, realisations[1]!];
