@@ -105,6 +105,7 @@ Règles :
 | `/aide-ia` | IA, automatisation, réseaux, Google |
 | `/realisations` et `/realisations/[slug]` | preuves : 7 projets, pas 32 |
 | `/a-propos` | qui est Bertrand, comment il travaille |
+| `/essayer` | une première ébauche du site du visiteur, d’après son activité ; mène au devis. Aucun avis, prix ni horaire présenté comme vrai |
 | `/devis` | formulaire en quatre étapes au plus |
 | `/mentions-legales`, `/confidentialite` | obligations |
 

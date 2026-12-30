@@ -45,6 +45,8 @@ const ACTIONS: Record<string, string> = {
   devis_etape: "Devis commencé",
   devis_envoye: "Demande de devis envoyée",
   demo_ouverte: "Démonstration ouverte",
+  ebauche_creee: "Ébauche de site essayée",
+  ebauche_voulue: "« Je veux ce site » touché",
   contact_echec: "Envoi raté",
 };
 const APPAREILS: Record<string, string> = { Mobile: "Téléphone", Desktop: "Ordinateur", Tablet: "Tablette" };
@@ -55,6 +57,7 @@ const PAGES: Record<string, string> = {
   "/creation-site-internet-la-rochelle": "La Rochelle",
   "/confidentialite": "Confidentialité",
   "/mentions-legales": "Mentions légales",
+  "/essayer": "Essai de site",
   "/identite-visuelle": "Identité visuelle",
   "/realisations": "Réalisations",
 };

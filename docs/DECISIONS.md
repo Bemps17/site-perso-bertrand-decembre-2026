@@ -129,6 +129,9 @@
 | 26/12/2026 | Une dépendance ajoutée, `@modelcontextprotocol/sdk` (bibliothèque officielle du protocole). `@payloadcms/plugin-mcp` essayé puis écarté : il impose une version de zod avec une faille connue, ajoute une table et laisse publier | Claude |
 | 26/12/2026 | Le blog reçoit « Mon journal », espace personnel en photos ; le reste du site reste commercial | Bertrand |
 | 26/12/2026 | Le Claude de Bertrand prépare tout le contenu du site en brouillon ; clients, demandes, devis et factures lui restent fermés | Bertrand pour l'étendue, Claude pour les exclusions |
+| 30/12/2026 | Essai de site (`/essayer`) : le visiteur écrit son activité et ses besoins, une page HTML, CSS et JavaScript se fabrique dans son navigateur (`src/lib/generateur`), sans serveur ni Python. Elle s’affiche dans un cadre isolé. « Je veux ce site » remplit la demande de devis | idée de Bertrand, choix techniques de Claude, à valider par Bertrand |
+| 30/12/2026 | Pas d’IA dans ce premier essai : un formulaire public relié à la clé Groq pourrait être détourné ou épuiser le quota du générateur d’articles. Si on l’ajoute : clé à part, limite par visiteur et par jour, et retour à la version sans IA quand la limite est atteinte | Claude, à valider par Bertrand |
+| 30/12/2026 | Photos de `public/exemples/photos` : Pexels, usage commercial permis. Le numéro de chaque photo est dans le message du commit qui les ajoute | Claude |
 
 ## Ouvertes
 

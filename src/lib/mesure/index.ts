@@ -11,6 +11,9 @@ export type Evenements = {
   demo_ouverte: { slug: string };
   devis_etape: { etape: "projet" | "precisions" | "besoin" | "reponse"; type_projet: TypeProjet };
   devis_envoye: { type_projet: TypeProjet };
+  /** La famille de métiers seulement, jamais ce que le visiteur a écrit. */
+  ebauche_creee: { famille: string };
+  ebauche_voulue: { famille: string };
   contact_echec: { porte: "rappel" | "devis"; raison: string };
   scene_niveau: { niveau: "complet" | "allege" | "fixe"; raison: string };
 };

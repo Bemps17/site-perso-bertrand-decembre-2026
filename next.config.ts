@@ -22,6 +22,8 @@ const config: NextConfig = {
   redirects: async () => [{ source: "/creation-site-internet-la-rochelle", destination: "/a-propos", permanent: false }],
   headers: async () => [
     { source: "/:chemin*", headers: enTetes(developpement) },
+    // L'ébauche de /essayer vit dans un cadre isolé, sans adresse : le navigateur demande cet accord pour ses polices.
+    { source: "/exemples/:chemin*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     { source: "/admin/:chemin*", headers: enTetesPrives(developpement, stockage) },
     { source: "/espace/:chemin*", headers: enTetesPrives(developpement, stockage) },
   ],

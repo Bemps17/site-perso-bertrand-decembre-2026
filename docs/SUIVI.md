@@ -29,6 +29,8 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. Ell
 | `whatsapp_clique` | clic | `emplacement` |
 | `devis_etape` | étape validée | `etape` (projet, precisions, besoin), `type_projet` |
 | `devis_envoye` | confirmé par le serveur | `type_projet` |
+| `ebauche_creee` | une ébauche de site s’affiche (`/essayer`) | `famille` : famille de métiers, jamais le texte saisi |
+| `ebauche_voulue` | clic sur « Je veux ce site » | `famille` |
 | `contact_echec` | envoi raté | `porte`, `raison` (code) |
 | `realisation_vue` | fiche ouverte | `slug` |
 | `demo_ouverte` | lien vers un outil en ligne | `slug` |
