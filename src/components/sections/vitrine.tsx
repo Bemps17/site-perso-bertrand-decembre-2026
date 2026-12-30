@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { Icone } from "@/components/ui/icone";
 import { arrivee } from "@/content/accueil";
 import { metiers, TOUR, type Metier } from "@/content/accueil/metiers";
@@ -17,6 +17,8 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
   const cadre = useRef<HTMLAnchorElement>(null);
   const rangee = useRef<HTMLDivElement>(null);
   const visite = useRef(0);
+  const depart = useRef(0);
+  const glisse = useRef(0);
   const metier = metiers[choix] ?? metiers[0];
 
   useEffect(() => {
@@ -92,11 +94,38 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
       ? { href: "/devis" }
       : { href: `/exemples/${metier.cle}/index.html`, target: "_blank", rel: "noopener", onClick: () => mesurer("demo_ouverte", { slug: metier.cle }) };
   const arreter = () => clearInterval(visite.current);
+  const suivre = (e: PointerEvent<HTMLElement>) => {
+    if (!e.buttons) return;
+    glisse.current = e.clientX - depart.current;
+    e.currentTarget.style.translate = `${glisse.current / 3}px`;
+  };
+  const lacher = (e: PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.translate = "";
+    // Au-delà de 40 px, on passe au site voisin, en boucle.
+    if (e.type === "pointerup" && Math.abs(glisse.current) > 40) setChoix((choix + (glisse.current < 0 ? 1 : metiers.length - 1)) % metiers.length);
+  };
   return (
     <div className="vitrine-bloc">
       {/* Au clavier et à la lecture d'écran, le lien écrit sous la rangée mène au même endroit.
+          Glisser sur le côté change de métier sans rien ouvrir.
           La visite s'arrête dès qu'on approche : le site ouvert est bien celui qu'on voit. */}
-      <a {...lien} ref={cadre} className="vitrine" data-metier={metier.cle} data-forme={metier.forme} style={style} aria-hidden="true" tabIndex={-1} onPointerEnter={arreter}>
+      <a {...lien} ref={cadre} className="vitrine" data-metier={metier.cle} data-forme={metier.forme} style={style} aria-hidden="true" tabIndex={-1} draggable={false}
+        onPointerEnter={arreter}
+        onPointerDown={(e) => {
+          depart.current = e.clientX;
+          glisse.current = 0;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={suivre}
+        onPointerUp={lacher}
+        onPointerCancel={lacher}
+        onClickCapture={(e) => {
+          if (Math.abs(glisse.current) > 8) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+      >
         <div className="vitrine-barre">
           <i /> <i /> <i />
         </div>

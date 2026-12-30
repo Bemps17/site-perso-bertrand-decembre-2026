@@ -87,6 +87,41 @@ test("toucher le site montré ouvre la vraie page du métier", async ({ page, co
   await expect(page).toHaveURL(/\/devis$/);
 });
 
+test("glisser le site montré passe au métier voisin, sans l'ouvrir", async ({ page, context, isMobile }) => {
+  await page.goto("/?niveau=fixe");
+  const vitrine = page.locator("[data-metier]");
+  await page.getByRole("group", { name: arrivee.choisir }).getByRole("button", { name: metiers[0].nom }).click();
+  await vitrine.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2000);
+  const cadre = (await vitrine.boundingBox())!;
+  const [x, y] = [cadre.x + cadre.width / 2, cadre.y + cadre.height / 2];
+  const doigt = isMobile ? await context.newCDPSession(page) : undefined;
+  const glisser = async (dx: number) => {
+    if (!doigt) {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y, { steps: 6 });
+      return page.mouse.up();
+    }
+    await doigt.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 6; i++) await doigt.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + (dx * i) / 6, y }] });
+    await doigt.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  };
+  await glisser(-120);
+  await expect(vitrine).toHaveAttribute("data-metier", metiers[1]!.cle);
+  await glisser(120);
+  await expect(vitrine).toHaveAttribute("data-metier", metiers[0].cle);
+  // Avant le premier, le dernier.
+  await glisser(120);
+  await expect(vitrine).toHaveAttribute("data-metier", metiers.at(-1)!.cle);
+  // Un petit glissement hésitant ne change rien et n'ouvre rien.
+  await glisser(-20);
+  await expect(vitrine).toHaveAttribute("data-metier", metiers.at(-1)!.cle);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await expect(page).toHaveURL(/niveau=fixe/);
+  expect(context.pages()).toHaveLength(1);
+});
+
 test("les réalisations défilent avec les boutons, sans élargir la page", async ({ page }) => {
   await page.goto("/?niveau=fixe");
   const [premiere, deuxieme] = [realisations[0]!, realisations[1]!];
