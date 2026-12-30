@@ -11,9 +11,8 @@ export const premierEcran = {
 export const arrivee = {
   descendre: "Voir mes réalisations",
   choisir: "Voir un site s’adapter à un métier",
-  exemples: "Quelques exemples parmi d’autres. Votre métier n’y est pas ? On part de vos besoins.",
-  devis: "Parlez-moi de votre métier",
-  essayer: "Ouvrir un site d’exemple",
+  essai: "Voir mon futur site",
+  essayer: "Ouvrir ce site d’exemple",
 } as const;
 
 export const travaux = {

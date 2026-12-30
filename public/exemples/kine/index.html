@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site d’exemple pour un cabinet de kinésithérapie. Le nom et les horaires sont inventés.">
+<title>Cabinet des Tamaris, kinésithérapie (site d’exemple)</title>
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Une seule page, sans bibliothèque. Pour l'adapter : les couleurs sont juste dessous, les horaires dans la colonne de gauche.
+     Pas d'avis de patients ici : les règles de la profession ne le permettent pas. -->
+<style>
+@font-face { font-family: Figtree; src: url(figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --fond: #f2f8f7; --carte: #fff; --encre: #0c3336; --doux: #46676a; --vert: #0b6e70; --pale: #d5ebe9; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { font: 1.125rem/1.6 Figtree, system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 600; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.625rem, 4vw, 2.25rem); font-weight: 600; }
+h3 { font-size: 1.1875rem; font-weight: 700; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+.avis-exemple { padding: .625rem 1.25rem; text-align: center; font-size: .9375rem; color: #fff; background: var(--encre); }
+.avis-exemple a { font-weight: 600; white-space: nowrap; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.5rem; border: 0; border-radius: 1rem; font: inherit; font-weight: 700; text-decoration: none; color: #fff; background: var(--vert); cursor: pointer; }
+.bouton:hover { filter: brightness(1.15); }
+
+/* Deux colonnes : le pratique ne quitte jamais l'écran, le reste défile à côté. */
+.page { display: grid; }
+.cabinet { padding: 1.75rem 1.25rem; color: #fff; background: var(--vert); }
+.cabinet p { margin-top: .5rem; }
+.cabinet .nom { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.cabinet dl { display: grid; gap: 1.25rem; margin-block: 1.5rem; }
+.cabinet dt { font-weight: 700; }
+.cabinet dd { margin: 0; }
+.cabinet .bouton { width: 100%; color: var(--encre); background: #fff; }
+.contenu { min-width: 0; }
+.bloc { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 5rem); }
+.photo { height: clamp(14rem, 42vw, 30rem); }
+@media (width >= 64rem) {
+  .page { grid-template-columns: 23rem 1fr; }
+  .cabinet { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 2.5rem 2rem; overflow: auto; }
+  .cabinet .bouton { flex: none; margin-top: auto; }
+}
+.intro { margin-top: 1rem; font-size: 1.25rem; color: var(--doux); max-width: 46ch; }
+
+.rdv { background: var(--carte); }
+.motifs { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem; padding: 0; border: 0; }
+.motifs legend, .rdv h3 { margin-bottom: .625rem; font-size: 1.1875rem; font-weight: 700; }
+.motifs label { position: relative; }
+.motifs input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.motifs span { display: flex; align-items: center; min-height: 3rem; padding-inline: 1.125rem; border-radius: 1rem; background: var(--pale); }
+.motifs :checked + span { color: #fff; background: var(--vert); }
+.motifs :focus-visible + span { outline: 3px solid var(--encre); outline-offset: 2px; }
+.semaine { display: grid; gap: .5rem; }
+.semaine li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--pale); }
+.semaine b::first-letter { text-transform: uppercase; }
+.semaine div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.semaine button { min-height: 3rem; padding-inline: 1rem; border: 1px solid var(--vert); border-radius: 1rem; font: inherit; font-weight: 600; color: var(--vert); background: none; cursor: pointer; }
+.semaine button:hover { background: var(--pale); }
+.semaine [aria-pressed="true"] { color: #fff; background: var(--vert); }
+.semaine em { color: var(--doux); font-style: normal; }
+.valider { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+
+.soins { display: grid; gap: 2rem; }
+.soins details { border-top: 1px solid #b9d5d3; }
+.soins details:last-child { border-bottom: 1px solid #b9d5d3; }
+summary { padding-block: 1.125rem; font-weight: 700; font-size: 1.1875rem; cursor: pointer; }
+.soins details p { padding-bottom: 1.25rem; color: var(--doux); max-width: 52ch; }
+.soins img { border-radius: 1.5rem; max-height: 26rem; }
+@media (width >= 80rem) { .soins { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
+.venir { background: var(--pale); }
+.venir ul { display: grid; gap: 1.25rem 2.5rem; margin-top: 1.5rem; }
+@media (width >= 48rem) { .venir ul { grid-template-columns: 1fr 1fr; } }
+footer { padding: 1.75rem clamp(1.25rem, 5vw, 5rem); font-size: 1rem; color: var(--doux); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="avis-exemple">Site d’exemple : cabinet et horaires inventés. <a href="/devis" target="_top">Je veux le mien</a></p>
+<div class="page">
+  <aside class="cabinet" aria-label="Le cabinet">
+    <p class="nom">Cabinet des Tamaris</p><p>Kinésithérapie</p>
+    <dl>
+      <div><dt>Ouvert</dt><dd>Lundi à vendredi, 8 h à 19 h</dd></div>
+      <div><dt>Adresse</dt><dd>Votre adresse ici, au rez-de-chaussée</dd></div>
+      <div><dt>À apporter</dt><dd>Ordonnance, carte Vitale, examens récents</dd></div>
+    </dl>
+    <a class="bouton" href="#rdv">Prendre rendez-vous</a>
+  </aside>
+  <main class="contenu">
+    <section class="bloc"><h1>Un <span style="white-space: nowrap">rendez-vous</span>, simplement</h1><p class="intro">Deux kinésithérapeutes vous reçoivent au cabinet, ou chez vous si vous ne pouvez pas vous déplacer.</p></section>
+    <div class="photo"><img src="soin.webp" alt="Des mains tiennent une cheville pendant un soin, sur une table" width="1400" height="900" fetchpriority="high"></div>
+
+    <section class="bloc rdv" id="rdv">
+      <h2>Quand voulez-vous venir ?</h2>
+      <fieldset class="motifs"><legend>C’est pour</legend>
+        <label><input type="radio" name="motif" checked><span>Un premier rendez-vous</span></label>
+        <label><input type="radio" name="motif"><span>La suite des séances</span></label>
+        <label><input type="radio" name="motif"><span>Une visite à domicile</span></label>
+      </fieldset>
+      <h3>Les heures libres</h3>
+      <ul class="semaine" id="semaine"></ul>
+      <div class="valider"><button class="bouton" id="valider">Confirmer</button><p id="choix" role="status">Touchez une heure.</p></div>
+    </section>
+
+    <section class="bloc soins">
+      <div>
+        <h2>Les soins au cabinet</h2>
+        <div style="margin-top: 1.5rem">
+          <details open><summary>Après une opération</summary><p>Retrouver le mouvement, puis la force, au rythme donné par votre chirurgien.</p></details>
+          <details><summary>Dos et articulations</summary><p>Un bilan d’abord. Puis des séances, et des exercices à faire chez vous.</p></details>
+          <details><summary>Sport</summary><p>Reprendre après une blessure, étape par étape.</p></details>
+          <details><summary>Équilibre</summary><p>Pour les personnes âgées qui veulent marcher sans crainte.</p></details>
+        </div>
+      </div>
+      <img src="cabinet.webp" alt="Un meuble en bois clair, un miroir rond et une fleur séchée" width="800" height="1000" loading="lazy">
+    </section>
+
+    <section class="bloc venir">
+      <h2>Venir au cabinet</h2>
+      <ul>
+        <li><h3>En bus</h3><p>Le nom de votre arrêt, à deux minutes à pied.</p></li>
+        <li><h3>En voiture</h3><p>Trois places devant l’entrée, dont une réservée.</p></li>
+        <li><h3>En fauteuil</h3><p>Entrée sans marche, porte large.</p></li>
+        <li><h3>Un empêchement</h3><p>Prévenez la veille, pour laisser la place à quelqu’un.</p></li>
+      </ul>
+    </section>
+    <footer><p>Exemple réalisé par <a href="/" target="_top">Bertrand Fouquet</a>. Aucun rendez-vous n’est pris. Photos : Pexels.</p></footer>
+  </main>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const libres = [["9 h", "14 h 30"], [], ["8 h 30", "11 h", "17 h"], ["10 h", "16 h 15"], ["12 h", "18 h"]];
+const jour = new Date();
+for (const heures of libres) {
+  do jour.setDate(jour.getDate() + 1); while ([0, 6].includes(jour.getDay()));
+  const nom = jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" });
+  $("#semaine").insertAdjacentHTML("beforeend", `<li><b>${nom}</b><div>${heures.map((h) => `<button aria-pressed="false" data-quand="${nom} à ${h}">${h}</button>`).join("") || "<em>Complet</em>"}</div></li>`);
+}
+let quand = "";
+$("#semaine").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("#semaine button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  quand = b.dataset.quand;
+  $("#choix").textContent = `Votre choix : ${quand}.`;
+});
+$("#valider").onclick = () => { $("#choix").textContent = quand ? "C’est un exemple : aucun rendez-vous n’a été pris." : "Touchez d’abord une heure."; };
+</script>
+</body>
+</html>
