@@ -6,6 +6,8 @@ export const NEUTRE: Teinte = [1, 1, 1];
 export type Decor = {
   /** Couleur du métier montré, pour le bas de l'écran. */
   teinte: Teinte;
+  /** Centre de l'astre depuis le bord gauche. Absent sur téléphone, où il a sa place habituelle. */
+  x: number | undefined;
   /** Hauteur du centre de l'astre et son rayon : il tient entre les textes et le petit site. */
   y: number | undefined;
   rayon: number;
@@ -15,4 +17,4 @@ export type Decor = {
   texte: readonly [number, number, number, number];
 };
 
-export const decor: Decor = { teinte: NEUTRE, y: undefined, rayon: 60, vitrine: undefined, texte: [0, 0, 0, 0] };
+export const decor: Decor = { teinte: NEUTRE, x: undefined, y: undefined, rayon: 60, vitrine: undefined, texte: [0, 0, 0, 0] };

@@ -46,7 +46,7 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
     };
   }, []);
 
-  // L'astre se lève entre les textes et la vitrine sur téléphone, sous les textes sur ordinateur : jamais derrière un mot.
+  // L'astre se lève entre les textes et la vitrine sur téléphone, au bout du titre sur ordinateur : jamais derrière un mot.
   useEffect(() => {
     const section = cadre.current!.closest("section")!;
     const textes = section.querySelector("[data-textes]")!;
@@ -58,27 +58,31 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
       const { left, top, right } = lignes.getBoundingClientRect();
       decor.texte = [left, top + scrollY, right, bas];
       if (innerWidth < innerHeight) {
+        decor.x = undefined;
         const vitrine = cadre.current!.parentElement!.offsetTop;
         decor.vitrine = vitrine;
         decor.rayon = Math.min(74, Math.max(36, (vitrine - bas) * 0.38));
         // Au milieu de l'espace. S'il est trop petit, l'astre descend derrière la vitrine.
         decor.y = Math.max(bas + decor.rayon * 1.15, (bas + vitrine) / 2);
       } else {
+        // Au bout du titre, sous sa première ligne : entier à l'écran, et l'horizon passe sous les textes.
+        const colonne = cadre.current!.parentElement!.getBoundingClientRect().left;
         decor.vitrine = undefined;
         decor.rayon = Math.min(92, innerHeight * 0.095);
-        const y = bas + decor.rayon * 1.6;
-        // Écran trop bas pour montrer l'astre sous le texte : on ne voit que sa lueur.
-        decor.y = y + decor.rayon * 0.6 < innerHeight ? y : innerHeight * 1.2;
+        decor.x = Math.min(right + decor.rayon * 0.9, colonne - decor.rayon * 1.3);
+        decor.y = bas - decor.rayon * 0.2;
       }
-      // L'image fixe a son propre astre, de taille constante : il se cale un peu plus bas si besoin.
-      document.documentElement.style.setProperty("--astre", `${Math.round(Math.max(decor.y, bas + innerHeight * 0.075))}px`);
+      // L'image fixe a son propre astre : elle se cale dessus.
+      const { style } = document.documentElement;
+      style.setProperty("--astre", `${Math.round(decor.x === undefined ? Math.max(decor.y, bas + innerHeight * 0.075) : decor.y)}px`);
+      style.setProperty("--astre-x", decor.x === undefined ? null : `${Math.round(decor.x)}px`);
     };
     const mesureur = new ResizeObserver(placer);
     mesureur.observe(section);
     mesureur.observe(textes);
     return () => {
       mesureur.disconnect();
-      decor.y = undefined;
+      decor.x = decor.y = undefined;
     };
   }, []);
 

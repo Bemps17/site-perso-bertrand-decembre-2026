@@ -129,6 +129,8 @@
 | 26/12/2026 | Une dépendance ajoutée, `@modelcontextprotocol/sdk` (bibliothèque officielle du protocole). `@payloadcms/plugin-mcp` essayé puis écarté : il impose une version de zod avec une faille connue, ajoute une table et laisse publier | Claude |
 | 26/12/2026 | Le blog reçoit « Mon journal », espace personnel en photos ; le reste du site reste commercial | Bertrand |
 | 26/12/2026 | Le Claude de Bertrand prépare tout le contenu du site en brouillon ; clients, demandes, devis et factures lui restent fermés | Bertrand pour l'étendue, Claude pour les exclusions |
+| 30/12/2026 | Sur ordinateur, le soleil est à droite du titre et l'arrivée entière tient dans l'écran à 100 % de zoom | Bertrand |
+| 30/12/2026 | Pied de page : pattes plus courtes, petit rebond à la chute, ventre à peine arrondi. « La Rochelle » est soulignée et ouvre Google Maps | Bertrand |
 
 ## Ouvertes
 
