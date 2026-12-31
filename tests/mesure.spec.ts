@@ -73,6 +73,13 @@ test("les clics utiles sont comptés une fois, sans cookie ni donnée personnell
   expect(await page.evaluate(() => Object.keys(localStorage).length + Object.keys(sessionStorage).length)).toBe(0);
 });
 
+test("la vitesse ressentie par les visiteurs est mesurée", async ({ page }) => {
+  const { recus, noms } = await intercepter(page);
+  await page.goto("/?niveau=fixe");
+  await expect.poll(noms, { timeout: 20_000 }).toContain("$web_vitals");
+  expect(recus.find((e) => e.event === "$web_vitals")?.properties.$web_vitals_FCP_value).toBeGreaterThan(0);
+});
+
 test("la page marche quand la mesure est bloquée", async ({ page }) => {
   const erreurs: string[] = [];
   page.on("pageerror", (e) => erreurs.push(e.message));

@@ -10,7 +10,7 @@ const logo = (nom: string) => `/charte/logos/${nom}.svg`;
 
 export const charte = {
   titre: "Ma charte graphique",
-  recherche: "Charte graphique de Bertrand Fouquet : logos, couleurs, police",
+  recherche: "Charte graphique de Bertrand Fouquet : logos et couleurs",
   description: "Logos, couleurs, police et règles d’usage, avec un dossier à télécharger pour un développeur ou un imprimeur.",
   texte: "Tout pour utiliser mon image sans avoir à me demander : les fichiers, et ce qui est permis ou non.",
   telecharger: "Télécharger le dossier",

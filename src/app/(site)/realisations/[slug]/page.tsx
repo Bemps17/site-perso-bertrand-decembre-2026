@@ -32,7 +32,10 @@ async function trouver(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { fiche } = await trouver(params);
-  return metadonnees({ titre: fiche.nom, description: `${fiche.resume} ${fiche.reponse}`, chemin: `/realisations/${fiche.slug}` });
+  // « Budget » seul ne dit rien dans une page de résultats.
+  const [format] = fiche.formats;
+  const titre = fiche.type === "site" || !format ? fiche.nom : `${fiche.nom}, ${format.charAt(0).toLowerCase()}${format.slice(1)}`;
+  return metadonnees({ titre, description: `${fiche.resume} ${fiche.reponse}`, chemin: `/realisations/${fiche.slug}` });
 }
 
 export default async function FicheRealisation({ params }: Props) {
