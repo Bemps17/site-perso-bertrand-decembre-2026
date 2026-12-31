@@ -1,7 +1,7 @@
 import { precisionsDe } from "./precisions";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { courrielDevis, courrielRappel } from "./courriel";
-import { LIMITE_PAR_HEURE, traiterDemande, type Services } from "./demande";
+import { traiterDemande, type Services } from "./demande";
 import { schemaDevis, schemaRappel, type Rappel } from "./schema";
 import { lienWhatsapp } from "./whatsapp";
 
@@ -61,8 +61,7 @@ describe("réponses facultatives", () => {
 
 function services(remplacements: Partial<Services<Rappel>> = {}) {
   return {
-    compterRecents: vi.fn(async () => 0),
-    enregistrer: vi.fn(async () => "1"),
+    enregistrer: vi.fn(async (): Promise<string | null> => "1"),
     noterCourriel: vi.fn(async () => {}),
     envoyer: vi.fn(async () => {}),
     signaler: vi.fn(),
@@ -88,7 +87,7 @@ describe("demande de rappel", () => {
   });
 
   it("part quand même par e-mail si la base est en panne", async () => {
-    const s = services({ compterRecents: panne });
+    const s = services({ enregistrer: panne });
     expect((await traiterDemande(demande, "x", s)).ok).toBe(true);
     expect(s.envoyer).toHaveBeenCalledOnce();
   });
@@ -99,9 +98,8 @@ describe("demande de rappel", () => {
   });
 
   it("s'arrête à la limite par adresse", async () => {
-    const s = services({ compterRecents: async () => LIMITE_PAR_HEURE });
+    const s = services({ enregistrer: async () => null });
     expect(await traiterDemande(demande, "x", s)).toEqual({ ok: false, raison: "limite" });
-    expect(s.enregistrer).not.toHaveBeenCalled();
     expect(s.envoyer).not.toHaveBeenCalled();
   });
 });

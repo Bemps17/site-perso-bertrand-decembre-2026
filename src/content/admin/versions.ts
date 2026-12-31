@@ -7,7 +7,7 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
-    numero: "1.6.2",
+    numero: "1.6.3",
     date: "2026-12-31",
     titre: "Un site plus facile à utiliser au clavier et à l’oreille",
     corrections: [
@@ -18,6 +18,17 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       "Dans l’espace client, une case déjà cochée le reste après une erreur.",
       "Avec un texte agrandi au double, les titres ne sont plus coupés au bord de l’écran.",
       "« Effets allégés » arrête aussi le reflet des lunettes et le caméléon caché.",
+    ],
+  },
+  {
+    numero: "1.6.2",
+    date: "2026-12-31",
+    titre: "Le contrôle de sécurité",
+    corrections: [
+      "La liste de vos images est réservée à l’administration. Les photos du site, elles, se voient toujours.",
+      "Les limites contre les envois en masse sont plus strictes.",
+      "La mesure des visites ne transmet plus aucun cookie du site.",
+      "Le dernier compte de l’administration ne peut plus être supprimé par erreur.",
     ],
   },
   {
