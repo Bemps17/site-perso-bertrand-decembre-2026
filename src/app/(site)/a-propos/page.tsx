@@ -59,7 +59,7 @@ export default async function APropos() {
             <li key={`${e.dates} ${e.titre}`} className="relative grid gap-x-12 gap-y-1 pb-10 pl-7 last:pb-0 md:grid-cols-[11rem_1fr] md:pb-14 md:pl-10">
               <span aria-hidden="true" className="absolute top-2 -left-[0.45rem] size-3 rounded-full bg-aube" />
               <p className="text-lg text-brume">{e.dates}</p>
-              <div>
+              <div className="min-w-0 wrap-break-word">
                 <h3 className="text-2xl font-semibold text-balance">{e.titre}</h3>
                 <p className="mt-1 max-w-[50ch] text-lg text-pretty">{e.texte}</p>
               </div>

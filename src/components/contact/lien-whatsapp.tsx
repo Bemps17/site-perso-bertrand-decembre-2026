@@ -18,6 +18,7 @@ export function LienWhatsapp({ href, emplacement, texte = contact.whatsapp }: Pr
     >
       <Icone nom="whatsapp" />
       {texte}
+      <span className="sr-only">{contact.nouvelOnglet}</span>
     </a>
   );
 }

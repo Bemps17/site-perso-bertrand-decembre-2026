@@ -24,7 +24,7 @@ export default async function Accueil() {
     <>
       <DonneesStructurees donnees={donneesSite} />
       <Scene />
-      <main className="overflow-x-clip">
+      <main id="contenu" tabIndex={-1} className="overflow-x-clip outline-none">
         <section className="arrivee">
           <div className="max-w-fit" data-textes>
             <h1>

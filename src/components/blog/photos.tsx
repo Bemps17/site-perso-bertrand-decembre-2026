@@ -16,7 +16,7 @@ export function Photos({ photos, toutes = false, priorite = false }: { photos: r
       <ul className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-[1.25rem] md:gap-2">
         {montrees.map((p, i) => (
           <li key={p.fichier} className={seule(i) ? "col-span-2" : undefined}>
-            <Agrandir vue={i} alt={p.alt} className="block w-full">
+            <Agrandir vue={i} alt={reste > 0 && i === montrees.length - 1 ? `${p.alt} (+${reste})` : p.alt} className="block w-full">
               <Image
                 src={p.fichier}
                 alt={p.alt}
