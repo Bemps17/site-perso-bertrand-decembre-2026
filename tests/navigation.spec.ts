@@ -80,6 +80,19 @@ test.describe("le menu en plein écran, sur téléphone", () => {
     await expect(page.getByRole("dialog", { name: rappel.titre }).getByLabel(rappel.telephone)).toBeFocused();
   });
 
+  for (const [largeur, texte] of [[390, 100], [300, 100], [300, 130], [390, 200]] as const) {
+    test(`« Être rappelé », ouvert depuis le menu, tient sur ${largeur} px avec un texte à ${texte} %`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 780 });
+      await page.goto("/devis");
+      await page.addStyleTag({ content: `html { font-size: ${texte}% }` });
+      await page.getByRole("button", { name: navigation.ouvrir }).click();
+      await page.getByRole("dialog", { name: navigation.menu }).getByRole("button", { name: contact.bouton }).click();
+      const fenetre = page.getByRole("dialog", { name: rappel.titre });
+      await expect(fenetre).toBeVisible();
+      expect(await fenetre.evaluate((f) => f.scrollWidth - f.clientWidth)).toBe(0);
+    });
+  }
+
   test("l'en-tête et le menu tiennent sur 320 px, même avec un grand texte", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/realisations");

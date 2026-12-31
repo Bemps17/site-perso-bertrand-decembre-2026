@@ -111,7 +111,7 @@ export function EtreRappele({ emplacement, whatsapp, className = "bouton-plein" 
             </p>
           ) : (
             <form onSubmit={envoyer} noValidate className="mt-6">
-              <label htmlFor={`${id}-tel`} className="font-semibold">
+              <label htmlFor={`${id}-tel`} className="block font-semibold">
                 {rappel.telephone}
               </label>
               <input
@@ -145,7 +145,7 @@ export function EtreRappele({ emplacement, whatsapp, className = "bouton-plein" 
                       type="button"
                       aria-pressed={creneau === c}
                       onClick={() => setCreneau(creneau === c ? undefined : c)}
-                      className="coins-bouton min-h-12 border border-brume/60 bg-white/5 px-2 aria-pressed:border-lune aria-pressed:bg-lune aria-pressed:font-semibold aria-pressed:text-nuit"
+                      className="coins-bouton min-h-12 border border-brume/60 bg-white/5 px-1 aria-pressed:border-lune aria-pressed:bg-lune aria-pressed:font-semibold aria-pressed:text-nuit"
                     >
                       {creneaux[c]}
                     </button>
