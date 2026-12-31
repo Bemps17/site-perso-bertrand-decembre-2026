@@ -8,6 +8,7 @@ import { Fond } from "@/scene/fond/fond";
 import { lireBillets } from "@/content/articles/lire";
 import { navigation, site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
+import { SCRIPT_INSTALLATION } from "@/lib/installation";
 import { SCRIPT_MODE } from "@/lib/mode-depart";
 import { INDEXABLE } from "@/lib/en-tetes";
 import { ADRESSE } from "@/lib/seo";
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
 };
 
 // Le clavier du téléphone réduit la page : la fenêtre de contact reste au-dessus de lui.
-export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "resizes-content" };
+// `cover` : dans l'appli installée, le décor passe aussi autour de la caméra, sans bande noire.
+export const viewport: Viewport = { themeColor: "#07060d", interactiveWidget: "resizes-content", viewportFit: "cover" };
 
 export default async function MiseEnPage({ children }: { children: ReactNode }) {
   // Pas de lien tant que le blog est vide.
@@ -40,7 +42,7 @@ export default async function MiseEnPage({ children }: { children: ReactNode }) 
   return (
     <html lang="fr" className={`${archivo.variable} ${aventure.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE + SCRIPT_INSTALLATION }} />
       </head>
       <body className="font-sans antialiased">
         <a href="#contenu" className="evitement bouton-verre">
