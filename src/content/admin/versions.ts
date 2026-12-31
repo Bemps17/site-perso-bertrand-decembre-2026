@@ -7,6 +7,17 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: "1.6.1",
+    date: "2026-12-31",
+    titre: "Le contrôle de sécurité",
+    corrections: [
+      "La liste de vos images est réservée à l’administration. Les photos du site, elles, se voient toujours.",
+      "Les limites contre les envois en masse sont plus strictes.",
+      "La mesure des visites ne transmet plus aucun cookie du site.",
+      "Le dernier compte de l’administration ne peut plus être supprimé par erreur.",
+    ],
+  },
+  {
     numero: "1.6",
     date: "2026-12-30",
     titre: "Les versions et les erreurs du site",

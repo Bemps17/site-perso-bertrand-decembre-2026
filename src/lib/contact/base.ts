@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { Pool } from "pg";
+import { LIMITE_PAR_HEURE } from "./demande";
 import { precisionsDe } from "./precisions";
 import type { Devis, Rappel } from "./schema";
 
@@ -25,32 +26,38 @@ export function empreinteIp(ip: string): string {
   return createHmac("sha256", process.env.DATABASE_URL ?? "").update(`${jour} ${ip}`).digest("hex").slice(0, 32);
 }
 
-export async function compterRecents(table: Table, empreinte: string): Promise<number> {
-  const { rows } = await base().query<{ total: number }>(
-    `select count(*)::int as total from ${table} where empreinte = $1 and cree_le > now() - interval '1 hour'`,
-    [empreinte],
-  );
-  return rows[0]?.total ?? 0;
+/** Compte puis écrit, une demande à la fois par adresse : cent envois au même moment n'en laissent pas passer plus. */
+async function inserer(table: Table, empreinte: string, sql: string, valeurs: unknown[]): Promise<string | null> {
+  const lien = await base().connect();
+  let casse: Error | undefined;
+  try {
+    await lien.query("begin");
+    await lien.query("select pg_advisory_xact_lock(hashtext($1))", [`${table} ${empreinte}`]);
+    const { rows } = await lien.query<{ total: number }>(`select count(*)::int as total from ${table} where empreinte = $1 and cree_le > now() - interval '1 hour'`, [empreinte]);
+    const id = rows[0]!.total < LIMITE_PAR_HEURE ? (await lien.query<{ id: string }>(sql, valeurs)).rows[0]!.id : null;
+    await lien.query("commit");
+    return id;
+  } catch (erreur) {
+    casse = erreur as Error;
+    throw erreur;
+  } finally {
+    // Après une panne, la connexion se ferme : la base annule d'elle-même ce qui était commencé.
+    lien.release(casse);
+  }
 }
 
-export async function enregistrerRappel(demande: Rappel, empreinte: string): Promise<string> {
-  const { rows } = await base().query<{ id: string }>(
-    "insert into rappels (telephone, creneau, emplacement, empreinte) values ($1, $2, $3, $4) returning id",
-    [demande.telephone, demande.creneau ?? null, demande.emplacement, empreinte],
-  );
-  if (!rows[0]) throw new Error("Demande non enregistrée");
-  return rows[0].id;
-}
+export const enregistrerRappel = (demande: Rappel, empreinte: string) =>
+  inserer("rappels", empreinte, "insert into rappels (telephone, creneau, emplacement, empreinte) values ($1, $2, $3, $4) returning id", [demande.telephone, demande.creneau ?? null, demande.emplacement, empreinte]);
 
-export async function enregistrerDevis(demande: Devis, empreinte: string): Promise<string> {
+export function enregistrerDevis(demande: Devis, empreinte: string) {
   const { typeProjet, besoin, echeance, nom, telephone, email } = demande;
-  const { rows } = await base().query<{ id: string }>(
+  return inserer(
+    "devis",
+    empreinte,
     `insert into devis (type_projet, besoin, echeance, nom, telephone, email, empreinte, precisions)
      values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`,
     [typeProjet, besoin, echeance ?? null, nom, telephone ?? null, email ?? null, empreinte, JSON.stringify(precisionsDe(demande))],
   );
-  if (!rows[0]) throw new Error("Demande non enregistrée");
-  return rows[0].id;
 }
 
 export async function noterCourriel(table: Table, id: string, etat: "envoye" | "echec"): Promise<void> {

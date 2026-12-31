@@ -194,6 +194,12 @@ La base et les fonctions Vercel sont à Francfort (`fra1` côté Vercel). Régle
 - En-têtes : CSP, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`.
 - Chaque action serveur valide ses entrées et vérifie ses droits elle-même.
 - Analyse de secrets et des dépendances dans la CI.
+- `src/proxy.ts` relaie la mesure vers PostHog et retire les cookies du site en chemin.
+- Les limites d'envoi et de connexion comptent par connexion internet : adresse IPv4, ou réseau /64 en IPv6 (`src/lib/reseau.ts`).
+- Le dernier compte de l'administration ne se supprime pas : sans compte, `/admin` propose d'en créer un.
+- La liste des images (`/api/images`) demande une connexion. Un fichier, lui, reste public pour qui a son adresse.
+
+Si le site quitte Vercel, deux protections sont à reprendre sur le serveur : l'en-tête `Strict-Transport-Security`, et `x-forwarded-for` réécrit par le serveur web, sans quoi un visiteur choisit l'adresse que comptent les limites. Le cookie de connexion devra aussi garder `secure` : il dépend aujourd'hui de la variable `VERCEL`.
 
 ## Qualité
 

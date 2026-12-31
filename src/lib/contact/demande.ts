@@ -2,9 +2,8 @@ export type RaisonEchec = "saisie" | "limite" | "echec";
 export type Resultat = { ok: true } | { ok: false; raison: RaisonEchec };
 
 export type Services<Demande> = {
-  /** Demandes déjà reçues de cette adresse depuis une heure. */
-  compterRecents: (empreinte: string) => Promise<number>;
-  enregistrer: (demande: Demande, empreinte: string) => Promise<string>;
+  /** Rend `null` si cette adresse a déjà atteint `LIMITE_PAR_HEURE`. */
+  enregistrer: (demande: Demande, empreinte: string) => Promise<string | null>;
   noterCourriel: (id: string, etat: "envoye" | "echec") => Promise<void>;
   envoyer: (demande: Demande) => Promise<void>;
   /** Reçoit un code, jamais le contenu de la demande. */
@@ -24,8 +23,9 @@ export async function traiterDemande<Demande>(
 ): Promise<Resultat> {
   let id: string | undefined;
   try {
-    if ((await services.compterRecents(empreinte)) >= LIMITE_PAR_HEURE) return { ok: false, raison: "limite" };
-    id = await services.enregistrer(demande, empreinte);
+    const recu = await services.enregistrer(demande, empreinte);
+    if (recu === null) return { ok: false, raison: "limite" };
+    id = recu;
   } catch (erreur) {
     services.signaler("demande_base", erreur);
   }

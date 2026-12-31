@@ -120,6 +120,16 @@ Feuille de route de Bertrand, plan validé par lui.
 | 8.6 ✓ | Un site d'exemple pour chaque métier de l'accueil, ouvert en touchant le site miniature | les onze métiers ouvrent une page simple, fluide au téléphone, et Bertrand a donné son accord |
 | 8.7 ✓ | Essai de site : `/essayer`, ouvert depuis « Et le vôtre ? » sur l'accueil et la page des sites web | Bertrand l’a essayé et a donné son accord |
 
+## Phase 9 : contrôles du 31 décembre 2026
+
+Demandés par Bertrand une fois le site complet. Les trois avancent ensemble, un fil et une PR chacun. À refaire à l'adresse définitive, avec le lot 5.1.
+
+| Lot | Travail | Rôle et modèle | Terminé quand |
+|---|---|---|---|
+| 9.1 ✓ | Sécurité : connexions, droits, espace client, devis, formulaires, essai de site, accès de Claude, fichiers, clés, dépendances | conversation principale, Opus ; relecture sur Sonnet | chaque accès essayé sans connexion ; défauts clairs corrigés et testés. En branchant les e-mails (phase 5) : limiter aussi leur nombre quand la base ne répond pas |
+| 9.2 | Référencement et vitesse : titres, plan du site, données structurées, liens, poids des pages | conversation principale, corrections sur Sonnet ou Haiku | défauts clairs corrigés ; ce qui attend le domaine est listé |
+| 9.3 | Accessibilité : clavier, contrastes, lecteur d'écran, mouvement réduit, zoom | conversation principale, corrections sur Sonnet | parcours de contact, devis et espace client utilisables au clavier et au lecteur d'écran |
+
 ## Ensuite
 
 Démonstrations des outils à essayer sans compte. À classer selon les demandes réelles.
