@@ -89,6 +89,9 @@ export function EnvoyerPhoto({ jeton }: { jeton: string }) {
           />
         </label>
       </div>
+      <p role="status" className="sr-only">
+        {etat === "envoi" && `${PHOTO.envoi}${rang}`}
+      </p>
       <p role="alert" className="mt-5 text-lg">{erreur}</p>
     </>
   );

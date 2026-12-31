@@ -5,6 +5,7 @@ import { cache } from "react";
 import type { Payload } from "payload";
 import { base, ouvrirPayload } from "./base";
 import { INVITATION_JOURS, SESSION_JOURS } from "./regles";
+import { reseau } from "../reseau";
 import { chiffrer, empreinte, nouveauJeton, verifier } from "./secrets";
 
 /** Qui peut entrer dans un espace client. Bertrand invite, le client choisit son mot de passe. */
@@ -95,7 +96,7 @@ async function compterEssai(limites: Record<string, number>): Promise<boolean> {
 export async function connecter(email: string, motDePasse: string): Promise<"ok" | "faux" | "attendre"> {
   const pool = base(await ouvrirPayload());
   const compte = empreinte(`compte ${email}`);
-  if (!(await compterEssai({ [compte]: 5, [empreinte(`ip ${await adresseIp()}`)]: 20 }))) return "attendre";
+  if (!(await compterEssai({ [compte]: 5, [empreinte(`ip ${reseau(await adresseIp())}`)]: 20 }))) return "attendre";
   const { rows } = await pool.query<{ client: number; secret: string }>("select client_id as client, mot_de_passe as secret from espace.acces where email = $1", [email]);
   if (!(await verifier(motDePasse, rows[0]?.secret))) return "faux";
   await pool.query("delete from espace.essais where cle = $1", [compte]);

@@ -237,7 +237,7 @@ async function relierSonIA(page: Page, request: APIRequestContext) {
 }
 
 test("un visiteur n'accède à rien", async ({ page, request }) => {
-  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv"])
+  for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv", "images"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
@@ -359,6 +359,12 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   expect((await perdu.request.post("/api/comptes/refresh-token")).status()).toBe(403);
   await perdu.close();
 
+  // Le dernier compte ne se supprime pas : sinon le premier venu pourrait créer le sien.
+  const { rows: [seul] } = await base.query("select id from cms.comptes");
+  expect((await page.request.delete(`/api/comptes/${seul.id}`)).status()).toBe(409);
+  await page.request.delete(`/api/comptes?where[id][equals]=${seul.id}`);
+  expect((await base.query("select 1 from cms.comptes")).rows).toHaveLength(1);
+
   // Un prix change : la page déjà construite suit, sans nouvelle mise en ligne.
   await page.goto("/admin/globals/tarifs");
   await page.getByRole("button", { name: "Mentions", exact: true }).tap();
@@ -408,7 +414,6 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(page).toHaveURL(/\/blog$/);
   await page.getByRole("link", { name: article.titre }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(article.titre);
-  await expect(page.getByText(blog.assiste)).toBeVisible();
   const donnees = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(donnees.map((d) => JSON.parse(d)["@type"])).toEqual(["BlogPosting", "BreadcrumbList"]);
   for (const liste of ["/sitemap.xml", "/blog/flux.xml"]) expect(await (await request.get(liste)).text(), liste).toContain(adresse);

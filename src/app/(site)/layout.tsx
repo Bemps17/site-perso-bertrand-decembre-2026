@@ -6,7 +6,7 @@ import { Pied } from "@/components/page/pied";
 import { Entete } from "@/components/navigation/entete";
 import { Fond } from "@/scene/fond/fond";
 import { lireBillets } from "@/content/articles/lire";
-import { site } from "@/content/site";
+import { navigation, site } from "@/content/site";
 import { lienWhatsapp } from "@/lib/contact/whatsapp";
 import { SCRIPT_MODE } from "@/lib/mode-depart";
 import { INDEXABLE } from "@/lib/en-tetes";
@@ -43,6 +43,9 @@ export default async function MiseEnPage({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_MODE }} />
       </head>
       <body className="font-sans antialiased">
+        <a href="#contenu" className="evitement bouton-verre">
+          {navigation.evitement}
+        </a>
         <Fond />
         <Entete whatsapp={lienWhatsapp()} blog={blog} />
         <BandeauApercu />

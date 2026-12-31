@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LigneACopier } from "@/components/espace/copier";
+import { Resultat } from "@/components/espace/resultat";
 import { FormulaireSignature } from "@/components/espace/signer";
 import { PageSimple } from "@/components/page/page-simple";
 import { Icone } from "@/components/ui/icone";
 import { DOCUMENT, PDF } from "@/content/admin/documents";
+import { contact } from "@/content/contact";
 import { DOCUMENTS_CLIENT, ESPACE, PAYER, SIGNER } from "@/content/espace";
 import { jour, quand } from "@/lib/contact/affichage";
 import { nomDocument, type Complet } from "@/lib/documents/documents";
@@ -107,6 +109,7 @@ export default async function PageDocument({ params }: { params: Promise<{ id: s
           <a href={`/espace/pdf/${d.id}`} target="_blank" className="bouton-verre justify-self-end">
             <Icone nom="devis" />
             {DOCUMENTS_CLIENT.pdf}
+            <span className="sr-only">{contact.nouvelOnglet}</span>
           </a>
         </section>
 
@@ -118,9 +121,9 @@ export default async function PageDocument({ params }: { params: Promise<{ id: s
           </section>
         )}
         {devis && !aSigner(d) && (
-          <p role="status" className="plaque plaque-espace mt-6 text-lg font-semibold">
+          <Resultat className="plaque plaque-espace mt-6 text-lg font-semibold">
             {signature ? DOCUMENTS_CLIENT.signe(signature.nom, quand(signature.signeLe)) : d.etat === "accepte" ? DOCUMENTS_CLIENT.accepte : DOCUMENTS_CLIENT.expire}
-          </p>
+          </Resultat>
         )}
         {d.sorte === "facture" && d.etat === "emis" && (
           <section aria-labelledby="payer" className="plaque plaque-espace mt-6">

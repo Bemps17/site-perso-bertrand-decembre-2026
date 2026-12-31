@@ -7,6 +7,7 @@ import { donnerLogo, effacerAvis, retirerAccordLogo } from "@/lib/avis/actions";
 import { jour } from "@/lib/contact/affichage";
 import type { Session } from "@/lib/espace/acces";
 import { FormulaireAvis } from "./formulaire-avis";
+import { Envoi, Resultat } from "./resultat";
 
 const { etat, logo } = AVIS_CLIENT;
 
@@ -28,7 +29,7 @@ export function VotreAvis({ avis: a, session }: { avis: Avis; session: Session }
         <h2 id="titre-avis">{AVIS_CLIENT.titre}</h2>
         {a.texte ? (
           <>
-            <p role="status" className="text-lg font-semibold">{a.motif ? etat.refus(a.motif) : a.publieLe ? etat.publie : etat.lecture}</p>
+            <Resultat key={a.version} className="text-lg font-semibold">{a.motif ? etat.refus(a.motif) : a.publieLe ? etat.publie : etat.lecture}</Resultat>
             <blockquote className="border-t border-white/15 pt-5">
               <p className="text-lg whitespace-pre-line [overflow-wrap:anywhere]">{a.texte}</p>
               <footer className="mt-2 text-brume">{[a.auteur, a.fonction].filter(Boolean).join(", ")}</footer>
@@ -44,14 +45,14 @@ export function VotreAvis({ avis: a, session }: { avis: Avis; session: Session }
               <FormulaireAvis depart={{ texte: a.texte, auteur: a.auteur!, fonction: a.fonction ?? "" }} />
             </Repli>
             <Repli bouton={AVIS_CLIENT.retirer} aide={AVIS_CLIENT.retirerAide}>
-              <form action={effacerAvis}>
+              <Envoi action={effacerAvis}>
                 <button className="bouton-verre">{AVIS_CLIENT.retirerOui}</button>
-              </form>
+              </Envoi>
             </Repli>
           </>
         ) : (
           <>
-            <p className="text-lg text-pretty">{AVIS_CLIENT.texte(a.travail)}</p>
+            <Resultat className="text-lg text-pretty">{AVIS_CLIENT.texte(a.travail)}</Resultat>
             <FormulaireAvis depart={{ texte: "", auteur: session.nom, fonction: session.entreprise === session.nom ? "" : session.entreprise }} />
           </>
         )}
@@ -61,26 +62,26 @@ export function VotreAvis({ avis: a, session }: { avis: Avis; session: Session }
         <h2 id="titre-logo">{logo.titre}</h2>
         {a.logoAccordLe ? (
           <>
-            <p className="text-lg">
+            <Resultat key="donne" className="text-lg">
               {logo.donne(jour(a.logoAccordLe))}
               {!a.logoImage && ` ${logo.depot}`}
-            </p>
+            </Resultat>
             <Repli bouton={logo.reprendre} aide={logo.reprendreAide}>
-              <form action={retirerAccordLogo}>
+              <Envoi action={retirerAccordLogo}>
                 <button className="bouton-verre">{logo.reprendreOui}</button>
-              </form>
+              </Envoi>
             </Repli>
           </>
         ) : (
           <>
-            <p className="text-lg">{logo.texte}</p>
+            <Resultat key="demande" className="text-lg">{logo.texte}</Resultat>
             <p className="text-lg text-pretty">{logo.accord(session.entreprise)}</p>
-            <form action={donnerLogo} className="justify-self-end">
+            <Envoi action={donnerLogo} className="justify-self-end">
               <button className="bouton-plein">
                 <Icone nom="valide" />
                 {logo.donner}
               </button>
-            </form>
+            </Envoi>
           </>
         )}
       </section>

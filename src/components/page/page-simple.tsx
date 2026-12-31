@@ -5,7 +5,7 @@ import { lireTextes } from "@/content/accueil/lire";
 /** Une page sans décor 3D. L'invitation reprend la fin de l'accueil ; un formulaire s'en passe. */
 export function PageSimple({ invitation = true, children }: { invitation?: boolean; children: ReactNode }) {
   return (
-    <main className="overflow-x-clip px-5 pt-32 md:px-12 md:pt-40">
+    <main id="contenu" tabIndex={-1} className="overflow-x-clip outline-none px-5 pt-32 md:px-12 md:pt-40">
       {children}
       {invitation && <Invitation />}
     </main>

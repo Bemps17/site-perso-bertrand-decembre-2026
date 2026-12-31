@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Icone } from "@/components/ui/icone";
 import { pageRealisations as textes, type Capture } from "@/content/realisations";
 
@@ -15,8 +15,15 @@ export function Visionneuse({ images, children }: { images: readonly Capture[]; 
   const [ouverte, setOuverte] = useState(false);
   const [rang, setRang] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const surImage = useRef(false);
+
+  // La capture quittée devient inerte : la suivante prend la main, pour que les flèches répondent toujours.
+  useEffect(() => {
+    if (surImage.current) piste.current?.children[rang]?.querySelector("button")?.focus({ preventScroll: true });
+  }, [rang]);
 
   function aller(vers: number, behavior: ScrollBehavior = "smooth") {
+    if (vers < 0 || vers >= images.length) return;
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
     piste.current?.scrollTo({ left: vers * piste.current.clientWidth, behavior: calme ? "instant" : behavior });
   }
@@ -57,8 +64,13 @@ export function Visionneuse({ images, children }: { images: readonly Capture[]; 
           setZoom(false);
         }}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight" && rang < images.length - 1) aller(rang + 1);
-          if (e.key === "ArrowLeft" && rang > 0) aller(rang - 1);
+          const sens = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!sens) return;
+          e.preventDefault();
+          // Grossie, la capture se parcourt avec les flèches.
+          const vue = piste.current?.children[rang];
+          if (zoom) vue?.scrollBy({ left: (sens * vue.clientWidth) / 4 });
+          else aller(rang + sens);
         }}
       >
         <ul
@@ -68,6 +80,7 @@ export function Visionneuse({ images, children }: { images: readonly Capture[]; 
             if (e.target !== e.currentTarget) return;
             const vu = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
             if (vu === rang) return;
+            surImage.current = e.currentTarget.contains(document.activeElement);
             setRang(vu);
             setZoom(false);
           }}
@@ -101,18 +114,18 @@ export function Visionneuse({ images, children }: { images: readonly Capture[]; 
             <button
               type="button"
               onClick={() => aller(rang - 1)}
-              disabled={rang === 0}
+              aria-disabled={rang === 0}
               aria-label={textes.precedente}
-              className="bouton-verre size-12 p-0 disabled:opacity-40"
+              className="bouton-verre size-12 p-0 aria-disabled:opacity-40"
             >
               <Icone nom="precedent" />
             </button>
             <button
               type="button"
               onClick={() => aller(rang + 1)}
-              disabled={rang === images.length - 1}
+              aria-disabled={rang === images.length - 1}
               aria-label={textes.prochaine}
-              className="bouton-verre size-12 p-0 disabled:opacity-40"
+              className="bouton-verre size-12 p-0 aria-disabled:opacity-40"
             >
               <Icone nom="suivant" />
             </button>

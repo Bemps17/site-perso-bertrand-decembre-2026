@@ -143,12 +143,19 @@ test("messages, fichiers, devis signé et RIB à copier", async ({ page, context
   await page.getByRole("button", { name: "Envoyer", exact: true }).click();
   await expect(page.locator(".bulle")).toHaveText("Bonjour,\nvoici mon logo.");
   await expect(page.getByLabel("Votre message")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Envoyer", exact: true })).toBeFocused();
+  await expect(page.getByText("Message envoyé.")).toBeAttached();
   await page.getByLabel("Ajouter des fichiers").setInputFiles([image, { name: "page.html", mimeType: "text/html", buffer: Buffer.from("<b>") }]);
   await expect(page.getByRole("link", { name: /Télécharger Logo/ })).toBeVisible();
   await expect(page.getByText("page.html : ce format n’est pas accepté.")).toBeVisible();
+  await expect(page.getByLabel("Ajouter des fichiers")).toBeFocused();
   if (process.env.CAPTURE_CLIENT) await page.screenshot({ path: `${process.env.CAPTURE_CLIENT}-${project.name}.png`, fullPage: true });
   await page.getByRole("button", { name: /Retirer Logo/ }).click();
+  await page.getByRole("button", { name: "Non", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Retirer Logo/ })).toBeFocused();
+  await page.getByRole("button", { name: /Retirer Logo/ }).click();
   await page.getByRole("button", { name: "Oui, retirer" }).click();
+  await expect(page.getByText(/^Logo d’essai.png est retiré/)).toBeAttached();
   await expect(page.getByRole("link", { name: /Télécharger Logo/ })).toHaveCount(0);
 
   await page.goto(`/espace/document/${expire.id}`);
@@ -165,8 +172,15 @@ test("messages, fichiers, devis signé et RIB à copier", async ({ page, context
   await expect(page.locator("#erreur")).toHaveText("Cochez la case pour donner votre accord.");
   await expect(page.getByLabel("Votre prénom et votre nom")).toHaveValue("Camille Modèle");
   if (process.env.CAPTURE_CLIENT) await page.screenshot({ path: `${process.env.CAPTURE_CLIENT}-signer-${project.name}.png`, fullPage: true });
+  // La case cochée survit à une erreur sur le nom.
   await page.getByRole("checkbox").check();
+  await page.getByLabel("Votre prénom et votre nom").fill("Camille");
   await signer.click();
+  await expect(page.locator("#erreur")).toHaveText("Écrivez votre prénom et votre nom.");
+  await expect(page.getByRole("checkbox")).toBeChecked();
+  await page.getByLabel("Votre prénom et votre nom").fill("Camille Modèle");
+  await signer.click();
+  await expect(page.getByText(/^Signé par/)).toBeFocused();
   await expect(page.getByText(/^Signé par Camille Modèle, aujourd’hui/)).toBeVisible();
   const { rows } = await base.query("select s.*, d.etat, c.etape, c.action from cms.signatures s join cms.documents d on d.id = s.document_id join cms.clients c on c.id = d.client_id where d.id = $1", [devis.id]);
   expect(rows[0]).toMatchObject({ nom: "Camille Modèle", email: client.email, etat: "accepte", etape: "gagne" });

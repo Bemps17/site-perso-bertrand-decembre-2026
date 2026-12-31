@@ -198,6 +198,15 @@ Pour une application Android ou une PWA, en plus du reste :
 - Erreur sous le champ, en `halo`, qui dit quoi corriger. Le champ fautif prend le focus.
 - Une saisie n'est jamais perdue, même en cas de panne.
 
+## Clavier et lecteur d'écran
+
+- Le premier arrêt au clavier est « Aller au contenu » (`evitement`), visible seulement à ce moment.
+- La main n'est jamais perdue : quand un élément disparaît, ce qui le remplace la prend. Un bouton occupé porte `aria-disabled`, pas `disabled`.
+- Un envoi, une réussite, une erreur sont annoncés (`role="status"`, `role="alert"`).
+- Un lien qui ouvre un nouvel onglet le dit, en `sr-only` si l'icône suffit à l'œil.
+- Ce qui bouge seul s'arrête dès qu'on l'atteint, au clavier comme à la souris. « Effets allégés » coupe toute boucle sans fin.
+- Un texte agrandi au double (200 %) ne perd aucun mot.
+
 ## Mise en page
 
 - Conception à 390 px d'abord, puis 1440 px. Marges : 20 px, puis 48 px.

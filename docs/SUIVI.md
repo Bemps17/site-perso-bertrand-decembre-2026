@@ -10,7 +10,7 @@ La mesure est active seulement si `NEXT_PUBLIC_POSTHOG_CLE` est renseignée. Ell
 
 ## Comment ça marche
 
-`mesurer()` signale un événement dans la page. `src/lib/mesure/envoi.ts` le garde, charge PostHog une fois la page prête, puis transmet. Tout passe par `/ingest`, sur l'adresse du site. Coupés : clics automatiques, enregistrements de session, tests A/B, scripts venus d'ailleurs. Avant de charger PostHog, `envoi.ts` demande à `/ici` la ville et le pays (en-têtes de Vercel) : sans cookie, PostHog ne les donne pas. Ils accompagnent chaque événement (`ville`, `pays`). `/ici` répond 204 à un appareil connecté à l'administration : les visites de Bertrand ne comptent pas. Mesurés sans rien faire : pages vues, départs, vitesse (Web Vitals).
+`mesurer()` signale un événement dans la page. `src/lib/mesure/envoi.ts` le garde, charge PostHog une fois la page prête, puis transmet. Tout passe par `/ingest`, sur l'adresse du site ; `src/proxy.ts` y retire les cookies. Coupés : clics automatiques, enregistrements de session, tests A/B, scripts venus d'ailleurs. Avant de charger PostHog, `envoi.ts` demande à `/ici` la ville et le pays (en-têtes de Vercel) : sans cookie, PostHog ne les donne pas. Ils accompagnent chaque événement (`ville`, `pays`). `/ici` répond 204 à un appareil connecté à l'administration : les visites de Bertrand ne comptent pas. Mesurés sans rien faire : pages vues, départs, vitesse (Web Vitals).
 
 ## L'indicateur principal
 

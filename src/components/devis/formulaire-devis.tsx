@@ -56,6 +56,8 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
   const [etape, setEtape] = useState<Etape>("projet");
   const [saisie, setSaisie] = useState<Saisie>({ fonctions: [], siteActuel: "", besoin: "", entreprise: "", nom: "", telephone: "", email: "" });
   const [erreur, setErreur] = useState<Erreur>();
+  /** Compte les refus : la même erreur deux fois ramène encore au champ. */
+  const [refus, setRefus] = useState(0);
   const [envoye, setEnvoye] = useState(false);
   const [enCours, demarrer] = useTransition();
   const formulaire = useRef<HTMLFormElement>(null);
@@ -82,7 +84,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
   // Le champ à corriger prend la main dès qu'il est affiché.
   useEffect(() => {
     if (erreur) formulaire.current?.querySelector<HTMLElement>("[aria-invalid=true] input, input[aria-invalid=true], textarea[aria-invalid=true]")?.focus();
-  }, [erreur, etape]);
+  }, [erreur, etape, refus]);
 
   function changer(modif: Partial<Saisie>) {
     setSaisie((s) => ({ ...s, ...modif }));
@@ -100,6 +102,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
 
   function refuser(raison: Erreur) {
     setErreur(raison);
+    setRefus((n) => n + 1);
     setEtape((e) => ETAPE[raison] ?? e);
     mesurer("contact_echec", { porte: "devis", raison });
   }
@@ -151,14 +154,14 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
           <span key={nom} className={`h-1 flex-1 rounded-full ${i <= rang ? "bg-aube" : "bg-white/15"}`} />
         ))}
       </div>
-      <p className="mt-4 text-brume">{devis.etape(rang + 1, etapes.length)}</p>
-      <h2 ref={titre} tabIndex={-1} id="etape" className="mt-1 text-3xl font-bold text-balance outline-none md:text-4xl">
+      <p id="rang" className="mt-4 text-brume">{devis.etape(rang + 1, etapes.length)}</p>
+      <h2 ref={titre} tabIndex={-1} id="etape" aria-describedby="rang" className="mt-1 text-3xl font-bold text-balance outline-none md:text-4xl">
         {devis.etapes[etape]}
       </h2>
 
       <div className="mt-8">
         {etape === "projet" && (
-          <div role="radiogroup" aria-labelledby="etape" aria-invalid={erreur === "typeProjet"} aria-describedby={erreur && "erreur"} className="grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-labelledby="etape" aria-required="true" aria-invalid={erreur === "typeProjet"} aria-describedby={erreur && "erreur"} className="grid gap-3 sm:grid-cols-2">
             <Choix nom="typeProjet" valeurs={TYPES_PROJET} textes={typesProjet} choisi={saisie.typeProjet} choisir={(typeProjet) => changer({ typeProjet })} icones={iconesProjet} grand />
           </div>
         )}
@@ -211,6 +214,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
             <Champ id="besoin" nom={devis.besoin} aide={devis.exemple}>
               <textarea
                 id="besoin"
+                required
                 rows={5}
                 maxLength={2000}
                 value={saisie.besoin}
@@ -236,6 +240,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
             <Champ id="nom" nom={devis.nom} icone="personne">
               <input
                 id="nom"
+                required
                 autoComplete="name"
                 maxLength={100}
                 value={saisie.nom}
@@ -296,7 +301,7 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
       <input ref={piege} name="suite" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div role="alert">
         {erreur && (
-          <p id="erreur" className="mt-6 text-lg text-halo">
+          <p key={refus} id="erreur" className="mt-6 text-lg text-halo">
             {erreursDevis[erreur]}
           </p>
         )}
@@ -314,6 +319,9 @@ export function FormulaireDevis({ whatsapp }: { whatsapp?: string }) {
           <Icone nom={etape !== "reponse" ? "avancer" : "envoyer"} />
         </button>
       </div>
+      <p role="status" className="sr-only">
+        {enCours && etape === "reponse" && devis.envoi}
+      </p>
       {(erreur === "echec" || erreur === "limite") && whatsapp && (
         <div className="mt-3 grid">
           <LienWhatsapp href={whatsapp} emplacement="devis" texte={erreursRappel.secours} />

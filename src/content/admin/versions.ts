@@ -7,7 +7,7 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
-    numero: "1.6.1",
+    numero: "1.6.4",
     date: "2026-12-31",
     titre: "Le référencement et la vitesse",
     site: ["Les pages « Sites web » et « Applis sur mesure » disent La Rochelle dès les premiers mots."],
@@ -15,6 +15,37 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       "Dans Google, les titres et les textes de présentation ne seront plus coupés.",
       "La vitesse du site chez vos visiteurs est enfin mesurée dans PostHog : elle ne l’était pas.",
     ],
+  },
+  {
+    numero: "1.6.3",
+    date: "2026-12-31",
+    titre: "Un site plus facile à utiliser au clavier et à l’oreille",
+    corrections: [
+      "Au clavier, un lien « Aller au contenu » saute le menu.",
+      "Au clavier, la démonstration des métiers s’arrête dès qu’on l’atteint.",
+      "Les lecteurs d’écran annoncent les envois, les nouveaux onglets et l’étape du devis.",
+      "Une capture grossie se parcourt avec les flèches.",
+      "Dans l’espace client, une case déjà cochée le reste après une erreur.",
+      "Avec un texte agrandi au double, les titres ne sont plus coupés au bord de l’écran.",
+      "« Effets allégés » arrête aussi le reflet des lunettes et le caméléon caché.",
+    ],
+  },
+  {
+    numero: "1.6.2",
+    date: "2026-12-31",
+    titre: "Le contrôle de sécurité",
+    corrections: [
+      "La liste de vos images est réservée à l’administration. Les photos du site, elles, se voient toujours.",
+      "Les limites contre les envois en masse sont plus strictes.",
+      "La mesure des visites ne transmet plus aucun cookie du site.",
+      "Le dernier compte de l’administration ne peut plus être supprimé par erreur.",
+    ],
+  },
+  {
+    numero: "1.6.1",
+    date: "2026-12-31",
+    titre: "Le blog rempli",
+    site: ["Douze articles de plus sur le blog.", "La ligne « Brouillon préparé avec une IA… » ne s’affiche plus sous les articles."],
   },
   {
     numero: "1.6",

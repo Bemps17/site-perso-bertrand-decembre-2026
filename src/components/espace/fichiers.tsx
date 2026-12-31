@@ -2,7 +2,7 @@
 
 import { Download, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ECHANGES, REFUS_FICHIER } from "@/content/espace";
 import type { Envoi } from "@/lib/espace/echanges";
 import { ACCEPTES, lireFichier } from "@/lib/espace/regles";
@@ -15,8 +15,18 @@ export function Fichiers({ fichiers, cote, adresse, actions }: { fichiers: Fichi
   const [enCours, setEnCours] = useState("");
   const [refus, setRefus] = useState<string[]>([]);
   const [aRetirer, setARetirer] = useState<number>();
+  const [fait, setFait] = useState("");
+  const liste = useRef<HTMLUListElement>(null);
   const choix = useRef<HTMLInputElement>(null);
   const routeur = useRouter();
+
+  // Le champ, bloqué pendant l'envoi, reprend la main une fois libre.
+  const rendre = useRef(false);
+  useEffect(() => {
+    if (enCours || !rendre.current) return;
+    rendre.current = false;
+    choix.current?.focus({ preventScroll: true });
+  }, [enCours]);
 
   /** Le fichier part droit vers le stockage privé : le site ne fait que donner et vérifier l'autorisation. */
   async function envoyerUn(f: File): Promise<keyof typeof REFUS_FICHIER | undefined> {
@@ -32,21 +42,35 @@ export function Fichiers({ fichiers, cote, adresse, actions }: { fichiers: Fichi
     }
   }
 
-  async function envoyer(liste: File[]) {
+  async function envoyer(choisis: File[]) {
+    if (choisis.length === 0) return;
     setRefus([]);
-    for (const f of liste) {
+    setFait("");
+    let deposes = 0;
+    for (const f of choisis) {
       setEnCours(f.name);
       const raison = await envoyerUn(f);
-      if (raison) setRefus((r) => [...r, `${f.name} : ${REFUS_FICHIER[raison]}`]);
+      if (!raison) deposes++;
+      else setRefus((r) => [...r, `${f.name} : ${REFUS_FICHIER[raison]}`]);
     }
     setEnCours("");
+    if (deposes > 0) setFait(ECHANGES.deposes(deposes));
+    rendre.current = true;
     if (choix.current) choix.current.value = "";
     routeur.refresh();
   }
 
-  async function retirer(id: number) {
+  function garder(id: number) {
     setARetirer(undefined);
+    liste.current?.querySelector<HTMLElement>(`[data-corbeille="${id}"]`)?.focus();
+  }
+
+  async function retirer({ id, nom }: FichierAffiche) {
+    setARetirer(undefined);
+    setFait("");
+    choix.current?.focus({ preventScroll: true });
     await actions.retirer(id);
+    setFait(ECHANGES.retire(nom));
     routeur.refresh();
   }
 
@@ -55,28 +79,29 @@ export function Fichiers({ fichiers, cote, adresse, actions }: { fichiers: Fichi
       {fichiers.length === 0 ? (
         <p className="text-lg text-brume">{ECHANGES.fichiersVide[cote]}</p>
       ) : (
-        <ul className="fichiers">
+        <ul ref={liste} className="fichiers">
           {fichiers.map((f) => {
             const amoi = f.duClient === (cote === "client");
             return (
               <li key={f.id}>
-                <a href={`${adresse}/${f.id}`} aria-label={ECHANGES.telecharger(f.nom)} download>
+                <a href={`${adresse}/${f.id}`} download>
                   <Download aria-hidden="true" className="size-5 shrink-0 text-aube" />
+                  <span className="sr-only">{ECHANGES.telecharger} </span>
                   <span className="min-w-0">
                     <span className="block font-semibold [overflow-wrap:anywhere]">{f.nom}</span>
                     <span className="block text-brume">{[f.taille, f.le, !amoi && ECHANGES.recu[cote]].filter(Boolean).join(" · ")}</span>
                   </span>
                 </a>
                 {(amoi || cote === "moi") && (
-                  <button type="button" aria-label={ECHANGES.retirer(f.nom)} aria-expanded={aRetirer === f.id} onClick={() => setARetirer(aRetirer === f.id ? undefined : f.id)}>
+                  <button type="button" data-corbeille={f.id} aria-label={ECHANGES.retirer(f.nom)} aria-expanded={aRetirer === f.id} onClick={() => setARetirer(aRetirer === f.id ? undefined : f.id)}>
                     <Trash2 aria-hidden="true" className="size-5" />
                   </button>
                 )}
                 {aRetirer === f.id && (
                   <div className="col-span-2 flex flex-wrap items-center justify-end gap-3 pb-3">
                     <p className="font-semibold">{ECHANGES.retirerSur}</p>
-                    <button type="button" className="bouton-verre" onClick={() => setARetirer(undefined)}>{ECHANGES.non}</button>
-                    <button type="button" className="bouton-verre text-halo" onClick={() => retirer(f.id)}>{ECHANGES.oui}</button>
+                    <button type="button" className="bouton-verre" onClick={() => garder(f.id)}>{ECHANGES.non}</button>
+                    <button type="button" className="bouton-verre text-halo" onClick={() => retirer(f)}>{ECHANGES.oui}</button>
                   </div>
                 )}
               </li>
@@ -93,6 +118,7 @@ export function Fichiers({ fichiers, cote, adresse, actions }: { fichiers: Fichi
         </label>
       </div>
       <div role="status">
+        <p className="sr-only">{fait}</p>
         {enCours && <p className="font-semibold">{ECHANGES.envoi(enCours)}</p>}
         {refus.map((r) => (
           <p key={r} className="font-semibold text-halo [overflow-wrap:anywhere]">{r}</p>

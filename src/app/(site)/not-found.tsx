@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: pageIntrouvable.titre };
 
 export default function Introuvable() {
   return (
-    <main className="flex min-h-svh flex-col items-start justify-center px-5 md:px-12">
+    <main id="contenu" tabIndex={-1} className="outline-none flex min-h-svh flex-col items-start justify-center px-5 md:px-12">
       <h1 className="titre">{pageIntrouvable.titre}</h1>
       <p className="mt-6 text-xl text-brume">{pageIntrouvable.texte}</p>
       <Link

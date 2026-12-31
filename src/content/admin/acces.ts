@@ -11,6 +11,7 @@ export const MESSAGES = {
   prenomVide: "Écrivez votre prénom.",
   motDePasseVide: "Écrivez votre mot de passe.",
   dejaActive: "La double authentification est déjà active.",
+  dernierCompte: "C’est le seul compte : le supprimer laisserait l’administration ouverte à tous.",
   recommencer: "Cette étape a expiré. Recommencez.",
   reconnecter: "Reconnectez-vous pour continuer.",
   reseau: "Connexion au site impossible. Vérifiez le réseau, puis réessayez.",

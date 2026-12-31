@@ -9,7 +9,7 @@ const base = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, allo
 /** Numéro fictif et adresse fictive, propres à chaque essai. */
 function visiteur() {
   const chiffres = String(Math.floor(Math.random() * 1e8)).padStart(8, "0");
-  return { saisie: `06${chiffres}`, telephone: `+336${chiffres}`, ip: `2001:db8::${chiffres.slice(0, 4)}:${chiffres.slice(4)}` };
+  return { saisie: `06${chiffres}`, telephone: `+336${chiffres}`, ip: `2001:db8:${chiffres.slice(0, 4)}:${chiffres.slice(4)}::1` };
 }
 
 /** La porte de l'en-tête : l'accueil en compte plusieurs. */
@@ -28,7 +28,8 @@ test("être rappelé, entièrement au clavier", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": ip });
   await page.goto("/?niveau=fixe");
   const bouton = porte(page);
-  // Le logo, qui ramène à l'accueil, puis le contact.
+  // « Aller au contenu », le logo, qui ramène à l'accueil, puis le contact.
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(bouton).toBeFocused();

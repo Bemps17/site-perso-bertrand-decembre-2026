@@ -10,6 +10,7 @@ export const site = {
 
 export const navigation = {
   nom: "Pages du site",
+  evitement: "Aller au contenu",
   accueil: "Bertrand Fouquet, accueil",
   menu: "Menu",
   ouvrir: "Ouvrir le menu",

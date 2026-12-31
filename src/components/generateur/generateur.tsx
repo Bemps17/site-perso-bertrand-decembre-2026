@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { Icone } from "@/components/ui/icone";
 import { BESOINS, COULEURS, STYLES, besoins, couleurs, generateur as t, styles, type Besoin, type Couleur } from "@/content/generateur";
 import { garder } from "@/lib/generateur/ebauche";
@@ -32,6 +33,7 @@ export function Generateur() {
   const [grand, setGrand] = useState(false);
   const activite = useRef<HTMLInputElement>(null);
   const resultat = useRef<HTMLHeadingElement>(null);
+  const debut = useRef<HTMLHeadingElement>(null);
   const fenetre = useRef<HTMLDialogElement>(null);
   const present = Boolean(montre);
   const [html, setHtml] = useState("");
@@ -88,7 +90,9 @@ export function Generateur() {
   if (!montre)
     return (
       <div className="mx-auto max-w-2xl pb-28">
-        <h1 className="titre-section">{t.titre}</h1>
+        <h1 ref={debut} tabIndex={-1} className="titre-section scroll-mt-28 outline-none">
+          {t.titre}
+        </h1>
         <p className="mt-5 text-xl text-pretty">{t.texte}</p>
         <form onSubmit={valider} noValidate className="plaque mt-10 grid gap-8 px-5 py-6 md:px-8 md:py-8">
           <div>
@@ -98,6 +102,7 @@ export function Generateur() {
             <input
               ref={activite}
               id="activite"
+              required
               maxLength={60}
               autoComplete="organization-title"
               placeholder={t.activiteExemple}
@@ -224,7 +229,10 @@ export function Generateur() {
 
       <p className="mt-10 max-w-[52ch] text-xl text-pretty">{t.suite}</p>
       <div data-porte="devis" className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setMontre(undefined)} className="bouton-verre">
+        <button type="button" onClick={() => {
+            flushSync(() => setMontre(undefined));
+            debut.current?.focus();
+          }} className="bouton-verre">
           <Icone nom="revenir" />
           {t.modifier}
         </button>
