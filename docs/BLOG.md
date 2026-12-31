@@ -34,7 +34,7 @@ Un article utile vaut mieux que dix articles remplis. Rythme visé : un ou deux 
 | Sorte | Origine | Sur le site |
 |---|---|---|
 | Article écrit | Bertrand | une page `/blog/[slug]` |
-| Article assisté | brouillon fait par une IA, relu et complété par Bertrand | une page, avec une ligne qui le dit |
+| Article assisté | brouillon fait par une IA, relu et complété par Bertrand | une page, sans mention de l'IA (choix de Bertrand, 31 décembre 2026) |
 | Lien | article d'un autre site, avec une ou deux phrases de Bertrand | une carte dans la liste, qui ouvre le site d'origine. Pas de page à nous : elle serait vide aux yeux de Google |
 
 On ne recopie jamais le texte ni l'image d'un autre site. On garde son titre, son nom et l'adresse.
@@ -84,18 +84,17 @@ Aucune source sur l'espace dans ces listes : à ajouter au lot 6.5.
 
 **Repris le 24 décembre 2026, à la demande de Bertrand** : les 13 articles du site de novembre (les 12 du carnet et « Claude Fable 5.2 ») sont dans l'administration, en brouillon, avec leur texte et leur date. Texte de départ : `src/content/articles/anciens.json`. Changements : sept titres raccourcis à 70 caractères, la mise en page de l'article sur Fable 5.2, et une erreur corrigée dans celui-ci (Mythos 5.2 n'est pas la version « sécurisée », c'est l'inverse).
 
-Les 12 du carnet ne citent aucune source. À régler avant de les publier :
+**Publiés le 31 décembre 2026, à la demande de Bertrand**, sauf trois gardés en brouillon jusqu'à sa relecture : biotech (corrigé et sourcé dans l'administration), faux RIB, et empreinte carbone. Les points ci-dessous restent sans source :
 
 | Article | À vérifier |
 |---|---|
-| Biotech et IA | parle de premiers résultats encourageants en phase 3, sans dire lesquels. Exemple contraire : Rentosertib n'a [commencé sa phase 3 qu'en septembre 2026](https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx). Sujet de santé : ne pas publier sans source |
 | IA et empreinte carbone | « jusqu'à 40 % » pour le refroidissement ; l'[Agence internationale de l'énergie](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) donne de 7 % à un peu plus de 30 %. Comparaison avec « des pays entiers » sans source |
 | NPUs et puces IA | « dix à vingt fois moins d'énergie » |
 | Robotique incarnée | essais attribués à Amazon, BMW, Hyundai, Figure et Agility |
 | Spatial computing | précision et délais des casques qui lisent l'activité du cerveau |
 | Informatique quantique, DePIN, Graph RAG | affirmations générales, vocabulaire de spécialiste |
 
-**Réécrits le même jour, avec l'accord de Bertrand** : vibe coding, IA en local, cybersécurité et agents IA, en 300 mots environ, pour un artisan, chaque chiffre avec sa source. Textes : `src/content/articles/reecrits.ts`. Les neuf autres restent en brouillon.
+**Réécrits le même jour, avec l'accord de Bertrand** : vibe coding, IA en local, cybersécurité et agents IA, en 300 mots environ, pour un artisan, chaque chiffre avec sa source. Textes : `src/content/articles/reecrits.ts`.
 
 L'ancien tri, fait avant cette demande :
 
@@ -184,7 +183,6 @@ Réponds seulement avec ce JSON :
 - [ ] Chaque fait a une source ouverte et lue ; plus aucun `[À VÉRIFIER]`
 - [ ] La couverture a un texte alternatif et un crédit
 - [ ] Un lien mène vers une offre ou une réalisation, et une autre page du site mène à l'article
-- [ ] Article assisté : la ligne « Brouillon préparé avec une IA, relu et complété par Bertrand » est affichée
 
 ## Veille
 

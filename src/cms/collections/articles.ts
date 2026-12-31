@@ -172,7 +172,7 @@ export const articles: CollectionConfig = {
               defaultValue: "ecrit",
               options: [
                 { value: "ecrit", label: "Moi" },
-                { value: "assiste", label: "Une IA. Le site le dira" },
+                { value: "assiste", label: "Une IA" },
               ],
               admin: { condition: estArticle },
             },

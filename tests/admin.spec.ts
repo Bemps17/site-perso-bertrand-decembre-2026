@@ -414,7 +414,6 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(page).toHaveURL(/\/blog$/);
   await page.getByRole("link", { name: article.titre }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(article.titre);
-  await expect(page.getByText(blog.assiste)).toBeVisible();
   const donnees = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(donnees.map((d) => JSON.parse(d)["@type"])).toEqual(["BlogPosting", "BreadcrumbList"]);
   for (const liste of ["/sitemap.xml", "/blog/flux.xml"]) expect(await (await request.get(liste)).text(), liste).toContain(adresse);

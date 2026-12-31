@@ -7,7 +7,7 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
-    numero: "1.6.1",
+    numero: "1.6.2",
     date: "2026-12-31",
     titre: "Le contrôle de sécurité",
     corrections: [
@@ -16,6 +16,12 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       "La mesure des visites ne transmet plus aucun cookie du site.",
       "Le dernier compte de l’administration ne peut plus être supprimé par erreur.",
     ],
+  },
+  {
+    numero: "1.6.1",
+    date: "2026-12-31",
+    titre: "Le blog rempli",
+    site: ["Douze articles de plus sur le blog.", "La ligne « Brouillon préparé avec une IA… » ne s’affiche plus sous les articles."],
   },
   {
     numero: "1.6",
