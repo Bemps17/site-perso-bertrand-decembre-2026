@@ -78,6 +78,10 @@ html[data-mode="clair"]:not([data-cameleon]) .cachette-ciel {
     }
   }
 }
+/* Effets allégés : rien ne bouge sans fin. */
+html[data-effets="legers"] .cachette:not([data-vu]) * {
+  animation: none;
+}
 @keyframes scintille {
   to {
     opacity: 0.25;

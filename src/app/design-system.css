@@ -89,6 +89,11 @@ html[data-mode="clair"] {
     scroll-padding-top: 6rem;
   }
 
+  /* Texte agrandi au double : un mot trop long passe à la ligne au lieu d'être coupé. */
+  :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+
   /* La main, sur tout ce qui se touche. */
   :is(button, [role="switch"], summary):not(:disabled) {
     cursor: pointer;

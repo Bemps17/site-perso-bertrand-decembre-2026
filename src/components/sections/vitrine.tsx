@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { Icone } from "@/components/ui/icone";
 import { arrivee } from "@/content/accueil";
+import { contact } from "@/content/contact";
 import { metiers, TOUR, type Metier } from "@/content/accueil/metiers";
 import { mesurer } from "@/lib/mesure";
 import { decor, NEUTRE } from "@/scene/decor";
@@ -38,6 +39,8 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let n = 0;
       visite.current = window.setInterval(() => {
+        // Au clavier aussi, le lien atteint ne change pas de destination.
+        if (cadre.current!.parentElement!.matches(":focus-within")) return clearInterval(visite.current);
         setChoix(++n % TOUR);
         if (n === TOUR) clearInterval(visite.current);
       }, PAUSE);
@@ -170,6 +173,10 @@ export function Vitrine({ dessins }: { dessins: Record<Metier["cle"], ReactNode>
         ) : (
           <a {...lien} className="bouton-verre">
             {arrivee.essayer}
+            <span className="sr-only">
+              {" "}: {metier.nom}
+              {contact.nouvelOnglet}
+            </span>
             <Icone nom="dehors" />
           </a>
         )}

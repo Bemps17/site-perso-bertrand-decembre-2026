@@ -7,6 +7,20 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: "1.6.3",
+    date: "2026-12-31",
+    titre: "Un site plus facile à utiliser au clavier et à l’oreille",
+    corrections: [
+      "Au clavier, un lien « Aller au contenu » saute le menu.",
+      "Au clavier, la démonstration des métiers s’arrête dès qu’on l’atteint.",
+      "Les lecteurs d’écran annoncent les envois, les nouveaux onglets et l’étape du devis.",
+      "Une capture grossie se parcourt avec les flèches.",
+      "Dans l’espace client, une case déjà cochée le reste après une erreur.",
+      "Avec un texte agrandi au double, les titres ne sont plus coupés au bord de l’écran.",
+      "« Effets allégés » arrête aussi le reflet des lunettes et le caméléon caché.",
+    ],
+  },
+  {
     numero: "1.6.2",
     date: "2026-12-31",
     titre: "Le contrôle de sécurité",

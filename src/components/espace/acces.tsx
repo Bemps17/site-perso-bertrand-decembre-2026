@@ -4,11 +4,12 @@ import { useActionState, useEffect, useRef, useState, type ComponentProps, type 
 import { reglesMotDePasse } from "@/cms/regles";
 import { Icone, type NomIcone } from "@/components/ui/icone";
 import { CONNEXION, INVITATION } from "@/content/espace";
+import { occuper } from "./occuper";
 import { entrer, ouvrirEspace, type EtatAcces } from "@/lib/espace/actions";
 
 const champ = "mt-2 h-14 w-full coins-bouton border border-brume/60 bg-black/50 px-4 text-xl aria-invalid:border-aube";
 
-function Champ({ id, nom, icone, children, ...plus }: { id: string; nom: string; icone: NomIcone; children?: ReactNode } & Omit<ComponentProps<"input">, "id">) {
+function Champ({ id, nom, icone, aide, children, ...plus }: { id: string; nom: string; icone: NomIcone; /** Id du texte qui explique le champ. */ aide?: string; children?: ReactNode } & Omit<ComponentProps<"input">, "id">) {
   return (
     <div>
       <label htmlFor={id} className="flex items-center gap-2 text-xl font-semibold">
@@ -16,7 +17,7 @@ function Champ({ id, nom, icone, children, ...plus }: { id: string; nom: string;
         {nom}
       </label>
       <div className="relative">
-        <input id={id} name={id} required aria-describedby={plus["aria-invalid"] ? "erreur" : undefined} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...plus} className={`${champ} ${children ? "pr-16" : ""}`} />
+        <input id={id} name={id} required aria-describedby={[plus["aria-invalid"] && "erreur", aide].filter(Boolean).join(" ") || undefined} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...plus} className={`${champ} ${children ? "pr-16" : ""}`} />
         {children}
       </div>
     </div>
@@ -48,7 +49,7 @@ function Pied({ erreur, enCours, bouton, attente }: { erreur?: string; enCours: 
   return (
     <>
       {erreur && <p id="erreur" role="alert" className="text-lg font-semibold text-halo">{erreur}</p>}
-      <button className="bouton-plein w-full sm:ml-auto sm:w-auto" disabled={enCours} aria-busy={enCours}>
+      <button className="bouton-plein w-full sm:ml-auto sm:w-auto" {...occuper(enCours)}>
         {enCours ? attente : bouton}
         <Icone nom="avancer" />
       </button>
@@ -86,8 +87,8 @@ export function FormulaireInvitation({ jeton, nom, email: connu }: { jeton: stri
   return (
     <form ref={formulaire} action={envoyer} className="grid gap-6">
       <Champ id="email" nom={CONNEXION.email} icone="email" type="email" inputMode="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={etat.champ === "email"} />
-      <ChampSecret id="motDePasse" nom={CONNEXION.motDePasse} icone="cadenas" autoComplete="new-password" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} aria-invalid={etat.champ === "motDePasse"} />
-      <ul className="grid gap-1.5 text-lg">
+      <ChampSecret id="motDePasse" nom={CONNEXION.motDePasse} icone="cadenas" autoComplete="new-password" aide="regles" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} aria-invalid={etat.champ === "motDePasse"} />
+      <ul id="regles" className="grid gap-1.5 text-lg">
         <Regle remplie={regles.longueur}>{INVITATION.longueur}</Regle>
         <Regle remplie={regles.longueur && regles.original}>{INVITATION.original}</Regle>
       </ul>

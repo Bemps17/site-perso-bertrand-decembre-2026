@@ -783,3 +783,17 @@ html[data-effets="legers"] {
     transition: none !important;
   }
 }
+
+/* « Aller au contenu » : le premier arrêt au clavier, invisible sinon. */
+.evitement {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--color-ombre);
+  &:not(:focus-visible) {
+    transform: translateY(-200%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}

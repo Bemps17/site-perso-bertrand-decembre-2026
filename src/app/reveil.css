@@ -277,3 +277,14 @@ html:has(.reveil[open]) {
   gap: 0.75rem;
   padding: 0.5rem 1rem max(1rem, env(safe-area-inset-bottom));
 }
+
+/* Effets allégés : le reflet des lunettes ne tourne pas sans fin. */
+html[data-effets="legers"] {
+  & .reveil-lunettes .reveil-verre::before {
+    animation: none;
+  }
+  & .reveil-lunettes .reveil-eclat {
+    animation: none;
+    opacity: 0.5;
+  }
+}

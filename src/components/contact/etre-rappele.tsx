@@ -165,6 +165,9 @@ export function EtreRappele({ emplacement, whatsapp, className = "bouton-plein" 
                 <Icone nom="rappel" />
                 {enCours ? rappel.envoi : rappel.envoyer}
               </button>
+              <p role="status" className="sr-only">
+                {enCours && rappel.envoi}
+              </p>
               {erreur && erreur !== "saisie" && whatsapp && (
                 <div className="mt-3 grid text-center *:justify-center">
                   <LienWhatsapp href={whatsapp} emplacement={emplacement} texte={erreursRappel.secours} />
