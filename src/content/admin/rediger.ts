@@ -36,7 +36,7 @@ export const COLLER = {
   aide: "Une ligne vide entre deux paragraphes. Une ligne courte et seule devient un titre. Les listes à tirets, le Markdown et le JSON marchent aussi.",
   fichier: "Ou choisissez un fichier (.txt, .md ou .json)",
   origine: "Qui l’a écrit ?",
-  origines: { ecrit: "Moi", assiste: "Une IA. Le site le dira" },
+  origines: { ecrit: "Moi", assiste: "Une IA" },
   bouton: "Mettre en page",
   vide: "Collez un texte, ou choisissez un fichier.",
   illisible: "Je n’arrive pas à lire ce texte. Il faut au moins un titre et un paragraphe.",
