@@ -16,6 +16,7 @@ Lis seulement ce que ta tâche demande :
 | Référencement, métadonnées | `docs/SEO.md` |
 | Article, blog, veille | `docs/BLOG.md` |
 | Devis, facture, avoir | `docs/FACTURATION.md` |
+| Reprendre l'administration pour un autre site, ou lui ajouter un module | `docs/ADMINISTRATION.md`, à tenir à jour |
 | Événement de mesure | `docs/SUIVI.md` |
 | Lancer d'autres agents | `docs/AGENTS.md` |
 
