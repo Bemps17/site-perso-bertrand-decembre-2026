@@ -42,10 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PageArticle({ params }: Props) {
   const { article, autres } = await trouver(params);
-  const { titre, chapo, categorie, couverture, corps, sources, photos = [], publieLe, misAJourLe, origine, relu, offreLiee } = article;
+  const { titre, chapo, categorie, couverture, corps, sources, photos = [], publieLe, misAJourLe, relu, offreLiee } = article;
   const { nom, icone } = CATEGORIES[categorie];
   const offre = offreLiee && OFFRES[offreLiee];
-  const mention = !relu ? blog.aRelire : origine === "assiste" ? blog.assiste : undefined;
   return (
     <PageSimple>
       <DonneesStructurees donnees={donneesArticle(article)} />
@@ -102,7 +101,7 @@ export default async function PageArticle({ params }: Props) {
           <div className="corps-article">
             <Corps noeuds={corps.children ?? []} />
           </div>
-          {(sources.length > 0 || mention) && (
+          {(sources.length > 0 || !relu) && (
             <footer className="mt-12 border-t border-white/15 pt-8">
               {sources.length > 0 && (
                 <>
@@ -119,7 +118,7 @@ export default async function PageArticle({ params }: Props) {
                   </ul>
                 </>
               )}
-              {mention && <p className={`mt-6 ${relu ? "text-brume" : "text-halo"}`}>{mention}</p>}
+              {!relu && <p className="mt-6 text-halo">{blog.aRelire}</p>}
             </footer>
           )}
         </div>

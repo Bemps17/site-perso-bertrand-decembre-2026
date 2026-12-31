@@ -137,6 +137,7 @@
 | 30/12/2026 | Toucher le site miniature de l'accueil ouvre un vrai site d'exemple, pour chaque métier proposé ; « Et le vôtre ? » mène au devis. Sept pages s'ajoutent (boulangerie, coiffure, garage, boutique, kiné, gîte, association), chacune avec sa mise en page. Pas dans « Mes réalisations ». Pas d'avis de patients chez le kiné | Bertrand pour la demande, Claude pour les noms et les mises en page |
 | 30/12/2026 | Le site miniature se glisse aussi sur le côté, au doigt ou à la souris, pour passer au métier voisin, en boucle. Un glissement n'ouvre jamais le site | Bertrand |
 | 30/12/2026 | Le site a un numéro de version, un journal des nouveautés et un journal des erreurs, dans `/admin/versions` (« À propos » y désigne déjà la page « Qui je suis »). Le message d'une erreur n'est jamais gardé : il peut citer un client | demande de Bertrand, forme choisie par Claude |
+| 31/12/2026 | Aucune mention de l'IA sous les articles. L'origine reste notée dans l'administration. Les brouillons du blog sont publiés sans relecture un par un, sauf santé, arnaques et empreinte carbone, gardés en brouillon | Bertrand |
 
 ## Ouvertes
 
@@ -144,7 +145,6 @@
 |---|---|---|
 | Porte de contact principale | Être rappelé | lot 2.1 |
 | Mot pour décrire le métier | « designer et développeur web » ; l'IA est expliquée dans « Comment je travaille ». En novembre, « vibe coding » avait été écarté du site ; Bertrand l'emploie aujourd'hui | lot 2.4 |
-| Signaler les articles assistés par une IA | oui, en une ligne | lot 6.2 |
 
 ### Vercel et nom de domaine
 
