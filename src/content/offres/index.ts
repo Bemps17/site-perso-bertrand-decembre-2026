@@ -32,11 +32,11 @@ export const textesOffres = {
 
 export const sitesWeb: Offre = {
   pour: "site",
-  recherche: "Site vitrine et refonte de site internet",
+  recherche: "Site vitrine et refonte de site à La Rochelle",
   description:
     "Un site clair, rapide sur téléphone et à votre nom. Site vitrine ou refonte, à La Rochelle ou à distance, par Bertrand Fouquet.",
   titre: "Un site clair, qui vous ressemble.",
-  texte: "Je crée votre site vitrine, ou je refais celui que vous avez. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
+  texte: "À La Rochelle ou à distance, je crée votre site vitrine ou je refais celui que vous avez. Vos clients voient tout de suite ce que vous faites et comment vous joindre.",
   preuve: "modele-paysagiste",
   besoins: {
     titre: "Où en êtes-vous ?",
@@ -100,7 +100,7 @@ export const outils: Offre = {
   description:
     "Une petite appli faite pour votre façon de travailler : clients, planning, suivi. Sur téléphone et ordinateur, par Bertrand Fouquet, La Rochelle.",
   titre: "Une appli faite pour votre travail.",
-  texte: "Vos logiciels ne suivent pas votre façon de travailler ? Je regarde avec vous si un outil sur mesure vaut le coup.",
+  texte: "Vos logiciels ne suivent pas votre façon de travailler ? À La Rochelle ou à distance, je regarde avec vous si un outil sur mesure vaut le coup.",
   besoins: {
     titre: "Ce qu’on peut construire",
     liste: [

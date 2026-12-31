@@ -7,6 +7,16 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: "1.6.4",
+    date: "2026-12-31",
+    titre: "Le référencement et la vitesse",
+    site: ["Les pages « Sites web » et « Applis sur mesure » disent La Rochelle dès les premiers mots."],
+    corrections: [
+      "Dans Google, les titres et les textes de présentation ne seront plus coupés.",
+      "La vitesse du site chez vos visiteurs est enfin mesurée dans PostHog : elle ne l’était pas.",
+    ],
+  },
+  {
     numero: "1.6.3",
     date: "2026-12-31",
     titre: "Un site plus facile à utiliser au clavier et à l’oreille",

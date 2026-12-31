@@ -32,6 +32,7 @@ export function Ecrans({ captures, priorite, vers, lien, slug, nom }: Pick<Reali
         width={c.largeur}
         height={c.hauteur}
         priority={priorite && (duo || i === 0)}
+        fetchPriority={priorite && i === 0 ? "high" : undefined}
         sizes={tailles[i]}
         className={`h-auto ${cadres[i]} ${entier ? places[i] : "w-full"}`}
       />

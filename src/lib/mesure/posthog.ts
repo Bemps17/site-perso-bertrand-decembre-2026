@@ -18,7 +18,8 @@ export function ouvrirPosthog(cle: string, lieu: Lieu): (nom: string, proprietes
     cookieless_mode: "always",
     person_profiles: "identified_only",
     autocapture: false,
-    capture_performance: { web_vitals: true, network_timing: false },
+    // Sans `web_vitals_attribution: false`, PostHog attend une version plus lourde, non incluse ici, et ne mesure rien.
+    capture_performance: { web_vitals: true, web_vitals_attribution: false, network_timing: false },
     disable_session_recording: true,
     disable_external_dependency_loading: true,
     advanced_disable_flags: true,

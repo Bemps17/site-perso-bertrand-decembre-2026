@@ -19,11 +19,29 @@ type Page = {
 
 const adresseEntiere = (url: string): string => new URL(url, ADRESSE).href;
 
+/** Au-delà, Google coupe : docs/SEO.md, « Chaque page ». */
+export const TITRE_MAX = 60;
+export const DESCRIPTION_MAX = 155;
+
+/** Le nom du site suit le titre, sauf s'il y est déjà ou s'il le rendrait trop long. */
+export const titreComplet = (titre: string): string => {
+  const avecNom = `${titre} | ${site.nom}`;
+  return titre.includes(site.nom) || avecNom.length > TITRE_MAX ? titre : avecNom;
+};
+
+/** Un texte trop long s'arrête entre deux mots. */
+export function raccourcir(texte: string, max = DESCRIPTION_MAX): string {
+  if (texte.length <= max) return texte;
+  const coupe = texte.slice(0, max);
+  return `${coupe.slice(0, coupe.lastIndexOf(" ")).replace(/[\s,;:.«]+$/, "")}…`;
+}
+
 /** Titre, description, adresse de référence et aperçu de partage d'une page. */
-export function metadonnees({ titre, description, chemin, partage: propre, article }: Page): Metadata {
+export function metadonnees({ titre, description: texte, chemin, partage: propre, article }: Page): Metadata {
+  const description = raccourcir(texte);
   const partage = { title: titre, description, images: [{ ...(propre ?? { url: "/partage.jpg", alt: site.titre }), width: 1200, height: 630 }] };
   return {
-    title: titre === site.titre ? { absolute: titre } : titre,
+    title: { absolute: titreComplet(titre) },
     description,
     alternates: { canonical: chemin },
     openGraph: { ...partage, url: chemin, siteName: site.nom, locale: "fr_FR", ...(article ? { type: "article", ...article } : { type: "website" }) },
@@ -72,7 +90,8 @@ export function donneesArticle({ slug, titre, chapo, couverture, publieLe, misAJ
     inLanguage: "fr-FR",
     image: adresseEntiere(couverture?.fichier ?? "/partage.jpg"),
     author: { "@type": "Person", name: site.nom, url: `${ADRESSE}/a-propos` },
-    publisher: { "@id": `${ADRESSE}/#entreprise` },
+    // Le nom est répété : Google lit chaque page seule, sans aller chercher la fiche de l'accueil.
+    publisher: { "@type": "ProfessionalService", "@id": `${ADRESSE}/#entreprise`, name: site.nom, url: ADRESSE },
   };
 }
 
