@@ -4,7 +4,7 @@
 .entete {
   position: fixed;
   z-index: 20;
-  inset: max(0.625rem, env(safe-area-inset-top)) 0.75rem auto;
+  inset: max(0.625rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) auto max(0.75rem, env(safe-area-inset-left));
   /* L'îlot est au centre de l'écran ; sur un écran très étroit, le logo le pousse un peu. */
   display: grid;
   grid-template-columns: 1fr minmax(0, auto) 1fr;

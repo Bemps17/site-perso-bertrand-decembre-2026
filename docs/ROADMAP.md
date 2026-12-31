@@ -119,6 +119,7 @@ Feuille de route de Bertrand, plan validé par lui.
 | 8.5 (à essayer) | Relier l'administration au Claude de Bertrand : réalisations, blog, journal en photos, textes et tarifs, en brouillon | Bertrand a publié une journée du journal depuis son téléphone |
 | 8.6 ✓ | Un site d'exemple pour chaque métier de l'accueil, ouvert en touchant le site miniature | les onze métiers ouvrent une page simple, fluide au téléphone, et Bertrand a donné son accord |
 | 8.7 ✓ | Essai de site : `/essayer`, ouvert depuis « Et le vôtre ? » sur l'accueil et la page des sites web | Bertrand l’a essayé et a donné son accord |
+| 8.8 (à essayer) | Le site s'installe comme une appli et s'ouvre en plein écran (`src/app/manifest.ts`) | installé sur le téléphone de Bertrand, il s'ouvre sans barre d'adresse |
 
 ## Phase 9 : contrôles du 31 décembre 2026
 

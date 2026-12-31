@@ -138,6 +138,7 @@
 | 30/12/2026 | Le site miniature se glisse aussi sur le côté, au doigt ou à la souris, pour passer au métier voisin, en boucle. Un glissement n'ouvre jamais le site | Bertrand |
 | 30/12/2026 | Le site a un numéro de version, un journal des nouveautés et un journal des erreurs, dans `/admin/versions` (« À propos » y désigne déjà la page « Qui je suis »). Le message d'une erreur n'est jamais gardé : il peut citer un client | demande de Bertrand, forme choisie par Claude |
 | 31/12/2026 | Aucune mention de l'IA sous les articles. L'origine reste notée dans l'administration. Les brouillons du blog sont publiés sans relecture un par un, sauf santé, arnaques et empreinte carbone, gardés en brouillon | Bertrand |
+| 31/12/2026 | Installé comme une appli, le site s'ouvre en plein écran (`fullscreen`), sans barre d'adresse ni barre d'état. Dans le navigateur, c'est impossible à l'ouverture. Aucune proposition d'installation ne s'affiche d'elle-même : le contact passe d'abord. Pas de fonctionnement hors connexion | Bertrand pour le plein écran, Claude pour le reste |
 
 ## Ouvertes
 
