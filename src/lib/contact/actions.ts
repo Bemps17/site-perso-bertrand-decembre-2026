@@ -3,7 +3,8 @@
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { noterErreur } from "@/lib/erreurs/journal";
-import { compterRecents, empreinteIp, enregistrerDevis, enregistrerRappel, noterCourriel } from "./base";
+import { reseau } from "@/lib/reseau";
+import { empreinteIp, enregistrerDevis, enregistrerRappel, noterCourriel } from "./base";
 import { courrielDevis, courrielRappel } from "./courriel";
 import { traiterDemande, type Resultat } from "./demande";
 import { schemaDevis, schemaRappel } from "./schema";
@@ -16,7 +17,6 @@ export async function demanderRappel(saisie: unknown, controle: unknown): Promis
   const demande = schemaRappel.safeParse(saisie);
   if (!demande.success) return { ok: false, raison: "saisie" };
   return traiterDemande(demande.data, await empreinte(), {
-    compterRecents: (e) => compterRecents("rappels", e),
     enregistrer: enregistrerRappel,
     noterCourriel: (id, etat) => noterCourriel("rappels", id, etat),
     envoyer: courrielRappel,
@@ -29,7 +29,6 @@ export async function demanderDevis(saisie: unknown, controle: unknown): Promise
   const demande = schemaDevis.safeParse(saisie);
   if (!demande.success) return { ok: false, raison: "saisie" };
   return traiterDemande(demande.data, await empreinte(), {
-    compterRecents: (e) => compterRecents("devis", e),
     enregistrer: enregistrerDevis,
     noterCourriel: (id, etat) => noterCourriel("devis", id, etat),
     envoyer: courrielDevis,
@@ -43,7 +42,7 @@ function estUnRobot(controle: unknown): boolean {
 }
 
 async function empreinte(): Promise<string> {
-  return empreinteIp((await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue");
+  return empreinteIp(reseau((await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue"));
 }
 
 /** Le message d'une erreur peut contenir un numéro : on ne garde que son code. */

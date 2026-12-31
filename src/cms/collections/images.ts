@@ -7,8 +7,8 @@ import { vignetteAdmin } from "../stockage";
 export const images: CollectionConfig = {
   slug: "images",
   labels: { singular: "Image", plural: "Images" },
-  // Les images sont celles du site public : tout le monde peut les voir, seul un compte peut y toucher.
-  access: { create: connecte, read: () => true, update: connecte, delete: connecte },
+  // Une image se voit à son adresse, mais la liste reste réservée : elle montrerait aussi les photos pas encore publiées.
+  access: { create: connecte, read: ({ req, isReadingStaticFile }) => Boolean(req.user) || isReadingStaticFile === true, update: connecte, delete: connecte },
   admin: { useAsTitle: "alt", defaultColumns: ["alt"], hideAPIURL: true },
   hooks: {
     afterChange: [apresCollection(ETIQUETTES.realisations, ETIQUETTES.articles, ETIQUETTES.avis)],
