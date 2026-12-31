@@ -248,6 +248,9 @@ html[data-mode="clair"] {
 
 /* La fenêtre monte en s'allumant. Le flou lui-même n'est jamais animé : trop coûteux. */
 @utility fenetre {
+  /* Ouverte depuis un menu ou une barre, elle ne reprend pas leur texte sur une seule ligne ni leur sélection coupée. */
+  white-space: normal;
+  user-select: text;
   @media (prefers-reduced-motion: no-preference) {
     transition: translate 320ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 200ms;
     @starting-style {
