@@ -7,10 +7,16 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
-    numero: "1.6.5",
+    numero: "1.7.1",
     date: "2026-12-31",
     titre: "La fenêtre « Être rappelé » sur téléphone",
     corrections: ["Ouverte depuis le menu du téléphone, la fenêtre « Être rappelé » n’est plus décalée ni coupée."],
+  },
+  {
+    numero: "1.7",
+    date: "2026-12-31",
+    titre: "Le site s’installe comme une appli",
+    site: ["Sur téléphone, le site s’installe depuis le menu du navigateur. Ouvert depuis son icône, il s’affiche en plein écran, sans barre d’adresse."],
   },
   {
     numero: "1.6.4",

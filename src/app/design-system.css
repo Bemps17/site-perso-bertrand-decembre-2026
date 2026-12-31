@@ -84,6 +84,11 @@ html[data-mode="clair"] {
     color: var(--color-lune);
   }
 
+  /* Appli en plein écran : le contenu descend autant que le menu et s'écarte de la caméra, le décor continue dessous. */
+  body {
+    padding: max(0px, env(safe-area-inset-top) - 0.625rem) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+
   /* Un lien vers une section, ou un champ au clavier, ne finit pas sous le menu du haut. */
   html {
     scroll-padding-top: 6rem;

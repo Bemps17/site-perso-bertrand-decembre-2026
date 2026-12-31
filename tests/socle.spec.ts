@@ -44,3 +44,13 @@ test.describe("sans JavaScript", () => {
     await expect(page.getByText(premierEcran.suite)).toBeVisible();
   });
 });
+
+test("le site s'installe comme une appli en plein écran", async ({ page, request }) => {
+  await page.goto("/");
+  const adresse = await page.locator('link[rel="manifest"]').getAttribute("href");
+  const appli = await (await request.get(adresse!)).json();
+  expect(appli).toMatchObject({ display: "fullscreen", start_url: "/", scope: "/" });
+  for (const { src } of appli.icons) expect((await request.get(src)).headers()["content-type"]).toBe("image/png");
+  // Aucune proposition d'installation ne s'affiche d'elle-même devant le visiteur.
+  expect(await page.evaluate(() => dispatchEvent(new Event("beforeinstallprompt", { cancelable: true })))).toBe(false);
+});
