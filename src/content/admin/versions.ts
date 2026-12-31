@@ -7,7 +7,7 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
-    numero: "1.6.1",
+    numero: "1.6.2",
     date: "2026-12-31",
     titre: "Un site plus facile à utiliser au clavier et à l’oreille",
     corrections: [
@@ -19,6 +19,12 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       "Avec un texte agrandi au double, les titres ne sont plus coupés au bord de l’écran.",
       "« Effets allégés » arrête aussi le reflet des lunettes et le caméléon caché.",
     ],
+  },
+  {
+    numero: "1.6.1",
+    date: "2026-12-31",
+    titre: "Le blog rempli",
+    site: ["Douze articles de plus sur le blog.", "La ligne « Brouillon préparé avec une IA… » ne s’affiche plus sous les articles."],
   },
   {
     numero: "1.6",
