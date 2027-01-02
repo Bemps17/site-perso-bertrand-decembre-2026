@@ -119,6 +119,19 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 - **Mesure** : PostHog ignore `/espace` et `/admin`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
+## Besoins des clients
+
+En construction (phase 10). Le moteur est dans `src/lib/besoins/moteur.ts` : une fonction pure, `recommander(réponses, catalogue)`, sans IA, sans date et sans base. Questions, textes et catalogue de départ dans `src/content/besoins`.
+
+- **Plusieurs réponses** partout, sauf une quantité et un budget. « Non » avec une autre réponse : la réponse positive compte, et c'est à clarifier.
+- **Écrans** : `src/components/admin/besoins` pour Bertrand ; `src/components/besoins/questionnaire.tsx` est le questionnaire seul, prêt à resservir chez le client. Chaque changement de question enregistre tout, et le serveur revérifie chaque réponse (`schema.ts`).
+- **Données** : `cms.besoins` (réponses, résultat, proposition, notes) et `cms.besoins_prix` (une ligne), écrites par `src/lib/besoins/besoins.ts`, hors de Payload. Numéro `B-2027-001` tiré de `cms.compteurs`.
+- **Un résultat est une copie** : il garde ses prix et la version des règles. Changer les prix ne le touche pas. Changer une réponse l'efface. Une proposition validée bloque les deux, jusqu'à ce qu'on la rouvre.
+- **Étapes** : un espace client vient toujours après un site public ; l'outil sur mesure vient en dernier. Chaque étape a son prix.
+- **Changer une règle** : augmenter `VERSION_REGLES`, gardé avec chaque résultat.
+- **Prix** : en centimes ; `null` veut dire « à chiffrer » ou « à vérifier ». TTC et HT ne s'additionnent jamais.
+- **Jamais de prix côté client** : le résultat ne part pas vers son navigateur, même caché.
+
 ## Avis et logos
 
 Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace`, montrés sur l'accueil et sur `/avis`. Code : `src/lib/avis` ; textes dans `src/content/avis.ts`. Table `cms.avis`, une ligne par client.

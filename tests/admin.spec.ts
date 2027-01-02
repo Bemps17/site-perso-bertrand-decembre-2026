@@ -236,13 +236,149 @@ async function relierSonIA(page: Page, request: APIRequestContext) {
   await base.query("delete from cms.payload_kv");
 }
 
+/** Un entretien au téléphone, son résultat, la proposition, puis les prix. */
+async function releverLesBesoins(page: Page, client: string) {
+  await page.goto(client);
+  await page.getByRole("button", { name: "Commencer l’entretien" }).tap();
+  await expect(page).toHaveURL(/\/admin\/besoins\/\d+\/questions$/);
+  const besoin = page.url().replace("/questions", "");
+  const id = Number(besoin.split("/").at(-1));
+  const lire = async () => (await base.query("select * from cms.besoins where id = $1", [id])).rows[0];
+  const question = (nom: string) => expect(page.getByRole("heading", { level: 1 })).toHaveText(nom);
+  const continuer = () => page.getByRole("button", { name: "Continuer" }).tap();
+  await question("Que doit pouvoir faire un visiteur sur votre site ?");
+  await page.getByLabel("Me contacter").check();
+  await page.getByText("Un exemple ?").tap();
+  await expect(page.getByText(/Une coiffeuse/)).toBeVisible();
+  await continuer();
+  await question("Qu’avez-vous déjà ?");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await expect(page.getByText("Réponses enregistrées")).toBeVisible();
+
+  // On ferme, on revient depuis la fiche : même question, mêmes réponses.
+  await page.goto(client);
+  await page.getByRole("link", { name: /B-\d{4}-\d{3}/ }).tap();
+  await question("Qu’avez-vous déjà ?");
+  await page.getByRole("button", { name: "Retour" }).tap();
+  await expect(page.getByLabel("Me contacter")).toBeChecked();
+  await continuer();
+  await continuer();
+  await page.getByLabel("Quelques fois par an").check();
+  await continuer();
+  for (const qui of ["Moi", "Mon associé", "Vous, le prestataire"]) await page.getByLabel(qui, { exact: true }).check();
+  if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-question.png` });
+  await expect(page.locator(".barre-admin")).toBeHidden();
+  await continuer();
+  await page.getByLabel("Oui, pour une personne").check();
+  await page.getByLabel("Non", { exact: true }).check();
+  await expect(page.getByLabel("Oui, pour une personne")).not.toBeChecked();
+  await continuer();
+  // La question sur les produits n'apparaît que pour un catalogue.
+  await expect(page.getByText("Question 6 sur 12")).toBeVisible();
+  await page.getByLabel("Oui, des produits d’un catalogue").check();
+  await expect(page.getByText("Question 6 sur 13")).toBeVisible();
+  await page.getByLabel("Je ne sais pas").check();
+  await continuer();
+  await page.getByLabel("Je ne sais pas").check();
+  await continuer();
+  await page.getByLabel("Documents").check();
+
+  // Sans réseau : c'est dit, et rien n'est perdu.
+  await page.route("**/admin/besoins/**", (route) => (route.request().method() === "POST" ? route.abort() : route.continue()));
+  await continuer();
+  await expect(page.getByText(/ne sont pas enregistrées/)).toBeVisible();
+  await page.unroute("**/admin/besoins/**");
+  await page.getByRole("button", { name: "Réessayer" }).tap();
+  await expect(page.getByText("Réponses enregistrées")).toBeVisible();
+  expect((await lire()).reponses.donnees).toEqual(["documents"]);
+  await page.getByLabel("Lesquels ?").fill("Un logiciel de facturation");
+  await continuer();
+  await page.getByLabel("Faire les devis").check();
+  await continuer();
+  await page.getByLabel("500 à 1 000 €", { exact: true }).check();
+  await continuer();
+  await page.getByRole("button", { name: "Voir le résultat" }).tap();
+
+  await expect(page).toHaveURL(besoin);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un projet en 2 étapes");
+  await expect(page.getByRole("region", { name: "À clarifier avec le client" })).toContainText("comment ses clients les reçoivent");
+  await expect(page.getByRole("region", { name: "Alternative à l’étape 1" })).toContainText("il ne pourra plus rien modifier");
+  const avant = await lire();
+  expect(avant).toMatchObject({ statut: "termine", resultat: { regles: 3 } });
+
+  // Une faute se dit sans vider les champs ; une proposition validée ne change plus.
+  const proposition = page.getByRole("region", { name: "Ma proposition" });
+  await proposition.getByLabel("Nom du projet").first().fill("Le site des essais");
+  await proposition.getByLabel("Prix (€)").first().fill("beaucoup");
+  await proposition.getByRole("button", { name: "Valider la proposition" }).tap();
+  await expect(proposition.getByRole("alert")).toHaveText("Ce prix n’est pas un montant.");
+  await expect(proposition.getByLabel("Nom du projet").first()).toHaveValue("Le site des essais");
+  await proposition.getByLabel("Prix (€)").first().fill("1 250");
+  await page.getByRole("textbox", { name: "Mes notes" }).fill("Préfère le matin");
+  await page.getByRole("button", { name: "Enregistrer mes notes" }).tap();
+  await expect.poll(async () => (await lire()).notes).toBe("Préfère le matin");
+  await expect(proposition.getByLabel("Prix (€)").first()).toHaveValue("1 250");
+  if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-resultat.png`, fullPage: true });
+  await proposition.getByRole("button", { name: "Valider la proposition" }).tap();
+  await expect(proposition).toContainText(/1\s250\s€/);
+  const validee = await lire();
+  expect(validee).toMatchObject({ statut: "validee", resultat: avant.resultat });
+  await page.goto(`${besoin}/questions`);
+  await expect(page).toHaveURL(besoin);
+
+  // Le devis lié est forcément à ce client.
+  await page.getByRole("combobox", { name: "Devis lié" }).selectOption({ index: 1 });
+  await page.getByRole("button", { name: "Lier", exact: true }).tap();
+  await expect(page.getByRole("region", { name: "Devis lié" }).getByRole("link")).toBeVisible();
+
+  // Changer un prix ne change pas un projet déjà calculé. Le refaire, si.
+  await page.goto("/admin/besoins/prix");
+  const prix = page.getByLabel("Retouches, par heure (€)");
+  const abonnement = page.getByRole("region", { name: "Site vitrine qu’il modifie lui-même" });
+  await prix.fill("50");
+  await abonnement.getByLabel("Taxe").selectOption("");
+  await page.getByRole("button", { name: "Enregistrer les prix" }).tap();
+  await expect(page.getByText(/Corrigez les champs/)).toBeVisible();
+  await expect(abonnement.getByLabel("Taxe")).toHaveAttribute("aria-invalid", "true");
+  await abonnement.getByLabel("Taxe").selectOption("TTC");
+  await page.getByRole("button", { name: "Enregistrer les prix" }).tap();
+  await expect(page.getByText("Les prix sont enregistrés.")).toBeVisible();
+  if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-prix.png`, fullPage: true });
+  expect((await lire()).resultat).toEqual(avant.resultat);
+  await page.goto(besoin);
+  await page.getByRole("button", { name: "Rouvrir la proposition" }).tap();
+  await page.locator("summary", { hasText: "Refaire avec les prix actuels" }).tap();
+  await page.getByRole("button", { name: "Oui, refaire le calcul" }).tap();
+  await expect.poll(async () => (await lire()).resultat.conseille.retouches).toBe(50_00);
+
+  // Une réponse changée efface le résultat, qui ne correspondrait plus.
+  await page.getByRole("link", { name: /^Modifier : Quelles informations/ }).tap();
+  await page.getByLabel("Informations de santé").check();
+  await continuer();
+  await expect.poll(async () => (await lire()).resultat).toBeNull();
+  await page.getByRole("button", { name: "Voir le résultat" }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("À étudier à la main");
+  await expect(page.getByLabel("Nom du projet")).toHaveValue("");
+
+  for (const adresse of [besoin, `${besoin}/questions`, "/admin/besoins", "/admin/besoins/prix", client]) {
+    await page.goto(adresse);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), adresse).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await page.goto(besoin);
+  await page.locator("summary", { hasText: "Supprimer" }).tap();
+  await page.getByRole("button", { name: "Oui, supprimer ce questionnaire" }).tap();
+  await expect(page).toHaveURL(client);
+  expect(await lire()).toBeUndefined();
+  await base.query("delete from cms.besoins_prix");
+}
+
 test("un visiteur n'accède à rien", async ({ page, request }) => {
   for (const adresse of ["realisations", "comptes", "globals/textes", "globals/tarifs", "payload-preferences", "articles", "clients", "echanges", "documents", "globals/facturation", "payload-kv", "images"])
     expect((await request.get(`/api/${adresse}`)).status(), adresse).toBe(403);
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/admin/versions", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/besoins", "/admin/besoins/1", "/admin/besoins/1/questions", "/admin/besoins/prix", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/admin/versions", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
@@ -538,6 +674,8 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await page.goto(client);
   await expect(page.getByRole("region", { name: "Historique" })).toContainText(/Facture d’acompte F-.* payée/);
   await expect(page.getByText("Supprimer", { exact: true })).toHaveCount(0);
+
+  await releverLesBesoins(page, client);
 
   // La même personne ne peut pas avoir deux fiches, et une faute se dit sous le champ.
   await page.goto("/admin/clients/nouveau");

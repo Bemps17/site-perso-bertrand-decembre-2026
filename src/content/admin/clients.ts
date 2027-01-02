@@ -109,7 +109,7 @@ export const FICHE = {
   oppositionLever: "Contacter à nouveau",
   supprimer: "Supprimer",
   supprimerNon: "Cette fiche a une facture ou un devis signé. Une facture se garde dix ans, un devis signé est votre preuve : la fiche reste avec eux.",
-  supprimerAide: "La fiche, son historique, ses devis, ses messages et ses fichiers disparaîtront pour toujours.",
+  supprimerAide: "La fiche, son historique, ses besoins, ses devis, ses messages et ses fichiers disparaîtront pour toujours.",
   supprimerOui: "Oui, supprimer",
   effacer: "Pas d’échange depuis presque un an. Supprimez cette fiche, ou gardez-la si vous vous êtes parlé depuis.",
   double: "Cette personne a déjà une fiche :",

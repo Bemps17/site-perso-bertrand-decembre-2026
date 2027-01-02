@@ -131,6 +131,17 @@ Demandés par Bertrand une fois le site complet. Les trois avancent ensemble, un
 | 9.2 | Référencement et vitesse : titres, plan du site, données structurées, liens, poids des pages | conversation principale, corrections sur Sonnet ou Haiku | défauts clairs corrigés ; ce qui attend le domaine est listé |
 | 9.3 | Accessibilité : clavier, contrastes, lecteur d'écran, mouvement réduit, zoom | conversation principale, corrections sur Sonnet | parcours de contact, devis et espace client utilisables au clavier et au lecteur d'écran |
 
+## Phase 10 : besoins des clients
+
+Demande de Bertrand du 2 janvier 2027 : treize questions, remplies avec lui ou seul par un lien, qui donnent un ou deux projets. Une validation de Bertrand entre chaque lot. Les versions d'essai partagent la vraie base : prévoir une copie avant le lot 10.2.
+
+| Lot | Travail | Dossiers | Terminé quand |
+|---|---|---|---|
+| 10.1 ✓ | Moteur : catalogue, règles, tests. Aucun écran, aucune table | `src/lib/besoins`, `src/content/besoins` | les dix cas de Bertrand et celui des plombiers passent |
+| 10.2 ✓ | Entretien dans l'administration, enregistrement, catalogue modifiable | les mêmes, `src/components/admin/besoins`, `src/cms` | un entretien se remplit au téléphone et se retrouve sur la fiche |
+| 10.3 | Lien personnel sous `/espace/besoins`, tuto, reprise, résumé, confidentialité | `src/app/(site)/espace/besoins` | un client termine seul ; aucun prix n'arrive dans son navigateur |
+| 10.4 | « Copier pour Claude », accessibilité, sécurité, essai sur téléphone | les mêmes | parcours Playwright à 390 et 1440 px |
+
 ## Ensuite
 
 Démonstrations des outils à essayer sans compte. À classer selon les demandes réelles.

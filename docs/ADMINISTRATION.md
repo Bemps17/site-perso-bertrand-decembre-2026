@@ -31,6 +31,7 @@ Joindre ce fichier et ceux du design system, puis copier ce message en cochant l
 | ☐ | **Demandes** | rappels et devis reçus du site, à traiter, à effacer | à adapter : questions du formulaire | socle |
 | ☐ | **Clients** | fiches, étapes, relances, historique, annuaire des entreprises, import et export | telle quelle | demandes |
 | ☐ | **Devis et factures** | devis, facture, avoir, paiements, PDF, livre des recettes | à adapter : prestations, régime de TVA | clients |
+| ☐ | **Besoins** | questionnaire rempli avec le client, projet conseillé par des règles, proposition à corriger, prix modifiables | à adapter : questions, solutions, prix | clients, devis |
 | ☐ | **Espace client** | messages, fichiers privés, signature du devis, RIB à copier | telle quelle | clients, devis, stockage privé |
 | ☐ | **Avis et logos** | avis écrits par le client, relus puis publiés | telle quelle | espace client |
 | ☐ | **Visites** | combien, d'où, quelles pages | telle quelle | clé PostHog |
@@ -62,6 +63,7 @@ Joindre ce fichier et ceux du design system, puis copier ce message en cochant l
 | Demandes | `demandes.tsx`, `fiche-demande.tsx`, `actions.ts`, `appel.ts` | `src/lib/contact`, `db/*.sql` | `src/content/admin/demandes.ts` |
 | Clients | `src/components/admin/clients` | `src/lib/clients`, `src/cms/collections/clients.ts`, `src/app/(payload)/exporter-clients` | `src/content/admin/clients.ts` |
 | Devis et factures | `src/components/admin/documents` | `src/lib/documents`, `src/cms/collections/documents.ts`, `src/cms/globals/facturation.ts`, `src/app/(payload)/document-pdf`, `src/app/(payload)/exporter-recettes` | `src/content/admin/documents.ts` |
+| Besoins | `src/components/admin/besoins`, `src/components/besoins` | `src/lib/besoins` | `src/content/besoins`, `src/content/admin/besoins.ts` |
 | Espace client | `src/components/admin/clients/espace.tsx`, `invitation.tsx` ; `src/components/espace`, `src/app/(site)/espace` | `src/lib/espace` | `src/content/espace.ts` |
 | Avis et logos | `src/components/admin/clients/avis.tsx`, `avis-formulaires.tsx` | `src/lib/avis` | `src/content/avis.ts` |
 | Visites | `src/components/admin/visites` | `src/lib/visites` | `src/content/admin/visites.ts` |
@@ -104,7 +106,7 @@ Les styles sont dans `src/app/(payload)/admin.css`. Les plus utiles : `.titre-ec
 - [ ] **Facturation** : prestations et prix dans `src/content/admin/documents.ts`. Le module vaut pour une entreprise **en franchise de TVA**, avec des clients professionnels ou associations. Autre cas : revoir `docs/FACTURATION.md` et `src/lib/documents/regles.ts` avant de l'utiliser.
 - [ ] **Obligation à venir** : à partir du 1er septembre 2027, une micro-entreprise doit passer par une plateforme agréée pour facturer un professionnel.
 - [ ] **Mentions légales et confidentialité** : les données gardées changent avec les modules choisis.
-- [ ] **Migrations** : repartir de zéro avec `pnpm payload migrate:create depart`, puis recopier à la main le SQL écrit pour les tables hors de Payload : `avis`, `pdfs`, `fichiers`, `messages`, `signatures`, `compteurs`, schémas `espace` et `technique`, et les déclencheurs qui protègent factures et signatures.
+- [ ] **Migrations** : repartir de zéro avec `pnpm payload migrate:create depart`, puis recopier à la main le SQL écrit pour les tables hors de Payload : `avis`, `besoins`, `besoins_prix`, `pdfs`, `fichiers`, `messages`, `signatures`, `compteurs`, schémas `espace` et `technique`, et les déclencheurs qui protègent factures et signatures.
 - [ ] **Import de départ** : vider ou réécrire `src/cms/importer.ts`, qui range les projets et articles de ce site.
 - [ ] **Versions** : repartir à 1.0 dans `src/content/admin/versions.ts`.
 
