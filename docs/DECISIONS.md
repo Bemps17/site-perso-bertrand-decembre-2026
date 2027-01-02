@@ -139,6 +139,8 @@
 | 30/12/2026 | Le site a un numéro de version, un journal des nouveautés et un journal des erreurs, dans `/admin/versions` (« À propos » y désigne déjà la page « Qui je suis »). Le message d'une erreur n'est jamais gardé : il peut citer un client | demande de Bertrand, forme choisie par Claude |
 | 31/12/2026 | Aucune mention de l'IA sous les articles. L'origine reste notée dans l'administration. Les brouillons du blog sont publiés sans relecture un par un, sauf santé, arnaques et empreinte carbone, gardés en brouillon | Bertrand |
 | 31/12/2026 | Installé comme une appli, le site s'ouvre en plein écran (`fullscreen`), sans barre d'adresse ni barre d'état. Dans le navigateur, c'est impossible à l'ouverture. Aucune proposition d'installation ne s'affiche d'elle-même : le contact passe d'abord. Pas de fonctionnement hors connexion | Bertrand pour le plein écran, Claude pour le reste |
+| 02/01/2027 | Questionnaire « Besoins » dans ce site, pas dans un projet séparé. Règles écrites, sans IA. Tarifs indicatifs, à changer dans l'administration après une étude de marché | Bertrand |
+| 02/01/2027 | Budget : l'alerte compare le haut de la tranche au tarif connu le plus bas. Le nom de domaine, payé une fois par an, ne compte pas dans le budget par mois | Claude, à valider par Bertrand |
 
 ## Ouvertes
 

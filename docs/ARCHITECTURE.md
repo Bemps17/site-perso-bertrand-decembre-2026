@@ -119,6 +119,14 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 - **Mesure** : PostHog ignore `/espace` et `/admin`.
 - **Informations et prix** : réglage « Devis et factures » (`facturation`), dans la base, jamais dans le dépôt.
 
+## Besoins des clients
+
+En construction (phase 10). Le moteur est dans `src/lib/besoins/moteur.ts` : une fonction pure, `recommander(réponses, catalogue)`, sans IA, sans date et sans base. Questions, textes et catalogue de départ dans `src/content/besoins`.
+
+- **Changer une règle** : augmenter `VERSION_REGLES`, gardé avec chaque résultat.
+- **Prix** : en centimes ; `null` veut dire « à chiffrer » ou « à vérifier ». TTC et HT ne s'additionnent jamais.
+- **Jamais de prix côté client** : le résultat ne part pas vers son navigateur, même caché.
+
 ## Avis et logos
 
 Demandés dans `/admin/clients/[id]/espace`, écrits par le client dans `/espace`, montrés sur l'accueil et sur `/avis`. Code : `src/lib/avis` ; textes dans `src/content/avis.ts`. Table `cms.avis`, une ligne par client.
