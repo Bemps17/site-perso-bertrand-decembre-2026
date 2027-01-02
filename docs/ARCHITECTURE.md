@@ -123,6 +123,8 @@ Côté client dans `/espace`, côté Bertrand dans `/admin/clients/[id]/espace`.
 
 En construction (phase 10). Le moteur est dans `src/lib/besoins/moteur.ts` : une fonction pure, `recommander(réponses, catalogue)`, sans IA, sans date et sans base. Questions, textes et catalogue de départ dans `src/content/besoins`.
 
+- **Plusieurs réponses** partout, sauf une quantité et un budget. « Non » avec une autre réponse : la réponse positive compte, et c'est à clarifier.
+- **Étapes** : un espace client vient toujours après un site public ; l'outil sur mesure vient en dernier. Chaque étape a son prix.
 - **Changer une règle** : augmenter `VERSION_REGLES`, gardé avec chaque résultat.
 - **Prix** : en centimes ; `null` veut dire « à chiffrer » ou « à vérifier ». TTC et HT ne s'additionnent jamais.
 - **Jamais de prix côté client** : le résultat ne part pas vers son navigateur, même caché.

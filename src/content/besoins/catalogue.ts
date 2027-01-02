@@ -67,6 +67,20 @@ export const CATALOGUE: Catalogue = {
         "Nous commençons par l’essentiel, puis nous ajoutons ce qui vous manque.",
       ],
     },
+    OUTIL_SUR_MESURE: {
+      nom: "Outil sur mesure",
+      outils: "À définir après étude du besoin",
+      couts: [{ nom: "Outils à définir", premiereAnnee: null, suivantes: null, taxe: null, note: "" }],
+      tarifs: [{ nom: "Sur devis, après étude du besoin", prix: null, aPartirDe: false }],
+      releveLe: RELEVE,
+      limites: ["Le lien avec un logiciel qu’il utilise déjà dépend de ce logiciel : à vérifier."],
+      explication: [
+        "Je crée un outil pour les tâches qui vous prennent trop de temps.",
+        "Nous regardons d’abord ensemble comment vous travaillez aujourd’hui.",
+        "Je fais une première version, avec l’essentiel.",
+        "Vous l’essayez, puis je l’améliore selon vos retours.",
+      ],
+    },
   },
   options: {
     OPTION_RDV: {

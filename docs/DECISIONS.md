@@ -141,6 +141,7 @@
 | 31/12/2026 | Installé comme une appli, le site s'ouvre en plein écran (`fullscreen`), sans barre d'adresse ni barre d'état. Dans le navigateur, c'est impossible à l'ouverture. Aucune proposition d'installation ne s'affiche d'elle-même : le contact passe d'abord. Pas de fonctionnement hors connexion | Bertrand pour le plein écran, Claude pour le reste |
 | 02/01/2027 | Questionnaire « Besoins » dans ce site, pas dans un projet séparé. Règles écrites, sans IA. Tarifs indicatifs, à changer dans l'administration après une étude de marché | Bertrand |
 | 02/01/2027 | Budget : l'alerte compare le haut de la tranche au tarif connu le plus bas. Le nom de domaine, payé une fois par an, ne compte pas dans le budget par mois | Claude, à valider par Bertrand |
+| 02/01/2027 | Besoins : plusieurs réponses par question, des niveaux d'accès quand plusieurs personnes modifient le site, et un projet en étapes (site, espace client, outil sur mesure) | Bertrand, après l'essai des plombiers |
 
 ## Ouvertes
 
