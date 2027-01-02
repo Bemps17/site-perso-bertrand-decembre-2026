@@ -34,3 +34,38 @@ export const REPONSE: { [C in keyof typeof CHOIX]: Record<(typeof CHOIX)[C][numb
   parMois: { "0": "0 €", "10": "Jusqu’à 10 €", "40": "Jusqu’à 40 €", "plus-40": "Plus de 40 €", "ne-sait-pas": NE_SAIT_PAS },
   futur: { rien: "Rien de plus", reserver: "Réserver", vendre: "Vendre", espace: "Espace client", langue: "Autre langue", "ne-sait-pas": NE_SAIT_PAS },
 };
+
+/** Le lien « Un exemple ? » : une aide courte, sans mot technique. */
+export const EXEMPLE: Record<Question, string> = {
+  but: "Un restaurant : s’informer (la carte, les horaires) et me contacter. Une coiffeuse : prendre rendez-vous.",
+  existant: "L’adresse de site, c’est ce que l’on tape pour vous trouver, par exemple mon-entreprise.fr. L’adresse e-mail pro se termine par ce même nom.",
+  frequence: "Les textes peuvent rester les mêmes toute l’année et les photos changer chaque mois. Dans ce cas, cochez les deux.",
+  gestion: "Si vous êtes plusieurs à vouloir ajouter des photos, cochez chaque personne.",
+  rdv: "Pour une personne : un seul agenda. Pour plusieurs personnes : chacune a le sien, et le client choisit avec qui.",
+  paiement: "Un acompte : le client paie une partie pour confirmer. Un catalogue : il choisit des produits et paie son panier.",
+  produits: "Une robe en trois tailles compte pour un seul produit.",
+  connexion: "Un dossier : le client retrouve ses documents, ou voit où en est son chantier.",
+  donnees: "Coordonnées : un nom, un téléphone. Documents : un plan, une photo, un contrat. N’écrivez ici aucune information sur un client.",
+  outils: "Un cahier compte aussi. Si vous utilisez un logiciel, son nom nous aidera.",
+  temps: "Recopier les mêmes informations à plusieurs endroits, chercher un papier, relancer un paiement.",
+  budget: "Une idée suffit, même large. Par mois, c’est ce que vous paierez une fois le site en ligne.",
+  futur: "Ce n’est pas un engagement. Cela évite de construire quelque chose qu’il faudrait refaire.",
+};
+
+export const QUESTIONNAIRE = {
+  rang: (n: number, total: number) => `Question ${n} sur ${total}`,
+  plusieurs: "Plusieurs réponses possibles.",
+  exemple: "Un exemple ?",
+  precisions: { outils: "Lesquels ?", temps: "Autre chose ?", futur: "Avec vos mots" },
+  creation: "Pour la création",
+  parMois: "Par mois, ensuite",
+  aGerer: "À gérer aussi",
+  stock: "Le stock",
+  livraison: "La livraison",
+  retour: "Retour",
+  continuer: "Continuer",
+  enregistre: "Réponses enregistrées",
+  enCours: "Enregistrement…",
+  rate: "Vos dernières réponses ne sont pas enregistrées. Vérifiez la connexion, puis réessayez.",
+  reessayer: "Réessayer",
+} as const;

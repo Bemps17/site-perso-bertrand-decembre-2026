@@ -115,6 +115,23 @@ describe("plusieurs réponses et étapes", () => {
   });
 });
 
+describe("12. plombiers, deuxième essai : trois personnes, pas encore d'avis sur l'espace client", () => {
+  const essai = avec({
+    but: ["contact", "informer"], frequence: ["par-an"], gestion: ["client", "associe", "prestataire"], paiement: [INCONNU], connexion: [INCONNU],
+    donnees: ["coordonnees", "documents"], temps: { choix: ["devis", "factures", "chantiers", "demandes"], texte: "" },
+  });
+  it("site modifiable, puis outil", () => expect(essai.etapes.map(codes)).toEqual(["VITRINE_MODIFIABLE", "OUTIL_SUR_MESURE"]));
+  it("l'alternative dit ce qu'il perd", () => {
+    expect(codes(essai.alternative)).toBe("VITRINE_FIXE");
+    expect(essai.alternative?.alertes).toContain(ALERTE.perdLaMain);
+    expect(essai.conseille?.alertes).not.toContain(ALERTE.perdLaMain);
+  });
+  it("des documents sans avis sur l'espace : une question à poser", () => {
+    expect(essai.aClarifier).toContain(CLARIFIER.envoiDocuments);
+    expect(avec({ donnees: ["documents"] }).aClarifier).not.toContain(CLARIFIER.envoiDocuments);
+  });
+});
+
 describe("prix", () => {
   it("alerte sur le budget sans changer la solution", () => {
     const serre = avec({ budget: { creation: "moins-500", parMois: "0" } });

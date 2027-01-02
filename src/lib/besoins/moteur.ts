@@ -3,7 +3,7 @@ import { QUESTION, REPONSE } from "@/content/besoins/questions";
 import type { Catalogue, Code, CodeOption, CodeSolution, Cout, Reponses, Tarif } from "./valeurs";
 
 /** À augmenter à chaque changement d'une règle : le numéro est gardé avec chaque résultat. */
-export const VERSION_REGLES = 2;
+export const VERSION_REGLES = 3;
 
 export type Montants = { premiereAnnee: number; suivantes: number };
 export type Projet = {
@@ -148,6 +148,7 @@ function clarifier(r: Reponses): string[] {
     ...(r.but.includes("espace") && refuse(r.connexion) ? [CLARIFIER.espace] : []),
     ...(r.connexion.includes("commandes") && !r.paiement.includes("catalogue") ? [CLARIFIER.commandes] : []),
     ...(r.connexion.includes("dossier") && r.donnees.includes("aucune") ? [CLARIFIER.donnees] : []),
+    ...(r.donnees.includes("documents") && inconnu(r.connexion) ? [CLARIFIER.envoiDocuments] : []),
     ...(r.paiement.includes("catalogue") && !r.produits ? [CLARIFIER.produits] : []),
     ...(r.existant.includes("site") && !r.existant.includes("adresse") ? [CLARIFIER.adresse] : []),
     ...(r.existant.includes("site") && r.connexion.includes("dossier") ? [CLARIFIER.siteActuel] : []),
@@ -179,13 +180,15 @@ export function recommander(r: Reponses, catalogue: Catalogue): Resultat {
   const debut = [...avant, conseille];
   const etapes = taches.length > 0 ? [...debut, composer(r, catalogue, "OUTIL_SUR_MESURE", [], [POURQUOI.temps(taches)], debut)] : debut;
   const autre = choisirAlternative(r, choix.solution, options);
+  const alternative = autre && choix.solution in ALTERNATIVE ? composer(r, catalogue, autre.solution, autre.options, [ALTERNATIVE[choix.solution as keyof typeof ALTERNATIVE]]) : null;
+  const perdLaMain = choix.solution === "VITRINE_MODIFIABLE" && equipe(r).length > 0;
   return {
     ...commun,
     statut: "propose",
     motifs: [],
     conseille,
     etapes,
-    alternative: autre && choix.solution in ALTERNATIVE ? composer(r, catalogue, autre.solution, autre.options, [ALTERNATIVE[choix.solution as keyof typeof ALTERNATIVE]]) : null,
+    alternative: alternative && perdLaMain ? { ...alternative, alertes: [ALERTE.perdLaMain, ...alternative.alertes] } : alternative,
   };
 }
 

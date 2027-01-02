@@ -121,7 +121,7 @@ function DocumentsDuClient({ client, documents }: { client: number; documents: D
   );
 }
 
-export function FicheClient({ client: c, echanges, documents, espace }: { client: Client; echanges: Echange[]; documents: Document[]; espace: ReactNode }) {
+export function FicheClient({ client: c, echanges, documents, espace, besoins }: { client: Client; echanges: Echange[]; documents: Document[]; espace: ReactNode; besoins: ReactNode }) {
   const facture = documents.some((d) => d.signe || (d.sorte !== "devis" && d.numero));
   const cible = <input type="hidden" name="id" value={c.id} />;
   const lignes: [string, ReactNode][] = [
@@ -205,6 +205,8 @@ export function FicheClient({ client: c, echanges, documents, espace }: { client
           )}
 
           <DocumentsDuClient client={c.id} documents={documents} />
+
+          {besoins}
 
           {espace}
 

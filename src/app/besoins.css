@@ -1,0 +1,171 @@
+/* Le questionnaire « Besoins » : une question par écran, de gros boutons. Le même dans l'administration et, plus tard, chez le client. */
+.questionnaire {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  & > * {
+    min-width: 0;
+  }
+  & h1 {
+    font-size: clamp(1.875rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    font-weight: 700;
+    text-wrap: balance;
+    outline: none;
+  }
+  & fieldset {
+    display: grid;
+    gap: 0.625rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  & legend {
+    margin-bottom: 0.625rem;
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  & summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-aube);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  & textarea {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    border-radius: 0.8125rem;
+    background: var(--color-ombre);
+    color: inherit;
+    font: inherit;
+    font-size: 1.125rem;
+    resize: vertical;
+  }
+}
+.questionnaire-haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--color-brume);
+}
+.questionnaire-barre {
+  height: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+  & > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-aube);
+    transition: width 0.25s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > span {
+      transition: none;
+    }
+  }
+}
+.questionnaire-choix {
+  @apply coins-bouton;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  &:has(:checked) {
+    border-color: var(--color-aube);
+    background: color-mix(in oklab, var(--color-aube) 16%, transparent);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-halo);
+    outline-offset: 3px;
+  }
+  & input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    outline: none;
+    accent-color: var(--color-aube);
+  }
+}
+.questionnaire-bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  & > :last-child {
+    flex: 1 1 12rem;
+    justify-content: center;
+  }
+}
+
+/* Terminer avant la fin reste possible, sans faire concurrence à « Continuer ». */
+.questionnaire .questionnaire-fin {
+  justify-self: end;
+  min-height: 3rem;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-aube);
+  text-underline-offset: 4px;
+}
+/* Pendant l'entretien, la barre d'onglets cacherait « Continuer ». Le nom du client, en haut, ramène à sa fiche. */
+@media (width < 48rem) {
+  body:has(.questionnaire) .barre-admin {
+    display: none;
+  }
+}
+
+/* ---------- Le résultat, pour Bertrand ---------- */
+.projet {
+  display: grid;
+  gap: 1rem;
+  & h3 {
+    margin: 0.5rem 0 -0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  & blockquote {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border-radius: 0.8125rem;
+    background: rgb(255 255 255 / 0.08);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+}
+.ecran-maison .liste-simple {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+  &::marker {
+    color: var(--color-aube);
+  }
+}
+.prix-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+}

@@ -142,6 +142,7 @@
 | 02/01/2027 | Questionnaire « Besoins » dans ce site, pas dans un projet séparé. Règles écrites, sans IA. Tarifs indicatifs, à changer dans l'administration après une étude de marché | Bertrand |
 | 02/01/2027 | Budget : l'alerte compare le haut de la tranche au tarif connu le plus bas. Le nom de domaine, payé une fois par an, ne compte pas dans le budget par mois | Claude, à valider par Bertrand |
 | 02/01/2027 | Besoins : plusieurs réponses par question, des niveaux d'accès quand plusieurs personnes modifient le site, et un projet en étapes (site, espace client, outil sur mesure) | Bertrand, après l'essai des plombiers |
+| 02/01/2027 | Besoins : dans l'administration se changent les prix, les outils et leur date. Les noms et les explications des solutions restent dans `src/content/besoins` ; ils se corrigent projet par projet dans la proposition | Claude, à valider par Bertrand |
 
 ## Ouvertes
 

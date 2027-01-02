@@ -34,6 +34,7 @@ export const ALERTE = {
   rdvPlusieurs: "Rendez-vous pour plusieurs personnes : offre payante à vérifier.",
   budgetCreation: "Budget à discuter : son budget de création est sous votre tarif.",
   budgetMois: "Budget à discuter : son budget par mois est sous le coût des outils.",
+  perdLaMain: "Avec ce choix, il ne pourra plus rien modifier lui-même, alors qu’il le souhaite.",
 } as const;
 
 export const CLARIFIER = {
@@ -48,6 +49,7 @@ export const CLARIFIER = {
   espace: "Le visiteur doit accéder à son espace, mais l’espace client est à « Non ».",
   commandes: "Ses clients doivent suivre leurs commandes, mais il ne vend pas de catalogue en ligne.",
   donnees: "Il veut un suivi de dossier, mais dit ne garder aucune information sur ses clients.",
+  envoiDocuments: "Il garde des documents : lui demander comment ses clients les reçoivent aujourd’hui.",
   produits: "Le nombre de produits n’est pas précisé.",
   adresse: "Il a déjà un site : demander s’il possède aussi son adresse.",
 } as const;

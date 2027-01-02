@@ -31,6 +31,7 @@ import { Visites as Visites_70e0b3a3fd8e8bfa6d8b8d56f1bb798a } from '../../../co
 import { Versions as Versions_6a31fc9468722de90faed9aa6b83f7ce } from '../../../components/admin/versions/ecran'
 import { Rediger as Rediger_52e4ead79c1cac18ae1872920a6e91bf } from '../../../components/admin/rediger/ecran'
 import { Documents as Documents_1a6ae7355e18967ff5e91c32499181f6 } from '../../../components/admin/documents/ecran'
+import { Besoins as Besoins_4ef7c66ca11b4b14a36d897a976f613c } from '../../../components/admin/besoins/ecran'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -69,6 +70,7 @@ export const importMap = {
   "/versions/ecran#Versions": Versions_6a31fc9468722de90faed9aa6b83f7ce,
   "/rediger/ecran#Rediger": Rediger_52e4ead79c1cac18ae1872920a6e91bf,
   "/documents/ecran#Documents": Documents_1a6ae7355e18967ff5e91c32499181f6,
+  "/besoins/ecran#Besoins": Besoins_4ef7c66ca11b4b14a36d897a976f613c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

@@ -115,6 +115,7 @@ export default buildConfig({
         versions: { Component: "/versions/ecran#Versions", path: "/versions", exact: true, meta: { title: "Versions" } },
         rediger: { Component: "/rediger/ecran#Rediger", path: "/rediger", exact: false, meta: { title: "Nouvel article" } },
         documents: { Component: "/documents/ecran#Documents", path: "/documents", exact: false, meta: { title: "Devis et factures" } },
+        besoins: { Component: "/besoins/ecran#Besoins", path: "/besoins", exact: false, meta: { title: "Besoins" } },
       },
     },
   },

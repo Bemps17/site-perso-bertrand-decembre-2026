@@ -8,8 +8,10 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../design-system.css";
 @import "../espace.css";
+@import "../besoins.css";
 @source "../../components/admin";
 @source "../../components/espace";
+@source "../../components/besoins";
 @source "../../components/ui/logo.tsx";
 
 /* ---------- Couleurs et texte ---------- */
