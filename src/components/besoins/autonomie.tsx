@@ -9,6 +9,7 @@ import { Questionnaire } from "./questionnaire";
 export function Autonomie({ accueil, ...questionnaire }: { accueil: boolean } & Omit<ComponentProps<typeof Questionnaire>, "fin">) {
   const { tuto } = AUTONOMIE;
   const [ecran, setEcran] = useState(accueil ? 0 : tuto.length);
+  const [direct, setDirect] = useState(false);
   const boite = useRef<HTMLDivElement>(null);
   const bouge = useRef(false);
   useEffect(() => {
@@ -24,7 +25,7 @@ export function Autonomie({ accueil, ...questionnaire }: { accueil: boolean } & 
   return (
     <div ref={boite}>
       {ecran >= tuto.length ? (
-        <Questionnaire {...questionnaire} fin={AUTONOMIE.finir} />
+        <Questionnaire {...questionnaire} fin={AUTONOMIE.finir} libreDabord={direct} />
       ) : (
         <section className="questionnaire" aria-label={AUTONOMIE.tutoNom}>
           <p className="text-brume">{AUTONOMIE.tutoRang(ecran + 1, tuto.length)}</p>
@@ -34,6 +35,16 @@ export function Autonomie({ accueil, ...questionnaire }: { accueil: boolean } & 
             <button type="button" className="bouton-plein" onClick={() => aller(ecran + 1)}>{ecran === tuto.length - 1 ? AUTONOMIE.commencer : AUTONOMIE.suivant}</button>
           </div>
           {ecran < tuto.length - 1 && <button type="button" className="questionnaire-fin" onClick={() => aller(tuto.length)}>{AUTONOMIE.passer}</button>}
+          <button
+            type="button"
+            className="questionnaire-fin"
+            onClick={() => {
+              setDirect(true);
+              aller(tuto.length);
+            }}
+          >
+            {AUTONOMIE.direct}
+          </button>
         </section>
       )}
     </div>

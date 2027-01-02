@@ -3,6 +3,8 @@ import type { PostgresAdapter } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
 import { CATALOGUE } from "@/content/besoins/catalogue";
 import { jourDe } from "@/lib/clients/regles";
+import type { AExporter } from "./export";
+import type { Releves } from "./comparatif";
 import { recommander, type Resultat } from "./moteur";
 import { appliquer, type Prix } from "./prix";
 import { propositionDeDepart, type Proposition } from "./proposition";
@@ -121,9 +123,32 @@ export async function supprimerBesoin(payload: Payload, id: number): Promise<voi
 
 export async function lireCatalogue(payload: Payload): Promise<Catalogue> {
   const { rows } = await base(payload).query<{ prix: Prix }>("select prix from cms.besoins_prix where id = 1");
-  return appliquer(CATALOGUE, rows[0]?.prix ?? null);
+  return appliquer(CATALOGUE, rows[0]?.prix.lignes ? rows[0].prix : null);
+}
+
+/** Les prix du comparatif sont rangés à côté de ceux du catalogue : enregistrer les uns garde les autres. */
+export async function lireReleves(payload: Payload): Promise<Releves> {
+  const { rows } = await base(payload).query<{ releves: Releves | null }>("select prix->'comparatif' as releves from cms.besoins_prix where id = 1");
+  return rows[0]?.releves ?? {};
+}
+
+export async function garderReleves(payload: Payload, releves: Releves): Promise<void> {
+  await base(payload).query(
+    "insert into cms.besoins_prix (id, prix) values (1, jsonb_build_object('comparatif', $1::jsonb)) on conflict (id) do update set prix = besoins_prix.prix || excluded.prix, modifie_le = now()",
+    [JSON.stringify(releves)],
+  );
+}
+
+/** Un questionnaire, ou tous ceux qui ont au moins une réponse. */
+export async function besoinsAExporter(payload: Payload, id?: number): Promise<AExporter[]> {
+  const { rows } = await base(payload).query<Omit<AExporter, "noms"> & { noms: (string | null)[] }>(
+    `select b.reference, b.statut, b.reponses, b.resultat, b.proposition, b.modifie_le as "modifieLe", array[c.nom, c.interlocuteur] as noms
+    ${DEPUIS} where case when $1::int is null then b.reponses <> '{}'::jsonb else b.id = $1 end order by b.id`,
+    [id ?? null],
+  );
+  return rows.map((b) => ({ ...b, reponses: { ...VIDE, ...b.reponses }, noms: [...b.noms, ...(b.noms[1]?.split(/\s+/) ?? [])].filter((n) => n !== null) }));
 }
 
 export async function garderPrix(payload: Payload, prix: Prix): Promise<void> {
-  await base(payload).query("insert into cms.besoins_prix (id, prix) values (1, $1) on conflict (id) do update set prix = excluded.prix, modifie_le = now()", [JSON.stringify(prix)]);
+  await base(payload).query("insert into cms.besoins_prix (id, prix) values (1, $1) on conflict (id) do update set prix = besoins_prix.prix || excluded.prix, modifie_le = now()", [JSON.stringify(prix)]);
 }

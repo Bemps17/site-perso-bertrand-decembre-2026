@@ -5,7 +5,7 @@ export const CODES = [...SOLUTIONS, ...OPTIONS, "DOMAINE"] as const;
 export type CodePrix = Code | "DOMAINE";
 type Ligne = { outils: string; releveLe: string; couts: Pick<Cout, "premiereAnnee" | "suivantes" | "taxe" | "note">[]; tarifs: (number | null)[] };
 /** Ce que Bertrand change dans l'administration. Le reste (noms, explications, limites) vient de src/content. */
-export type Prix = { lignes: Partial<Record<CodePrix, Ligne>>; retouches: number };
+export type Prix = { lignes: Partial<Record<CodePrix, Ligne>>; retouches: number; /** Absent des prix enregistrés avant le pack. */ pack?: number | null };
 
 export function fiche(c: Catalogue, code: CodePrix) {
   if (code === "DOMAINE") return { nom: c.domaine.nom, outils: null, couts: [c.domaine] as readonly Cout[], tarifs: [], releveLe: c.domaine.releveLe };
@@ -33,13 +33,14 @@ export function appliquer(depart: Catalogue, prix: Prix | null): Catalogue {
     solutions: tous(depart.solutions),
     options: tous(depart.options),
     domaine: d ? { ...depart.domaine, ...d.couts[0], releveLe: d.releveLe } : depart.domaine,
+    pack: { ...depart.pack, parMois: prix.pack === undefined ? depart.pack.parMois : prix.pack },
     retouches: prix.retouches,
   };
 }
 
 /** Un champ vide veut dire « à chiffrer » ou « à vérifier ». */
 export const montant = (saisie: string): number | null | undefined => (saisie.trim() === "" ? null : (centimes(saisie) ?? undefined));
-const vraiJour = (j: string) => /^20\d{2}-\d{2}-\d{2}$/.test(j) && !Number.isNaN(Date.parse(j)) && new Date(j).toISOString().startsWith(j);
+export const vraiJour = (j: string) => /^20\d{2}-\d{2}-\d{2}$/.test(j) && !Number.isNaN(Date.parse(j)) && new Date(j).toISOString().startsWith(j);
 
 /** Lit le formulaire du catalogue. En cas de faute, rend le nom des champs à corriger. */
 export function lirePrix(depart: Catalogue, champs: Record<string, string>, aujourdhui: string): { prix: Prix } | { fautes: string[] } {
@@ -73,5 +74,6 @@ export function lirePrix(depart: Catalogue, champs: Record<string, string>, aujo
   }
   const retouches = montant(champs.retouches ?? "");
   if (typeof retouches !== "number") fautes.push("retouches");
-  return fautes.length > 0 ? { fautes } : { prix: { lignes, retouches: retouches as number } };
+  const pack = somme("pack");
+  return fautes.length > 0 ? { fautes } : { prix: { lignes, pack, retouches: retouches as number } };
 }

@@ -152,3 +152,33 @@ test("envoyer pendant que la réponse d'avant s'enregistre encore", async ({ pag
   await expect(titre(page)).toHaveText("Merci, c’est envoyé");
   expect(await lire()).toMatchObject({ statut: "termine", reponses: { budget: { creation: "500-1000" }, futur: { choix: ["reserver"] } } });
 });
+
+test("il explique son besoin lui-même, sans passer par les questions", async ({ page }) => {
+  const { adresse, lire } = await creer();
+  await page.goto(adresse);
+  await page.getByRole("button", { name: "J’ai un besoin précis" }).click();
+  await expect(titre(page)).toHaveText("Expliquez votre besoin avec vos mots");
+  await page.getByRole("button", { name: "Revenir aux questions" }).click();
+  await expect(titre(page)).toHaveText("Que doit pouvoir faire un visiteur sur votre site ?");
+  await page.getByRole("button", { name: "Votre besoin n’est pas dans la liste" }).click();
+  await expect(titre(page)).toBeFocused();
+  await page.getByLabel("Votre besoin", { exact: true }).fill("Une appli pour suivre mes ruches.\nJ’en ai quarante.");
+  await photo(page, "libre");
+  await sansDebordement(page);
+  await page.getByRole("button", { name: "Envoyer mes réponses" }).click();
+  await expect(titre(page)).toHaveText("Merci, c’est envoyé");
+  await expect(page.getByText("Une appli pour suivre mes ruches.")).toBeVisible();
+  await expect(page.getByText("Qu’avez-vous déjà ?")).toHaveCount(0);
+  expect(await lire()).toMatchObject({ statut: "a-etudier", reponses: { libre: "Une appli pour suivre mes ruches.\nJ’en ai quarante." }, resultat: { etapes: [] } });
+});
+
+test("il cherche un outil, pas un site : moins de questions", async ({ page }) => {
+  const { adresse, lire } = await creer();
+  await page.goto(adresse);
+  await page.getByRole("button", { name: "Passer" }).click();
+  await page.getByLabel("Je cherche plutôt un outil").check();
+  await expect(page.getByText("Question 1 sur 7")).toBeVisible();
+  await envoyer(page);
+  await expect(titre(page)).toHaveText("Merci, c’est envoyé");
+  expect(await lire()).toMatchObject({ statut: "termine", resultat: { conseille: { solution: "OUTIL_SUR_MESURE" } } });
+});

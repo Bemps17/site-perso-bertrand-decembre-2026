@@ -1,9 +1,10 @@
 import { ACCES, A_ETUDIER, ALERTE, ALTERNATIVE, AVEC_OPTIONS, CLARIFIER, POURQUOI, PREVOIR, SANS_OPTION, type Motif } from "@/content/besoins/resultat";
 import { QUESTION, REPONSE } from "@/content/besoins/questions";
-import type { Catalogue, Code, CodeOption, CodeSolution, Cout, Reponses, Tarif } from "./valeurs";
+import { outilSeul, questionsPosees, sansReponsesCachees, seulementLibre } from "./saisie";
+import type { Catalogue, Code, CodeOption, CodeSolution, Cout, Pack, Reponses, Tarif } from "./valeurs";
 
 /** À augmenter à chaque changement d'une règle : le numéro est gardé avec chaque résultat. */
-export const VERSION_REGLES = 3;
+export const VERSION_REGLES = 4;
 
 export type Montants = { premiereAnnee: number; suivantes: number };
 export type Projet = {
@@ -35,6 +36,8 @@ export type Resultat = {
   etapes: readonly Projet[];
   aClarifier: readonly string[];
   aPrevoir: readonly string[];
+  /** En plus du projet, au choix. Absent des résultats d'avant la version 4. */
+  pack?: Pack | null;
 };
 
 const INCONNU = "ne-sait-pas";
@@ -59,6 +62,8 @@ function choisirVitrine(r: Reponses): Choisi {
 /** Les règles, dans l'ordre : la première qui correspond l'emporte. */
 function choisir(r: Reponses): { motif: Motif } | Choisi {
   if (r.donnees.includes("sante")) return { motif: "sante" };
+  if (seulementLibre(r)) return { motif: "libre" };
+  if (outilSeul(r)) return { solution: "OUTIL_SUR_MESURE", pourquoi: [POURQUOI.outil] };
   if (r.connexion.includes("dossier") && r.paiement.includes("catalogue")) return { motif: "deux-projets" };
   if (r.connexion.includes("dossier")) return { solution: "ESPACE_CLIENT", pourquoi: [POURQUOI.dossier] };
   if (r.paiement.includes("catalogue")) return { solution: "BOUTIQUE", pourquoi: [POURQUOI.catalogue, ...(r.connexion.includes("commandes") ? [POURQUOI.commandes] : [])] };
@@ -89,7 +94,7 @@ function composer(r: Reponses, catalogue: Catalogue, solution: CodeSolution, opt
   const coutsOption = ({ code, couts }: (typeof ajouts)[number]) => (code === "OPTION_RDV" ? couts.slice(r.rdv.includes("plusieurs") ? 1 : 0).slice(0, 1) : couts);
 
   const outils = [{ code: solution, choix: base.couts }, ...ajouts.map((o) => ({ code: o.code, choix: coutsOption(o) }))];
-  const couts: Projet["couts"] = [...outils, ...(r.existant.includes("adresse") || avant.length > 0 ? [] : [{ code: "DOMAINE" as const, choix: [catalogue.domaine] }])];
+  const couts: Projet["couts"] = [...outils, ...(r.existant.includes("adresse") || avant.length > 0 || outilSeul(r) ? [] : [{ code: "DOMAINE" as const, choix: [catalogue.domaine] }])];
 
   const total = { TTC: { premiereAnnee: 0, suivantes: 0 }, HT: { premiereAnnee: 0, suivantes: 0 }, incomplet: false };
   for (const { choix } of couts) {
@@ -132,13 +137,14 @@ function composer(r: Reponses, catalogue: Catalogue, solution: CodeSolution, opt
 }
 
 function clarifier(r: Reponses): string[] {
-  const inconnues = (["frequence", "gestion", "rdv", "paiement", "connexion"] as const).filter((q) => inconnu(r[q])).map((q) => QUESTION[q]);
+  const inconnues = (["frequence", "gestion", "rdv", "paiement", "connexion"] as const).filter((q) => questionsPosees(r).includes(q) && inconnu(r[q])).map((q) => QUESTION[q]);
   if (inconnu(r.donnees)) inconnues.push(QUESTION.donnees);
   // Un texte écrit vaut une réponse, même si « Je ne sais pas » est coché.
   for (const q of ["temps", "futur"] as const) if (inconnu(r[q].choix) && !r[q].texte.trim()) inconnues.push(QUESTION[q]);
   const contradictoires = (["rdv", "paiement", "connexion"] as const).filter((q) => r[q].includes("non") && r[q].length > 1).map((q) => QUESTION[q]);
   const refuse = (liste: readonly string[]) => liste.length === 1 && liste[0] === "non";
   return [
+    ...(r.libre?.trim() ? [CLARIFIER.libre] : []),
     ...inconnues.map(CLARIFIER.neSaitPas),
     ...contradictoires.map(CLARIFIER.ouiEtNon),
     ...(r.budget.creation === INCONNU ? [CLARIFIER.budgetCreation] : []),
@@ -148,7 +154,7 @@ function clarifier(r: Reponses): string[] {
     ...(r.but.includes("espace") && refuse(r.connexion) ? [CLARIFIER.espace] : []),
     ...(r.connexion.includes("commandes") && !r.paiement.includes("catalogue") ? [CLARIFIER.commandes] : []),
     ...(r.connexion.includes("dossier") && r.donnees.includes("aucune") ? [CLARIFIER.donnees] : []),
-    ...(r.donnees.includes("documents") && inconnu(r.connexion) ? [CLARIFIER.envoiDocuments] : []),
+    ...(r.donnees.includes("documents") && !outilSeul(r) && inconnu(r.connexion) ? [CLARIFIER.envoiDocuments] : []),
     ...(r.paiement.includes("catalogue") && !r.produits ? [CLARIFIER.produits] : []),
     ...(r.existant.includes("site") && !r.existant.includes("adresse") ? [CLARIFIER.adresse] : []),
     ...(r.existant.includes("site") && r.connexion.includes("dossier") ? [CLARIFIER.siteActuel] : []),
@@ -165,10 +171,11 @@ function prevoir(r: Reponses): string[] {
 }
 
 /** Mêmes réponses et même catalogue : toujours le même résultat. Ni date, ni hasard, ni base de données ici. */
-export function recommander(r: Reponses, catalogue: Catalogue): Resultat {
-  const commun = { regles: VERSION_REGLES, aClarifier: clarifier(r), aPrevoir: prevoir(r) };
+export function recommander(reponses: Reponses, catalogue: Catalogue): Resultat {
+  const r = sansReponsesCachees(reponses);
+  const commun = { regles: VERSION_REGLES, aClarifier: clarifier(r), aPrevoir: prevoir(r), pack: catalogue.pack };
   const choix = choisir(r);
-  if ("motif" in choix) return { ...commun, statut: "a-etudier", motifs: [A_ETUDIER[choix.motif]], conseille: null, alternative: null, etapes: [] };
+  if ("motif" in choix) return { ...commun, pack: null, statut: "a-etudier", motifs: [A_ETUDIER[choix.motif]], conseille: null, alternative: null, etapes: [] };
 
   const options = choisirOptions(r);
   // Un espace privé ne fait pas connaître l'entreprise : le site public passe d'abord, avec ses options.
@@ -178,7 +185,12 @@ export function recommander(r: Reponses, catalogue: Catalogue): Resultat {
   const autreTache = r.temps.texte.trim();
   const taches = [...r.temps.choix.filter((t) => t !== "rien" && t !== INCONNU).map((t) => REPONSE.temps[t].toLowerCase()), ...(autreTache ? [autreTache] : [])];
   const debut = [...avant, conseille];
-  const etapes = taches.length > 0 ? [...debut, composer(r, catalogue, "OUTIL_SUR_MESURE", [], [POURQUOI.temps(taches)], debut)] : debut;
+  const pourquoiOutil = [...(r.but.includes("outil") ? [POURQUOI.outil] : []), ...(taches.length > 0 ? [POURQUOI.temps(taches)] : [])];
+  if (choix.solution === "OUTIL_SUR_MESURE") {
+    const outil = composer(r, catalogue, choix.solution, [], pourquoiOutil);
+    return { ...commun, statut: "propose", motifs: [], conseille: outil, etapes: [outil], alternative: null };
+  }
+  const etapes = pourquoiOutil.length > 0 ? [...debut, composer(r, catalogue, "OUTIL_SUR_MESURE", [], pourquoiOutil, debut)] : debut;
   const autre = choisirAlternative(r, choix.solution, options);
   const alternative = autre && choix.solution in ALTERNATIVE ? composer(r, catalogue, autre.solution, autre.options, [ALTERNATIVE[choix.solution as keyof typeof ALTERNATIVE]]) : null;
   const perdLaMain = choix.solution === "VITRINE_MODIFIABLE" && equipe(r).length > 0;
@@ -193,11 +205,13 @@ export function recommander(r: Reponses, catalogue: Catalogue): Resultat {
 }
 
 const JOURS_AVANT_RELECTURE = 90;
+/** Dates : AAAA-MM-JJ. */
+export const tropVieux = (le: string, aujourdhui: string) => Date.parse(aujourdhui) - Date.parse(le) > JOURS_AVANT_RELECTURE * 86_400_000;
 /** Les prix d'outils relevés il y a plus de 90 jours. `aujourdhui` : AAAA-MM-JJ. */
 export function prixARevoir(catalogue: Catalogue, aujourdhui: string): (Code | "DOMAINE")[] {
   const dates: [Code | "DOMAINE", string][] = [
     ...(Object.entries({ ...catalogue.solutions, ...catalogue.options }) as [Code, { releveLe: string }][]).map(([code, { releveLe }]): [Code, string] => [code, releveLe]),
     ["DOMAINE", catalogue.domaine.releveLe],
   ];
-  return dates.filter(([, le]) => Date.parse(aujourdhui) - Date.parse(le) > JOURS_AVANT_RELECTURE * 86_400_000).map(([code]) => code);
+  return dates.filter(([, le]) => tropVieux(le, aujourdhui)).map(([code]) => code);
 }

@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import * as z from "zod/mini";
 import { exigerConnexion } from "@/cms/session";
 import { CATALOGUE } from "@/content/besoins/catalogue";
-import { calculer, creerBesoin, enregistrerReponses, garderNotes, garderPrix, garderProposition, lierDevis, lireBesoin, rouvrir, supprimerBesoin } from "@/lib/besoins/besoins";
+import { calculer, creerBesoin, enregistrerReponses, garderNotes, garderPrix, garderProposition, garderReleves, lierDevis, lireBesoin, rouvrir, supprimerBesoin } from "@/lib/besoins/besoins";
+import { lireReleves } from "@/lib/besoins/comparatif";
 import { eteindreLien, nouveauLien } from "@/lib/besoins/liens";
 import { lirePrix } from "@/lib/besoins/prix";
 import { lireProposition, type FauteProposition } from "@/lib/besoins/proposition";
@@ -120,6 +121,15 @@ export async function enregistrerPrix(formulaire: FormData): Promise<EtatPrix> {
   const lecture = lirePrix(CATALOGUE, mots(formulaire), jourDe(new Date()));
   if ("fautes" in lecture) return lecture;
   await garderPrix(payload, lecture.prix);
+  rafraichir();
+  return { fait: true };
+}
+
+export async function enregistrerReleves(formulaire: FormData): Promise<EtatPrix> {
+  const payload = await exigerConnexion();
+  const lecture = lireReleves(mots(formulaire), jourDe(new Date()));
+  if ("fautes" in lecture) return lecture;
+  await garderReleves(payload, lecture.releves);
   rafraichir();
   return { fait: true };
 }

@@ -15,8 +15,16 @@ export function cocher<T extends string>(liste: readonly T[], valeur: T, coche: 
   return SEULES.includes(valeur) ? [valeur] : [...liste.filter((v) => !SEULES.includes(v) && v !== valeur), valeur];
 }
 
-/** Le nombre de produits ne se demande que pour un catalogue. */
-export const questionsPosees = (r: Reponses): Question[] => QUESTIONS.filter((q) => q !== "produits" || r.paiement.includes("catalogue"));
+/** Il ne veut pas de site, seulement un outil ou une appli pour son travail. */
+export const outilSeul = (r: Reponses) => r.but.length === 1 && r.but[0] === "outil";
+const DU_SITE = ["frequence", "gestion", "rdv", "paiement", "produits", "connexion"] as const;
+/** Le nombre de produits ne se demande que pour un catalogue, et les questions sur le site que s'il en veut un. */
+export const questionsPosees = (r: Reponses): Question[] =>
+  QUESTIONS.filter((q) => (outilSeul(r) ? !(DU_SITE as readonly string[]).includes(q) : q !== "produits" || r.paiement.includes("catalogue")));
+/** Une réponse donnée avant de cocher « un outil » ne compte plus : sa question n'est plus posée. */
+export const sansReponsesCachees = (r: Reponses): Reponses => (outilSeul(r) ? { ...r, frequence: [], gestion: [], rdv: [], paiement: [], produits: undefined, connexion: [] } : r);
+/** Il a seulement écrit son besoin, sans répondre à aucune question. */
+export const seulementLibre = (r: Reponses) => Boolean(r.libre?.trim()) && questionsPosees(r).every((q) => q === "budget" ? r.budget.creation === "ne-sait-pas" && r.budget.parMois === "ne-sait-pas" : !enClair(r, q));
 
 const mots = (textes: Record<string, string>, valeurs: readonly string[]) => valeurs.map((v) => textes[v]).join(", ");
 

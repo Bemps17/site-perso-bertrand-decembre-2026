@@ -1,5 +1,5 @@
 import * as z from "zod/mini";
-import { CHOIX, QUESTIONS } from "./valeurs";
+import { CHOIX, LIBRE_MAX, QUESTIONS } from "./valeurs";
 
 export const TEXTE_MAX = 1000;
 /** Une liste sans doublon, rangée dans l'ordre des cases : cocher A puis B, ou B puis A, donne la même réponse. */
@@ -22,5 +22,6 @@ export const schemaReponses = z.object({
   temps: z.object({ choix: liste(CHOIX.temps), texte }),
   budget: z.object({ creation: z.enum(CHOIX.creation), parMois: z.enum(CHOIX.parMois) }),
   futur: z.object({ choix: liste(CHOIX.futur), texte }),
+  libre: z.optional(z.string().check(z.maxLength(LIBRE_MAX))),
 });
 export const schemaQuestion = z.enum(QUESTIONS);

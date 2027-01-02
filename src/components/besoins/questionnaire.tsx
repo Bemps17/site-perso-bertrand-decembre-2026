@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { EXEMPLE, QUESTION, QUESTIONNAIRE, REPONSE } from "@/content/besoins/questions";
 import { cocher, questionsPosees } from "@/lib/besoins/saisie";
-import { CHOIX, type Question, type Reponses } from "@/lib/besoins/valeurs";
+import { CHOIX, LIBRE_MAX, type Question, type Reponses } from "@/lib/besoins/valeurs";
 
 type Props = {
   depart: Reponses;
@@ -16,6 +16,8 @@ type Props = {
   /** Terminer avant la dernière question. Jamais pour le client seul : son envoi est définitif. */
   finAvant?: boolean;
   note?: string;
+  /** Ouvrir directement sur « Expliquez votre besoin ». */
+  libreDabord?: boolean;
   children?: ReactNode;
 };
 const MULTIPLES = ["but", "existant", "frequence", "gestion", "rdv", "paiement", "connexion", "donnees"] as const;
@@ -23,11 +25,12 @@ const AVEC_TEXTE = ["outils", "temps", "futur"] as const;
 const parmi = <T extends string>(liste: readonly T[], q: string): q is T => (liste as readonly string[]).includes(q);
 
 /** Une question par écran. Chaque changement d'écran enregistre tout. */
-export function Questionnaire({ depart, question, enregistrer, terminer, fin, finAvant, note, children }: Props) {
+export function Questionnaire({ depart, question, enregistrer, terminer, fin, finAvant, note, libreDabord = false, children }: Props) {
   const [r, setR] = useState(depart);
   const [q, setQ] = useState<Question>(question);
   /** Vrai : enregistré ; faux : raté ; vide : rien n'a encore été envoyé. */
   const [ecrit, setEcrit] = useState<boolean>();
+  const [libre, setLibre] = useState(libreDabord);
   const [enCours, demarrer] = useTransition();
   const titre = useRef<HTMLHeadingElement>(null);
   const bouge = useRef(false);
@@ -38,7 +41,7 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, fi
     if (!bouge.current) return;
     titre.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [q]);
+  }, [q, libre]);
 
   const liste = questionsPosees(r);
   // « Combien de produits » disparaît si le catalogue n'est plus coché.
@@ -63,6 +66,48 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, fi
     setQ(vers);
     envoyer(vers);
   }
+
+  function ouvrirLibre(ouvert: boolean) {
+    bouge.current = true;
+    setLibre(ouvert);
+  }
+
+  const echec = (
+    <div role="alert">
+      {ecrit === false && !enCours && (
+        <div className="grid justify-items-start gap-3">
+          <p className="text-lg text-halo">{QUESTIONNAIRE.rate}</p>
+          <button type="button" className="bouton-verre" onClick={() => envoyer(ici)}>{QUESTIONNAIRE.reessayer}</button>
+        </div>
+      )}
+    </div>
+  );
+  const etat = <p role="status" className="text-brume">{enCours ? QUESTIONNAIRE.enCours : ecrit ? QUESTIONNAIRE.enregistre : ""}</p>;
+
+  if (libre)
+    return (
+      <form
+        className="questionnaire"
+        onSubmit={(e) => {
+          e.preventDefault();
+          envoyer(ici, true);
+        }}
+      >
+        {children && <div className="questionnaire-haut">{children}</div>}
+        {note && <p className="text-brume">{note}</p>}
+        <div>
+          <h1 ref={titre} tabIndex={-1}>{QUESTIONNAIRE.libreTitre}</h1>
+          <p className="mt-2 text-brume">{QUESTIONNAIRE.libreAide}</p>
+        </div>
+        <textarea aria-label={QUESTIONNAIRE.libreNom} rows={8} required maxLength={LIBRE_MAX} value={r.libre ?? ""} onChange={(e) => setR({ ...r, libre: e.target.value })} />
+        {echec}
+        <div className="questionnaire-bas">
+          <button type="button" className="bouton-verre" onClick={() => { ouvrirLibre(false); envoyer(ici); }}>{QUESTIONNAIRE.libreRetour}</button>
+          <button type="submit" className="bouton-plein" aria-busy={enCours}>{fin}</button>
+        </div>
+        {etat}
+      </form>
+    );
 
   const suivante = liste[rang + 1];
   const plusieurs = ici !== "budget" && ici !== "produits";
@@ -137,20 +182,14 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, fi
         </>
       )}
 
-      <div role="alert">
-        {ecrit === false && !enCours && (
-          <div className="grid justify-items-start gap-3">
-            <p className="text-lg text-halo">{QUESTIONNAIRE.rate}</p>
-            <button type="button" className="bouton-verre" onClick={() => envoyer(ici)}>{QUESTIONNAIRE.reessayer}</button>
-          </div>
-        )}
-      </div>
+      {echec}
       <div className="questionnaire-bas">
         {rang > 0 && <button type="button" className="bouton-verre" onClick={() => aller(liste[rang - 1]!)}>{QUESTIONNAIRE.retour}</button>}
         <button type="submit" className="bouton-plein" aria-busy={enCours}>{suivante ? QUESTIONNAIRE.continuer : fin}</button>
       </div>
       {suivante && finAvant && <button type="button" className="questionnaire-fin" onClick={() => envoyer(ici, true)}>{fin}</button>}
-      <p role="status" className="text-brume">{enCours ? QUESTIONNAIRE.enCours : ecrit ? QUESTIONNAIRE.enregistre : ""}</p>
+      <button type="button" className="questionnaire-fin" onClick={() => ouvrirLibre(true)}>{QUESTIONNAIRE.libreLien}</button>
+      {etat}
     </form>
   );
 }

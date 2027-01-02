@@ -4,6 +4,7 @@ import type { CodeSolution } from "@/lib/besoins/valeurs";
 export const A_ETUDIER = {
   sante: "Le client garde des informations de santé : leur hébergement est réglementé.",
   "deux-projets": "Un catalogue et un suivi de dossier : ce sont deux projets en un.",
+  libre: "Le client a expliqué son besoin avec ses mots, sans répondre aux questions : à lire, puis à voir avec lui.",
 } as const;
 export type Motif = keyof typeof A_ETUDIER;
 
@@ -19,6 +20,7 @@ export const POURQUOI = {
   peu: "Le contenu change peu : inutile de lui faire gérer un outil.",
   gestionInconnue: "Le contenu change souvent, mais on ne sait pas encore qui s’en occupera.",
   frequenceInconnue: "On ne sait pas encore si le contenu changera souvent : le plus simple d’abord.",
+  outil: "Il cherche un outil ou une appli pour son travail.",
   rdv: "Il veut des réservations en ligne.",
   paiement: "Il veut encaisser un acompte ou une prestation en ligne.",
 } as const;
@@ -38,6 +40,7 @@ export const ALERTE = {
 } as const;
 
 export const CLARIFIER = {
+  libre: "Il a aussi écrit son besoin avec ses mots : le lire, les règles n’en tiennent pas compte.",
   neSaitPas: (question: string) => `« Je ne sais pas » à la question « ${question} »`,
   budgetCreation: "« Je ne sais pas » pour le budget de création",
   budgetMois: "« Je ne sais pas » pour le budget par mois",
@@ -64,6 +67,8 @@ export const ACCES = {
   salarie: "Un salarié : ajoute des contenus, sans toucher aux réglages",
   clients: "Ses clients : seulement leur propre dossier",
 } as const;
+
+export const PACK_PAR_MOIS = (nom: string) => `${nom}, par mois`;
 
 /** Cinquième phrase de l'explication. */
 export const AVEC_OPTIONS = (permet: readonly string[]) => `Vos clients pourront aussi ${permet.join(" et ")}.`;

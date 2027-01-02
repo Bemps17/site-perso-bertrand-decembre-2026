@@ -1,20 +1,23 @@
 import { Link } from "@payloadcms/ui";
 import type { ReactNode } from "react";
-import { BESOINS, LIEN, PROPOSITION, RESULTAT, STATUT } from "@/content/admin/besoins";
+import { BESOINS, COMPARER, LIEN, PROPOSITION, RESULTAT, STATUT } from "@/content/admin/besoins";
+import { EXPORT } from "@/content/besoins/export";
 import { QUESTION } from "@/content/besoins/questions";
 import { nomDocument, type Document } from "@/lib/documents/documents";
 import { euros } from "@/lib/documents/regles";
 import type { Besoin } from "@/lib/besoins/besoins";
+import { famillesPour, type Releves } from "@/lib/besoins/comparatif";
 import type { Lien } from "@/lib/besoins/liens";
 import type { Montants, Projet, Resultat } from "@/lib/besoins/moteur";
 import { projetsDe } from "@/lib/besoins/proposition";
-import { enClair, questionsPosees } from "@/lib/besoins/saisie";
+import { enClair, questionsPosees, seulementLibre } from "@/lib/besoins/saisie";
 import type { Cout, Tarif } from "@/lib/besoins/valeurs";
 import { jour } from "@/lib/contact/affichage";
 import { BoutonEnvoi } from "../clients/bouton";
 import { Confirmer, Section } from "../clients/fiche";
 import { Icone } from "../icone";
 import { choisirDevis, desactiverLien, enregistrerNotes, refaireCalcul, rouvrirProposition, supprimerQuestionnaire } from "./actions";
+import { CopierPourClaude } from "./export";
 import { EditeurProposition } from "./formulaires";
 import { EnvoiDuLien } from "./lien";
 
@@ -123,7 +126,39 @@ function LienDuClient({ besoin: b, lien }: { besoin: Besoin; lien: Lien | null }
   );
 }
 
-export function VueBesoin({ besoin: b, devis, lien }: { besoin: Besoin; devis: Document[]; lien: Lien | null }) {
+function AutresFournisseurs({ resultat, releves }: { resultat: Resultat; releves: Releves }) {
+  const familles = famillesPour(resultat);
+  if (familles.length === 0) return null;
+  return (
+    <section aria-labelledby="autres" className="bloc projet">
+      <h2 id="autres">{RESULTAT.autres}</h2>
+      {familles.map((f) => (
+        <details key={f.cle}>
+          <summary className="lien-fort">{f.titre}</summary>
+          <dl className="coordonnees mt-2">
+            {f.fournisseurs.map((x) => {
+              const vu = releves[x.cle];
+              return (
+                <div key={x.cle}>
+                  <dt>{x.nom}, {x.pays}</dt>
+                  <dd>
+                    <span className="block font-semibold">{vu ? COMPARER.releve(vu.prix, jour(new Date(`${vu.le}T12:00:00Z`))) : COMPARER.aVerifier}</span>
+                    {x.plus.map((t) => <span key={t} className="block"><span className="sr-only">{COMPARER.plus} : </span>+ {t}</span>)}
+                    {x.moins.map((t) => <span key={t} className="block text-brume"><span className="sr-only">{COMPARER.moins} : </span>− {t}</span>)}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </details>
+      ))}
+      <Link href="/admin/besoins/comparer" className="lien-fort" prefetch={false}>{BESOINS.comparer}</Link>
+    </section>
+  );
+}
+
+type VueProps = { besoin: Besoin; devis: Document[]; lien: Lien | null; releves: Releves; /** À coller dans Claude. */ texte: string };
+export function VueBesoin({ besoin: b, devis, lien, releves, texte }: VueProps) {
   const r = b.resultat;
   const cible = <input type="hidden" name="id" value={b.id} />;
   const titres = r ? titresDe(r) : [];
@@ -140,14 +175,29 @@ export function VueBesoin({ besoin: b, devis, lien }: { besoin: Besoin; devis: D
       {r && b.calculeLe && <p className="mt-3 max-w-[60ch] text-brume">{RESULTAT.calcule(jour(b.calculeLe), r.regles)}</p>}
       <div className="fiche-colonnes">
         <div>
+          {b.reponses.libre?.trim() && (
+            <section aria-labelledby="libre" className="bloc projet">
+              <h2 id="libre">{RESULTAT.libre}</h2>
+              <blockquote className="whitespace-pre-line [overflow-wrap:anywhere]">{b.reponses.libre}</blockquote>
+            </section>
+          )}
           {r && r.motifs.length > 0 && <div className="bloc text-lg text-halo"><Puces textes={r.motifs} /></div>}
           {!r && <LienDuClient besoin={b} lien={lien} />}
           {r && projetsDe(r).map((p, i) => <VueProjet key={titres[i]} projet={p} titre={titres[i]!} />)}
+          {r?.pack && (
+            <section aria-labelledby="pack" className="bloc projet">
+              <h2 id="pack">{r.pack.nom}</h2>
+              <p className="text-brume">{RESULTAT.packAide}</p>
+              <ul className="liste-simple">{r.pack.inclus.map((t) => <li key={t}>{t}</li>)}</ul>
+              <p className="font-semibold">{r.pack.parMois === null ? RESULTAT.aChiffrer : `${euros(r.pack.parMois)} ${RESULTAT.parMois}`}</p>
+            </section>
+          )}
+          {r && <AutresFournisseurs resultat={r} releves={releves} />}
         </div>
         <div>
           {r && r.aClarifier.length > 0 && <Section id="clarifier" titre={RESULTAT.clarifier}><Puces textes={r.aClarifier} /></Section>}
           {r && r.aPrevoir.length > 0 && <Section id="prevoir" titre={RESULTAT.prevoir}><Puces textes={r.aPrevoir} /></Section>}
-          <MaProposition besoin={b} titres={titres} />
+          <MaProposition besoin={b} titres={r?.pack ? [...titres, RESULTAT.enPlus] : titres} />
           {r && <LienDuClient besoin={b} lien={lien} />}
           <Section id="notes" titre={RESULTAT.notes}>
             <form action={enregistrerNotes} className="grid gap-3">
@@ -158,6 +208,14 @@ export function VueBesoin({ besoin: b, devis, lien }: { besoin: Besoin; devis: D
               </div>
               <BoutonEnvoi className="bouton-verre justify-self-end">{RESULTAT.notesGarder}</BoutonEnvoi>
             </form>
+          </Section>
+          <Section id="exporter" titre={EXPORT.titre}>
+            <p className="max-w-[50ch] text-brume">{EXPORT.aide}</p>
+            <div className="flex flex-wrap gap-3">
+              <CopierPourClaude texte={texte} />
+              <a href={`/besoin-pdf/${b.id}`} target="_blank" className="bouton-verre"><Icone nom="devis" />{EXPORT.pdf}</a>
+              {(["csv", "json"] as const).map((f) => <a key={f} href={`/exporter-besoins?format=${f}&id=${b.id}`} className="bouton-verre" download><Icone nom="exporter" />{EXPORT[f]}</a>)}
+            </div>
           </Section>
           <Section id="devis" titre={RESULTAT.devis}>
             {devis.length === 0 ? <p className="text-brume">{RESULTAT.devisVide}</p> : (
@@ -174,7 +232,7 @@ export function VueBesoin({ besoin: b, devis, lien }: { besoin: Besoin; devis: D
             )}
             {b.devis && <Link href={`/admin/documents/${b.devis}`} className="lien-fort" prefetch={false}>{nomDocument(devis.find((d) => d.id === b.devis)!)}</Link>}
           </Section>
-          <Section id="reponses" titre={RESULTAT.reponses}>
+          {!(r && seulementLibre(b.reponses)) && <Section id="reponses" titre={RESULTAT.reponses}>
             {r && !fige && <p className="text-brume">{BESOINS.recalcul}</p>}
             <dl className="coordonnees">
               {questionsPosees(b.reponses).map((q) => (
@@ -185,7 +243,7 @@ export function VueBesoin({ besoin: b, devis, lien }: { besoin: Besoin; devis: D
                 </div>
               ))}
             </dl>
-          </Section>
+          </Section>}
           <div className="mt-8 flex flex-wrap items-start gap-3">
             {r && !fige && (
               <Confirmer icone="remettre" bouton={RESULTAT.refaire} aide={RESULTAT.refaireAide}>

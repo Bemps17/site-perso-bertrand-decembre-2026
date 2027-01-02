@@ -6,7 +6,7 @@ import { AUTONOMIE } from "@/content/besoins/autonomie";
 import { QUESTION } from "@/content/besoins/questions";
 import { enregistrerSeul, terminerSeul } from "@/lib/besoins/autonomie";
 import { ouvrirLien } from "@/lib/besoins/liens";
-import { enClair, questionsPosees } from "@/lib/besoins/saisie";
+import { enClair, questionsPosees, seulementLibre } from "@/lib/besoins/saisie";
 import type { Reponses } from "@/lib/besoins/valeurs";
 
 export const metadata: Metadata = { title: AUTONOMIE.titre, description: AUTONOMIE.description, robots: { index: false, follow: false } };
@@ -19,7 +19,13 @@ function Resume({ reponses }: { reponses: Reponses }) {
       <section aria-labelledby="resume" className="plaque plaque-espace mt-10">
         <h2 id="resume">{AUTONOMIE.resume}</h2>
         <dl className="grid gap-5 text-lg">
-          {questionsPosees(reponses).map((q) => (
+          {reponses.libre?.trim() && (
+            <div>
+              <dt className="text-brume">{AUTONOMIE.libre}</dt>
+              <dd className="font-semibold whitespace-pre-line [overflow-wrap:anywhere]">{reponses.libre}</dd>
+            </div>
+          )}
+          {!seulementLibre(reponses) && questionsPosees(reponses).map((q) => (
             <div key={q}>
               <dt className="text-brume">{QUESTION[q]}</dt>
               <dd className="font-semibold whitespace-pre-line [overflow-wrap:anywhere]">{enClair(reponses, q) || AUTONOMIE.sansReponse}</dd>

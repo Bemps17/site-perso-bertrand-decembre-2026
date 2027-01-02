@@ -1,6 +1,7 @@
 import { Link } from "@payloadcms/ui";
 import type { Payload } from "payload";
 import { BESOINS, PRIX, STATUT } from "@/content/admin/besoins";
+import { EXPORT } from "@/content/besoins/export";
 import { besoinsDuClient, lireCatalogue, listerBesoins, type Apercu } from "@/lib/besoins/besoins";
 import { prixARevoir } from "@/lib/besoins/moteur";
 import { jourDe } from "@/lib/clients/regles";
@@ -78,7 +79,24 @@ export async function ListeBesoins({ payload }: { payload: Payload }) {
           <Icone nom="reglages" />
           {BESOINS.prix}
         </Link>
+        <Link href="/admin/besoins/comparer" className="bouton-verre" prefetch={false}>
+          <Icone nom="annuaire" />
+          {BESOINS.comparer}
+        </Link>
       </nav>
+      {besoins.length > 0 && (
+        <Section id="exporter" titre={EXPORT.tous}>
+          <p className="max-w-[60ch] text-brume">{EXPORT.tousAide}</p>
+          <div className="flex flex-wrap gap-3">
+            {(["md", "csv", "json"] as const).map((f) => (
+              <a key={f} href={`/exporter-besoins?format=${f}`} className="bouton-verre" download>
+                <Icone nom={f === "md" ? "ia" : "exporter"} />
+                {f === "md" ? EXPORT.texte : EXPORT[f]}
+              </a>
+            ))}
+          </div>
+        </Section>
+      )}
     </>
   );
 }

@@ -53,6 +53,17 @@ describe("toutes les combinaisons qui décident du projet", () => {
     expect(n).toBeGreaterThan(400_000);
   }, 60_000);
 
+  it("« un outil seulement » donne toujours l'outil, et coché avec le reste il s'ajoute à la fin", () => {
+    for (const but of toutes(CHOIX.but, [])) for (const rdv of toutes(CHOIX.rdv)) for (const connexion of toutes(CHOIX.connexion)) for (const choix of [[], ["devis"]] as Reponses["temps"]["choix"][]) {
+      const r: Reponses = { ...VIDE, but, rdv, connexion, donnees: ["coordonnees"], temps: { choix, texte: "" } };
+      const { etapes, alternative } = recommander(r, CATALOGUE);
+      const seul = but.join() === "outil";
+      const veut = seul || but.includes("outil") || choix.length > 0;
+      expect(etapes.map(code)).toEqual(seul ? ["OUTIL_SUR_MESURE"] : [...attendu({ ...r, temps: { choix: [], texte: "" } }).etapes, ...(veut ? ["OUTIL_SUR_MESURE"] : [])]);
+      if (seul) expect(alternative).toBeNull();
+    }
+  });
+
   it("les autres réponses ne changent jamais le projet, et chaque total se recompte", () => {
     for (const existant of toutes(CHOIX.existant, ["rien"])) for (const creation of CHOIX.creation) for (const parMois of CHOIX.parMois) for (const futur of CHOIX.futur) {
       const r: Reponses = { ...VIDE, existant, budget: { creation, parMois }, futur: { choix: [futur], texte: "" }, rdv: ["une-personne"] };
