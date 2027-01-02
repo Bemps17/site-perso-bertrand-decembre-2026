@@ -8,14 +8,15 @@ import { quand } from "@/lib/contact/affichage";
 import { BoutonEnvoi } from "../clients/bouton";
 import { Section } from "../clients/fiche";
 import { Icone } from "../icone";
-import { commencerEntretien } from "./actions";
+import { commencerEntretien, preparerEnvoi } from "./actions";
 
-const COMMENCE: readonly string[] = ["brouillon", "envoye", "en-cours"];
+/** Un entretien se reprend là où il en est. Chez le client, Bertrand voit d'abord où il en est. */
+const aReprendre = (b: Apercu) => !b.enLien && (b.statut === "brouillon" || b.statut === "en-cours");
 
 function Ligne({ besoin: b, avecClient }: { besoin: Apercu; avecClient: boolean }) {
   return (
     <li>
-      <Link href={`/admin/besoins/${b.id}${COMMENCE.includes(b.statut) ? "/questions" : ""}`} className="ligne-client" prefetch={false}>
+      <Link href={`/admin/besoins/${b.id}${aReprendre(b) ? "/questions" : ""}`} className="ligne-client" prefetch={false}>
         <span className="min-w-0">
           <span className="block text-lg font-semibold">{avecClient ? b.nomClient : b.reference}</span>
           {avecClient && <span className="block text-brume">{b.reference}</span>}
@@ -42,9 +43,13 @@ export async function BesoinsDuClient({ payload, client }: { payload: Payload; c
   return (
     <Section id="besoins" titre={BESOINS.titre}>
       {besoins.length > 0 ? <Liste besoins={besoins} avecClient={false} /> : <p className="max-w-[50ch] text-brume">{BESOINS.ficheVide}</p>}
-      <form action={commencerEntretien} className="justify-self-end md:justify-self-start">
+      <form className="flex flex-wrap justify-end gap-3 md:justify-start">
         <input type="hidden" name="client" value={client} />
-        <BoutonEnvoi className="bouton-verre">
+        <BoutonEnvoi className="bouton-verre" formAction={preparerEnvoi}>
+          <Icone nom="envoyer" />
+          {BESOINS.envoyer}
+        </BoutonEnvoi>
+        <BoutonEnvoi className="bouton-verre" formAction={commencerEntretien}>
           <Icone nom="besoins" />
           {besoins.length > 0 ? BESOINS.nouveau : BESOINS.commencer}
         </BoutonEnvoi>

@@ -1,4 +1,4 @@
-/* Le questionnaire « Besoins » : une question par écran, de gros boutons. Le même dans l'administration et, plus tard, chez le client. */
+/* Le questionnaire « Besoins » : une question par écran, de gros boutons. Le même dans l’administration et chez le client. */
 .questionnaire {
   display: grid;
   gap: 1.25rem;

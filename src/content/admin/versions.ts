@@ -7,6 +7,16 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: "1.9",
+    date: "2027-01-02",
+    titre: "Votre client répond seul",
+    administration: [
+      "Depuis la fiche d’un client, « Le faire remplir par le client » crée un lien personnel à lui envoyer. Il marche trente jours ; vous pouvez le remplacer ou le désactiver.",
+      "Le client répond sur son téléphone, s’arrête et revient quand il veut. Il ne voit ni projet, ni prix, ni vos notes.",
+      "Quand il a terminé, l’accueil de l’administration vous prévient et le projet conseillé est prêt.",
+    ],
+  },
+  {
     numero: "1.8",
     date: "2027-01-02",
     titre: "Les besoins de vos clients",

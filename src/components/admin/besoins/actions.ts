@@ -6,6 +6,7 @@ import * as z from "zod/mini";
 import { exigerConnexion } from "@/cms/session";
 import { CATALOGUE } from "@/content/besoins/catalogue";
 import { calculer, creerBesoin, enregistrerReponses, garderNotes, garderPrix, garderProposition, lierDevis, lireBesoin, rouvrir, supprimerBesoin } from "@/lib/besoins/besoins";
+import { eteindreLien, nouveauLien } from "@/lib/besoins/liens";
 import { lirePrix } from "@/lib/besoins/prix";
 import { lireProposition, type FauteProposition } from "@/lib/besoins/proposition";
 import { schemaQuestion, schemaReponses } from "@/lib/besoins/schema";
@@ -22,6 +23,28 @@ export async function commencerEntretien(formulaire: FormData) {
   const id = await creerBesoin(payload, numero.parse(formulaire.get("client")));
   rafraichir();
   redirect(`/admin/besoins/${id}/questions`);
+}
+
+/** Le client répondra seul : le questionnaire naît vide, puis Bertrand crée le lien. */
+export async function preparerEnvoi(formulaire: FormData) {
+  const payload = await exigerConnexion();
+  const id = await creerBesoin(payload, numero.parse(formulaire.get("client")));
+  rafraichir();
+  redirect(`/admin/besoins/${id}`);
+}
+
+/** Le lien secret ne s'affiche qu'une fois : la base n'en garde que l'empreinte. */
+export async function creerLien(id: number): Promise<string | null> {
+  const payload = await exigerConnexion();
+  const jeton = await nouveauLien(payload, numero.parse(id));
+  rafraichir();
+  return jeton;
+}
+
+export async function desactiverLien(formulaire: FormData) {
+  const { payload, id } = await ouvrir(formulaire);
+  await eteindreLien(payload, id);
+  rafraichir();
 }
 
 async function ecrire(id: number, reponses: Reponses, question: Question) {

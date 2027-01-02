@@ -13,6 +13,8 @@ type Props = {
   /** Enregistre, puis ouvre la suite. Faux : rien n'a été écrit. */
   terminer: (reponses: Reponses, question: Question) => Promise<boolean>;
   fin: string;
+  /** Terminer avant la dernière question. Jamais pour le client seul : son envoi est définitif. */
+  finAvant?: boolean;
   note?: string;
   children?: ReactNode;
 };
@@ -21,7 +23,7 @@ const AVEC_TEXTE = ["outils", "temps", "futur"] as const;
 const parmi = <T extends string>(liste: readonly T[], q: string): q is T => (liste as readonly string[]).includes(q);
 
 /** Une question par écran. Chaque changement d'écran enregistre tout. */
-export function Questionnaire({ depart, question, enregistrer, terminer, fin, note, children }: Props) {
+export function Questionnaire({ depart, question, enregistrer, terminer, fin, finAvant, note, children }: Props) {
   const [r, setR] = useState(depart);
   const [q, setQ] = useState<Question>(question);
   /** Vrai : enregistré ; faux : raté ; vide : rien n'a encore été envoyé. */
@@ -29,6 +31,8 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, no
   const [enCours, demarrer] = useTransition();
   const titre = useRef<HTMLHeadingElement>(null);
   const bouge = useRef(false);
+  /** Un double appui ne termine qu'une fois. Un appui pendant l'enregistrement précédent compte : les envois passent l'un après l'autre. */
+  const termine = useRef(false);
 
   useEffect(() => {
     if (!bouge.current) return;
@@ -42,12 +46,15 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, no
   const ici = liste[rang]!;
 
   function envoyer(vers: Question, finir = false) {
+    if (finir && termine.current) return;
+    termine.current = finir;
     demarrer(async () => {
       const reussi = await (finir ? terminer : enregistrer)(r, vers).catch((erreur: unknown) => {
         // Next annonce un changement de page par une erreur : elle doit passer.
         if (erreur instanceof Error && "digest" in erreur && String(erreur.digest).startsWith("NEXT_REDIRECT")) throw erreur;
         return false;
       });
+      if (finir && !reussi) termine.current = false;
       setEcrit(reussi);
     });
   }
@@ -82,7 +89,6 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, no
       className="questionnaire"
       onSubmit={(e) => {
         e.preventDefault();
-        if (enCours && !suivante) return;
         if (suivante) aller(suivante);
         else envoyer(ici, true);
       }}
@@ -143,7 +149,7 @@ export function Questionnaire({ depart, question, enregistrer, terminer, fin, no
         {rang > 0 && <button type="button" className="bouton-verre" onClick={() => aller(liste[rang - 1]!)}>{QUESTIONNAIRE.retour}</button>}
         <button type="submit" className="bouton-plein" aria-busy={enCours}>{suivante ? QUESTIONNAIRE.continuer : fin}</button>
       </div>
-      {suivante && <button type="button" className="questionnaire-fin" onClick={() => envoyer(ici, true)}>{fin}</button>}
+      {suivante && finAvant && <button type="button" className="questionnaire-fin" onClick={() => envoyer(ici, true)}>{fin}</button>}
       <p role="status" className="text-brume">{enCours ? QUESTIONNAIRE.enCours : ecrit ? QUESTIONNAIRE.enregistre : ""}</p>
     </form>
   );

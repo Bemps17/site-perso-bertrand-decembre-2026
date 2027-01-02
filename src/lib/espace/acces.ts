@@ -72,13 +72,13 @@ export async function accepterInvitation(jeton: string, email: string, motDePass
   return "ok";
 }
 
-const adresseIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
+export const adresseIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
 
 /**
  * Cinq essais par compte, vingt par connexion internet, sur un quart d'heure.
  * L'essai est écrit avant d'être compté : cent envois au même moment ne passent pas entre les mailles.
  */
-async function compterEssai(limites: Record<string, number>): Promise<boolean> {
+export async function compterEssai(limites: Record<string, number>): Promise<boolean> {
   const pool = base(await ouvrirPayload());
   const cles = Object.keys(limites);
   await pool.query("delete from espace.essais where le < now() - interval '1 day'");

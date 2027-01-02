@@ -10,13 +10,34 @@ export const BESOINS = {
   vide: "Aucun questionnaire pour l’instant. Il se crée depuis la fiche d’un client.",
   versClients: "Choisir un client",
   prix: "Solutions et prix",
-  ficheVide: "Treize questions à remplir ensemble, et un projet à lui proposer.",
+  ficheVide: "Quelques questions, à remplir ensemble ou par le client seul, et un projet à lui proposer.",
   commencer: "Commencer l’entretien",
   nouveau: "Nouvel entretien",
+  envoyer: "Le faire remplir par le client",
   reprendre: "Reprendre l’entretien",
   modifie: (quand: string) => `Modifié ${quand}`,
   voirResultat: "Voir le résultat",
   recalcul: "Un projet est déjà calculé. Si vous changez une réponse, il sera refait et vos retouches seront perdues.",
+} as const;
+
+export const LIEN = {
+  titre: "Le faire remplir par le client",
+  aide: "Il répond seul, depuis son téléphone. Il ne voit ni projet, ni prix, ni vos notes. S’il y a déjà des réponses, il les verra.",
+  actif: (fin: string) => `Un lien marche jusqu’au ${fin}. Le client peut s’arrêter et revenir.`,
+  eteint: "Le lien ne marche plus.",
+  fini: (jour: string) => `Le client a terminé le ${jour}. Son lien ne lui montre plus que ses réponses.`,
+  creer: "Créer le lien",
+  nouveau: "Créer un nouveau lien",
+  nouveauAide: "Le lien précédent s’arrêtera.",
+  pret: "Envoyez-lui ce lien. Il marche trente jours et ne s’affichera plus ici.",
+  objet: "Votre projet de site",
+  message: (lien: string) => `Bonjour, voici quelques questions simples pour préparer votre projet. Comptez environ 10 minutes, vous pouvez vous arrêter et revenir. Ce lien est personnel : ${lien}`,
+  fautes: "Ce questionnaire est déjà terminé. Rechargez la page.",
+  desactiver: "Désactiver le lien",
+  desactiverAide: "Le client ne pourra plus ouvrir le questionnaire. Ses réponses restent ici.",
+  desactiverOui: "Oui, désactiver",
+  rappel: (nom: string) => `${nom} a rempli son questionnaire`,
+  rappelTexte: "Ses réponses et le projet conseillé vous attendent.",
 } as const;
 
 export const RESULTAT = {

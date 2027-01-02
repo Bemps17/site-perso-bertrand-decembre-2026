@@ -237,6 +237,50 @@ async function relierSonIA(page: Page, request: APIRequestContext) {
 }
 
 /** Un entretien au téléphone, son résultat, la proposition, puis les prix. */
+/** Bertrand crée le lien, le client répond sans compte, l'accueil prévient, puis le lien s'éteint. */
+async function faireRemplirParLeClient(page: Page, client: string) {
+  await page.goto(client);
+  await page.getByRole("button", { name: "Le faire remplir par le client" }).tap();
+  await expect(page).toHaveURL(/\/admin\/besoins\/\d+$/);
+  const besoin = page.url();
+  await page.getByRole("button", { name: "Créer le lien" }).tap();
+  const lien = (await page.locator("[data-lien]").textContent())!;
+  expect(lien).toMatch(/\/espace\/besoins\/[\w-]{43}$/);
+  await expect(page.getByRole("link", { name: "L’envoyer par WhatsApp" })).toHaveAttribute("href", new RegExp(encodeURIComponent(lien)));
+  await page.goto(besoin);
+  await expect(page.getByText(/Un lien marche jusqu’au/)).toBeVisible();
+  await expect(page.locator("[data-lien]")).toHaveCount(0);
+
+  const chezLui = await (await page.context().browser()!.newContext()).newPage();
+  await chezLui.goto(lien);
+  await chezLui.getByRole("button", { name: "Passer" }).click();
+  await chezLui.getByLabel("Me contacter").check();
+  for (let n = 2; n <= 12; n++) {
+    await chezLui.getByRole("button", { name: "Continuer" }).click();
+    await expect(chezLui.getByText(`Question ${n} sur 12`)).toBeVisible();
+  }
+  await chezLui.getByRole("button", { name: "Envoyer mes réponses" }).click();
+  await expect(chezLui.getByRole("heading", { level: 1 })).toHaveText("Merci, c’est envoyé");
+
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "Camille Essai a rempli son questionnaire" }).tap();
+  await expect(page).toHaveURL(besoin);
+  await expect(page.getByText(/Le client a terminé le/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le projet conseillé");
+  await page.goto("/admin");
+  await expect(page.getByRole("link", { name: "Camille Essai a rempli son questionnaire" })).toHaveCount(0);
+  await page.goto(besoin);
+  await page.locator("summary", { hasText: "Désactiver le lien" }).tap();
+  await page.getByRole("button", { name: "Oui, désactiver" }).tap();
+  await expect(page.getByText("Un lien marche")).toHaveCount(0);
+  await chezLui.reload();
+  await expect(chezLui.getByRole("heading", { level: 1 })).toHaveText("Ce lien ne marche plus");
+  await chezLui.context().close();
+  await page.locator("summary", { hasText: "Supprimer" }).tap();
+  await page.getByRole("button", { name: "Oui, supprimer ce questionnaire" }).tap();
+  await expect(page).toHaveURL(client);
+}
+
 async function releverLesBesoins(page: Page, client: string) {
   await page.goto(client);
   await page.getByRole("button", { name: "Commencer l’entretien" }).tap();
@@ -676,6 +720,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(page.getByText("Supprimer", { exact: true })).toHaveCount(0);
 
   await releverLesBesoins(page, client);
+  await faireRemplirParLeClient(page, client);
 
   // La même personne ne peut pas avoir deux fiches, et une faute se dit sous le champ.
   await page.goto("/admin/clients/nouveau");
