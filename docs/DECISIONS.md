@@ -143,6 +143,12 @@
 | 02/01/2027 | Budget : l'alerte compare le haut de la tranche au tarif connu le plus bas. Le nom de domaine, payé une fois par an, ne compte pas dans le budget par mois | Claude, à valider par Bertrand |
 | 02/01/2027 | Besoins : plusieurs réponses par question, des niveaux d'accès quand plusieurs personnes modifient le site, et un projet en étapes (site, espace client, outil sur mesure) | Bertrand, après l'essai des plombiers |
 | 02/01/2027 | Besoins : dans l'administration se changent les prix, les outils et leur date. Les noms et les explications des solutions restent dans `src/content/besoins` ; ils se corrigent projet par projet dans la proposition | Claude, à valider par Bertrand |
+| 02/01/2027 | Besoins : les réponses s'effacent avec la fiche du client, un an après le dernier échange. Un client gagné garde les siennes | Bertrand |
+| 02/01/2027 | Besoins : après l'envoi, le client relit ses réponses mais ne les change plus. Sinon il effacerait la proposition que Bertrand prépare | Claude |
+| 02/01/2027 | Besoins : le questionnaire guide, il n'est jamais obligatoire. Le client peut écrire son besoin directement, ou demander un outil sans site | Bertrand |
+| 02/01/2027 | Besoins : exports pour une IA, en PDF, CSV et JSON. Aucune IA dans le site : Bertrand copie le texte, sans nom, e-mail ni téléphone | Bertrand |
+| 02/01/2027 | Besoins : plusieurs fournisseurs à comparer par solution. Aucun prix écrit d'avance : Bertrand le relève sur la page officielle et le date | Claude |
+| 02/01/2027 | Besoins : un pack tranquillité, plus cher, proposé en plus de chaque projet. Contenu proposé par Claude, à valider ; prix à fixer | Bertrand |
 
 ## Ouvertes
 

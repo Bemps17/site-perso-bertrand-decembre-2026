@@ -19,7 +19,7 @@ export const QUESTION: Record<Question, string> = {
 
 const NE_SAIT_PAS = "Je ne sais pas";
 export const REPONSE: { [C in keyof typeof CHOIX]: Record<(typeof CHOIX)[C][number], string> } = {
-  but: { contact: "Me contacter", rdv: "Prendre rendez-vous", acheter: "Acheter", informer: "S’informer", espace: "Accéder à son espace" },
+  but: { contact: "Me contacter", rdv: "Prendre rendez-vous", acheter: "Acheter", informer: "S’informer", espace: "Accéder à son espace", outil: "Je cherche plutôt un outil ou une appli pour mon travail" },
   existant: { site: "Un site", adresse: "Une adresse de site", email: "Une adresse e-mail pro", reseau: "Une page sur un réseau social", logo: "Un logo", rien: "Rien" },
   frequence: { "presque-jamais": "Presque jamais", "par-an": "Quelques fois par an", "par-mois": "Chaque mois", "par-semaine": "Chaque semaine", "ne-sait-pas": NE_SAIT_PAS },
   gestion: { client: "Moi", associe: "Mon associé", salarie: "Un salarié", prestataire: "Vous, le prestataire", "ne-sait-pas": NE_SAIT_PAS },
@@ -37,7 +37,7 @@ export const REPONSE: { [C in keyof typeof CHOIX]: Record<(typeof CHOIX)[C][numb
 
 /** Le lien « Un exemple ? » : une aide courte, sans mot technique. */
 export const EXEMPLE: Record<Question, string> = {
-  but: "Un restaurant : s’informer (la carte, les horaires) et me contacter. Une coiffeuse : prendre rendez-vous.",
+  but: "Un restaurant : s’informer (la carte, les horaires) et me contacter. Une coiffeuse : prendre rendez-vous. Un plombier : un outil pour faire ses devis plus vite.",
   existant: "L’adresse de site, c’est ce que l’on tape pour vous trouver, par exemple mon-entreprise.fr. L’adresse e-mail pro se termine par ce même nom.",
   frequence: "Les textes peuvent rester les mêmes toute l’année et les photos changer chaque mois. Dans ce cas, cochez les deux.",
   gestion: "Si vous êtes plusieurs à vouloir ajouter des photos, cochez chaque personne.",
@@ -68,4 +68,9 @@ export const QUESTIONNAIRE = {
   enCours: "Enregistrement…",
   rate: "Vos dernières réponses ne sont pas enregistrées. Vérifiez la connexion, puis réessayez.",
   reessayer: "Réessayer",
+  libreLien: "Votre besoin n’est pas dans la liste ? Expliquez-le",
+  libreTitre: "Expliquez votre besoin avec vos mots",
+  libreAide: "Ce que vous voulez faire, pour qui, et comment vous faites aujourd’hui. Quelques phrases suffisent.",
+  libreNom: "Votre besoin",
+  libreRetour: "Revenir aux questions",
 } as const;

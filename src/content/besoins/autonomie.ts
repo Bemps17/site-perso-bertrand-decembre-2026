@@ -1,0 +1,28 @@
+/** Ce que lit le client qui répond seul, par son lien. Aucun mot technique, aucun prix. */
+export const AUTONOMIE = {
+  titre: "Votre projet",
+  description: "Quelques questions pour préparer votre projet.",
+  tuto: [
+    "Douze questions simples, environ 10 minutes. Il n’y a pas de mauvaise réponse.",
+    "Vous hésitez ? Choisissez « Je ne sais pas », on en parlera ensemble.",
+    "Vos réponses sont enregistrées au fur et à mesure. Vous pouvez vous arrêter et revenir avec le même lien.",
+  ],
+  tutoNom: "Avant de commencer",
+  tutoRang: (n: number, total: number) => `${n} sur ${total}`,
+  suivant: "Suivant",
+  commencer: "Commencer",
+  passer: "Passer",
+  direct: "J’ai un besoin précis, je l’explique moi-même",
+  finir: "Envoyer mes réponses",
+  merciTitre: "Merci, c’est envoyé",
+  merci: "Je reviens vers vous avec une proposition.",
+  resume: "Vos réponses",
+  libre: "Votre besoin",
+  sansReponse: "Pas de réponse, on en parlera ensemble",
+  corriger: "Une erreur ou un oubli ? Dites-le-moi, je corrige.",
+  perimeTitre: "Ce lien ne marche plus",
+  perime: "Il a expiré ou a été remplacé. Demandez-moi un nouveau lien : vos réponses sont gardées.",
+  donneesTitre: "Vos réponses restent entre nous",
+  donnees: "Elles servent seulement à préparer votre projet. Je les efface au plus tard un an après notre dernier échange, ou dès que vous me le demandez. N’écrivez ni mot de passe, ni numéro de carte, ni information de santé.",
+  donneesLien: "En savoir plus",
+} as const;

@@ -139,8 +139,8 @@ Demande de Bertrand du 2 janvier 2027 : treize questions, remplies avec lui ou s
 |---|---|---|---|
 | 10.1 ✓ | Moteur : catalogue, règles, tests. Aucun écran, aucune table | `src/lib/besoins`, `src/content/besoins` | les dix cas de Bertrand et celui des plombiers passent |
 | 10.2 ✓ | Entretien dans l'administration, enregistrement, catalogue modifiable | les mêmes, `src/components/admin/besoins`, `src/cms` | un entretien se remplit au téléphone et se retrouve sur la fiche |
-| 10.3 | Lien personnel sous `/espace/besoins`, tuto, reprise, résumé, confidentialité | `src/app/(site)/espace/besoins` | un client termine seul ; aucun prix n'arrive dans son navigateur |
-| 10.4 | « Copier pour Claude », accessibilité, sécurité, essai sur téléphone | les mêmes | parcours Playwright à 390 et 1440 px |
+| 10.3 ✓ | Lien personnel sous `/espace/besoins`, tuto, reprise, résumé, confidentialité | `src/app/(site)/espace/besoins` | un client termine seul ; aucun prix n'arrive dans son navigateur |
+| 10.4 ✓ | Exports (« Copier pour Claude », PDF, CSV, JSON), besoin expliqué librement, outil sans site, comparatif de fournisseurs, pack tranquillité, accessibilité, sécurité | les mêmes, `src/app/(payload)/exporter-besoins`, `besoin-pdf` | parcours Playwright à 390 et 1440 px |
 
 ## Ensuite
 

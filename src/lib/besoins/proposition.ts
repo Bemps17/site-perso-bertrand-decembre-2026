@@ -1,4 +1,5 @@
 import type { Projet, Resultat } from "./moteur";
+import { PACK_PAR_MOIS } from "@/content/besoins/resultat";
 import { montant } from "./prix";
 
 /** Ce que Bertrand retient et corrige, à côté du résultat du moteur qui, lui, ne bouge pas. Prix en centimes ; null : « À chiffrer ». */
@@ -21,6 +22,8 @@ function prixCertain(p: Projet): number | null {
 export const projetsDe = (r: Resultat): Projet[] => [...r.etapes, ...(r.alternative ? [r.alternative] : [])];
 export function propositionDeDepart(r: Resultat): Proposition {
   const projets = projetsDe(r).map((p, i) => ({ garde: i < r.etapes.length, nom: p.nom, prix: prixCertain(p), texte: p.explication.join(" ") }));
+  // Le pack se coche à part : plus cher, c'est au client de le vouloir.
+  if (r.pack && projets.length > 0) projets.push({ garde: false, nom: PACK_PAR_MOIS(r.pack.nom), prix: r.pack.parMois, texte: r.pack.inclus.join(" ") });
   return { projets: projets.length > 0 ? projets : [{ garde: true, nom: "", prix: null, texte: "" }] };
 }
 

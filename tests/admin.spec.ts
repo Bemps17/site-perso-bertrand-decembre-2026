@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { Pool } from "pg";
@@ -237,6 +238,50 @@ async function relierSonIA(page: Page, request: APIRequestContext) {
 }
 
 /** Un entretien au téléphone, son résultat, la proposition, puis les prix. */
+/** Bertrand crée le lien, le client répond sans compte, l'accueil prévient, puis le lien s'éteint. */
+async function faireRemplirParLeClient(page: Page, client: string) {
+  await page.goto(client);
+  await page.getByRole("button", { name: "Le faire remplir par le client" }).tap();
+  await expect(page).toHaveURL(/\/admin\/besoins\/\d+$/);
+  const besoin = page.url();
+  await page.getByRole("button", { name: "Créer le lien" }).tap();
+  const lien = (await page.locator("[data-lien]").textContent())!;
+  expect(lien).toMatch(/\/espace\/besoins\/[\w-]{43}$/);
+  await expect(page.getByRole("link", { name: "L’envoyer par WhatsApp" })).toHaveAttribute("href", new RegExp(encodeURIComponent(lien)));
+  await page.goto(besoin);
+  await expect(page.getByText(/Un lien marche jusqu’au/)).toBeVisible();
+  await expect(page.locator("[data-lien]")).toHaveCount(0);
+
+  const chezLui = await (await page.context().browser()!.newContext()).newPage();
+  await chezLui.goto(lien);
+  await chezLui.getByRole("button", { name: "Passer" }).click();
+  await chezLui.getByLabel("Me contacter").check();
+  for (let n = 2; n <= 12; n++) {
+    await chezLui.getByRole("button", { name: "Continuer" }).click();
+    await expect(chezLui.getByText(`Question ${n} sur 12`)).toBeVisible();
+  }
+  await chezLui.getByRole("button", { name: "Envoyer mes réponses" }).click();
+  await expect(chezLui.getByRole("heading", { level: 1 })).toHaveText("Merci, c’est envoyé");
+
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "Camille Essai a rempli son questionnaire" }).tap();
+  await expect(page).toHaveURL(besoin);
+  await expect(page.getByText(/Le client a terminé le/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le projet conseillé");
+  await page.goto("/admin");
+  await expect(page.getByRole("link", { name: "Camille Essai a rempli son questionnaire" })).toHaveCount(0);
+  await page.goto(besoin);
+  await page.locator("summary", { hasText: "Désactiver le lien" }).tap();
+  await page.getByRole("button", { name: "Oui, désactiver" }).tap();
+  await expect(page.getByText("Un lien marche")).toHaveCount(0);
+  await chezLui.reload();
+  await expect(chezLui.getByRole("heading", { level: 1 })).toHaveText("Ce lien ne marche plus");
+  await chezLui.context().close();
+  await page.locator("summary", { hasText: "Supprimer" }).tap();
+  await page.getByRole("button", { name: "Oui, supprimer ce questionnaire" }).tap();
+  await expect(page).toHaveURL(client);
+}
+
 async function releverLesBesoins(page: Page, client: string) {
   await page.goto(client);
   await page.getByRole("button", { name: "Commencer l’entretien" }).tap();
@@ -304,7 +349,7 @@ async function releverLesBesoins(page: Page, client: string) {
   await expect(page.getByRole("region", { name: "À clarifier avec le client" })).toContainText("comment ses clients les reçoivent");
   await expect(page.getByRole("region", { name: "Alternative à l’étape 1" })).toContainText("il ne pourra plus rien modifier");
   const avant = await lire();
-  expect(avant).toMatchObject({ statut: "termine", resultat: { regles: 3 } });
+  expect(avant).toMatchObject({ statut: "termine", resultat: { regles: 4 } });
 
   // Une faute se dit sans vider les champs ; une proposition validée ne change plus.
   const proposition = page.getByRole("region", { name: "Ma proposition" });
@@ -326,6 +371,46 @@ async function releverLesBesoins(page: Page, client: string) {
   await page.goto(`${besoin}/questions`);
   await expect(page).toHaveURL(besoin);
 
+  // Les exports : sans le nom du client, et le PDF avec la proposition validée.
+  const { rows: [fiche] } = await base.query("select c.nom, c.email from cms.clients c join cms.besoins b on b.client_id = c.id where b.id = $1", [id]);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copier pour Claude" }).tap();
+  await expect(page.getByText("Copié", { exact: true })).toBeVisible();
+  const copie = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copie).toContain("Le site des essais : 1 250 €");
+  expect(copie).not.toContain("Préfère le matin");
+  for (const format of ["md", "json", "csv"]) for (const suite of ["", `&id=${id}`]) {
+    const export_ = await page.request.get(`/exporter-besoins?format=${format}${suite}`);
+    expect(export_.status(), format + suite).toBe(200);
+    const texte = await export_.text();
+    expect(texte).toContain("Le site des essais");
+    for (const secret of [fiche.nom, fiche.email, "Préfère le matin"].filter(Boolean)) expect(texte, format + suite).not.toContain(secret);
+  }
+  expect((await page.request.get("/exporter-besoins?format=exe")).status()).toBe(400);
+  const recap = await page.request.get(`/besoin-pdf/${id}`);
+  expect(recap.headers()["content-type"]).toBe("application/pdf");
+  if (process.env.CAPTURE_BESOINS) writeFileSync(`${process.env.CAPTURE_BESOINS}-recap.pdf`, await recap.body());
+
+  // Un prix de fournisseur relevé arrive sur le résultat et dans le texte pour Claude.
+  await page.goto("/admin/besoins/comparer");
+  const o2 = page.getByRole("group", { name: "o2switch" });
+  await o2.getByLabel("Prix relevé").fill("12 € par essai");
+  await page.getByRole("button", { name: "Enregistrer les prix" }).tap();
+  await expect(page.getByText(/Chaque prix a besoin de sa date/)).toBeVisible();
+  await o2.getByLabel("Relevé le").fill("2027-01-01");
+  await page.getByRole("button", { name: "Enregistrer les prix" }).tap();
+  await expect(page.getByText("Les prix sont enregistrés.")).toBeVisible();
+  if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-comparer.png` });
+  await page.goto(besoin);
+  await page.locator("summary", { hasText: "Garder le site en ligne" }).tap();
+  await expect(page.getByText(/12 € par essai, relevé le/)).toBeVisible();
+  if (process.env.CAPTURE_BESOINS) {
+    const telephone = page.viewportSize()!;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-1440-valide.png`, fullPage: true });
+    await page.setViewportSize(telephone);
+  }
+
   // Le devis lié est forcément à ce client.
   await page.getByRole("combobox", { name: "Devis lié" }).selectOption({ index: 1 });
   await page.getByRole("button", { name: "Lier", exact: true }).tap();
@@ -345,6 +430,8 @@ async function releverLesBesoins(page: Page, client: string) {
   await expect(page.getByText("Les prix sont enregistrés.")).toBeVisible();
   if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-prix.png`, fullPage: true });
   expect((await lire()).resultat).toEqual(avant.resultat);
+  // Enregistrer les prix du catalogue a gardé ceux du comparatif.
+  expect(await (await page.request.get("/exporter-besoins?format=md")).text()).toContain("12 € par essai");
   await page.goto(besoin);
   await page.getByRole("button", { name: "Rouvrir la proposition" }).tap();
   await page.locator("summary", { hasText: "Refaire avec les prix actuels" }).tap();
@@ -360,10 +447,19 @@ async function releverLesBesoins(page: Page, client: string) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("À étudier à la main");
   await expect(page.getByLabel("Nom du projet")).toHaveValue("");
 
-  for (const adresse of [besoin, `${besoin}/questions`, "/admin/besoins", "/admin/besoins/prix", client]) {
+  for (const adresse of [besoin, `${besoin}/questions`, "/admin/besoins", "/admin/besoins/prix", "/admin/besoins/comparer", client]) {
     await page.goto(adresse);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), adresse).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
+  // Les mêmes écrans sur un ordinateur.
+  const telephone = page.viewportSize()!;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const adresse of [besoin, "/admin/besoins", "/admin/besoins/prix", "/admin/besoins/comparer"]) {
+    await page.goto(adresse);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), adresse).toBeLessThanOrEqual(1440);
+    if (process.env.CAPTURE_BESOINS) await page.screenshot({ path: `${process.env.CAPTURE_BESOINS}-1440-${adresse.split("/").at(-1)}.png` });
+  }
+  await page.setViewportSize(telephone);
   await page.goto(besoin);
   await page.locator("summary", { hasText: "Supprimer" }).tap();
   await page.getByRole("button", { name: "Oui, supprimer ce questionnaire" }).tap();
@@ -378,11 +474,11 @@ test("un visiteur n'accède à rien", async ({ page, request }) => {
   expect((await request.post("/api/realisations", { data: { nom: "Intrus" } })).status()).toBe(403);
   expect((await request.post("/api/comptes/appareils/retirer", { data: { session: "x" } })).status()).toBe(401);
   expect((await request.post("/api/graphql", { data: { query: "{ __typename }" } })).status()).toBe(404);
-  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/besoins", "/admin/besoins/1", "/admin/besoins/1/questions", "/admin/besoins/prix", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/admin/versions", "/apercu?page=/realisations/zenith"]) {
+  for (const adresse of ["/admin", "/admin/demandes", "/admin/clients", "/admin/clients/1", "/admin/clients/1/espace", "/admin/documents", "/admin/documents/1", "/admin/besoins", "/admin/besoins/1", "/admin/besoins/1/questions", "/admin/besoins/prix", "/admin/besoins/comparer", "/admin/rediger", "/admin/rediger/coller", "/admin/visites", "/admin/versions", "/apercu?page=/realisations/zenith"]) {
     await page.goto(adresse);
     await expect(page, adresse).toHaveURL(/\/admin\/(login|create-first-user)/);
   }
-  for (const adresse of ["/exporter-clients", "/exporter-recettes", "/document-pdf/1", "/document-pdf/1?original", "/fichier-client/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
+  for (const adresse of ["/exporter-clients", "/exporter-recettes", "/exporter-besoins?format=json", "/exporter-besoins?format=md&id=1", "/besoin-pdf/1", "/document-pdf/1", "/document-pdf/1?original", "/fichier-client/1"]) expect((await request.get(adresse)).status(), adresse).toBe(401);
   expect((await request.get("/apercu?page=//exemple.fr")).status()).toBe(400);
   for (const headers of [undefined, { Authorization: "Bearer " }, { Authorization: `Bearer ${"x".repeat(43)}` }]) expect((await request.post("/ia", { headers, data: {} })).status()).toBe(401);
   expect((await request.post("/espace/photo/invente/envoyer", { data: "x" })).status()).toBe(410);
@@ -676,6 +772,7 @@ test("depuis un téléphone : modifier le site, garder un brouillon, traiter une
   await expect(page.getByText("Supprimer", { exact: true })).toHaveCount(0);
 
   await releverLesBesoins(page, client);
+  await faireRemplirParLeClient(page, client);
 
   // La même personne ne peut pas avoir deux fiches, et une faute se dit sous le champ.
   await page.goto("/admin/clients/nouveau");

@@ -7,6 +7,28 @@ export type Version = { numero: string; date: string; titre: string; site?: read
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: "1.10",
+    date: "2027-01-02",
+    titre: "Exporter et comparer",
+    administration: [
+      "« Copier pour Claude » prépare un texte à coller dans une IA : elle cherche les prix du jour, compare les solutions et dit ce qui manque au questionnaire. Le nom, l’e-mail et le téléphone du client sont retirés.",
+      "Les besoins s’exportent aussi en PDF pour le client, en CSV pour Excel et en JSON, un par un ou tous ensemble.",
+      "« Comparer les fournisseurs » montre plusieurs solutions par besoin, avec leurs avantages et leurs inconvénients. Vous y notez les prix relevés, avec leur date.",
+      "Le client peut expliquer son besoin avec ses mots, sans répondre aux questions. Il peut aussi demander un outil ou une appli, sans site.",
+      "Un « pack tranquillité » est proposé en plus de chaque projet. Son prix reste à fixer.",
+    ],
+  },
+  {
+    numero: "1.9",
+    date: "2027-01-02",
+    titre: "Votre client répond seul",
+    administration: [
+      "Depuis la fiche d’un client, « Le faire remplir par le client » crée un lien personnel à lui envoyer. Il marche trente jours ; vous pouvez le remplacer ou le désactiver.",
+      "Le client répond sur son téléphone, s’arrête et revient quand il veut. Il ne voit ni projet, ni prix, ni vos notes.",
+      "Quand il a terminé, l’accueil de l’administration vous prévient et le projet conseillé est prêt.",
+    ],
+  },
+  {
     numero: "1.8",
     date: "2027-01-02",
     titre: "Les besoins de vos clients",

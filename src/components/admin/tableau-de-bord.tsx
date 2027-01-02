@@ -3,6 +3,7 @@ import { after } from "next/server";
 import type { ServerProps } from "payload";
 import { etatDouble } from "@/cms/double-authentification";
 import { SECURITE } from "@/content/admin/acces";
+import { LIEN } from "@/content/admin/besoins";
 import { CLIENTS } from "@/content/admin/clients";
 import { DEMANDES } from "@/content/admin/demandes";
 import { DOCUMENTS } from "@/content/admin/documents";
@@ -11,6 +12,7 @@ import { ADMIN_ESPACE } from "@/content/espace";
 import { ATTENTE } from "@/content/ia";
 import { cheminAdmin, lireAttente } from "@/lib/ia/attente";
 import { lireEnAttente } from "@/lib/avis/avis";
+import { lireRemplis } from "@/lib/besoins/liens";
 import { compterClients, fichesDesDemandes } from "@/lib/clients/fiches";
 import { listerDemandes } from "@/lib/contact/demandes";
 import { garderPdfs } from "@/lib/documents/copies";
@@ -33,13 +35,14 @@ const RACCOURCIS: readonly Lien[] = [
 
 export async function TableauDeBord({ payload, user }: ServerProps) {
   after(() => garderPdfs(payload));
-  const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, brouillons, double] = await Promise.all([
+  const [demandes, aEffacer, clients, { enRetard }, nouveaux, avis, remplis, brouillons, double] = await Promise.all([
     listerDemandes(payload, "a-traiter"),
     listerDemandes(payload, "a-effacer"),
     compterClients(payload),
     bilan(payload),
     lireNouveaux(payload, 5),
     lireEnAttente(payload),
+    lireRemplis(payload),
     lireAttente(payload),
     user ? etatDouble(payload, user.id) : undefined,
   ]);
@@ -50,6 +53,7 @@ export async function TableauDeBord({ payload, user }: ServerProps) {
   if (double && !double.active) rappels.push({ href: "/admin/securite", icone: "securite", titre: SECURITE.rappelTitre, texte: SECURITE.rappelTexte });
   for (const n of nouveaux)
     rappels.push({ href: `/admin/clients/${n.client}/espace`, icone: "whatsapp", titre: ADMIN_ESPACE.rappel(n.nom, n.messages > 0), texte: ADMIN_ESPACE.nouveaux(n.messages, n.fichiers) });
+  for (const b of remplis) rappels.push({ href: `/admin/besoins/${b.id}`, icone: "besoins", titre: LIEN.rappel(b.nom), texte: LIEN.rappelTexte });
   for (const a of avis) rappels.push({ href: `/admin/clients/${a.client}/espace#avis`, icone: "avis", titre: ADMIN_AVIS.rappel(a.nom, a.avis), texte: ADMIN_AVIS.rappelTexte(a.avis) });
   if (clients.aFaire > 0) rappels.push({ href: "/admin/clients?onglet=a-faire", icone: "clients", titre: CLIENTS.rappel(clients.aFaire), texte: CLIENTS.rappelTexte });
   if (enRetard > 0) rappels.push({ href: "/admin/documents", icone: "retard", titre: DOCUMENTS.rappel(enRetard), texte: DOCUMENTS.rappelTexte });

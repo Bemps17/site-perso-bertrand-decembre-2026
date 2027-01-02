@@ -32,7 +32,7 @@ describe("réponses", () => {
 
 /** Le formulaire des prix, rempli comme à l'écran. */
 function formulaire(changements: Record<string, string> = {}): Record<string, string> {
-  const champs: Record<string, string> = { retouches: "45" };
+  const champs: Record<string, string> = { retouches: "45", pack: "" };
   const euros = (c: number | null) => (c === null ? "" : String(c / 100).replace(".", ","));
   for (const code of CODES) {
     const f = fiche(CATALOGUE, code);
@@ -68,7 +68,8 @@ describe("prix modifiables", () => {
 describe("proposition", () => {
   it("garde les étapes, pas l'alternative, et ne devine aucun prix", () => {
     const { projets } = propositionDeDepart(recommander({ ...VIDE, rdv: ["une-personne"] }, CATALOGUE));
-    expect(projets.map((p) => p.garde)).toEqual([true, false]);
+    expect(projets.map((p) => p.garde)).toEqual([true, false, false]);
+    expect(projets[2]).toMatchObject({ nom: "Pack tranquillité, par mois", prix: null });
     // Deux tarifs possibles, 1 ou 4 pages : c'est à Bertrand de choisir.
     expect(projets[0]?.prix).toBeNull();
   });

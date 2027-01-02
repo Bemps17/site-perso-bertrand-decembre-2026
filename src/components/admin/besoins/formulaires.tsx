@@ -123,6 +123,12 @@ export function EditeurPrix({ catalogue, anciens, aujourdhui }: { catalogue: Cat
           </section>
         );
       })}
+      <section aria-labelledby="pack-titre" className="bloc">
+        <h2 id="pack-titre">{catalogue.pack.nom}</h2>
+        <p className="text-brume">{PRIX.packAide}</p>
+        <ul className="liste-simple">{catalogue.pack.inclus.map((t) => <li key={t}>{t}</li>)}</ul>
+        {champ("pack", PRIX.pack, enEuros(catalogue.pack.parMois), "montant")}
+      </section>
       <section className="bloc">{champ("retouches", PRIX.retouches, enEuros(catalogue.retouches), "montant")}</section>
       <div className="pied-editeur">
         <div role="alert" className="flex-auto">{etat.fautes && <p className="alerte">{PRIX.faute}</p>}</div>

@@ -1,6 +1,6 @@
 /** Réponses possibles du questionnaire « Besoins ». Les mots affichés sont dans src/content/besoins. */
 export const CHOIX = {
-  but: ["contact", "rdv", "acheter", "informer", "espace"],
+  but: ["contact", "rdv", "acheter", "informer", "espace", "outil"],
   existant: ["site", "adresse", "email", "reseau", "logo", "rien"],
   frequence: ["presque-jamais", "par-an", "par-mois", "par-semaine", "ne-sait-pas"],
   gestion: ["client", "associe", "salarie", "prestataire", "ne-sait-pas"],
@@ -33,9 +33,12 @@ export type Reponses = {
   temps: { choix: readonly Choix<"temps">[]; texte: string };
   budget: { creation: Choix<"creation">; parMois: Choix<"parMois"> };
   futur: { choix: readonly Choix<"futur">[]; texte: string };
+  /** Son besoin avec ses mots, quand les questions ne lui vont pas. */
+  libre?: string;
 };
+export const LIBRE_MAX = 4000;
 /** Les 13 questions, dans l'ordre. */
-export const QUESTIONS = ["but", "existant", "frequence", "gestion", "rdv", "paiement", "produits", "connexion", "donnees", "outils", "temps", "budget", "futur"] as const satisfies readonly (keyof Reponses)[];
+export const QUESTIONS = ["but", "existant", "frequence", "gestion", "rdv", "paiement", "produits", "connexion", "donnees", "outils", "temps", "budget", "futur"] as const satisfies readonly Exclude<keyof Reponses, "libre">[];
 export type Question = (typeof QUESTIONS)[number];
 
 export const SOLUTIONS = ["VITRINE_FIXE", "VITRINE_MODIFIABLE", "BOUTIQUE", "ESPACE_CLIENT", "OUTIL_SUR_MESURE"] as const;
@@ -56,10 +59,13 @@ export type Solution = Commun & {
   explication: readonly [string, string, string, string];
 };
 export type Option = Commun & { /** Suite de « Vos clients pourront aussi… » */ permet: string };
+export type Pack = { nom: string; inclus: readonly string[]; parMois: number | null };
 export type Catalogue = {
   solutions: Record<CodeSolution, Solution>;
   options: Record<CodeOption, Option>;
   domaine: Cout & { releveLe: string };
+  /** Ce que Bertrand prend en charge après la livraison. Prix par mois. */
+  pack: Pack;
   /** Retouches après livraison, en centimes par heure. */
   retouches: number;
 };

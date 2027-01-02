@@ -107,5 +107,17 @@ export const CATALOGUE: Catalogue = {
     },
   },
   domaine: { nom: "Nom de domaine en .fr chez OVHcloud", premiereAnnee: 5_99, suivantes: 9_35, taxe: "TTC", note: "", releveLe: RELEVE },
+  // Contenu proposé le 2 janvier 2027, à valider par Bertrand : c'est lui qui s'y engage. Aucun prix fixé.
+  pack: {
+    nom: "Pack tranquillité",
+    inclus: [
+      "Je garde le site ou l’outil en ligne, à jour et sauvegardé.",
+      "Je paie et je renouvelle les abonnements à votre place.",
+      "Je fais vos petits changements chaque mois, dans une durée fixée ensemble.",
+      "Je vous réponds en priorité quand quelque chose ne va pas.",
+      "Une fois par an, nous regardons ensemble ce qui marche et ce qu’il faut améliorer.",
+    ],
+    parMois: null,
+  },
   retouches: 45_00,
 };

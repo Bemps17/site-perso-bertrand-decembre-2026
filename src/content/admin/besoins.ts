@@ -10,13 +10,35 @@ export const BESOINS = {
   vide: "Aucun questionnaire pour l’instant. Il se crée depuis la fiche d’un client.",
   versClients: "Choisir un client",
   prix: "Solutions et prix",
-  ficheVide: "Treize questions à remplir ensemble, et un projet à lui proposer.",
+  comparer: "Comparer les fournisseurs",
+  ficheVide: "Quelques questions, à remplir ensemble ou par le client seul, et un projet à lui proposer.",
   commencer: "Commencer l’entretien",
   nouveau: "Nouvel entretien",
+  envoyer: "Le faire remplir par le client",
   reprendre: "Reprendre l’entretien",
   modifie: (quand: string) => `Modifié ${quand}`,
   voirResultat: "Voir le résultat",
   recalcul: "Un projet est déjà calculé. Si vous changez une réponse, il sera refait et vos retouches seront perdues.",
+} as const;
+
+export const LIEN = {
+  titre: "Le faire remplir par le client",
+  aide: "Il répond seul, depuis son téléphone. Il ne voit ni projet, ni prix, ni vos notes. S’il y a déjà des réponses, il les verra.",
+  actif: (fin: string) => `Un lien marche jusqu’au ${fin}. Le client peut s’arrêter et revenir.`,
+  eteint: "Le lien ne marche plus.",
+  fini: (jour: string) => `Le client a terminé le ${jour}. Son lien ne lui montre plus que ses réponses.`,
+  creer: "Créer le lien",
+  nouveau: "Créer un nouveau lien",
+  nouveauAide: "Le lien précédent s’arrêtera.",
+  pret: "Envoyez-lui ce lien. Il marche trente jours et ne s’affichera plus ici.",
+  objet: "Votre projet de site",
+  message: (lien: string) => `Bonjour, voici quelques questions simples pour préparer votre projet. Comptez environ 10 minutes, vous pouvez vous arrêter et revenir. Ce lien est personnel : ${lien}`,
+  fautes: "Ce questionnaire est déjà terminé. Rechargez la page.",
+  desactiver: "Désactiver le lien",
+  desactiverAide: "Le client ne pourra plus ouvrir le questionnaire. Ses réponses restent ici.",
+  desactiverOui: "Oui, désactiver",
+  rappel: (nom: string) => `${nom} a rempli son questionnaire`,
+  rappelTexte: "Ses réponses et le projet conseillé vous attendent.",
 } as const;
 
 export const RESULTAT = {
@@ -50,6 +72,11 @@ export const RESULTAT = {
   clarifier: "À clarifier avec le client",
   prevoir: "À prévoir plus tard",
   reponses: "Ses réponses",
+  libre: "Son besoin, avec ses mots",
+  autres: "Autres fournisseurs possibles",
+  enPlus: "En plus",
+  packAide: "Plus cher, mais il n’a plus rien à gérer. À cocher dans votre proposition si cela lui convient.",
+  parMois: "par mois",
   sansReponse: "Pas encore de réponse",
   modifier: "Modifier",
   calcule: (jour: string, regles: number) => `Calculé le ${jour}, avec les prix de ce jour-là (règles n° ${regles}). Changer vos prix ne change pas ce projet.`,
@@ -85,6 +112,23 @@ export const PROPOSITION = {
   fautes: { prix: "Ce prix n’est pas un montant.", nom: "Donnez un nom à ce projet.", vide: "Gardez au moins un projet." } satisfies Record<FauteProposition, string>,
 } as const;
 
+export const COMPARER = {
+  titre: "Comparer les fournisseurs",
+  aide: "Plusieurs solutions pour chaque besoin. Relevez le prix sur la page officielle et notez le jour : rien n’est rempli d’avance, pour ne pas vous tromper avec un vieux prix. Les avantages et inconvénients sont un avis général, à confirmer. « Copier pour Claude » reprend cette liste et lui demande les prix du jour.",
+  plus: "Avantage",
+  moins: "Inconvénient",
+  prix: "Prix relevé",
+  exemple: "7 € HT par mois",
+  le: "Relevé le",
+  aVerifier: "Prix à vérifier",
+  releve: (prix: string, jour: string) => `${prix}, relevé le ${jour}`,
+  ancien: "Relevé il y a plus de 90 jours",
+  voir: (nom: string) => `Page officielle de ${nom}`,
+  enregistrer: "Enregistrer les prix",
+  enregistre: "Les prix sont enregistrés.",
+  faute: "Chaque prix a besoin de sa date, et chaque date de son prix. Une date future n’est pas acceptée.",
+} as const;
+
 export const PRIX = {
   titre: "Solutions et prix",
   aide: "Ces montants servent aux prochains projets. Ceux déjà calculés gardent les leurs. Un champ vide veut dire « À chiffrer » ou « À vérifier ».",
@@ -99,6 +143,8 @@ export const PRIX = {
   note: "Précision",
   releve: "Prix relevés le",
   retouches: "Retouches, par heure (€)",
+  pack: "Mon tarif par mois (€)",
+  packAide: "Il est proposé en plus de chaque projet, décoché au départ.",
   enregistrer: "Enregistrer les prix",
   enregistre: "Les prix sont enregistrés.",
   faute: "Corrigez les champs signalés : un montant comme 86,26, « TTC » ou « HT » avec chaque montant, une date passée.",
